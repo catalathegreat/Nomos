@@ -1,0 +1,795 @@
+/* Zorby Map: kurgusal Model BM kriz haritasi. Ulke durumu (eski adi hukumet karti; docs/SPEC-v35.md 4.1, 4.2, 4.4; SPEC-v37 3):
+   yan paneldeki ozet ve genis pencere. Butun rakamlar komitenin kendi senaryosudur. Durum ekraninda iyi/kotu yonu alanin yonunden
+   gelir (yesil/sari/kirmizi, her zaman yazi ve okla); "Tüm veriler"deki derece dugmeleri notr doluluktur. Yalniz tema belirtecleri
+   kullanilir; telefonda pencere tam ekran, dokunma alani en az 44 px. */
+
+/* ---------------------------------------------------------------- yan panel ozeti */
+.gov-card-body { display: flex; flex-direction: column; gap: var(--sp-2); }
+.gov-card .insp-row-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.gov-reason { margin: 0; color: var(--text-2); font-size: var(--fs-small); }
+
+.gov-badge {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 3px 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--surface-2);
+  font-size: var(--fs-small); color: var(--text-2);
+}
+.gov-badge.main { border-color: var(--border-strong); color: var(--text); }
+.gov-badge-lab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gov-badge-val { color: var(--text); font-weight: var(--fw-medium); white-space: nowrap; }
+/* notr doluluk: kac dereceden kacinci (renk degil, uzunluk) */
+.gov-meter { position: relative; flex: 0 0 auto; width: 36px; height: 6px; border-radius: 3px; background: var(--seg-rail); overflow: hidden; }
+.gov-meter > i { position: absolute; inset: 0 auto 0 0; background: var(--text-3); border-radius: 3px; }
+
+/* ---------------------------------------------------------------- pencere */
+.modal.gov-modal.wide { width: 880px; }
+.gov-modal .modal-body { display: flex; flex-direction: column; padding-top: 4px; }
+.gov-body { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+/* sekme listesi: segment gorunumu, dar ekranda yatay kayar */
+.gov-tabs {
+  display: flex; gap: 2px; padding: 3px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin;
+  background: var(--seg-rail); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.gov-tab {
+  flex: 0 0 auto; min-height: 34px; padding: 0 12px; border: 0; border-radius: calc(var(--radius) - 3px);
+  background: transparent; color: var(--text-2); font: var(--fw-medium) var(--fs-row)/1 var(--font-ui); white-space: nowrap; cursor: pointer;
+}
+.gov-tab:hover { color: var(--text); }
+.gov-tab.on { background: var(--seg-on); color: var(--text); box-shadow: 0 0 0 1px var(--border), var(--shadow-1); }
+.gov-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gov-panel { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.gov-panel:focus { outline: none; }
+
+.gov-sec-title { margin: var(--sp-3) 0 2px; font: var(--fw-semibold) var(--fs-label)/1.3 var(--font-ui); color: var(--text-2); text-transform: uppercase; letter-spacing: 0.04em; }
+.gov-note { margin: 0; color: var(--text-2); font-size: var(--fs-small); }
+.gov-empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2); padding: var(--sp-3); border: 1px dashed var(--border); border-radius: var(--radius); color: var(--text-2); }
+.gov-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
+/* alan satiri: etiket ve denetim */
+.gov-field { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 3px 0; min-width: 0; }
+.gov-field.grow { align-items: start; }
+.gov-label { color: var(--text-2); font-size: var(--fs-row); overflow-wrap: anywhere; }
+.gov-control { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.gov-control > .input { flex: 1 1 160px; min-width: 0; }
+.gov-value { color: var(--text); overflow-wrap: anywhere; }
+.gov-pre { white-space: pre-wrap; }
+.gov-field.calc .gov-value { color: var(--text-2); }
+.gov-echo { color: var(--text-3); font-size: var(--fs-small); white-space: nowrap; }
+.gov-err:not([hidden]) { color: var(--danger-text); font-size: var(--fs-small); }
+.gov-modal .gov-unsent { box-shadow: inset 3px 0 0 var(--amber); }
+.gov-modal textarea.input { height: auto; min-height: 60px; resize: vertical; }
+
+/* derece (SPEC-v36 6.4): alti bolmeli tek cubuk; secili dereceye kadar notr dolu, secili adin yazisi sagda. Bolme yazisi gorsel
+   olarak gizli (aria-label). Renk anlam tasimaz: doluluk ve yazi. */
+.gov-lvl-group { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; flex: 0 1 240px; min-width: 150px; padding: 3px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--seg-rail); }
+.gov-lvl {
+  position: relative; min-width: 0; min-height: 22px; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-xs);
+  background: transparent; color: var(--text-2); cursor: pointer;
+}
+.gov-lvl.fill { background: var(--text-3); border-color: var(--text-3); }
+.gov-lvl[aria-pressed="true"] { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
+.gov-lvl:hover { border-color: var(--text-2); }
+.gov-lvl:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gov-lvl-name { min-width: 72px; color: var(--text); font-weight: var(--fw-medium); white-space: nowrap; }
+.gov-lvl-now { color: var(--text-2); font-size: var(--fs-small); white-space: nowrap; }
+.gov-ro-level { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+/* listeler: satir ekle / sil / yukari-asagi */
+.gov-list { display: flex; flex-direction: column; gap: 6px; }
+.gov-row { display: flex; align-items: flex-start; gap: 8px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); min-width: 0; }
+.gov-row.ro { flex-wrap: wrap; }
+.gov-row-cells { display: flex; flex-wrap: wrap; gap: 6px 10px; flex: 1 1 auto; min-width: 0; }
+.gov-cell { display: flex; flex-direction: column; gap: 2px; flex: 1 1 150px; min-width: 0; }
+.gov-cell-area { flex-basis: 100%; }
+.gov-cell-score, .gov-cell-check, .gov-cell-date { flex: 0 1 150px; }
+.gov-cell-check { flex-direction: row; align-items: center; gap: 6px; min-height: 36px; }
+.gov-cell-lab { font-size: var(--fs-label); color: var(--text-2); }
+.gov-cell .input { width: 100%; }
+.gov-row-btns { display: flex; gap: 2px; flex: 0 0 auto; }
+.gov-list-foot { display: flex; }
+/* dis iliskiler: karo (ad, puan, sil); yazi kutulu satir yalniz ulke secerken */
+.gov-rels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+.gov-rels > .gov-row, .gov-rels > .gov-list-foot { grid-column: 1 / -1; }
+.gov-rel { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 42px; padding: 2px 4px 2px 10px; border: 1px solid var(--border); border-left: 4px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface-2); }
+.gov-rel-name { flex: 1 1 0; min-width: 0; padding: 6px 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; overflow-wrap: anywhere; }
+button.gov-rel-name { cursor: pointer; }
+button.gov-rel-name:hover { text-decoration: underline; }
+button.gov-rel-name:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gov-rel > .gov-cell { flex: 0 0 auto; flex-direction: row; align-items: center; gap: 8px; }
+.gov-rel .gov-cell-lab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gov-rel .gov-range { width: 110px; }
+.gov-rel .gov-score-val { min-width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
+.gov-rel.ro { padding-right: 10px; }
+.gov-owner-chip { font-size: var(--fs-label); color: var(--text-2); }
+.gov-score { display: inline-flex; align-items: center; gap: 6px; }
+.gov-score-val { font-size: var(--fs-small); color: var(--text-2); }
+.gov-range { width: 100%; }
+.gov-tag { display: inline-block; padding: 1px 8px; border: 1px solid var(--border); border-radius: var(--radius-pill); font-size: var(--fs-label); color: var(--text-2); }
+.gov-extra { display: flex; flex-direction: column; gap: 6px; }
+
+/* tesisler ve kasa */
+.gov-table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.gov-table { width: 100%; border-collapse: collapse; font-size: var(--fs-row); }
+.gov-table th { position: sticky; top: 0; padding: 6px 8px; background: var(--surface-panel); color: var(--text-2); font-weight: var(--fw-medium); text-align: left; white-space: nowrap; }
+.gov-table td { padding: 5px 8px; border-top: 1px solid var(--border); vertical-align: middle; }
+.gov-table td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gov-place { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 4px; }
+.gov-place .gov-select { flex: 0 1 220px; }
+.gov-checks { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.gov-check { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+.gov-ledger-form { display: flex; flex-direction: column; gap: 6px; }
+
+/* ---------------------------------------------------------------- oyun karti (SPEC-v36 6.3, 6.4) */
+/* istikrar olceri: alti notr bolme, dolu bolme sayisi derecedir */
+.gov-m6 { display: inline-flex; gap: 3px; }
+.gov-m6 > i { display: block; width: 16px; height: 10px; border: 1px solid var(--text-3); border-radius: 2px; }
+.gov-m6 > i.on { background: var(--text-2); border-color: var(--text-2); }
+/* bu ulkeyi etkileyenler */
+.gov-inf-box { display: flex; flex-direction: column; gap: 4px; }
+.gov-inf-title { margin: 4px 0 0; color: var(--text-2); font: var(--fw-semibold) var(--fs-label)/1.3 var(--font-ui); text-transform: uppercase; letter-spacing: 0.04em; }
+.gov-inf { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.gov-inf-row {
+  display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; grid-template-areas: "ico name cond" "ico what what"; gap: 0 8px; align-items: center;
+  width: 100%; min-height: 36px; padding: 4px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: transparent;
+  color: var(--text); font: inherit; text-align: left; cursor: pointer;
+}
+.gov-inf-row:hover { background: var(--surface-2); }
+.gov-inf-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gov-inf-row.off { border-style: dashed; }
+.gov-inf-ico { grid-area: ico; display: inline-flex; width: 18px; height: 18px; color: var(--text-2); }
+.gov-inf-ico svg { width: 18px; height: 18px; }
+.gov-inf-name { grid-area: name; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-medium); }
+.gov-inf-what { grid-area: what; min-width: 0; color: var(--text-2); font-size: var(--fs-small); overflow-wrap: anywhere; }
+.gov-inf-cond { grid-area: cond; padding: 0 6px; border: 1px dashed var(--text-3); border-radius: var(--radius-pill); color: var(--text-2); font-size: var(--fs-label); white-space: nowrap; }
+.gov-inf-all { align-self: flex-start; }
+.gov-auto { color: var(--text-2); }
+/* SPEC-v40 BR-02: ekonomisi duran ulke (tarih islenmis gunun gerisinde): gorunur satir ve cikis dugmesi */
+.gov-frozen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-left-width: 3px; border-radius: 6px; }
+.gov-frozen > .gov-reason { flex: 1 1 220px; }
+/* "..." menusu: acilir <details>, pencere ve panel icinde kalir */
+.gov-more { align-self: flex-start; }
+.gov-more > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 2px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-2); font-size: var(--fs-small); cursor: pointer; list-style: none; }
+.gov-more > summary::-webkit-details-marker { display: none; }
+.gov-more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gov-more[open] > summary { color: var(--text); }
+.gov-more-body { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.gov-more-body > .gov-reason, .gov-more-body > .insp-muted { flex-basis: 100%; }
+/* sekme seridi: tasma varsa kenarda solma (gradyansiz: seridin renginde yumusak golge) */
+.gov-tabs-wrap { position: relative; min-width: 0; }
+/* sekme seridi pencerede yapiskan: "Hepsi" ya da eski anahtarla alt bolume kaydirilinca da gorunur kalir (2A inceleme) */
+.gov-modal .gov-tabs-wrap { position: sticky; top: -4px; z-index: 2; padding-top: 4px; margin-top: -4px; background: var(--surface); }
+.gov-panel [data-part] { scroll-margin-top: 56px; }
+.gov-modal .gov-tabs-wrap::before, .gov-modal .gov-tabs-wrap::after { top: 5px; }
+.gov-tabs-wrap::before, .gov-tabs-wrap::after { content: ""; position: absolute; top: 1px; bottom: 1px; width: 10px; pointer-events: none; opacity: 0; transition: opacity 0.15s; background: var(--seg-rail); z-index: 1; }
+.gov-tabs-wrap::before { left: 1px; border-radius: var(--radius) 0 0 var(--radius); box-shadow: 8px 0 10px var(--seg-rail); }
+.gov-tabs-wrap::after { right: 1px; border-radius: 0 var(--radius) var(--radius) 0; box-shadow: -8px 0 10px var(--seg-rail); }
+.gov-tabs-wrap[data-more~="left"]::before, .gov-tabs-wrap[data-more~="right"]::after { opacity: 1; }
+/* katlanir alt bolum (Siyaset listeleri, Toplum gruplari, kasa hareketleri) */
+.gov-part { border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.gov-part > summary { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 4px 10px; cursor: pointer; color: var(--text); font-weight: var(--fw-medium); list-style: none; }
+.gov-part > summary::-webkit-details-marker { display: none; }
+/* acik/kapali isareti: yazi yaninda kucuk ok (renk degil, yon) */
+.gov-part > summary::before, .eco-numbers > summary::before, .eco-other > summary::before {
+  content: ""; flex: 0 0 auto; width: 6px; height: 6px; border: solid var(--text-2); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform 0.15s;
+}
+.gov-part[open] > summary::before, .eco-numbers[open] > summary::before, .eco-other[open] > summary::before { transform: rotate(45deg); }
+.gov-part > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gov-part-body { display: flex; flex-direction: column; gap: 6px; padding: 4px 10px 10px; }
+.gov-sub { display: flex; flex-direction: column; gap: 6px; }
+.gov-toolbar { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.gov-add .gov-select { max-width: 280px; }
+.gov-quick-title { margin: 0; color: var(--text); font: var(--fw-semibold) var(--fs-heading)/1.3 var(--font-ui); }
+.gov-quick p { margin: 0; }
+.gov-danger-zone { margin-top: var(--sp-3); padding-top: var(--sp-2); border-top: 1px solid var(--border); }
+.gov-fac-table tr.off td { color: var(--text-2); }
+.gov-fac-table .gov-inf-ico { vertical-align: -4px; margin-right: 6px; }
+
+/* ---------------------------------------------------------------- ulke durumu (SPEC-v37 3): Durum ekrani ve yan panel ozeti.
+   Yon alanin yonunden (gov-model.js FIELD_DIRECTION): dolgu --ok / --amber / --danger, yaninda her zaman yazi ("iyi", "dikkat",
+   "risk") ve ok; notr alan gri. Renkler tema belirtecleri (acik ve koyu temada okunur); kullaniciya renk sorulmaz. */
+/* Durum ekrani: bol bosluk */
+.gov-panel[role="region"] { gap: var(--sp-3); }
+.gov-ico { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; }
+.gov-ico svg { display: block; }
+.gov-nav { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.gov-nav > .gov-tabs-wrap { flex: 1 1 auto; }
+.gov-modal .gov-nav { position: sticky; top: -4px; z-index: 2; padding-top: 4px; margin-top: -4px; background: var(--surface); }
+.gov-back { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; }
+.gov-back .gov-ico svg { width: 16px; height: 16px; }
+/* baslik: harita rengi serit, ulkenin adi, delegasyon */
+.gov-head { display: flex; align-items: stretch; gap: 12px; min-width: 0; }
+.gov-stripe { flex: 0 0 8px; min-height: 40px; border-radius: 4px; background: var(--border-strong); }
+.gov-head-text { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
+.gov-head-name { color: var(--text); font: var(--fw-bold) var(--fs-title)/1.2 var(--font-ui); overflow-wrap: anywhere; }
+.gov-head-del { color: var(--text-2); font-size: var(--fs-small); overflow-wrap: anywhere; }
+.gov-card .gov-head { flex-direction: column; gap: 4px; }
+.gov-card .gov-stripe { flex: 0 0 auto; min-height: 0; height: 6px; }
+.gov-card .gov-head-text:empty { display: none; }
+/* manset kadranlari: masaustunde dort yan yana, yan panelde 2x2 */
+.gov-dials { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.gov-dials.compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.gov-dial {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 12px;
+  border: 1px solid var(--border); border-top: 3px solid var(--border-strong); border-radius: 12px; background: var(--surface-2);
+}
+.gov-dial.tone-good { border-top-color: var(--ok); }
+.gov-dial.tone-warn { border-top-color: var(--amber); }
+.gov-dial.tone-bad { border-top-color: var(--danger); }
+.gov-dial-top { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; min-width: 0; color: var(--text-2); font-size: var(--fs-small); }
+.gov-dial-lab { flex: 1 1 0; min-width: min-content; line-height: 1.2; } /* "Issizlik o..." diye kesilmez, iki satira iner; sigmazsa derece alta gecer */
+.gov-dial-val { color: var(--text); font: var(--fw-bold) calc(var(--fs-title) * 1.3)/1.1 var(--font-ui); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.gov-dial > .gov-fx-link { align-self: flex-start; }
+/* kadranda ve dolu karo satirinda birim degerin yaninda yazar ("₺11,8 Tn /yıl"); kalem kutusunun birimi kutunun yanindadir */
+.gov-dial .gov-steps > .gov-unit, .gov-mrow:not(.gov-mrow-missing) > .gov-steps > .gov-unit { display: none; }
+.gov-dial-main:has(> .gov-why-btn) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 4px; } /* uzun degerde "?" alt satira dusmesin */
+.gov-dial-main > .gov-why-btn { grid-area: 1 / 2 / span 2 / 3; }
+.gov-dial-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; min-width: 0; }
+.gov-dials.compact .gov-dial { gap: 4px; padding: 8px; border-radius: var(--radius-sm); }
+.gov-dials.compact .gov-dial-val { font-size: var(--fs-heading); }
+.gov-dial-sub, .gov-trend { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; color: var(--text-2); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+.gov-dial-sub { flex-wrap: nowrap; } /* uzun yazida ok tek basina ust satirda kalmasin */
+.gov-dial-sub > span:last-child { min-width: 0; }
+/* SPEC-v44 3.1 ulkenin gidisi: kadranin altinda kucuk cizgi (dugme), dokununca buyuk cizgi. Tek seri, tek renk; degerler yazilidir */
+.gov-spark {
+  display: flex; flex-direction: column; gap: 3px; min-width: 0; margin-top: auto; padding: 6px 4px 2px; border: 0; border-top: 1px solid var(--border);
+  background: none; color: var(--text-2); font: inherit; font-size: var(--fs-small); text-align: left; cursor: pointer;
+}
+.gov-spark:hover { background: var(--hover-2); }
+.gov-spark:focus-visible, .gov-plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 4px; }
+.gov-spark-from { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.gov-line { position: relative; display: block; height: 22px; margin-right: 5px; }
+.gov-line svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.gov-line path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.gov-line .run { stroke: var(--accent); }
+.gov-line .zero { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+.gov-line-dot { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface-2); }
+.modal.gov-trend-modal.wide { width: 720px; }
+.gov-trend-page { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.gov-trend-page > p { margin: 0; }
+.gov-trend-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.gov-trend-sum { font-weight: var(--fw-medium); }
+.gov-chart { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; color: var(--text-2); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+.gov-axis-y { position: relative; display: flex; flex-direction: column; justify-content: space-between; max-width: 96px; text-align: right; }
+.gov-axis-y.flat { justify-content: center; }
+.gov-axis-y > .zero { position: absolute; right: 0; transform: translateY(-50%); }
+.gov-axis-x { display: flex; grid-column: 2; justify-content: space-between; }
+.gov-plot { padding: 8px 6px 8px 0; border-bottom: 1px solid var(--border-strong); touch-action: pan-y; cursor: crosshair; }
+.gov-line.big { height: 200px; }
+.gov-line-mark { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--text-2); }
+.gov-line-mark > .gov-line-dot { width: 10px; height: 10px; margin: -5px 0 0 -5.5px; }
+.gov-trend-read { color: var(--text); font: var(--fw-semibold) var(--fs-heading)/1.2 var(--font-ui); font-variant-numeric: tabular-nums; }
+.gov-trend-all > summary { color: var(--text-2); cursor: pointer; }
+.gov-trend-all ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 20px; max-height: 220px; margin: 6px 0 0; padding: 0; overflow: auto; list-style: none; font-size: var(--fs-small); }
+.gov-trend-all li { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+.gov-dial-detail, .gov-mrow-detail { color: var(--text-2); font-size: var(--fs-small); }
+.gov-arrow { font-size: 0.8em; line-height: 1; color: var(--text-2); }
+.gov-arrow.tone-good { color: var(--ok); }
+.gov-arrow.tone-bad { color: var(--danger-text); }
+/* ton yazisi: renk tek basina kalmaz */
+.gov-tone { flex: 0 0 auto; padding: 0 6px; border: 1px solid currentColor; border-radius: var(--radius-pill); font-size: var(--fs-label); font-weight: var(--fw-semibold); line-height: 1.5; white-space: nowrap; }
+.gov-tone.tone-good { color: var(--ok); }
+.gov-tone.tone-warn { color: var(--amber-text); }
+.gov-tone.tone-bad { color: var(--danger-text); }
+/* olcer: yuzde cubugu ve alti bolmeli derece, dolgu yone gore */
+.gov-bar { position: relative; display: block; min-width: 40px; height: 8px; border-radius: 4px; background: var(--seg-rail); overflow: hidden; }
+.gov-bar > i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--text-3); transition: width 0.4s ease; }
+.gov-bar.tone-good > i, .gov-m6.tone-good > i.on { background: var(--ok); border-color: var(--ok); }
+.gov-bar.tone-warn > i, .gov-m6.tone-warn > i.on { background: var(--amber); border-color: var(--amber); }
+.gov-bar.tone-bad > i, .gov-m6.tone-bad > i.on { background: var(--danger); border-color: var(--danger); }
+.gov-dial .gov-m6, .gov-mrow .gov-m6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; }
+.gov-dial .gov-m6 > i, .gov-mrow .gov-m6 > i { width: auto; height: 8px; }
+/* Kriz Masasinin adimlayicilari ve kalem */
+.gov-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+.gov-step {
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0;
+  border: 1px solid var(--border-strong); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer;
+}
+.gov-step:hover { background: var(--hover); }
+.gov-step:disabled { opacity: var(--disabled-opacity); cursor: default; }
+.gov-step:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gov-step .gov-ico svg { width: 18px; height: 18px; }
+.gov-pen[aria-expanded="true"] { background: var(--seg-on); box-shadow: inset 0 0 0 2px var(--text); }
+.gov-exact { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; padding: 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface-2); }
+.gov-exact .input { flex: 1 1 110px; min-width: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.gov-exact > .gov-scales, .gov-exact > .gov-echo, .gov-exact > .gov-err:not([hidden]) { flex: 1 1 100%; white-space: normal; }
+/* uyarilar: en cok uc, dokununca karo ya da harita */
+.gov-alerts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.gov-alerts > li { display: flex; min-width: 0; }
+.gov-alert {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0; min-height: 36px; padding: 4px 12px 4px 8px;
+  border: 1px solid var(--border); border-left: 4px solid var(--amber); border-radius: var(--radius-sm); background: var(--amber-soft);
+  color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer;
+}
+.gov-alert.tone-bad { border-left-color: var(--danger); background: var(--danger-soft); }
+.gov-alert-ico { color: var(--amber); }
+.gov-alert.tone-bad .gov-alert-ico { color: var(--danger-text); }
+.gov-alert-text { min-width: 0; overflow-wrap: anywhere; }
+/* agirlik yazisi (dikkat / risk): renk tek basina kalmaz */
+.gov-alert > .gov-tone { margin-left: auto; }
+.gov-alert-more { min-height: 36px; padding: 4px 10px; border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); background: transparent; color: var(--text-2); font: inherit; cursor: pointer; }
+.gov-alert:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gov-alert-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* grup karolari: acilinca tam genislik, icinde alanlar buyuk sayi ve olcer */
+.gov-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; align-items: start; }
+.gov-tile { min-width: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+.gov-tile[open] { grid-column: 1 / -1; }
+.gov-tile-sum {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ico name tone" "ico bar bar" "ico weak weak" "ico miss miss";
+  gap: 4px 10px; align-items: center; min-height: 44px; padding: 10px 12px; cursor: pointer; list-style: none;
+}
+.gov-tile-sum::-webkit-details-marker { display: none; }
+.gov-tile-sum:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gov-tile-ico { grid-area: ico; align-self: start; width: 34px; height: 34px; border-radius: 50%; background: var(--surface); color: var(--text-2); }
+.gov-tile-name { grid-area: name; min-width: 0; color: var(--text); font-weight: var(--fw-semibold); overflow-wrap: anywhere; }
+.gov-tile-sum > .gov-tone { grid-area: tone; }
+.gov-tile-sum > .gov-bar { grid-area: bar; }
+.gov-tile-weak { grid-area: weak; min-width: 0; color: var(--text-2); font-size: var(--fs-small); overflow-wrap: anywhere; }
+.gov-tile-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; padding: 0 12px 12px; }
+.gov-mrow { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.gov-mrow-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; }
+.gov-mrow-lab { flex: 1 1 100%; min-width: 0; color: var(--text-2); font-size: var(--fs-small); overflow-wrap: anywhere; }
+.gov-mrow-val { min-width: 0; color: var(--text); font: var(--fw-bold) var(--fs-heading)/1.2 var(--font-ui); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+/* haber bandi, "Tüm veriler" */
+.gov-block-title { display: flex; align-items: center; gap: 6px; margin: var(--sp-2) 0 0; color: var(--text); font: var(--fw-semibold) var(--fs-body)/1.3 var(--font-ui); }
+.gov-news { display: flex; flex-direction: column; gap: 6px; }
+.gov-news-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.gov-news-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 8px 12px; border-left: 3px solid var(--border-strong); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--surface-2); }
+.gov-news-item.eco { border-left-color: var(--accent); }
+.gov-news-date { color: var(--text-2); font-size: var(--fs-small); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gov-news-text { min-width: 0; color: var(--text); font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+.gov-notes { margin: 0; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); overflow-wrap: anywhere; }
+.gov-all { display: flex; flex-direction: column; gap: 6px; margin-top: var(--sp-2); padding-top: var(--sp-2); border-top: 1px solid var(--border); }
+.gov-all-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.gov-all-links > .gov-more { margin-left: auto; }
+/* hizli baslangic ve bos durum */
+.gov-quick { display: flex; flex-direction: row; align-items: flex-start; gap: 12px; padding: 12px; border: 1px dashed var(--border-strong); border-radius: 12px; }
+.gov-quick-ico { width: 34px; height: 34px; border-radius: 50%; background: var(--surface-2); color: var(--text-2); }
+.gov-quick-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+/* SPEC-v38 kisim 2.2: hazir baslangic profilleri (form degil, uc kart); altinda kucuk "Boş başla" ve "Excel'den al" */
+.gov-profiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.gov-profile {
+  display: flex; flex-direction: column; align-items: stretch; gap: 8px; min-width: 0; min-height: 44px; padding: 12px;
+  border: 1px solid var(--border); border-top: 3px solid var(--border-strong); border-radius: 12px; background: var(--surface-2);
+  color: var(--text); font: inherit; text-align: left; cursor: pointer;
+}
+.gov-profile:hover { background: var(--hover); border-top-color: var(--accent); }
+.gov-profile:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gov-profile:disabled { opacity: var(--disabled-opacity); cursor: default; }
+.gov-profile-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.gov-profile-ico { width: 34px; height: 34px; border-radius: 50%; background: var(--surface); color: var(--text-2); }
+.gov-profile-name { min-width: 0; font: var(--fw-semibold) var(--fs-body)/1.3 var(--font-ui); overflow-wrap: anywhere; }
+.gov-profile-desc { color: var(--text-2); font-size: var(--fs-small); overflow-wrap: anywhere; }
+.gov-profile-preview { display: flex; flex-direction: column; gap: 4px; margin-top: auto; }
+.gov-profile-stat { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; color: var(--text-2); font-size: var(--fs-small); }
+.gov-profile-stat .gov-ico svg { width: 16px; height: 16px; }
+.gov-start-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.gov-empty-text { margin: 0; }
+
+/* ---------------------------------------------------------------- birimli giris (SPEC-v39 3.3, 3.4): [-] deger BIRIM [+], hazir ve
+   olcek cipleri, metin deger rozeti, hesaplanan rozeti, eski not, bolme cubugu, sifir merkezli gosterge. Birim kutunun disinda sabit
+   yazidir; renk anlam tasimaz (paylarin adi ve yuzdesi yaziyla). */
+.gov-unitrow { display: flex; flex: 1 1 auto; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; max-width: 100%; }
+.gov-stepper { flex-wrap: wrap; max-width: 100%; }
+/* okunur deger dugmelerin arasinda ("Tüm veriler", borc pencereleri): sayi kalin, birim soluk; kutu yalniz kaleme basinca acilir */
+.gov-sv-val { gap: 4px; min-width: 0; border-color: transparent; background: transparent; font-variant-numeric: tabular-nums; white-space: normal; }
+.gov-sv-num { font: var(--fw-bold) var(--fs-heading)/1.2 var(--font-ui); overflow-wrap: anywhere; }
+.gov-sv-unit { color: var(--text-2); font-size: var(--fs-small); white-space: nowrap; }
+.gov-unit { color: var(--text-2); font-size: var(--fs-row); white-space: nowrap; }
+.gov-sv {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--radius-pill);
+  background: var(--surface); color: var(--text); cursor: pointer;
+}
+.gov-sv:hover { background: var(--hover); }
+.gov-sv:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gov-chip {
+  display: inline-flex; align-items: center; min-height: 30px; padding: 2px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
+  background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-small); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer;
+}
+.gov-chip:hover { background: var(--hover); }
+.gov-chip:disabled { opacity: var(--disabled-opacity); cursor: default; }
+.gov-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gov-chip.on, .gov-chip[aria-pressed="true"] { background: var(--seg-on); box-shadow: inset 0 0 0 2px var(--text); }
+.gov-chip-clear { border-style: dashed; color: var(--text-2); }
+.gov-presets, .gov-scales, .gov-textval, .gov-legacy, .gov-empty-groups { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; }
+.gov-presets-lab, .gov-presets-need, .gov-presets-note { color: var(--text-2); font-size: var(--fs-small); }
+.gov-textval-badge, .gov-derived-badge {
+  padding: 0 6px; border: 1px dashed var(--text-3); border-radius: var(--radius-pill); color: var(--text-2); font-size: var(--fs-label); white-space: nowrap;
+}
+.gov-textval-text { color: var(--text); overflow-wrap: anywhere; }
+.gov-derived { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--text); font-variant-numeric: tabular-nums; }
+.gov-legacy { color: var(--text-2); font-size: var(--fs-small); }
+.gov-legacy-text { overflow-wrap: anywhere; }
+.gov-unit-note, .gov-mrow-unit, .gov-dial-unit { color: var(--text-2); font-size: var(--fs-small); }
+.gov-tile-miss { grid-area: miss; color: var(--text-2); font-size: var(--fs-small); }
+.gov-tile-body > .gov-missing { grid-column: 1 / -1; justify-self: start; }
+.gov-mrow-missing { border-style: dashed; }
+.gov-mrow-missing .gov-field { grid-template-columns: minmax(0, 1fr); }
+.gov-mrow-wide { grid-column: 1 / -1; }
+.gov-field-split .gov-control { align-items: flex-start; }
+/* "Tüm veriler" konu karolari: alan kartlari izgarada (Durum'un karolari gibi), telefonda tek sutun */
+.gov-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.gov-cards > .gov-field { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 4px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.gov-cards > .gov-field.ro { background: transparent; }
+.gov-cards > .gov-field-split, .gov-cards > .gov-extra, .gov-cards > .gov-add, .gov-cards > .gov-card-wide { grid-column: 1 / -1; }
+.gov-cards .gov-lvl-group { flex: 1 1 100%; }
+.gov-card-wide { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.gov-field-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.gov-base-note { color: var(--text-2); font-size: var(--fs-small); }
+.gov-part-ico { color: var(--text-2); }
+.gov-part-hint { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--text-2); font-size: var(--fs-small); font-weight: var(--fw-regular, 400); text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+.gov-part[open] > summary > .gov-part-hint { display: none; }
+.gov-cur-noterow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.gov-fold > summary { display: flex; align-items: center; min-height: 32px; color: var(--text-2); font-size: var(--fs-small); cursor: pointer; overflow-wrap: anywhere; }
+.gov-fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* bolme cubugu: paylar yan yana (genislik pay), aralarinda tutamac; her payin adi ve yuzdesi yazili */
+.gov-split { display: flex; flex-direction: column; gap: 4px; width: 100%; max-width: 440px; min-width: 0; }
+.gov-split-bar { display: flex; align-items: stretch; height: 30px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--seg-rail); }
+.gov-split-seg { display: flex; flex: 1 1 0; align-items: center; justify-content: center; min-width: 0; overflow: hidden; color: var(--text); font-size: var(--fs-label); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gov-split-seg.s0 { background: var(--surface-2); }
+.gov-split-seg.s1 { background: var(--seg-on); }
+.gov-split-seg.s2 { background: var(--surface); }
+.gov-split-lab { overflow: hidden; padding: 0 4px; text-overflow: ellipsis; }
+.gov-split-knob {
+  position: relative; z-index: 1; flex: 0 0 auto; width: 14px; margin: -4px -7px; padding: 0; border: 2px solid var(--text); border-radius: 4px;
+  background: var(--surface); cursor: ew-resize; touch-action: none;
+}
+.gov-split-knob::before { content: ""; position: absolute; inset: -8px -8px; }
+.gov-split-knob:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gov-split-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--text-2); font-size: var(--fs-small); }
+.gov-age { display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 0; }
+/* sifir merkezli gosterge (oran): ortadaki cizgi sifir, parca degere uzanir */
+.gov-bar-center > i { right: auto; }
+.gov-bar-zero { position: absolute; top: 0; bottom: 0; left: calc(50% - 1px); width: 2px; background: var(--text-2); }
+/* liste derecesi: alti bolmeli cubuk */
+.gov-cell-level { flex: 1 1 240px; }
+.gov-cell-level .gov-lvl-group { flex: none; width: 100%; max-width: 260px; }
+
+/* ---------------------------------------------------------------- telefon (375 px'te yana tasma yok, dokunma alani 44 px) */
+@media (max-width: 720px) {
+  .modal-backdrop:has(> .gov-modal) { padding: 0; }
+  .modal.gov-modal, .modal.gov-modal.wide { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
+  .gov-modal .modal-body { padding-inline: 12px; }
+  .gov-modal .modal-foot { padding: 10px 12px; border-radius: 0; }
+  .gov-modal .modal-foot > .btn { flex: 1 1 0; min-height: 44px; }
+  .gov-modal .modal-head .icon-btn { width: 44px; height: 44px; }
+  .gov-tab { min-height: 44px; } /* SPEC-v37 3.6 (v37 inceleme D17) */
+  .gov-field { grid-template-columns: minmax(0, 1fr); }
+  .gov-lvl-group { flex: 1 1 100%; }
+  .gov-lvl { min-height: 44px; }
+  .gov-inf-row, .gov-more > summary, .gov-part > summary { min-height: 44px; }
+  /* tesisler ve etkiler: telefonda kart listesi (hucre basligi data-label'dan) */
+  .gov-fac-table thead { display: none; }
+  .gov-fac-table, .gov-fac-table tbody, .gov-fac-table tr, .gov-fac-table td { display: block; width: 100%; }
+  .gov-fac-table tr { padding: 6px 4px; border-top: 1px solid var(--border); }
+  .gov-fac-table td { padding: 2px 6px; border: 0; text-align: left; }
+  .gov-fac-table td.num { text-align: left; }
+  .gov-fac-table td[data-label]::before { content: attr(data-label) ": "; color: var(--text-2); }
+  .gov-table-wrap:has(.gov-fac-table) { overflow-x: visible; }
+  .gov-row { flex-direction: column; }
+  .gov-row-btns { align-self: flex-end; }
+  .gov-cell, .gov-cell-score, .gov-cell-check, .gov-cell-date { flex: 1 1 100%; }
+  .gov-rel .gov-range, button.gov-rel-name { min-height: 44px; }
+  .gov-rel .icon-btn { min-width: 44px; min-height: 44px; }
+  .gov-check, .gov-cell-check, .gov-place .gov-select, .gov-add-field { min-height: 44px; }
+  .gov-card .btn { min-height: 40px; }
+  /* SPEC-v37 3.6: tek sutun, kadranlar 2x2, karolar tam genislik, dokunma hedefi 44 px */
+  .gov-dials { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gov-dial { padding: 10px; }
+  .gov-dial-val { font-size: var(--fs-heading); }
+  .gov-spark, .gov-trend-all > summary { min-height: 44px; }
+  .gov-trend-all > summary { align-content: center; }
+  .gov-line.big { height: 150px; }
+  .gov-tile-body { grid-template-columns: minmax(0, 1fr); }
+  /* SPEC-v44 3.3: kapali karolar ikiserli ve kisa; en zayif alan karo acilinca yazar. "?" degerin yaninda, satiri buyutmez */
+  .gov-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+  .gov-tile-sum { grid-template-columns: 24px minmax(0, 1fr) auto; grid-template-areas: "ico name name" "bar bar tone" "weak weak weak" "miss miss miss"; align-content: center; gap: 2px 8px; padding: 7px 10px; }
+  .gov-tile-ico { width: 24px; height: 24px; }
+  .gov-tile-name { line-height: 1.2; }
+  .gov-tile:not([open]) > .gov-tile-sum:has(> .gov-bar) > .gov-tile-weak { display: none; }
+  .gov-dial { gap: 4px; }
+  .gov-dial-main > .gov-why-btn { position: relative; grid-area: 1 / 2 / span 2 / 3; margin: -10px -8px -10px 0; border: 0; background: none; }
+  .gov-dial-main > .gov-why-btn::before { content: ""; position: absolute; inset: 9px; border: 1px solid var(--border-strong); border-radius: 50%; } /* halka kucuk, dokunma alani 44 px */
+  .gov-spark { gap: 0; padding: 4px 4px 0; }
+  .gov-step { width: 44px; height: 44px; }
+  .gov-alerts { flex-direction: column; }
+  .gov-alert { width: 100%; }
+  .gov-alert, .gov-alert-more, .gov-tile-sum, .gov-all-link, .gov-back { min-height: 44px; }
+  .gov-profiles { grid-template-columns: minmax(0, 1fr); }
+  .gov-start-alt > .btn { min-height: 44px; }
+  .gov-head-name { font-size: var(--fs-heading); }
+  .gov-nav { flex-wrap: wrap; }
+  /* SPEC-v39 7.9: birimli giris telefonda; cipler 44 px, bolme tutamaci 44 px dokunma alani, kutu satira yayilir */
+  .gov-chip, .gov-sv { min-height: 44px; }
+  .gov-cards { grid-template-columns: minmax(0, 1fr); }
+  /* kapali karonun ozeti telefonda basligin altinda tam yazar (kesilmez) */
+  .gov-part > summary { flex-wrap: wrap; row-gap: 0; }
+  .gov-part-title { flex: 1 1 0; min-width: 0; }
+  .gov-part-hint { flex: 1 1 100%; padding-left: 20px; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  .gov-why-link { display: inline-flex; align-items: center; justify-content: flex-end; min-width: 44px; min-height: 44px; } /* kisa ad virgule yakin durur */
+  .gov-why-rest > details > summary, .gov-why-more > summary, .gov-fold > summary { min-height: 44px; align-items: center; }
+  .gov-exact .input { min-height: 44px; }
+  .gov-split { max-width: 100%; }
+  .gov-split-bar { height: 36px; }
+  .gov-split-knob { width: 20px; margin: -6px -10px; }
+  .gov-split-knob::before { inset: -6px -12px; }
+  .gov-cell-level .gov-lvl-group { max-width: 100%; }
+}
+
+/* ---------------------------------------------------------------- SPEC-v39 Asama 2 (U2): kart ekranlari. Kurulum, para secici,
+   kaldirac seridi, aylik net dokumu, bagli ekonomi seridi, borc panosu ve pencereleri, Neden? sayfasi. Renk anlam tasimaz: her ton
+   yaziyla da soylenir (iyi, dikkat, risk); artida ve eksi taraftaki net parcalari adi ve isaretli tutariyla yazilir. */
+.gov-profile.on { border-top-color: var(--accent); background: var(--accent-soft); }
+.gov-setup-step { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.gov-setup-title { margin: 0; color: var(--text); font-size: var(--fs-row); font-weight: var(--fw-medium); }
+.gov-setup-cur { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.gov-setup-cur-text { color: var(--text); overflow-wrap: anywhere; }
+.gov-setup-tunes { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 12px; min-width: 0; }
+.gov-setup-tune { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.gov-setup-tune > .gov-mrow-lab { flex: 1 1 auto; min-width: 0; }
+.gov-setup-val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* "Bitti" her zaman gorunur: adimlar atlanabilir, kaydirmadan bitirilir */
+.gov-setup-done { position: sticky; bottom: -16px; z-index: 1; justify-content: flex-end; margin: 0; padding: 10px 0; background: var(--surface); border-top: 1px solid var(--border); }
+
+/* para secici */
+.modal.gov-cur-modal { width: 560px; max-width: 100%; }
+.gov-cur-picker { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.gov-cur-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gov-cur-search { flex: 1 1 220px; min-width: 0; }
+.gov-cur-list { display: flex; flex-direction: column; gap: 4px; max-height: 56vh; overflow-y: auto; min-width: 0; }
+.gov-cur-group { display: flex; flex-direction: column; gap: 2px; }
+.gov-cur-group-title { margin: 6px 0 2px; color: var(--text-2); font-size: var(--fs-small); font-weight: var(--fw-medium); }
+.gov-cur-opt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 36px; padding: 4px 8px; border: 1px solid transparent; border-radius: var(--radius-sm); background: none; color: var(--text); text-align: left; cursor: pointer; }
+.gov-cur-opt:hover, .gov-cur-opt:focus-visible { border-color: var(--border); background: var(--hover); }
+.gov-cur-opt.on { border-color: var(--accent); }
+.gov-cur-chip { display: inline-block; padding: 0 6px; border: 1px solid var(--border); border-radius: 4px; font-family: var(--font-mono); font-size: var(--fs-small); color: var(--text); }
+.gov-cur-sym { min-width: 1.4em; color: var(--text); font-weight: var(--fw-medium); }
+.gov-cur-name { flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; }
+.gov-cur-iso { padding: 0 4px; border-radius: 4px; background: var(--seg-rail); color: var(--text-2); font-size: var(--fs-label); font-family: var(--font-mono); }
+.gov-cur-rate { color: var(--text-2); font-size: var(--fs-small); white-space: nowrap; }
+.gov-cur-rate.none { color: var(--amber); }
+.gov-cur-legacy { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 8px; border-left: 3px solid var(--amber); background: var(--surface-2); }
+.gov-cur-new { display: flex; flex-direction: column; gap: 8px; }
+.gov-cur-btn { max-width: 100%; text-align: left; overflow-wrap: anywhere; }
+
+/* Neden? */
+.gov-why-btn { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-left: 4px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text-2); font-size: var(--fs-small); font-weight: var(--fw-medium); cursor: pointer; }
+.gov-why-btn:hover, .gov-why-btn:focus-visible { border-color: var(--accent); color: var(--text); }
+.gov-why-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.gov-why-line { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+.gov-why-line.total { border-bottom: 0; border-top: 2px solid var(--border); font-weight: var(--fw-medium); }
+.gov-why-line.held { color: var(--text-3); }
+.gov-why-text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.gov-why-note { color: var(--text-2); font-size: var(--fs-small); }
+.gov-why-val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gov-why-dir { margin-left: 6px; color: var(--text-2); font-size: var(--fs-small); }
+.gov-why-aff, .gov-why-eq { margin: 6px 0 0; color: var(--text-2); font-size: var(--fs-small); }
+/* ad tiklaninca o degerin Neden? sayfasi; "ve n değer daha" */
+.gov-why-link { padding: 0 2px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.gov-why-link:hover { color: var(--accent); }
+.gov-why-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gov-why-back { align-self: flex-start; margin-bottom: 6px; }
+/* uzun "neyden etkilenir" listesinin devami katli */
+.gov-why-more { display: inline; }
+.gov-why-more:not([open]) { display: inline-block; }
+.gov-why-more > summary { display: inline-flex; align-items: center; margin-left: 4px; color: var(--text); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; list-style: none; }
+.gov-why-more > summary::-webkit-details-marker { display: none; }
+.gov-why-more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* kucuk etkiler katli; satirin yaninda toplami yazar */
+.gov-why-rest { border-bottom: 1px solid var(--border); }
+.gov-why-rest > details > summary { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; color: var(--text-2); cursor: pointer; list-style: none; }
+.gov-why-rest > details > summary::-webkit-details-marker { display: none; }
+.gov-why-rest > details > summary .gov-why-text::before { content: "+ "; }
+.gov-why-rest > details[open] > summary .gov-why-text::before { content: "- "; }
+.gov-why-rest > details > summary .gov-why-text { display: block; }
+.gov-why-rest > details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gov-why-rest .gov-why-list { padding-left: 14px; }
+.gov-why-effects { margin-bottom: 8px; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--surface-2); }
+.gov-why-effects > .gov-block-title { margin-top: 0; }
+.gov-why-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+/* kaldirac seridi */
+.gov-levers { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.gov-lever { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.gov-lever-name { display: inline-flex; align-items: center; min-width: 190px; color: var(--text); font-weight: var(--fw-medium); }
+.gov-lever-val { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+.gov-lever-prev { flex: 1 1 220px; min-width: 0; color: var(--text-2); font-size: var(--fs-small); overflow-wrap: anywhere; }
+.gov-shock { font-variant-numeric: tabular-nums; }
+
+/* aylik net dokumu: artida ve eksi tarafta parcalar (desen ve yazi; renk tek basina anlam tasimaz) */
+.gov-net { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.gov-net-bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--seg-rail); }
+.gov-net-seg { display: block; min-width: 2px; }
+.gov-net-seg.plus { background: var(--ok); }
+.gov-net-seg.minus { background: var(--danger); box-shadow: inset 2px 0 0 var(--seg-rail); }
+.gov-net-list { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-small); }
+.gov-net-item { display: flex; gap: 6px; }
+.gov-net-lab { color: var(--text-2); }
+.gov-net-val { font-variant-numeric: tabular-nums; }
+.gov-net-total { font-variant-numeric: tabular-nums; }
+.gov-net-sums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gov-net-sum { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: var(--fs-small); }
+.gov-net-sum b { font-size: var(--fs-title); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.gov-net-sum.plus b { color: var(--ok); }
+.gov-net-sum.minus b { color: var(--danger-text); }
+@media (max-width: 420px) { .gov-net-sums { grid-template-columns: 1fr 1fr; } .gov-net-sum:last-child { grid-column: 1 / -1; } }
+
+/* son tarih ilerlemesi */
+.gov-last-list { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; padding: 0; list-style: none; color: var(--text-2); font-size: var(--fs-small); }
+
+/* bagli ekonomi seridi */
+.gov-model { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; padding: 6px 10px; border-left: 3px solid var(--border); background: var(--surface-2); }
+.gov-model-text { flex: 1 1 260px; min-width: 0; margin: 0; color: var(--text-2); font-size: var(--fs-small); overflow-wrap: anywhere; }
+.gov-model-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* borc panosu */
+.gov-debt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.gov-debt-sum, .gov-debt-flow { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; }
+.gov-debt-ratio.tone-good { color: var(--ok); }
+.gov-debt-ratio.tone-warn { color: var(--amber); }
+.gov-debt-ratio.tone-bad { color: var(--danger-text); }
+.gov-debt-limit { display: flex; flex-direction: column; gap: 2px; }
+.gov-debt-bar { width: 100%; }
+.gov-debt-limit-text, .gov-debt-flow, .gov-debt-miss { color: var(--text-2); font-size: var(--fs-small); }
+.gov-loans { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; min-width: 0; }
+.gov-loan { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.gov-loan-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.gov-loan-title { min-width: 0; font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+.gov-loan-amt, .gov-loan-terms { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.gov-loan-amount { font-size: var(--fs-heading); font-variant-numeric: tabular-nums; }
+.gov-loan-local, .gov-loan-int, .gov-loan-due { color: var(--text-2); font-size: var(--fs-small); }
+/* SPEC-v46 Y9: borcunu odeyemeyen ulke */
+.gov-debt-default { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 10px; border-left: 3px solid var(--danger); border-radius: var(--radius-sm); background: var(--danger-soft); }
+.gov-debt-default p { margin: 0; flex: 1 1 260px; }
+.gov-loan-late { color: var(--danger-text); font-size: var(--fs-small); }
+.gov-loan-norate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--amber); font-size: var(--fs-small); }
+.gov-loan-rate { display: inline-flex; align-items: center; gap: 4px; }
+.gov-loan-lab { color: var(--text-2); font-size: var(--fs-small); }
+.gov-loan-val { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+.gov-loan-step { display: inline-flex; align-items: center; gap: 4px; } /* eksi, deger, arti ayri satirlara bolunmez */
+.gov-loan-edit > summary { cursor: pointer; color: var(--text-2); font-size: var(--fs-small); }
+.gov-loan-edit-body { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; }
+.gov-loan-btns, .gov-debt-actions, .gov-loan-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.gov-debt-rest { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.modal.gov-loan-modal .modal-foot:empty { display: none; }
+.gov-loan-form { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.gov-loan-preview { padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--surface-2); }
+.gov-loan-preview > p { margin: 0; }
+
+@media (max-width: 720px) {
+  /* SPEC-v39 7.9: kart ekranlari telefonda: dokunma alani 44 px, kalemler alt alta, Neden? alt cekmece, yana tasma yok */
+  .gov-why-btn { width: 44px; height: 44px; }
+  .gov-modal .btn, :is(.gov-loan-modal, .gov-why-modal, .gov-cur-modal) .btn, .gov-trend-modal .btn, .gov-cur-opt, .gov-loan-edit > summary { min-height: 44px; min-width: 44px; }
+  .gov-loan-edit > summary { display: list-item; padding-block: 12px; }
+  :is(.gov-loan-modal, .gov-why-modal, .gov-trend-modal, .gov-cur-modal) .modal-head .icon-btn { width: 44px; height: 44px; }
+  .gov-chip { min-width: 44px; }
+  .gov-loans { grid-template-columns: minmax(0, 1fr); }
+  .gov-setup-tunes { grid-template-columns: minmax(0, 1fr); }
+  .gov-lever-name { min-width: 0; flex: 1 1 100%; }
+  .gov-fx-arrows { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 2px 12px; width: 100%; min-height: 44px; padding: 4px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-2); font: inherit; font-size: var(--fs-small); text-align: left; cursor: pointer; }
+  .gov-fx-arrows > b { color: var(--text); font-weight: var(--fw-medium); }
+  .gov-fx-arrow { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .gov-cur-list { max-height: none; }
+  .modal-backdrop:has(> :is(.gov-why-modal, .gov-trend-modal)) { align-items: flex-end; padding: 0; }
+  .modal.gov-trend-modal, .modal.gov-why-modal { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; max-width: 100%; max-height: 80dvh; border-radius: var(--radius) var(--radius) 0 0; }
+  .modal-backdrop:has(> :is(.gov-cur-modal, .gov-loan-modal)) { padding: 0; }
+  .modal.gov-cur-modal, .modal.gov-loan-modal { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+}
+
+/* ---------------------------------------------------------------- Excel'den alma (SPEC-v35 5, public/js/io/gov-import-ui.js)
+   Dosya sec ya da yapistir, iki secenekli birlestirme, onizleme tablosu. Renk anlam tasimaz: "metin olarak alindi" ve
+   "korunur" isaretleri notr etikettir. Telefonda pencere tam ekran, tablo kendi kabinda kayar (pencere yana tasmaz). */
+.modal.gov-import-modal.wide { width: 820px; }
+.gov-imp-body { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.gov-imp-src { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.gov-imp-src .gov-sec-title { margin-top: 0; }
+.gov-imp-file { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.gov-imp-file-input { max-width: 100%; min-height: 36px; color: var(--text-2); font-size: var(--fs-row); }
+.gov-imp-paste { width: 100%; min-height: 96px; font-family: var(--font-mono); font-size: var(--fs-small); white-space: pre; overflow-x: auto; }
+.gov-imp-mode { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.gov-imp-mode > legend { padding: 0 4px; }
+.gov-imp-radio { display: flex; align-items: flex-start; gap: 8px; min-height: 36px; padding: 4px 0; cursor: pointer; }
+.gov-imp-radio > input { flex: 0 0 auto; margin-top: 3px; }
+.gov-imp-radio-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gov-imp-radio-title { color: var(--text); font-weight: var(--fw-medium); }
+.gov-imp-radio-hint { color: var(--text-2); font-size: var(--fs-small); overflow-wrap: anywhere; }
+.gov-imp-preview { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.gov-imp-preview:empty { display: none; }
+.gov-imp-counts { margin: 0; color: var(--text); }
+.gov-imp-lists, .gov-imp-warn, .gov-imp-skipped { margin: 0; padding-left: 18px; color: var(--text-2); font-size: var(--fs-small); }
+.gov-imp-warn-title { margin: 4px 0 0; color: var(--text); font-size: var(--fs-small); font-weight: var(--fw-medium); }
+.gov-imp-table-wrap { max-height: 46vh; overflow: auto; }
+.gov-imp-table td { vertical-align: top; overflow-wrap: anywhere; }
+.gov-imp-table tr.skipped td, .gov-imp-table tr.kept td { color: var(--text-3); }
+.gov-imp-sub { display: block; color: var(--text-3); font-size: var(--fs-label); }
+.gov-imp-note { min-width: 120px; }
+.gov-imp-tag { margin: 0 4px 2px 0; }
+.gov-imp-note-line { display: block; color: var(--text-2); font-size: var(--fs-small); }
+.gov-imp-table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+@media (max-width: 720px) {
+  .modal-backdrop:has(> .gov-import-modal) { padding: 0; }
+  .modal.gov-import-modal, .modal.gov-import-modal.wide { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
+  .gov-import-modal .modal-body { padding-inline: 12px; }
+  .gov-import-modal .modal-foot { padding: 10px 12px; border-radius: 0; }
+  .gov-import-modal .modal-foot > .btn { flex: 1 1 0; min-height: 44px; }
+  .gov-import-modal .modal-head .icon-btn { width: 44px; height: 44px; }
+  .gov-imp-radio, .gov-imp-file-input { min-height: 40px; }
+  .gov-imp-src .btn, .gov-imp-src .gov-select { min-height: 40px; }
+  .gov-imp-table { font-size: var(--fs-small); }
+  .gov-imp-table th, .gov-imp-table td { padding: 4px 6px; }
+}
+
+/* ---------------------------------------------------------------- ekonomik tesis (SPEC-v35 4.3) ve ulkeye etkisi (SPEC-v36 6.1, 6.2):
+   ikon panelindeki "Ulkeye etkisi" bolumu, haritadaki etki rozeti ve etki gozu. Renk anlam tasimaz: rozet notr (harita yongasi
+   belirtecleri); yon ok simgesiyle, durum cizgiyle (hasarli kesik cerceve, kapali / yok / planlanan ustu cizili), anlami yaziyla. */
+.eco-body { display: flex; flex-direction: column; gap: 6px; }
+.eco-item .insp-row-btns { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; }
+.eco-orphan { margin: 0; padding: 8px 10px; border-left: 4px solid var(--amber); border-radius: var(--radius-sm); background: var(--amber-soft); color: var(--text); font-weight: var(--fw-medium); }
+.eco-hint { margin: 0; color: var(--text-2); font-size: var(--fs-small); }
+.eco-suggest { margin: 0; color: var(--text); font-weight: var(--fw-medium); }
+.eco-item textarea.input { height: auto; min-height: 48px; resize: vertical; }
+.eco-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.eco-chip { padding: 2px 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: var(--surface-2); color: var(--text); font-size: var(--fs-small); }
+.eco-now { display: flex; flex-direction: column; gap: 1px; margin: 0; color: var(--text); font-size: var(--fs-small); }
+.eco-now-lab { color: var(--text-2); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.04em; }
+.eco-closed { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+.eco-fx { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.eco-fx-head { color: var(--text-2); font: var(--fw-semibold) var(--fs-label)/1.3 var(--font-ui); text-transform: uppercase; letter-spacing: 0.04em; }
+.eco-fx-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.eco-fx-row .eco-fx-field { flex: 1 1 120px; width: auto; min-width: 0; }
+.eco-fx-amount { flex: 0 1 110px; }
+.eco-stepper { display: inline-flex; align-items: center; gap: 2px; }
+.eco-step { min-width: 32px; min-height: 32px; font-weight: var(--fw-semibold); }
+.eco-step-val { min-width: 36px; text-align: center; font-variant-numeric: tabular-nums; font-weight: var(--fw-semibold); }
+.eco-numbers > summary, .eco-other > summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 8px; color: var(--text); font-weight: var(--fw-medium); list-style: none; }
+.eco-numbers > summary::-webkit-details-marker, .eco-other > summary::-webkit-details-marker { display: none; }
+.eco-numbers > summary:focus-visible, .eco-other > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.eco-sizes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.eco-sizes-lab { color: var(--text-2); font-size: var(--fs-small); }
+.eco-sizes-now { color: var(--text-2); font-size: var(--fs-small); }
+.eco-size[aria-pressed="true"] { font-weight: var(--fw-semibold); background: var(--seg-on); box-shadow: inset 0 0 0 2px var(--text); }
+.eco-ro-line { margin: 0; color: var(--text); }
+.insp-add-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.insp-add-lab { color: var(--text-2); font-size: var(--fs-small); }
+/* harita rozeti: sol ust kose (hasar kosesi sag ustte kalir); karargahli ikonda bayrak sol ustte oldugu icin sol alt */
+.zm-eco-badge {
+  position: absolute; top: -8px; left: -8px; display: flex; align-items: center; gap: 2px;
+  box-sizing: border-box; height: 16px; padding: 0 3px;
+  border: 1px solid var(--zm-map-chip-fg); border-radius: 8px; background: var(--zm-map-chip-bg); color: var(--zm-map-chip-fg);
+  font: 700 12px/1 var(--zm-font); pointer-events: none;
+}
+.zm-eco-badge.zm-eco-hq { top: auto; bottom: -6px; }
+.zm-eco-p { display: inline-flex; align-items: center; }
+.zm-eco-p svg { display: block; }
+.zm-eco-ln { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.zm-eco-fill { fill: currentColor; }
+.zm-eco-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.zm-eco-badge.zm-eco-c-damaged { border-style: dashed; }
+.zm-eco-badge:is(.zm-eco-c-closed, .zm-eco-c-destroyed, .zm-eco-c-planned)::after {
+  content: ""; position: absolute; left: 1px; right: 1px; top: 50%; height: 1.5px; background: var(--zm-map-chip-fg); transform: rotate(-14deg);
+}
+.zm-eco-sample { position: static; }
+/* etki gozu: etkisi olmayan her sey solar; etkili ikon ve rozeti parlak (yalniz gorunum) */
+#map-wrap.zm-eco-lens .leaflet-marker-icon.zm-icon:not(:has(.zm-eco-badge)) { opacity: 0.22; }
+#map-wrap.zm-eco-lens .leaflet-overlay-pane path { opacity: 0.2; }
+#map-wrap.zm-eco-lens .zm-tag-icon { opacity: 0.35; }
+.eco-lens-btn { margin-right: 8px; }
+/* basili hal: ic cerceve ve dolgu (renk degil cizgi); --focus-ring bir golge degeridir, renk olarak kullanilmaz (2A inceleme) */
+.eco-lens-btn.on, .eco-lens-btn[aria-pressed="true"] { background: var(--seg-on); box-shadow: inset 0 0 0 2px var(--text), var(--shadow-2); }
+.eco-lens-mark { position: absolute; right: 6px; bottom: 5px; font: 700 11px/1 var(--font-ui); }
+.eco-lens-strip {
+  position: absolute; z-index: 1001; left: 50%; bottom: 56px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px;
+  max-width: calc(100% - 24px); padding: 6px 8px 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+  color: var(--text); font-size: var(--fs-small); box-shadow: var(--shadow-2);
+}
+.legend-eco-swatch { display: inline-flex; align-items: center; }
+/* "Tarihi ilerlet" penceresinin kasa bilgi satiri (roundend.js, SPEC-v36 5) */
+.re-info { display: flex; flex-direction: column; gap: 2px; padding: 6px 10px; border: 1px dashed var(--border); border-radius: var(--radius-sm); }
+.re-info-title { margin: 0; color: var(--text); font-weight: var(--fw-medium); }
+.re-info .re-note { margin: 0; }
+@media (max-width: 720px) {
+  .eco-item .btn, .eco-step, .eco-closed, .insp-add-btn { min-height: 40px; }
+  .eco-item textarea.input { height: auto; }
+  /* telefonda cizim arac cubugu ve bildirimler altta: serit ustte, tarih ve altlik dugmelerinin altinda (2A inceleme) */
+  .eco-lens-strip { top: 64px; bottom: auto; width: max-content; }
+  .eco-lens-btn { margin-right: 6px; }
+}

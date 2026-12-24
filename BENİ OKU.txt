@@ -1,0 +1,562 @@
+ZORBY MAP
+=========
+
+Türkçe (English below)
+
+Zorby Map, Model BM kriz komiteleri için ortak bir harita. Kriz Masası komiteyi kurar, haritaya bir şeyler koyar ve her
+şeyin hangi taraflara görüneceğini seçer. Delegeler tarayıcıdan girer ve yalnız kendilerine açılanı görür.
+
+NASIL AÇILIR
+Zip'i bir klasöre çıkarın (Windows'ta sağ tık > "Tümünü ayıkla", Mac'te çift tık). Zip'in içinden doğrudan
+çalıştırmayın. Klasörü zip yapmadan da gönderebilirsiniz (USB bellek, bulut klasörü); "node_modules" klasörü olmasa da,
+başka bir bilgisayardan gelse de olur: eksik ya da eski paketleri başlatıcı kendisi yeniden kurar. Zipsiz
+gönderecekseniz .git, raw ve docs/denetim klasörlerini koymayın (geliştirme kayıtları ve ham veri); en temizi
+"npm run paketle" ile üretilen zip.
+
+Windows
+1. "Zorby Map Başlat.bat" dosyasına çift tıklayın.
+   - Node.js yoksa ya da sürümü 22.15'ten eskiyse kurulsun mu diye sorar. "E" deyin, kurulunca pencereyi kapatıp dosyaya
+     yeniden çift tıklayın. "H" derseniz nodejs.org açılır; oradan LTS sürümünü kurun.
+   - Herkesin girebileceği internet adresi için küçük bir araç (cloudflared) kurulsun mu diye sorar. "E" derseniz
+     kurulur; "H" derseniz site yalnız bu bilgisayarda ve aynı Wi-Fi ağında açılır.
+
+macOS
+1. Zip dosyasına çift tıklayıp açın. Çıkan klasörü Masaüstü ya da Belgeler gibi bir yere taşıyın.
+2. Terminal'i açın (Spotlight: Cmd + Boşluk, "Terminal" yazıp Enter).
+3. sh yazıp bir boşluk bırakın, sonra "Zorby Map Başlat.command" dosyasını Terminal penceresine sürükleyip bırakın ve
+   Enter'a basın. Ekranda şöyle görünür:  sh "/.../zorby-map/Zorby Map Başlat.command"
+   Site bu Terminal penceresinde çalışır. Terminal, Masaüstü ya da Belgeler klasörüne erişmek isterse "İzin Ver"e
+   (OK) basın. Mac klasörü karantinaya aldıysa başlatıcı bunu söyler ve işareti kaldırmayı sorar; "E" derseniz bir
+   dahaki sefere dosyaya çift tıklamak yeter.
+   - Dosyaya doğrudan çift tıklayıp "hasar görmüş olduğu için açılamıyor, Çöp Sepeti'ne taşımalısınız" uyarısını
+     görürseniz "Vazgeç"e basın, Çöp Sepeti'ne TAŞIMAYIN. Dosyalar bozuk değil: Mac, WhatsApp ya da Mail gibi
+     uygulamalardan gelen imzasız dosyalarda bu uyarıyı verir. Yukarıdaki 2. ve 3. adımla açın. Ya da karantina
+     işaretini kendiniz kaldırın; sonra dosyaya çift tıklamak çalışır. Terminal'e şunu elle yazın (kopyalayıp
+     yapıştırmayın), bir boşluk bırakın, zorby-map klasörünü pencereye sürükleyin ve Enter'a basın:
+       xattr -dr com.apple.quarantine
+   - Dosya tarayıcıdan indiyse Mac "geliştirici doğrulanamadı" ya da "Apple, ... kötü amaçlı yazılım içermediğini
+     doğrulayamadı" diyebilir: Sistem Ayarları > Gizlilik ve Güvenlik, en altta "Yine de Aç". 2. ve 3. adım da olur.
+   - Node.js yoksa ya da eskiyse: Homebrew kuruluysa "brew install node" ile kurulsun mu diye sorar. Homebrew yoksa
+     nodejs.org açılır; LTS sürümünü (macOS Installer) kurup dosyaya yeniden çift tıklayın.
+   - İnternet adresi için cloudflared gerekir. Homebrew varsa kurulsun mu diye sorar ("brew install cloudflared");
+     yoksa site bu bilgisayarda ve aynı Wi-Fi ağında açılır.
+   - Mac ilk açılışta "node gelen bağlantıları kabul etsin mi" diye sorarsa "İzin Ver" deyin; yoksa Wi-Fi'daki
+     delegeler giremez.
+
+Linux
+1. Klasörde bir terminal açıp şunu yazın:  sh "Zorby Map Başlat.sh"
+   (Dosya yöneticisinde "Terminalde çalıştır" da olur.)
+   - Node.js 22.15 ya da üstü gerekir. Yoksa nasıl kurulacağını yazar (https://nodejs.org/en/download); dağıtımın kendi
+     paketi eski olabilir.
+   - cloudflared kuruluysa internet adresi açılır; değilse site bu bilgisayarda ve aynı ağda açılır.
+
+Hepsinde
+- İlk açılışta gereken paketler kendiliğinden iner (internet gerekir, bir kez, 1-2 dakika).
+- Pencerede bir adres çıkar ve site tarayıcıda kendiliğinden açılır. "Yeni oturum oluştur" ile komiteyi kurun,
+  "Taraflar" sekmesinde "Taraf ekle"ye basıp tarafın adını yazın (rengi, girişi ve ordusu birlikte hazırlanır), çıkan giriş
+  kartlarını kopyalayın ya da yazdırın; adres ve kod "Davet et" düğmesinde de durur.
+- Aşağıda "siyah pencere" denen yer bu penceredir (macOS ve Linux'ta Terminal penceresi).
+
+YEDEKLER
+Komiteleriniz her değişiklikte kaydedilir. Ayrıca site açıkken bu bilgisayarda ikinci bir yedek alınır: açılışta,
+değişiklik oldukça en çok 30 dakikada bir, komite arşivlenmeden ya da silinmeden önce ve siteyi kapatırken.
+- Yedek nerede: kullanıcı klasörünüzdeki "Zorby Map Yedekleri" klasöründe (ör. C:\Users\Adınız\Zorby Map Yedekleri,
+  Mac'te ~/Zorby Map Yedekleri, Linux'ta ~/zorby-map-yedekler; "~" kullanıcı klasörünüzdür, Mac'te Finder'da
+  Git > Klasöre Git ile açılır). Siyah pencere yolunu ve son yedeğin saatini yazar.
+  Her yedek tarihli tek bir zip dosyasıdır (ör. "Zorby Map 2026-11-24 14-30.zip"); içinde bütün komiteler vardır.
+- Komiteler kaybolduysa: "Zorby Map Başlat" dosyasını açın. Veri klasörü boşsa ve yedek varsa geri yüklensin mi diye
+  sorar; "E" deyin.
+  Veri klasöründe açık ya da arşivlenmiş komite kalmamış ama başka dosyalar duruyorsa sormaz, yalnız yedeğin
+  bulunduğunu yazar; aşağıdaki yolla geri yükleyin.
+- Eski bir yedeğe dönmek için: önce siteyi kapatın, sonra "Zorby Map Yedekten Geri Yükle" dosyasını açın, listeden
+  numara seçin ve onaylayın. Windows'ta .bat dosyasına, Mac'te .command dosyasına çift tıklayın; Linux'ta bu klasörde bir
+  terminalde:  sh "Zorby Map Yedekten Geri Yükle.sh"
+  Mac "hasar görmüş" ya da "doğrulanamadı" derse NASIL AÇILIR bölümündeki 2. ve 3. adımı bu dosyayla yapın (sh yazıp bir
+  boşluk bırakın, dosyayı Terminal penceresine sürükleyin). Windows'ta yedek dosyasını .bat dosyasının üstüne
+  bırakmak da olur.
+- Geri yüklerken bugünkü komiteleriniz silinmez: veri klasörünün adına "-onceki-" ve tarih eklenir, klasör aynı yerde
+  kenarda durur (ör. %LOCALAPPDATA%\ZorbyMap\data-onceki-2026-11-24 15-00-01). Ona dönmek için: site kapalıyken "data"
+  klasörünün adını değiştirin, sonra kenardaki klasörün adını "data" yapın.
+- Yeni bilgisayara taşımak: Zorby Map klasörünü ve bir yedek dosyasını yeni bilgisayara kopyalayın. Yedek dosyasını
+  oradaki "Zorby Map Yedekleri" klasörüne koyun ("Zorby Map Yedekten Geri Yükle" dosyasını bir kez açarsanız klasörü
+  oluşturur ve yolunu yazar), sonra geri yükleyin. Katılım kodları, kullanıcı adları ve şifreler aynı kalır; herkes bir
+  kez yeniden giriş yapar.
+- Yedek dosyasını kimseyle paylaşmayın: içinde şifrelerin özetleri vardır (şifrelerin kendisi yoktur). Dosyayı açıp
+  yeniden zip yapmayın; öyle bir dosya geri yüklenmez.
+- Eski yedekler kendiliğinden azalır: son 24 saatin hepsi, 30 gün boyunca günde bir, 6 ay boyunca haftada bir; toplam en
+  çok 2 GB, en az 5 yedek hep kalır. Çok görselli komitelerde yedekler büyür ve 2 GB daha çabuk dolar: yedek başına
+  200 MB'ta yaklaşık bir hafta, 400 MB ve üstünde son iki yedekle önceki üç günün en yenileri kalır. Klasördeki başka
+  dosyalarınıza dokunulmaz. Uzun süre saklamak istediğiniz yedeğin adını değiştirin ya da onu başka yere kopyalayın:
+  adı değişen yedek kendiliğinden silinmez.
+- Bu yedek aynı bilgisayardadır; bilgisayar bozulur ya da çalınırsa o da gider. Önemli bir konferanstan önce en yeni
+  yedek dosyasını bir USB belleğe de kopyalayın.
+- Girişte "Bu komitenin dosyası şu an okunamıyor" yazarsa komite silinmemiştir: başka bir program (yedekleme, virüs
+  taraması, OneDrive) dosyayı tutuyordur. Site kendiliğinden yeniden dener; biraz sonra yeniden girin.
+- Elle yedek için bu klasörde bir terminalde: node tools/yedek.mjs simdi   (liste için: node tools/yedek.mjs liste)
+
+SUNUCUDA (7/24 açık, kendi alan adınızla)
+Aynı klasörü bir Linux sunucuya kopyalayın. Docker varsa: deploy klasöründe "cp ornek.env .env", .env dosyasına alan
+adını ve kurulum anahtarını yazın, sonra "docker compose up -d --build". Docker yoksa: Node.js + systemd hizmeti
+(deploy/zorby-map.service dosyasının başındaki adımlar) ve HTTPS için Caddy (deploy/Caddyfile.node). Adım adım rehber:
+docs/YAYIN.md.
+
+BİLMENİZ GEREKENLER
+- Siyah pencere açık kaldıkça site çalışır. Kapatınca site kapanır; komiteler silinmez, yeniden açınca yerindedir.
+- İnternet adresi her açılışta değişir; yeniden açtıysanız yeni adresi delegelere tekrar gönderin.
+- Siyah pencere internet adresinin altında bir KURULUM ANAHTARI da yazar (ör. ABCDE-FGHJK-LMNPQ-RSTUV). Kendi
+  bilgisayarınızdan komite açmak değişmez. Başka bir cihazdan (internet adresi ya da Wi-Fi üzerinden) komite açarken ya
+  da proje dosyası içe aktarırken bu anahtar sorulur. Anahtar data klasöründeki kurulum-anahtari.txt dosyasında saklanır,
+  her açılışta aynıdır. Delegelere VERMEYİN; onlara yalnız adres ve katılım kodu gerekir.
+  İnternet adresi yoksa kurulum anahtarı da yoktur: site yalnız bu bilgisayarda ve Wi-Fi'da açıldıysa aynı Wi-Fi
+  ağındaki herkes anahtarsız komite açabilir.
+- Yeni komitenin Kriz Masası şifresi en az 8 karakter olmalı. Eski komitelerdeki şifreler değişmez, geçerlidir.
+- İnternet bağlantısı koparsa siyah pencerede UYARI çıkar ve bağlantı kendiliğinden yeniden açılmaya çalışılır. Açılınca
+  pencere YENİ adresi yazar (panoya da kopyalanır); onu delegelere gönderin. Açılamazsa pencereyi kapatıp dosyaya yeniden
+  çift tıklayın.
+- Site açıkken bilgisayar kendiliğinden uykuya geçmez; siyah pencereyi kapatınca eski hâline döner. Dizüstünün kapağını
+  kapatmak yine uyutabilir: kapağı açık ve şarjı takılı tutun.
+- Site beklenmedik biçimde durursa siyah pencerede UYARI çıkar ve site birkaç saniyede aynı adreste kendiliğinden açılır.
+  Pencereyi kapatmayın; delegelerin sayfaları yeniden bağlanır. Site durmadan donarsa (3 dakika hiç yanıt
+  vermezse) pencere bunu yazar ve siteyi kendisi yeniden açar.
+- Her taraf girişiyle o tarafın bütün delegeleri aynı anda girebilir; kişi sayısında sınır yok (50 ya da 100 kişi de
+  olur). Delegeler varsayılan olarak yalnız görür.
+- Programı başkasına göndermek için bu klasörde "npm run paketle" çalıştırın: komiteleriniz olmadan temiz bir zip
+  dosyasını "paket" klasörüne yazar. Zip Windows'ta, Mac'te, Linux'ta ve sunucuda aynı şekilde açılır.
+- Komiteler OneDrive'ın eşitlemediği şu klasörde durur: %LOCALAPPDATA%\ZorbyMap\data
+  (Dosya Gezgini'nin adres çubuğuna bu yolu yazıp Enter'a basarak açabilirsiniz; siyah pencere de açılışta yazar.)
+  macOS'ta ~/Library/Application Support/ZorbyMap/data (Finder'da Git > Klasöre Git), Linux'ta
+  ~/.local/share/zorby-map/data. Mac'te daha önceki bir sürüm ~/.local/share/zorby-map/data kullandıysa orası kalır.
+  Yedekler kendiliğinden alınır (yukarıda YEDEKLER). Arşivlenen komiteler data\archive, silinenler data\trash altındadır (elle
+  kurtarılabilir). Bu sürüm verinizi açtıktan sonra eski bir sürümü başlatmayın.
+  Komite yine de v23 ya da daha eskisiyle açılıp kaydedilirse tarafın lejant satırıyla bağı düşer ve taraf lejanttan
+  kalkar. Kartın menüsünden "Lejantta göster"i yeniden açın.
+- Eskiden komiteler bu klasördeki "data" klasöründeydi. Bu sürüm ilk açılışta onları yeni yere kopyalar, her dosyayı
+  karşılaştırarak doğrular ve eski "data" klasörünü olduğu gibi yedek olarak bırakır (içine "BURADAN TASINDI - MOVED.txt"
+  notu ekler). Yeni yerde komitelerinizi gördükten sonra eski klasörü silebilirsiniz.
+- GERİ AL / İLERİ AL. Kriz Masası üst bardaki oklarla ya da Ctrl+Z (geri) ve Ctrl+Y (ileri) ile son hamlelerini geri
+  alabilir. Yalnız Kriz Masası kullanır, delegeler kullanamaz; her tarayıcı sekmesinin kendi sırası vardır. Girişler
+  ve şifreler, bültenler, kayıt noktası almak ve simülasyon geri alınmaz; yalnız tarafın adı ya da rengi geri alınınca
+  girişin adı ve rengi de döner (o hamleden sonra eklenen giriş dönmez). Kayıt noktasına ya da yedeğe dönmek
+  geri alınamaz ve geri alma geçmişini siler. Geçmiş komiteyle birlikte kaydedilir: sunucu kapanıp açılınca da, sayfa
+  yenilenince de Ctrl+Z kaldığı yerden çalışır. Dosyaya sığmayan çok büyük bir hamle (dev bir içe aktarma gibi) yalnız
+  sunucu açık kaldıkça geri alınır. Telefonda ileri al kullanıcı menüsündedir.
+- ÜLKE DURUMU. Haritada bir ülkeye tıklayınca sağ panelde "Ülke durumu" bölümü çıkar: kasa, istikrar, GSYİH, para birimi
+  ve uyarılar. Kriz Masası "Ülke durumunu oluştur" ile kurar ve düzenler; delegeler, gözlemciler ve sunum ekranı salt
+  okunur görür. Gizli kalması gereken bölümü pencerenin altındaki "Tüm veriler" > Ayarlar > "Gizli bölümler"den kapatın.
+  Kasa hareketlerini yalnız Kriz Masası ve o ülkenin delegasyonu görür. Eski komitelerdeki kartlar da herkese açılır.
+  Kasa oyun tarihi ilerledikçe kendiliğinden işlenir; haritadaki bir ikon ülkeye bağlanınca tesis olur ve gelir, gider
+  ya da istikrar gibi etkiler getirir. Ayrıntı: README.md, "Ülke durumu ve ekonomik tesisler" ve "Para birimi, kurlar,
+  borç ve bağlı ekonomi".
+- Bu sürümde yeni: Harita panelinde katmanların sırası kolayca değişir. Katman başlığının ve öğe satırının solunda ⋮⋮
+  tutamağı var. Katmanı başlığından ya da tutamağından tutup sürükleyin; ince çizgi nereye geleceğini gösterir (çizgi
+  ekranda değilse panelin kenarında "Üstüne: ..." ya da "Altına: ..." yazar), Esc vazgeçer, Ctrl+Z geri alır. Telefonda
+  ve tablette tutamaktan sürükleyin ya da tutamağa dokunup menüden "En üste taşı"yı seçin. Katmanın ⋯ menüsünde "Yukarı
+  taşı", "Aşağı taşı", "En üste taşı", "En alta taşı" var; katmanın başlığına tıklayıp Alt+↑ ve Alt+↓ ile bir adım
+  taşınır, taşınan katman panelde görünür kalır. Yeni katman listenin en altına gelir. Üst üste binen alan, çizgi ve
+  oklardan listede üstteki katmanınki haritada üstte çizilir; işaretler ve birlik simgeleri bundan etkilenmez. Katman
+  içindeki öğe sırası yalnız listeyi değiştirir. Katmana bağlı ülke ve il satırları katmanın başında ad sırasıyla durur.
+- Önceki sürümlerden: her birliğin aylık bir gideri var. Tarafının ülkesi öder; birliğin panelindeki "Değiştir" ile başka bir
+  ülke ya da "Ülkesi yok (milis)" seçilir. Gider birliğin türüne, puanına ve ülkenin gelirine bağlıdır. Sayılar oyun
+  değeridir.
+  Toprak el değiştirince ekonomi de değişir: nüfus, GSYİH, kasa ve borç yayındaki sınıra göre kendiliğinden paylaşılır,
+  toprak dönünce geri gelir. Bölünen, çizilen ya da illerden kurulan ülke öteki ülkeler gibi doğar: nüfusu, parası,
+  komşuları ve ilişkileriyle. En hızlı yol Sınırlar > "Yeni ülke kur".
+  Düşman birliğinin tuttuğu ilin vergisi ülkesine gelmez, yarısı tutana gider. Sınır kendiliğinden değişmez; il panelindeki
+  "İli aktar" düğmesi toprağı verir.
+  Savaşta "Gerçekçi savaş" kuralları yeni komitede açık gelir. Eski komitede savaş kuralları aynı kalır; giderler ve öteki yeni
+  ekonomi kuralları oyun tarihi ilk ilerlediğinde başlar.
+- Önceki sürümden: gerçek ülkeler Dünya Bankası'nın resmi nüfus ve ekonomi değerleriyle kurulabilir. Değerler pakettedir,
+  internet gerekmez; her birinin yılı yanında yazar. Resmi değeri olmayan alanlardan yalnız kasa ve bütçe oyun değeriyle
+  gelir; isterseniz hepsi boş kalır ya da dolar. Gelişmeler > Dünya > "Ülkeleri kur…" bütün ülkeleri tek pencerede kurar.
+  Eski komitedeki ülkeler değişmez; isterseniz "Gerçek verilere geçir…" ile geçer.
+  Ülke penceresinde kasa, istikrar, enflasyon ve GSYİH'nin ay ay gidişi çizgiyle görünür. Tarih ilerleyince "Bültene yaz"
+  ayın haberlerinden bir taslak hazırlar; siz göndermeden yayınlanmaz.
+  Gelişmeler sekmesinde "Anlaşmalar ve kararlar" (ateşkes, barış, ittifak, yaptırım, ticaret, BM kararı) ve yalnız Kriz
+  Masasının gördüğü "Yaklaşan işler" var: onarımlar, dönecek yaralılar, borç vadeleri, yoldaki birlikler, hatırlatmalar.
+  Bültene kaynak seçilebilir (Kriz Masası, Gazete, BM, Sızıntı).
+  Savaşta kırılan birlikler geri çekilir (rapordaki kutuyla kapatılır), kara birlikleri denizden çıkabilir, birliği olmayan
+  şehir uzaktan vurulabilir, ikmal hattı kesik birlik oyun tarihiyle erir (denge ayarı "Kuşatmada erime"; eski komitelerde
+  siz açana kadar kapalıdır). Seçili birlikler tek düğmeyle ikmal edilir ve onarılır.
+  Hesap menüsünde Yardım > "Nasıl yapılır?" işleri üç adımda anlatır. Delegenin sayfası ilk girişte daha hızlı açılır.
+- Ondan önceki sürümden: ekonomi yazı yazmadan kurulur ve değerler birbirini etkiler.
+  Hazır tiple ülke kurmak üç tıktır: ülke tipini ve büyüklüğünü seçin, "Bitti: ülkeyi kur"a basın. Para birimi ülkenin kendi parası
+  olarak hazır gelir, yaklaşık 60 alan birbirine uygun dolar. Tek Ctrl+Z hepsini geri alır.
+  Her sayının birimi yanında yazar (₺, %, kişi, /yıl). Boş alanda tek dokunuşluk hazır değerler çıkar; dolu alan eksi ve
+  artı ile oynar, kalem kesin sayı alır. Sayı kutusu yazı kabul etmez. Karodaki "Eksik: 3" çipi boş alanları açar.
+  Para birimi 155 paralık listeden seçilir; kurgusal para da oluşturabilirsiniz. Başlangıç kurları ABD Hazinesinin 30
+  Eylül 2026 tablosundandır (U.S. Treasury Reporting Rates of Exchange). Kaynakta olmayan birkaç parada "kur yok" yazar,
+  kuru siz belirlersiniz.
+  Kur tahtası: Gelişmeler > Dünya > "Kurlar". "Kuru belirle" sessizdir, ekonomiyi sarsmaz: senaryo kurarken kullanın.
+  "Kur şoku" ekonomiyi sarsar: enflasyon ve ticaret oynar, etki 6 ayda yarıya iner (bağlı ekonomi açıksa). "Çift ayarı"
+  iki para arasındaki kuru yazar. "Çevirici" herkese açıktır.
+  Dövizli borç kendi parasında durur, yükü kurla değişir. 100.000 dolar borç, 1 dolar 40 lirayken 4.000.000 lira eder;
+  kur 50 olunca 5.000.000 lira. Yıllık %6 faizin aylık yükü de 20.000 liradan 25.000 liraya çıkar. "+ Yeni borç al"
+  parayı kasaya koyar, "+ Var olan borcu kaydet" kasaya dokunmaz. "Öde" kasadan düşer, "Kaydı sil" yalnız yanlış kaydı
+  siler.
+  Bağlı ekonomi: bütün veriler birbirini etkiler. Asgari ücreti artırın: ortalama ücret, enflasyon ve işsizlik oynar.
+  Demiryolu bozulursa büyüme, tarım bozulursa ihracat, fiyatlar ve kıtlık riski, yargı bozulursa kaçakçılık ve yolsuzluk
+  etkilenir. Küçük bir değişiklik yakın çevresinde söner. Boş alanı ilk kez doldurmak hiçbir şeyi sarsmaz, dolu değeri
+  değiştirince etkiler başlar. Yeni ülkede açık başlar, eski komitelerdeki
+  ülkelerde kapalıdır; "Aç" demedikçe hiçbir şey değişmez. "Yeni denge" ekrandaki değerleri yeni başlangıç sayar,
+  "Kapat" sizin yazdığınız değerlere döner. Bir değerin yanındaki "?" düğmesi "Neden?" penceresini açar ve sayıyı satır
+  satır açıklar.
+  Oyun tarihi ilerleyince kasa, borç faizi ve vadesi gelen borç işlenir. Bağlı ekonomi açıksa GSYİH, nüfus, kur ve
+  fiyatlar da değişir; ay başında istikrar gibi dereceler en çok bir basamak oynar. Kısa bir bildirim sonucu özetler, Ctrl+Z
+  hepsini geri alır.
+  Kasası biten ülkenin aylık açığı iç borca yazılır. İstikrarı boşalan kasa değil, büyüyen borç düşürür: ek borç GSYİH'nin
+  15 puanını geçince bir, 40 puanını geçince iki basamak. 60 puanda borç veren kalmaz.
+  Ülke penceresinde "Başka ülkeye para ver…": hibe ya da borç, iki kasa birlikte oynar, Ctrl+Z geri alır.
+  Eksi kasası altı aylık geliri aşan ülke dış borcunu ödeyemez: faiz borca eklenir, parası değer yitirir, alacaklısı para
+  almaz. "Borcu yapılandır" (Borç bölümü) faizi yarıya indirir ve kasayı sıfırdan başlatır. Yıkılan altyapı GSYİH'yi o gün
+  düşürür, onarılınca geri gelir.
+  Kim ne görür: kur tahtasını herkes okur, yalnız Kriz Masası değiştirir. Delegasyon kendi ülkesinin borcunu, aylık net
+  dökümünü ve "Neden?" açıklamasını görür. Öteki delegeler yalnız ekrandaki değerleri görür; ekonomi gizliyse borçları
+  da görmez.
+  Excel'den almada para adı listeden tanınır ("Rand" ZAR olur), başka paradaki tutar kuru biliniyorsa çevrilir. Dosyada
+  kur satırı varsa "Kura uygula" düğmesi çıkar; siz basmadan kur değişmez. Kayıt noktası ve otomatik yedek kurları da
+  saklar.
+- Daha önceki sürümlerden: Ülke durumu (eski adı hükümet kartı) artık herkese açık; delegeler ve gözlemciler her ülkenin
+  durumunu okur, yalnız Kriz Masası değiştirir. Pencere bir oyun ekranı gibi açılır: büyük göstergeler (kasa,
+  istikrar, GSYİH, işsizlik ya da enflasyon), en çok üç uyarı, konu konu karolar ve haberler. Ayrıntılı sayfalar en
+  altta "Tüm veriler"dedir. İyi, dikkat ve risk hem renkle hem yazıyla gösterilir; son değişiklik okla görünür
+  ("önce Orta"). Kriz Masası değerleri eksi ve artı düğmeleriyle oynatır, kalemle kesin sayı yazar. Delegasyondaki
+  delege üst çubuktaki "Ülkem" düğmesiyle kendi ülkesini açar.
+  İkon koyarken artık renk sorulmaz, yalnız taraf seçilir (ya da "Tarafsız"); renk taraftan gelir. Arayüzde renk etiketi
+  kalmadı, özel renk "Gelişmiş: özel renk" altındadır. Lejant yalnız tarafları gösterir. Çizgi, ok ve alanda sağ paneldeki
+  Taraf çipleri öğeyi tarafın rengine boyar; tarafın rengi sonradan değişirse çizim, il ve ülke de yeni renge geçer.
+  Kriz Masasının yeni çizgisi son seçtiği tarafın renginde başlar. Eski
+  komitelerde renk etiketine bağlı öğeler aynı renkte çizilir. Delegeye hiçbir şey sorulmaz, koyduğu ikon ve çizdiği
+  çizgi kendi tarafının rengindedir. Çoklu seçimde "Taraf" düğmesi seçili ikonların tarafını birlikte değiştirir.
+  Seçimdeki ok, çizgi ve alan da tarafın rengini alır; "Tarafsız" yalnız bir tarafın renginde olanı griye boyar. Menüdeki
+  sıra çiplerle aynıdır ("Tarafsız" ve son seçilen üç taraf önde). Yeni taraf, yeni Kriz Masası hesabı, toplu eklenen
+  her satır ve yeni kabine rengini kendiliğinden alır; renk hiçbir pencerede ön yüzde sorulmaz. Başka bir ton isteyen
+  taraf penceresinde, taraf kartında ve kabine kartında katlanır "Gelişmiş: renk" satırını açar (taraf kartında plakaya
+  basmak da onu açar). Önerilen 22 tonun hiçbiri tarafsız gri değildir, eski komitelerin renkleri değişmez.
+  Tonlardan biri olmayan taraf rengi "Özel renk" diye yazar, renk kodu yazılmaz.
+  Ülke ve il panelinde de renk yerine Taraf çipleri var ("Tarafsız" boyayı kaldırır); metin etiketinin yazı rengi
+  "Gelişmiş: yazı rengi" altında. Taraf çiplerinde "Tarafsız" ve son seçilen üç taraf öndedir; sekizden çok tarafta
+  "Taraf ara" kutusu çıkar, ok tuşları çipler arasında gezer. Lejantta taraf satırına basan delege ve gözlemci,
+  haritada o tarafın renginde gördüğü ikon, ok, çizgi ve alanlara gider.
+  Gelişmeler sekmesinin başında "Dünya" bölümü var: görebildiğiniz her ülke durumu bir karo (renk, ad, istikrar ölçeri,
+  kasa ve yönü, GSYİH); istikrara, kasaya, GSYİH'ye ya da ada göre sıralanır, karoya dokununca harita o ülkeye gider ve ülke
+  durumu açılır. Altında istikrarı ya da kasasının bilinen yönü dönen ülkeler sessizce tek satır haber olur (yön ilk
+  kez öğrenildiğinde haber yok). Gizli bölümler ve
+  kasa hareketleri burada da görünmez. Üç hazır ülke tipi vardır ("Zengin sanayi ülkesi", "Orta gelirli ülke",
+  "Kırılgan ülke"); "Boş başla" ve "Excel'den al" altlarında durur.
+  Kriz Masası oyun tarihi kutusunda "+1 gün", "+1 hafta" ve "+1 ay" düğmelerini bulur. Delegeler komite sınırlarının
+  %90'ında durur, kalan pay Kriz Masasınındır. Excel'den almada yüzde biçimli hücredeki 0,8 %80, düz yazılmış 0,8 ise
+  %0,8 olarak alınır.
+- Yine önceki sürümlerden: İkonun "Karargâh" kutusu simgeye artık belirgin bir bayrak (direk ve flama) koyar; birlik büyüklüğü
+  rozeti bayrağın sağında durur, ikisi birbirini örtmez. Bu kutu yalnız görünüştür: savaşta ve komutanlıkta karargâh
+  sayılması için birliğin türü "Karargâh / komuta" seçilir. İkon seçicide ve sağ paneldeki ayarda kutunun yanında
+  "Yalnız görünüş" yazar; üstüne gelince tam açıklama çıkar. Sağ paneldeki "?" düğmesi aynı açıklamayı kutunun
+  altında açar (dokunmatik ekranda da).
+- Daha eski sürümlerden: Harita panelinde bir katmanın öğelerini Kriz Masası istediği sıraya dizebilir. Satırı aynı
+  katmandaki başka bir satırın üstüne sürükleyin; ince çizgi öğenin nereye geleceğini gösterir. Satırın ⋯ düğmesi, sağ
+  tık ya da telefonda uzun basma "Yukarı taşı", "Aşağı taşı", "En üste", "En alta"yı açar; klavyede Alt+↑ ve Alt+↓.
+  Ctrl+Z geri alır. Haritadaki çizim sırası değişmez; delegeler gördükleri öğeleri aynı sırayla görür. Kriz Masası
+  bültenleri hangi tarafın okuduğunu görür. Yeni bültende kısa bir uyarı sesi çalar
+  (telefonda titreşim); sistem bildirimi için hesap menüsünde "Bildirimler ve ses". İstihbarat açılışı geri alınırken
+  tarafa "son bilinen konum" işareti bırakılabilir. Her ülkenin il sınırları açılıp ülke gibi boyanabilir.
+  Okundu bilgisini yalnız Kriz Masası görür. Ses her bağlantıda çalar; sistem bildirimi ise yalnız https ile başlayan
+  internet adresinde (ya da bu bilgisayarda localhost ile) çalışır. Wi-Fi adresi (http://...) ile giren delegede sistem
+  bildirimi olmaz, ses olur. iPhone ve iPad'de sistem bildirimi için Safari'de Paylaş > Ana Ekrana Ekle ile eklenen
+  uygulamadan girin (iOS 16.4 ve sonrası).
+- Ayrıca yeni: temasa ilerlemede ikon denizi kara üzerinden dolaşabilir; karargâh ve ikmal ikonları cepheyi arkadan
+  izler. Denge ayarlarında "Deniz doğrudan ateşi keser" (yeni komitede açık). İstihbarat açılışında açıklama ayarı artık
+  her giriş için ayrıdır; tarama sonucu sensör menzillerini yalnız sizin ekranınızda gösterebilir ve "Açık ama artık
+  görülmüyor" listesini verir. Bülten fotoğraflarındaki konum ve cihaz bilgisi yüklemeden önce silinir (kutu varsayılan
+  açık).
+- Bülten görselleri veri klasöründeki "media" klasöründe durur; proje dosyasına ve otomatik yedeğe girmez. Taşımak için
+  "Proje dosyasını indir" penceresinde "Görselleri de indir"i işaretleyin; yeni komitede kullanıcı menüsündeki "Görsel
+  yedeğini yükle" ile geri yükleyin.
+- Taraflar tek adımda kurulur: "Taraf ekle", adını yazın, Enter. Giriş, ordu ve renk birlikte doğar, ayrıca eşleştirme
+  gerekmez. Eski komitede giriş ve ordular ayrı kart durur; Taraflar sekmesinin başındaki "Eşleştir" onları birleştirir,
+  siz onaylamadan hiçbir şey değişmez. Tarafın rengi plakasından değişir; kartındaki "Birlik koy" o tarafın göreceği bir
+  birliği haritaya koyar.
+- Ayrıntılı kılavuz: README.md
+
+---------------------------------------------------------------------------------------------------------------------
+
+English
+
+Zorby Map is a shared map for Model UN crisis committees. The Crisis Staff sets up the committee, puts things on the map
+and chooses which parties can see each one. Delegates join from a browser and see only what has been opened to them.
+
+HOW TO OPEN IT
+Extract the zip into a folder (on Windows right-click > "Extract All", on a Mac double-click it). Do not run it from
+inside the zip. You can also send the folder without zipping it (USB stick, cloud folder); it is fine if the
+"node_modules" folder is missing or comes from another computer: the launcher reinstalls missing or outdated packages.
+If you send it without zipping, leave out the .git, raw and docs/denetim folders (development records and raw data);
+the cleanest way is the zip made by "npm run paketle".
+
+Windows
+1. Double-click "Zorby Map Başlat.bat".
+   - If Node.js is missing or older than 22.15, it asks whether to install it. Answer "Y"; when it is done, close the
+     window and double-click the file again. "N" opens nodejs.org; install the LTS version from there.
+   - It asks whether to install a small tool (cloudflared) for an internet address everyone can open. "Y" installs it;
+     "N" opens the site only on this computer and the same Wi-Fi.
+
+macOS
+1. Double-click the zip file to open it. Move the folder that comes out somewhere like the Desktop or Documents.
+2. Open Terminal (Spotlight: Cmd + Space, type "Terminal", press Enter).
+3. Type sh and a space, then drag the "Zorby Map Başlat.command" file into the Terminal window and press Enter. It
+   looks like this:  sh "/.../zorby-map/Zorby Map Başlat.command"
+   The site runs in this Terminal window. If Terminal asks to access the Desktop or Documents folder, press "Allow"
+   (OK). If the Mac quarantined the folder, the launcher says so and asks whether to remove the mark; answer "Y" and
+   next time a double-click on the file is enough.
+   - If you double-click the file directly and see "is damaged and can't be opened. You should move it to the Trash",
+     press "Cancel"; do NOT move it to the Trash. The files are not broken: the Mac shows this warning for unsigned
+     files that arrive through apps such as WhatsApp or Mail. Open it with steps 2 and 3 above. Or remove the
+     quarantine mark yourself; after that a double-click works. Type this into Terminal by hand (do not copy and
+     paste it), leave a space, drag the zorby-map folder into the window and press Enter:
+       xattr -dr com.apple.quarantine
+   - If the file was downloaded with a browser, the Mac may say the developer cannot be verified, or "Apple could not
+     verify ... is free of malware": System Settings > Privacy & Security, at the bottom "Open Anyway". Steps 2 and 3
+     also work.
+   - If Node.js is missing or too old: with Homebrew installed it asks whether to install it with "brew install node".
+     Without Homebrew, nodejs.org opens; install the LTS version (macOS Installer) and double-click the file again.
+   - An internet address needs cloudflared. With Homebrew it asks whether to install it ("brew install cloudflared");
+     otherwise the site opens on this computer and the same Wi-Fi.
+   - If the Mac asks at first start whether node may accept incoming connections, choose "Allow"; otherwise delegates
+     on the Wi-Fi cannot join.
+
+Linux
+1. Open a terminal in the folder and type:  sh "Zorby Map Başlat.sh"
+   (Or "Run in Terminal" in the file manager.)
+   - Node.js 22.15 or later is needed. If it is missing, the launcher prints how to install it
+     (https://nodejs.org/en/download); your distribution's own package may be too old.
+   - With cloudflared installed an internet address opens; otherwise the site opens on this computer and the same network.
+
+On all of them
+- On first start the required packages download by themselves (needs internet, once, 1-2 minutes).
+- An address appears in the window and the site opens in the browser by itself. Use "Create a new session" to set up
+  the committee. In the "Parties" tab press "Add party" and type the party's name (its color, sign-in and army are prepared
+  together), then copy or print the sign-in cards; the address and code are also under "Invite".
+- Below, "black window" means this window (the Terminal window on macOS and Linux).
+
+BACKUPS
+Your committees are saved on every change. While the site is open, a second backup is also taken on this computer: at
+start, at most every 30 minutes while things change, before a committee is archived or deleted, and when you close the site.
+- Where it is: in the "Zorby Map Yedekleri" folder in your user folder (for example C:\Users\YourName\Zorby Map Yedekleri,
+  ~/Zorby Map Yedekleri on a Mac, ~/zorby-map-yedekler on Linux; "~" is your user folder, on a Mac open it in Finder with
+  Go > Go to Folder). The black window prints its path and the time of the last backup. Each backup is a single dated
+  zip file (for example "Zorby Map 2026-11-24 14-30.zip") with all committees.
+- If the committees are gone: open "Zorby Map Başlat". If the data folder is empty and there is a backup, it asks whether
+  to restore it; answer "Y".
+  If no open or archived committee is left but other files remain in the data folder, it does not ask; it only says that
+  there is a backup. Restore it as described next.
+- To go back to an older backup: close the site first, then open "Zorby Map Yedekten Geri Yükle", choose a number from the
+  list and confirm. Double-click the .bat file on Windows and the .command file on a Mac; on Linux, in a terminal in this
+  folder:  sh "Zorby Map Yedekten Geri Yükle.sh"
+  If a Mac says "damaged" or "cannot be verified", do steps 2 and 3 of HOW TO OPEN IT with this file (type sh and a
+  space, then drag the file into the Terminal window). On Windows you can also drop the backup file onto the .bat file.
+- Restoring does not delete today's committees: "-onceki-" and the date are added to the name of the data folder, and it
+  stays next to the new one (for example %LOCALAPPDATA%\ZorbyMap\data-onceki-2026-11-24 15-00-01). To go back to it: with
+  the site closed, rename the "data" folder, then rename the folder that was set aside to "data".
+- Moving to a new computer: copy the Zorby Map folder and one backup file to the new computer. Put the backup file into
+  the "Zorby Map Yedekleri" folder there (if you open "Zorby Map Yedekten Geri Yükle" once, it creates the folder and
+  prints its path), then restore it. Join codes, usernames and passwords stay the same; everyone signs in again once.
+- Do not share a backup file with anyone: it holds password hashes (not the passwords themselves). Do not unpack it and zip
+  it again; such a file cannot be restored.
+- Old backups thin out by themselves: all of the last 24 hours, one per day for 30 days, one per week for 6 months; at most
+  2 GB in total, and at least 5 backups are always kept. Committees with many images make large backups that fill the
+  2 GB sooner: at 200 MB per backup about a week remains, at 400 MB and above the last two backups and the newest of
+  each of the three days before. Your other files in the folder are not touched. To keep a backup for long, rename it or
+  copy it elsewhere: a renamed backup is never deleted by itself.
+- This backup is on the same computer; if the computer breaks or is stolen, it goes too. Before an important conference,
+  also copy the newest backup file to a USB stick.
+- If the sign-in screen says "The file of this committee cannot be read right now", the committee is not deleted: another
+  program (a backup, a virus scan, OneDrive) is holding the file. The site keeps retrying by itself; sign in again shortly.
+- For a backup by hand, in a terminal in this folder: node tools/yedek.mjs simdi   (to list them: node tools/yedek.mjs liste)
+
+ON A SERVER (open 24/7, with your own domain)
+Copy the same folder to a Linux server. With Docker: in the deploy folder run "cp ornek.env .env", put the domain and
+the setup key into .env, then "docker compose up -d --build". Without Docker: Node.js + a systemd service (the steps
+at the top of deploy/zorby-map.service) and Caddy for HTTPS (deploy/Caddyfile.node). Step-by-step guide: docs/YAYIN.md.
+
+GOOD TO KNOW
+- The site runs while the black window is open. Closing it stops the site; committees are kept and come back next time.
+- The internet address changes on every start; if you restarted, send the new address to delegates again.
+- Under the internet address the black window also prints a SETUP KEY (for example ABCDE-FGHJK-LMNPQ-RSTUV).
+  Creating a committee on your own computer does not change. The key is asked when someone creates a committee or
+  imports a project file from another device (over the internet address or Wi-Fi). It is kept in kurulum-anahtari.txt
+  in the data folder and stays the same on every start. Do NOT give it to delegates; they only need the address and
+  the join code. Without an internet address there is no setup key: if the site opened only on this computer and
+  Wi-Fi, anyone on the same Wi-Fi can create a committee without a key.
+- The Crisis Staff password of a new committee must be at least 8 characters. Passwords of existing committees stay valid.
+- If the internet connection drops, a WARNING appears in the black window and the connection is reopened by itself.
+  When it is back, the window prints the NEW address (also copied to the clipboard); send that to delegates. If it
+  cannot reopen, close the window and double-click the file again.
+- While the site is open the computer does not go to sleep by itself; closing the black window restores this. Closing
+  the laptop lid can still put it to sleep: keep the lid open and the charger plugged in.
+- If the site stops unexpectedly, a WARNING appears in the black window and the site reopens by itself at the same
+  address within seconds. Do not close the window; the delegates' pages reconnect. If the site freezes without
+  stopping (no response for 3 minutes), the window says so and reopens the site by itself.
+- All delegates of a party can sign in with that party's sign-in at the same time; there is no limit on how many
+  (50 or 100 people too). By default they can only view.
+- To send the program to someone else, run "npm run paketle" in this folder: it writes a clean zip into the "paket"
+  folder, without your committees. The zip opens the same way on Windows, a Mac, Linux and a server.
+- Committees are stored in this folder, which OneDrive does not sync: %LOCALAPPDATA%\ZorbyMap\data
+  (type that path into the File Explorer address bar and press Enter to open it; the black window also prints it at start.)
+  On macOS ~/Library/Application Support/ZorbyMap/data (Finder: Go > Go to Folder), on Linux
+  ~/.local/share/zorby-map/data. If an earlier version used ~/.local/share/zorby-map/data on a Mac, that place stays.
+  Backups are taken by themselves (see BACKUPS above). Archived committees are in data\archive, deleted ones in
+  data\trash (they can be
+  recovered by hand). After this version has opened your data, do not start an older version.
+  If a committee is still opened and saved with v23 or earlier, a party's link to its legend row is lost and the party
+  leaves the legend. Turn "Show in the legend" on again in its card's menu.
+- Committees used to be in the "data" folder here. At its first start this version copies them to the new place, checks
+  every file against the original and leaves the old "data" folder untouched as a backup (it adds a
+  "BURADAN TASINDI - MOVED.txt" note inside). Once you see your committees in the new place you can delete the old folder.
+- UNDO / REDO. Crisis Staff can undo recent moves with the arrows in the top bar or with Ctrl+Z (undo) and Ctrl+Y
+  (redo). Only Crisis Staff can use it, not delegates; each browser tab has its own list. Sign-ins and passwords,
+  bulletins, taking a save point and simulations are not undone; only when a party's name or color is undone do the name
+  and color of its sign-in also come back (a sign-in added after that move does not). Going back to a save point or a
+  backup cannot be undone and clears the undo history. The history is saved with the committee: after the server
+  restarts and after a page reload, Ctrl+Z continues where it left off. A very large move that does not fit in the file
+  (a huge import, for example) can be undone only while the server stays on. On a phone, redo is in the user menu.
+- COUNTRY STATUS. Click a country on the map and the right panel shows a "Country status" section: treasury, stability,
+  GDP, currency and warnings. The Crisis Staff sets it up with "Set up the country status" and edits it; delegates,
+  observers and the presentation screen can read it. Close any section that should stay hidden under "All data" >
+  Settings > "Secret sections" at the bottom of the window. Only the Crisis Staff and that country's delegation see the
+  treasury movements. Cards in older committees also open to everyone. The treasury is processed by itself as the game
+  date moves on; an icon on the map linked to a country becomes a facility and brings income, expenses or effects such
+  as stability. Details: README.md, "Country status and economic facilities" and "Currency, exchange rates, debt and the
+  linked economy".
+- New in this version: the order of the layers in the Map panel is easy to change. A ⋮⋮ grip sits on the left of every
+  layer header and item row. Grab a layer by its header or grip and drag it; a thin line shows where it lands (if the
+  line is off screen, the edge of the panel says "Above: ..." or "Below: ..."), Esc cancels, Ctrl+Z undoes. On phones
+  and tablets drag the grip, or tap it and choose "Move to top" in the menu. The layer's ⋯ menu has "Move up", "Move
+  down", "Move to top" and "Move to bottom"; click the layer's header, then Alt+↑ and Alt+↓ move it one step and the
+  panel keeps it in view. A new layer goes to the bottom of the list. Where areas, lines and arrows overlap, the one
+  from the layer higher in the list is drawn on top; markers and unit symbols are not affected. The order of items
+  within a layer only changes the list. Country and province rows tied to a layer stay at its top in name order.
+- From earlier versions: every unit has a monthly cost. The country of its party pays; "Change" in the unit panel picks another
+  country or "No country (militia)". The cost depends on the type and scores of the unit and on the income of the country.
+  The figures are game values.
+  When land changes hands the economy changes too: population, GDP, treasury and debt are shared by the published border
+  and come back with the land. A country that is split off, drawn or made from provinces is born like any other: with its
+  people, currency, neighbours and relations. The fastest way is Borders > "Set up a new country".
+  The taxes of a province held by an enemy unit do not reach its country, and half of them go to the holder. The border does
+  not change by itself; "Transfer to ..." in the province panel gives the land away.
+  In war, the "Realistic war" rules are on in a new committee. An older committee keeps its war rules; the costs and the other
+  new economy rules start when the game date first moves on.
+- From the previous version: real countries can be set up with official World Bank population and economy values. The values
+  come with the program, so no internet is needed, and the year is written next to each one. Of the fields without an
+  official value only the treasury and budget get game values; you can leave them all empty or fill them all. Updates >
+  World > "Set up the countries…" sets up all countries in one window. Countries in older committees do not change;
+  "Switch to the real data…" moves them over if you wish.
+  The country window draws the month-by-month trend of the treasury, stability, inflation and GDP. When the date moves
+  on, "Write a bulletin" drafts the news of the month; nothing is published until you send it.
+  The Updates tab has "Agreements and decisions" (ceasefire, peace, alliance, sanctions, trade, UN resolution) and
+  "Upcoming tasks", which only the Crisis Staff sees: repairs, returning wounded, debts due, units on their way and
+  reminders. A bulletin can name its source (Crisis Staff, Newspaper, UN, Leak).
+  In war, broken units fall back (a box in the report switches this off), ground units can land from the sea, a city
+  without units can be struck from afar, and a unit whose supply line is cut wears down as the game date moves on
+  (balance setting "Wear under siege"; off in older committees until you switch it on). Selected units are resupplied
+  and repaired with one button.
+  Help > "How do I do it?" in the account menu explains tasks in three steps. A delegate's page opens faster the first time.
+- From the version before that: the economy is set up without typing and values affect each other.
+  Setting up a country with a ready type takes three clicks: choose the country type and the size, then press "Done: set
+  up the country".
+  The country's own currency is already chosen and about 60 fields are filled so that they fit each other. One Ctrl+Z
+  undoes it all.
+  Every number has its unit next to it (₺, %, people, /yr). An empty field offers ready values you tap once; a filled
+  field moves with minus and plus, and the pencil takes an exact number. Number boxes do not accept text. The
+  "Missing: 3" chip on a tile opens its empty fields.
+  The currency is picked from a list of 155, and you can create a fictional one. Starting rates come from the U.S.
+  Treasury Reporting Rates of Exchange, 30 September 2026. A few currencies that are not in the source say "no rate";
+  you set the rate.
+  Rate board: Updates > World > "Exchange rates". "Set the rate" is quiet and does not shake the economy: use it while
+  building the scenario. "Currency shock" shakes the economy: inflation and trade react and the effect halves in 6 months
+  (with the linked economy on). "Pair setting" writes the rate between two currencies. "Converter" is open to everyone.
+  Foreign debt stays in its own currency and its burden follows the rate. A debt of 100,000 dollars is 4,000,000 lira at
+  40 lira to the dollar and 5,000,000 lira at 50; at 6% a year the monthly interest goes from 20,000 to 25,000 lira.
+  "+ Take a new loan" puts the money into the treasury, "+ Record an existing debt" leaves the treasury alone. "Repay"
+  takes the money from the treasury, "Delete record" only removes a wrong entry.
+  Linked economy: all the data affect each other. Raise the minimum wage and the average wage, inflation and
+  unemployment move. Worse rail slows growth, worse agriculture hits exports, prices and famine risk, a weaker judiciary
+  feeds trafficking and corruption. A small change fades out close to where it started. Filling an empty field for the
+  first time shakes nothing; effects start when you change a value that is already there. It starts on in a new
+  country and is off in countries from older committees; nothing changes until you press "Switch on". "New balance"
+  makes the values on the screen the new starting point, "Switch off" goes back to the values you wrote. The "?" button
+  next to a value opens "Why?", which explains the number line by line.
+  When the game date moves on, the treasury, debt interest and debts that fall due are processed. With the linked
+  economy on, GDP, population, exchange rates and prices change too, and at the start of a month levels such as
+  stability move by at
+  most one step. A short notification sums up the result and Ctrl+Z undoes it all.
+  A country whose negative treasury passes six months of income cannot pay its foreign debt: interest adds to the debt, its
+  currency loses value and the lender receives nothing. "Restructure the debt" (Debt section) halves the interest and
+  starts the treasury from zero. Destroyed infrastructure lowers GDP the same day; it comes back when it is repaired.
+  Who sees what: everyone reads the rate board, only the Crisis Staff changes it. A delegation sees its own country's
+  debt, monthly net breakdown and the "Why?" explanations. Other delegates see only the values on the screen, and no
+  debts if the economy is secret.
+  When importing from Excel, the currency name is recognised from the list ("Rand" becomes ZAR) and an amount in another
+  currency is converted if its rate is known. If the file has a rate row, an "Apply to the rates" button appears; no
+  rate changes until you press it. Save points and automatic backups keep the rates too.
+- From earlier versions: the country status (formerly the government sheet) is now open to everyone; delegates and
+  observers read every country's status, and only the Crisis Staff changes it. The window opens like a game screen:
+  large dials (treasury, stability, GDP, unemployment or inflation), up to three warnings, topic tiles and
+  headlines. The detailed pages are under "All data" at the bottom. Good, watch and risk are shown with color and in
+  words; the last change shows as an arrow ("was Moderate"). The Crisis Staff moves values with minus and plus buttons
+  and types an exact number with the pencil. A delegate in a delegation opens their own country with "My country" in
+  the top bar.
+  Placing an icon no longer asks for a color, only for a party (or "Unaligned"); the color comes from the party. There
+  are no color tags in the interface any more; a custom color is under "Advanced: custom color". The legend shows
+  parties only. On lines, arrows and areas, the Party chips on the right panel paint the item in the party's color; a new
+  line drawn by the Crisis Staff starts in the color of the party chosen last. Items linked to a color tag in older
+  committees are drawn in the same color. Delegates are asked nothing; their icons and lines take their own party's
+  color. With a multi-selection, the "Party" button changes the party of the selected icons together.
+  Arrows, lines and areas in the selection take the party's color too; "Unaligned" turns grey only those in a party's
+  color. The menu has the same order as the chips ("Unaligned" and the last three parties first). A new party, a new
+  Crisis Staff account, each bulk-added line and a new cabinet get their color by themselves; no window asks for a color
+  up front. Whoever wants another tone opens the folded "Advanced: color" row in the party window, on the party card or
+  on the cabinet card (pressing the party card's plate opens it too). None of the 22 suggested tones is the unaligned
+  grey, and the colors of older committees do not change.
+  A party color that is not one of the tones is named "Custom color"; no color code is written.
+  The country and province panel also has Party chips instead of a color ("Unaligned" removes the paint); a text
+  label's color is under "Advanced: text color". "Unaligned" and the last three parties come first among the party
+  chips; with more than eight parties a "Search parties" box shows, and the arrow keys move between chips. A delegate
+  or observer who clicks a party's row in the legend goes to the icons, arrows, lines and areas they see in that
+  party's color.
+  The Updates tab now starts with a "World" section: every country status you can see as a tile (color, name,
+  stability meter, treasury and its direction, GDP), sorted by stability, treasury, GDP or name; tapping a tile brings the
+  map to that country and opens its status. Below it, countries whose stability changes or whose known treasury
+  direction turns become a quiet one-line news item (a direction learned for the first time is not news). Secret
+  sections and treasury movements stay hidden here too. There are three
+  ready-made country types ("Rich industrial country", "Middle-income country", "Fragile country"); "Start blank" and
+  "Import from Excel" sit below them.
+  The Crisis Staff finds "+1 day", "+1 week" and "+1 month" buttons in the game date box. Delegates stop at 90% of the
+  committee ceilings; the rest is kept for the Crisis Staff. When importing from Excel, 0.8 in a cell with a percent
+  format is taken as 80%, and a plain 0.8 as 0.8%.
+- Also from earlier versions: the icon's "Headquarters" box now puts a clear flag (staff and pennant) on the symbol; the unit
+  size badge sits to the right of the flag and the two never cover each other. The box is only visual: for a unit to
+  count as a headquarters in combat and in the command tree, choose the unit type "Headquarters / command". In the icon
+  picker and in the setting on the right panel the box says "Visual only"; hover over it for the full explanation. On
+  the right panel the "?" button opens the same explanation under the box (on touch screens too).
+- From older versions: in the Map panel the Crisis Staff can put a layer's items in any order. Drag a row onto another
+  row of the same layer; a thin line shows where the item will land. The row's ⋯ button, right-click or a long press on
+  a phone opens "Move up", "Move down", "Move to top", "Move to bottom"; on the keyboard Alt+↑ and Alt+↓. Ctrl+Z undoes
+  it. The drawing order on the map does not change; delegates see the items they can see in the same order. The Crisis
+  Staff sees which parties have read each bulletin. A short alert sound plays for a new
+  bulletin (vibration on phones); for system notifications use "Notifications and sound" in the account menu. When an
+  intelligence reveal is undone, a "last known position" mark can be left for the party. Province borders of every
+  country can be opened and painted like countries. Only the Crisis Staff sees who has read a bulletin. Sound plays
+  on every connection; system notifications work only on an internet address starting with https (or on this computer
+  with localhost). A delegate who joins through the Wi-Fi address (http://...) gets sound but no system notification.
+  On iPhone and iPad, add the site with Share > Add to Home Screen in Safari and join from that app (iOS 16.4 or
+  later) to get system notifications.
+- Also new: when moving into contact, an icon can go around the sea over land; headquarters and logistics icons follow
+  the front from behind. Balance settings have "Sea blocks direct fire" (on in a new committee). The description setting of an
+  intelligence reveal is now per revealed party; the scan result can show sensor ranges on your screen only and lists
+  "Revealed but no longer seen". Location and device details in bulletin photos are removed before upload (the box is
+  on by default).
+- Bulletin images are kept in the "media" folder inside the data folder; they are not part of project files or
+  automatic backups. To move them, tick "Also download the images" in the "Download project file" window; in the new
+  committee, restore them with "Upload image backup" in the user menu.
+- Parties are set up in one step: "Add party", type the name, press Enter. The sign-in, the army and the color are created
+  together; there is nothing to link by hand. In an older committee sign-ins and armies stay on separate cards; "Match" at
+  the top of the Parties tab joins them, and nothing changes unless you confirm. A party's color is changed from its
+  plate; "Place unit" on its card puts a unit on the map that only that party sees.
+- Full guide: README.md

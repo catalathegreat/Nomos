@@ -1,0 +1,22 @@
+/* Zorby Map: kurgusal Model BM kriz haritasi. "Nasıl yapılır?" kartlari (docs/SPEC-v44.md 2.5; public/js/howto.js) ve delegenin karsilama penceresi. Yalniz tema belirtecleri; telefonda dokunma alani en az 44 px. */
+.modal.wide.hw-modal { width: min(1060px, calc(100vw - 32px)); max-width: none; }
+.hw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; align-items: start; }
+.hw-card { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.hw-title { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 12px; font-weight: var(--fw-medium); cursor: pointer; list-style: none; }
+.hw-title::-webkit-details-marker { display: none; }
+.hw-title > span:nth-child(2) { flex: 1; min-width: 0; }
+.hw-title:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.hw-caret { color: var(--text-2); }
+.hw-card:not([open]) .hw-caret { transform: rotate(-90deg); }
+.hw-steps { margin: 0; padding: 0 12px 0 34px; line-height: 1.45; }
+.hw-steps li { margin-bottom: 4px; }
+.hw-show { margin: 4px 12px 12px 34px; }
+.hw-here { outline: 3px solid var(--accent) !important; outline-offset: 3px; }
+
+.rep-news > .btn[data-field="news.place"] { justify-self: start; align-self: flex-start; margin: 4px 0 0; }
+
+@media (max-width: 720px) {
+  .hw-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .hw-title, .btn.hw-show, :is(.hw-modal, .whoami-modal) :is(.modal-foot .btn, .modal-head .icon-btn) { min-height: 44px; }
+  :is(.hw-modal, .whoami-modal) .modal-head .icon-btn { min-width: 44px; }
+}

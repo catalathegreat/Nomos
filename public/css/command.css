@@ -1,0 +1,177 @@
+/* Komutanlik agaci, paneli, bag cizgileri ve rozeti (SPEC-v25 5, kol 3). Kurgusal Model BM kriz haritasi; zararsiz arayuz stilleri.
+   Onekler #command-tree-host, .cmd-*, .zm-cmd-*. Renk anlam tasimaz; yalniz var olan tema degiskenleri. */
+
+#command-tree-host[hidden] { display: none; }
+
+/* ---------------------------------------------------------------- agac (Harita sekmesi) */
+#left-panel #command-tree-host { margin: 0 10px 10px; border: 1px solid var(--s-edge); border-radius: var(--radius); background: var(--surface); overflow: clip; }
+.cmd-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; padding: 4px 6px 4px 4px; }
+.cmd-head-btn { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; min-height: 38px; padding: 2px 4px; border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cmd-head-btn:hover { background: var(--s-hover); }
+.cmd-head-acts { display: flex; align-items: center; gap: 4px; }
+.cmd-links[aria-pressed="true"] { background: var(--s-sel); box-shadow: inset 0 0 0 1.5px var(--text); border-radius: var(--radius-sm); }
+.cmd-body[hidden] { display: none; }
+.cmd-body > .hint { margin: 0; padding: 0 10px 8px; font-size: var(--fs-small); line-height: 1.4; color: var(--text-2); }
+.cmd-body > .btn { margin: 0 10px 10px; }
+.cmd-body > .btn:first-child { margin-top: 4px; }
+/* SPEC-v36 6.6: bos agacin tanitim cumlesi kapatilabilir; ilk kapatistan sonra cikmaz (command-tree.js LS_INTRO) */
+.cmd-intro { display: flex; align-items: flex-start; gap: 4px; padding: 0 4px 8px 10px; }
+.cmd-intro > .hint { flex: 1 1 auto; min-width: 0; margin: 0; padding-top: 4px; font-size: var(--fs-small); line-height: 1.4; color: var(--text-2); }
+.cmd-intro-x { flex: none; }
+
+/* ---------------------------------------------------------------- Baslangic karti (SPEC-v36 6.6, start-card.js)
+   Kriz Masasina dort is; agacla ayni kart dili. Tamamlanan gorev onay simgesi ve "tamamlandi" yazisiyla (renk anlam tasimaz). */
+.start-tasks[hidden] { display: none; }
+#left-panel .start-tasks { margin: 0 10px 10px; padding: 10px 10px 8px 12px; border: 1px solid var(--s-edge); border-radius: var(--radius); background: var(--surface); }
+.st-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+.st-head-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.st-kicker { font: 600 var(--fs-label) var(--font-ui); letter-spacing: 0.08em; color: var(--text-2); }
+.st-heading { margin: 0; font: 700 var(--fs-body)/1.3 var(--font-ui); color: var(--text); }
+.st-close { flex: none; margin: -4px -4px 0 0; }
+.st-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.st-task { display: flex; gap: 8px; padding: 6px 6px; border-radius: var(--radius-sm); }
+.st-task.next { background: var(--s-hover, var(--surface-2)); }
+.st-mark {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 22px; height: 22px; border-radius: 50%;
+  border: 1.5px solid var(--border-strong); color: var(--text-2); font: 600 var(--fs-label) var(--font-ui);
+}
+.st-task.next .st-mark { border-color: var(--text); color: var(--text); }
+.st-task.done .st-mark { border-color: var(--text-2); background: var(--surface-2); color: var(--text); }
+.st-mark .ico svg { width: 13px; height: 13px; }
+.st-body { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; padding-top: 2px; }
+.st-title { font: 600 var(--fs-small)/1.35 var(--font-ui); color: var(--text); }
+.st-task.done .st-title { color: var(--text-2); text-decoration: line-through; }
+.st-text { margin: 0; font-size: var(--fs-small); line-height: 1.4; color: var(--text-2); }
+.st-foot { display: flex; justify-content: flex-end; margin-top: 6px; }
+@media (max-width: 720px) {
+  .st-close, .cmd-intro-x { min-width: 40px; min-height: 40px; }
+}
+.cmd-tree { border-top: 1px solid var(--s-line); }
+.cmd-tree:focus-visible { outline: none; }
+.cmd-row {
+  display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 2px 4px 2px calc(4px + var(--depth, 0) * 14px);
+  font-size: var(--fs-row); cursor: pointer; content-visibility: auto; contain-intrinsic-size: auto 34px;
+}
+.cmd-row + .cmd-row { border-top: 1px solid var(--s-line); }
+.cmd-row:hover { background: var(--s-hover); }
+.cmd-row.selected { background: var(--s-sel); box-shadow: inset 4px 0 0 var(--s-solid); }
+.cmd-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cmd-party, .cmd-loose { color: var(--text); }
+.cmd-party .cmd-name, .cmd-cmd .cmd-name { font-weight: 700; }
+.cmd-loose .cmd-name { color: var(--text-2); }
+.cmd-caret { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; align-self: stretch; }
+.cmd-caret svg { width: 14px; height: 14px; }
+/* gecis 2: ad seviye yongasi ve sayinin yaninda tek satirda cok erken kesiliyordu ("Israil Ord..."); iki satira kirilir, sonra kesilir */
+.cmd-name {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: normal; overflow-wrap: break-word; line-height: 1.25;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+}
+.cmd-level { flex: none; max-width: 100%; padding: 1px 6px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-small); color: var(--text-2); }
+.cmd-closed { flex: none; display: inline-flex; align-items: center; gap: 2px; font-size: var(--fs-small); color: var(--text-2); }
+.cmd-closed svg { width: 14px; height: 14px; }
+.cmd-count { flex: none; font-size: var(--fs-small); font-variant-numeric: tabular-nums; color: var(--text-2); white-space: nowrap; }
+/* ad ile yanindaki (tarafta sayi, komutanlikta seviye): yer yetmezse ikincisi adin altina iner. Ad sozcuk ortasindan ("Azerbayca / n")
+   bolunmez; yalniz satirdan uzun tek sozcuk bolunur. Komutanlikta ad, en uzun sozcugu sigdikca seviyenin yaninda iki satira kirilir */
+.cmd-lead { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; flex: 1 1 0; min-width: 0; }
+.cmd-cmd > .cmd-lead > .cmd-name { flex-basis: min-content; }
+/* gecis 3: taraf satirinin alt yazisi tek satirda kesiliyordu ("7 komutanlik, 43 ..."); sigmazsa sozcukten iki satira kirilir */
+.cmd-lead > .cmd-count {
+  flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: normal; line-height: 1.25;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+}
+.cmd-part { white-space: nowrap; }
+.cmd-check { flex: none; width: 18px; height: 18px; margin: 0; }
+#left-panel .cmd-more { flex: none; width: 30px; height: 30px; color: var(--text-2); opacity: 1; }
+.cmd-body .more-row { width: 100%; }
+
+/* taraf kartindaki satir (5.8) */
+.party-body .party-commands { align-self: flex-start; padding-inline: 0; height: auto; min-height: 30px; text-align: left; white-space: normal; }
+
+/* ---------------------------------------------------------------- Ozellikler */
+.cmd-sec .insp-sec-title { display: flex; align-items: center; gap: 8px; }
+.cmd-up-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; min-width: 0; flex: 1 1 auto; overflow-wrap: anywhere; }
+.cmd-up-btns { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.cmd-link { min-height: 32px; padding: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; overflow-wrap: anywhere; }
+.cmd-totals { display: grid; gap: 4px; font-size: var(--fs-row, var(--fs-body)); }
+.cmd-types { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-small); color: var(--text-2); }
+.cmd-types b { color: var(--text); font-variant-numeric: tabular-nums; }
+.cmd-members > summary { min-height: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; cursor: pointer; }
+.cmd-member-list { display: flex; flex-direction: column; max-height: 320px; margin: 0; padding: 0; list-style: none; overflow: auto; }
+.cmd-member { display: flex; align-items: center; gap: 6px; min-height: 36px; padding-left: calc(var(--depth, 0) * 14px); }
+.cmd-member + .cmd-member { border-top: 1px solid var(--border); }
+.cmd-member > .item-ico { flex: none; width: 22px; height: 22px; }
+.cmd-member-name { flex: 1 1 auto; min-width: 0; min-height: 32px; padding: 2px 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.cmd-member-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cmd-member-name small { color: var(--text-2); }
+.cmd-member-count { flex: none; font-size: var(--fs-small); font-variant-numeric: tabular-nums; color: var(--text-2); }
+.cmd-member > .icon-btn { flex: none; width: 32px; height: 32px; color: var(--text-2); }
+.cmd-seers { display: grid; gap: 6px; font-size: var(--fs-small); color: var(--text-2); }
+.cmd-btns > .btn { min-height: 32px; height: auto; white-space: normal; text-align: left; }
+.cmd-btns > .btn[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--text); }
+.cmd-warn { margin: 0; padding: 6px 10px; border: 1px solid var(--border-strong); border-left-width: 4px; border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); font-size: var(--fs-small); line-height: 1.4; }
+.cmd-warn[hidden] { display: none; }
+.cmd-warn > p { margin: 0 0 6px; }
+
+/* ---------------------------------------------------------------- pencereler */
+.modal.cmd-modal { max-width: min(560px, 100%); }
+.cmd-modal .hint { margin: 0; font-size: var(--fs-small); line-height: 1.4; color: var(--text-2); }
+.cmd-modal .field[hidden] { display: none; }
+.cmd-form-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cmd-icon-preview { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 38px; min-height: 38px; }
+/* SPEC-v32 3.5: karargahli ikonda bayrak ve flamanin sagindaki rozet kutunun icinde kalir */
+.cmd-icon-preview:has(.zm-ic-hq) { justify-content: flex-start; padding-top: 12px; }
+.cmd-icon-preview:has(.zm-ic-ech.hq) { padding-right: 28px; }
+.cmd-attach-list { display: flex; flex-direction: column; max-height: min(320px, 40vh); overflow: auto; border: 1px solid var(--border-strong); border-radius: var(--radius); }
+.cmd-attach-list > .hint { padding: 10px; }
+.cmd-attach-row { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 10px 4px calc(10px + var(--depth, 0) * 16px); cursor: pointer; }
+.cmd-attach-row + .cmd-attach-row { border-top: 1px solid var(--border); }
+.cmd-attach-row:hover { background: var(--hover); }
+.cmd-attach-row:has(input:checked) { background: var(--hover-2); box-shadow: inset 4px 0 0 var(--text); }
+.cmd-attach-row:has(input:disabled) { opacity: 0.65; cursor: not-allowed; }
+.cmd-attach-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.cmd-reveal { display: grid; gap: 6px; margin: 0; padding: 8px 12px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius); min-width: 0; }
+.cmd-reveal > legend { padding: 0 6px; font-weight: 600; font-size: var(--fs-small); overflow-wrap: anywhere; }
+.cmd-reveal-sub { display: grid; gap: 4px; padding-left: 26px; }
+.cmd-reveal .hint, .cmd-reveal-sub .hint { margin: 0; font-size: var(--fs-small); color: var(--text-2); }
+.cmd-reveal.compact { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; padding: 0; border: 0; }
+.cmd-reveal.compact > .cmd-reveal-title { flex: 1 1 100%; font-weight: 600; }
+.cmd-reveal.compact .cmd-reveal-sub { padding-left: 0; }
+.cmd-reveal.compact .check { min-height: 32px; }
+.zm-pickbar-extra > .cmd-reveal { flex: 1 1 100%; }
+.zm-pickbar-extra > .cmd-warn { flex: 1 1 100%; }
+
+/* ---------------------------------------------------------------- harita: bag cizgileri, halka, rozet (5.11, 5.12) */
+.leaflet-zCommand-pane { pointer-events: none; }
+.leaflet-zCommand-pane * { pointer-events: none !important; }
+.leaflet-zCommand-pane > .zm-cmd-drag { position: absolute; left: 0; top: 0; z-index: 201; } /* v50: suruklenirken cizilen tuval (cizgi SVG'sinin ustu) */
+.leaflet-zCommandBadge-pane { pointer-events: none; }
+.leaflet-zCommandBadge-pane * { pointer-events: none !important; }
+.zm-cmd-line { stroke: #64748b; }
+.zm-cmd-badge-icon { width: 0 !important; height: 0 !important; background: none; border: 0; }
+.zm-cmd-badge {
+  position: absolute; left: 0; top: 0; padding: 0 4px; border: 1px solid #1f2937; border-radius: 3px; background: #ffffff; color: #111827;
+  font: 700 10px/13px var(--zm-font, sans-serif); white-space: nowrap;
+}
+.zm-cmd-badge:empty { display: none; }
+/* sunumda modul hic cizmez; kagitta ve animasyon oynarken bolme gizlenir */
+/* zm-sf-* siniflari ve :not(#zm-pad) ozgulluk dolgusu: public/js/shell-flags.js, SPEC-v33 3.1 (aciklama base.css) */
+body.zm-printing .leaflet-zCommand-pane, body.presenting .leaflet-zCommand-pane, #map.zm-sf-fx .leaflet-zCommand-pane { display: none !important; }
+body.zm-printing .leaflet-zCommandBadge-pane, body.presenting .leaflet-zCommandBadge-pane, #map.zm-sf-fx .leaflet-zCommandBadge-pane { display: none !important; }
+
+/* ---------------------------------------------------------------- telefon ve dokunma */
+@media (max-width: 720px), (pointer: coarse) {
+  .cmd-row, .cmd-member { min-height: 44px; }
+  #left-panel .cmd-more { width: 44px; height: 44px; }
+  .cmd-member > .icon-btn { width: 44px; height: 44px; }
+  .cmd-head-btn, .cmd-link, .cmd-member-name, .cmd-btns > .btn, .cmd-up-row .btn, .cmd-head-acts .btn, .cmd-links { min-height: 44px; }
+  .cmd-links { min-width: 44px; }
+  .cmd-caret { width: 28px; }
+  .cmd-check { width: 24px; height: 24px; }
+}
+@media (max-width: 720px) {
+  .cmd-party > .cmd-count { display: none; }
+}
+@media (forced-colors: active) {
+  .cmd-row.selected { outline: 2px solid Highlight; outline-offset: -2px; }
+  .zm-cmd-badge { border-color: CanvasText; background: Canvas; color: CanvasText; }
+}

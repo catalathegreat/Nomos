@@ -1,0 +1,60 @@
+/* Hazir kriz guncellemeleri (SPEC-v16 6, kol D). Kurgusal Model BM kriz haritasi; zararsiz arayuz stilleri.
+   Onek .prep-*. Renk anlam tasimaz: yongalar simge ve metinle ayrisir; yalniz var olan tema degiskenleri (acik ve koyu
+   tema kendiliginden). */
+
+.prep-head { display: flex; align-items: center; gap: var(--sp-2); }
+.prep-head .pane-title { flex: 1 1 auto; min-width: 0; }
+.prep-toggle .ico, .prep-toggle svg { width: var(--ico-sm); height: var(--ico-sm); }
+.prep-body { display: flex; flex-direction: column; gap: var(--sp-2); padding: 2px 12px 10px; }
+.prep-help { margin: 0; }
+.prep-list { display: flex; flex-direction: column; gap: 6px; }
+.prep-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface);
+}
+.prep-main { flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.prep-name { font-weight: var(--fw-semibold); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prep-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.prep-chip { gap: 4px; padding-left: 6px; max-width: 100%; margin-left: 0; }
+.prep-chip span { overflow: hidden; text-overflow: ellipsis; }
+.prep-chip .ico, .prep-chip svg { width: 12px; height: 12px; flex: none; }
+.prep-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-left: auto; }
+.prep-actions .icon-btn { width: 28px; height: 28px; }
+.prep-new { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; }
+.prep-new .ico, .prep-new svg { width: var(--ico-sm); height: var(--ico-sm); }
+
+/* yazma kutusu: paket kipi seridi (K-8) */
+.prep-strip {
+  display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px 10px;
+  border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); background: var(--surface-3);
+  color: var(--text); font-size: var(--fs-small); font-weight: var(--fw-semibold); line-height: 1.35;
+}
+.prep-strip[hidden] { display: none; }
+.prep-strip .ico, .prep-strip svg { width: var(--ico-sm); height: var(--ico-sm); flex: none; }
+
+/* pencereler: ayarlar ve yayin onayi */
+.modal.prep-modal { max-width: min(560px, calc(100vw - 32px)); }
+.prep-settings { display: flex; flex-direction: column; gap: var(--sp-2); }
+.prep-sub { margin: var(--sp-2) 0 0; font-size: var(--fs-heading); font-weight: var(--fw-semibold); color: var(--text); }
+.prep-reveal-list { display: flex; flex-direction: column; gap: 4px; max-height: 220px; overflow-y: auto; overscroll-behavior: contain; }
+.prep-reveal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 4px 6px; border: 1px solid var(--border); border-radius: var(--radius-xs); }
+.prep-reveal-name { flex: 1 1 140px; min-width: 0; overflow-wrap: anywhere; color: var(--text); }
+.prep-add-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.prep-layers { display: flex; flex-direction: column; gap: 4px; max-height: 180px; overflow-y: auto; overscroll-behavior: contain; }
+.prep-layer span { overflow-wrap: anywhere; }
+.prep-round-name:disabled { opacity: var(--disabled-opacity); }
+.prep-error { margin: 0; padding: 6px 8px; border: 1.5px solid currentColor; border-radius: var(--radius-xs); color: var(--text); font-weight: var(--fw-semibold); }
+.prep-error[hidden] { display: none; }
+.prep-confirm { display: flex; flex-direction: column; gap: 6px; }
+.prep-line { display: flex; align-items: flex-start; gap: 6px; margin: 0; line-height: 1.45; color: var(--text); overflow-wrap: anywhere; }
+.prep-line .ico, .prep-line svg { width: var(--ico-sm); height: var(--ico-sm); flex: none; margin-top: 3px; }
+.prep-line.prep-note { white-space: pre-wrap; padding: 6px 8px; border-left: 3px solid var(--border-strong); background: var(--surface-2); }
+.prep-line.is-warn { font-weight: var(--fw-semibold); }
+.prep-line.prep-final { font-weight: var(--fw-bold); }
+
+@media (max-width: 720px) {
+  .prep-actions { width: 100%; margin-left: 0; }
+  .prep-actions .btn { min-height: 40px; }
+  .prep-actions .icon-btn { width: 44px; height: 44px; }
+  .prep-new, .prep-add-row .btn { min-height: 44px; }
+}

@@ -1,0 +1,14 @@
+# Zorby Map ters vekili (docs/YAYIN.md). Alan adi .env dosyasindaki ZORBY_DOMAIN'den gelir.
+# Caddy HTTPS sertifikasini kendisi alir ve yeniler; WebSocket'i kendiliginden gecirir.
+# Gelen X-Forwarded-For'a guvenmez, gordugu IP'yi yazar: uygulamadaki TRUST_PROXY=1 bu yuzden dogru.
+# Erisim gunlugu kapali (Caddy'de "log" yonergesi yoksa istek satiri yazilmaz). Soket baglantisi oturum jetonunu
+# adres sorgusunda (zt=...) tasir; "log" eklerseniz sorgu dizgisini maskeleyin (docs/YAYIN.md, bolum 8).
+{$ZORBY_DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	reverse_proxy app:3000
+}

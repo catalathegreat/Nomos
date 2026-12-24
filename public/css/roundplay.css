@@ -1,0 +1,89 @@
+/* Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v17 B: tur oynaticisi serit stilleri (#round-player, .zm-rp-*,
+   body.round-preview). Yalniz var olan belirtecler; renk anlam tasimaz (rozet ve cerceve notr, metin rengiyle). */
+
+/* serit: genis ekranda haritanin alt ortasinda, en cok 700 px (lejanti ortmesin) */
+#map-wrap > #round-player {
+  position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 1004;
+  width: min(700px, calc(100% - 24px)); box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 8px 10px; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: var(--radius); box-shadow: var(--shadow-2);
+  font-size: var(--fs-small);
+}
+#round-player .zm-rp-info { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; min-width: 0; }
+#round-player .zm-rp-title {
+  font-weight: var(--fw-semibold); font-size: var(--fs-body); min-width: 0; flex: 1 1 auto;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: plaintext;
+}
+#round-player .zm-rp-badge {
+  flex: none; padding: 1px 8px; border: 1px dashed var(--text-2); border-radius: var(--radius-pill);
+  color: var(--text); font-size: var(--fs-label);
+}
+#round-player .zm-rp-date { color: var(--text-2); white-space: nowrap; }
+#round-player .zm-rp-sub { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; color: var(--text-2); }
+#round-player .zm-rp-msg { color: var(--text); font-weight: var(--fw-medium); }
+#round-player .zm-rp-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+#round-player .zm-rp-controls .btn { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; }
+#round-player .zm-rp-flip svg { transform: scaleX(-1); }
+#round-player .zm-rp-goto-box { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; min-width: 0; }
+#round-player .zm-rp-goto {
+  max-width: 220px; min-height: 32px; background: var(--input-bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+#round-player .zm-rp-exit { margin-left: 4px; }
+
+/* onizleme: harita cercevesi kesik cizgi (taraf gozunun duz cercevesinden ayri desen), renk metin rengi */
+body.round-preview #map-wrap::after {
+  content: ''; position: absolute; inset: 0; z-index: 1003; pointer-events: none;
+  border: 3px dashed var(--text-2);
+}
+body.round-preview #viewas-banner { display: none; }
+
+/* v17 duzeltme R3-1: seridin ortecegi alt kose denetimleri (roundplay.js layoutLift isaretler) serit kadar yukari
+   kayar; translate ozelligi bottom ve transform kurallarina dokunmaz */
+#map-wrap .zm-rp-lift { translate: 0 calc(-1 * var(--rp-shift, var(--rp-lift, 0px))); }
+/* v17 son dogrulama Y-1: kisa ekranda (yatay telefon) dikey kose grubu altlik dugmesine ulasacaksa denetimleri yan yana
+   dizilir (roundplay-core.js planLift secer; --rp-shift her denetimin kendi kaydirmasi) */
+#map-wrap .leaflet-bottom.zm-rp-liftrow { display: flex; align-items: flex-end; }
+#map-wrap .leaflet-bottom.leaflet-right.zm-rp-liftrow { flex-direction: row-reverse; }
+#map-wrap .leaflet-bottom.zm-rp-liftrow > .leaflet-control { float: none; clear: none; }
+#map-wrap .leaflet-bottom.leaflet-left.zm-rp-liftrow > .leaflet-control + .leaflet-control { margin-left: 8px; }
+#map-wrap .leaflet-bottom.leaflet-right.zm-rp-liftrow > .leaflet-control + .leaflet-control { margin-right: 8px; }
+
+/* Savas paneli notu (U-3) */
+.zm-rp-war-note { margin: 12px; padding: 10px 12px; border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); color: var(--text-2); }
+
+/* sunum: serit alt ortada, bulten seridinin ustunde */
+body.presenting #map-wrap > #round-player { bottom: calc(var(--present-strip-h, 0px) + 16px); }
+
+/* v17 duzeltme R3-9: dokunmatik ekranda (yatay telefon dahil) hedefler 44 px; kisa ekranda not satiri gizli */
+@media (pointer: coarse) {
+  #round-player .zm-rp-controls .btn, #round-player .zm-rp-goto, #round-player .zm-rp-retry { min-height: 44px; min-width: 44px; }
+}
+@media (max-height: 420px) {
+  #round-player .zm-rp-note { display: none; }
+  #map-wrap > #round-player { padding-top: 4px; padding-bottom: 4px; gap: 2px; }
+}
+
+/* telefon: serit altta, tam genislik, dokunma hedefleri 44 px */
+@media (max-width: 600px) {
+  #map-wrap > #round-player {
+    left: 0; right: 0; bottom: 0; transform: none; width: 100%;
+    border-radius: var(--radius) var(--radius) 0 0; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  #round-player .zm-rp-date, #round-player .zm-rp-sub { font-size: var(--fs-label); }
+  #round-player .zm-rp-controls .btn, #round-player .zm-rp-goto, #round-player .zm-rp-retry { min-height: 44px; min-width: 44px; }
+  #round-player .zm-rp-controls .btn { justify-content: center; }
+  #round-player .zm-rp-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #round-player .zm-rp-goto-box { margin-left: 0; flex: 1 1 120px; }
+  #round-player .zm-rp-goto-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #round-player .zm-rp-goto { flex: 1; max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #round-player, #round-player * { transition: none !important; animation: none !important; }
+}
+
+@media print {
+  #round-player { display: none !important; }
+}

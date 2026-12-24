@@ -1,0 +1,189 @@
+/* Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24: taraf karti ayrintisi ve taraf pencereleri
+   (docs/tasarim-v24/taraf-tasarim.md 3, 4, 9; ornek-taraf.html). Kartin iskeleti, plaka, rozet ve ton kutulari
+   sections.css'te. Renk yalniz kimliktir (--id); burada sabit renk yok, her sey base.css belirteclerinden. */
+
+/* ---------------------------------------------------------------- kart */
+#left-panel .party-desks { padding-bottom: 8px; }
+.party-head { cursor: pointer; }
+.party-open { display: flex; flex-direction: column; justify-content: center; min-width: 0; flex: 1 1 auto; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-sm); }
+/* ad dugmesinin dokunma alani kart basliginin tamami; plaka, ⋯ ve Giris ekle ustte kalir */
+.party-head { position: relative; }
+.party-open::after { content: ""; position: absolute; inset: 0; }
+.party-head > .party-plate, .party-end, .party-text > .btn { position: relative; z-index: 1; }
+.party-open:focus-visible { outline: none; }
+.party-head:has(.party-open:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+.party-text:has(> .btn) > .party-open { flex: 0 0 auto; }
+.party-open .party-name small { font: inherit; font-weight: 400; }
+.party-end { padding-right: 2px; }
+.party-sub.two { display: flex; gap: 4px; min-width: 0; white-space: nowrap; }
+.party-sub-who { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.party-sub-n { flex: none; }
+#left-panel .party-end > .more-btn { opacity: 1; width: calc(32px * var(--ui-scale)); height: calc(32px * var(--ui-scale)); color: var(--text-2); }
+.party-card.open > .party-body { padding-left: 20px; }
+.party-label { display: block; margin-bottom: 4px; font: 700 var(--fs-small)/1.3 var(--font-ui); color: var(--text-2); }
+.party-body .hint, .party-form .hint, .party-confirm .hint { margin: 0; font-size: var(--fs-small); line-height: 1.4; color: var(--text-2); }
+.party-logins-box { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.party-logins-box > .party-label { margin: 0; }
+.party-logins { align-self: stretch; }
+.party-logins > li { flex-wrap: wrap; gap: 0 8px; }
+.party-logins > li.party-login { display: block; min-height: 0; padding: 0; }
+.party-login-row { display: flex; align-items: center; gap: 8px; min-height: 42px; }
+.party-login-row > .online-dot { flex: none; }
+.party-login-open { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; padding: 4px 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-sm); overflow-wrap: anywhere; }
+.party-login-open:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.party-login-text { flex: 1 1 auto; min-width: 0; font-size: var(--fs-small); color: var(--text-2); }
+#left-panel .party-login-row > .icon-btn { opacity: 1; flex: none; color: var(--text-2); }
+.party-login-note { padding: 0 0 6px 17px; }
+.party-login .prof-detail { padding: 2px 0 10px 17px; }
+.party-body > .prof-detail { padding: 0; }
+/* uzun kabine adi: yonga buyur, "+ kabine" kutusu kartin icinde kalir (v24 duzeltme G-4) */
+.party-body .chips { flex: 1 1 auto; min-width: 0; }
+.party-body .chip { height: auto; min-height: 24px; max-width: 100%; padding-block: 2px; border-radius: 12px; overflow-wrap: anywhere; }
+.party-body .chip > :is(.swatch-dot, .chip-x) { flex: none; }
+.party-body .chip-add { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+.party-actions:empty { display: none; }
+.party-empty-acts { flex-wrap: wrap; margin-top: 8px; }
+
+/* ---------------------------------------------------------------- ton secici */
+.party-tone > * { grid-area: 1 / 1; }
+.party-tone-check { display: none; }
+.party-tone-check svg { width: 18px; height: 18px; stroke-width: 2.6; }
+.party-tone:has(:checked) > .party-tone-check { display: grid; }
+.party-tone:has(:checked) > .party-tone-used { visibility: hidden; }
+.party-tone:has(:disabled) { cursor: not-allowed; opacity: 0.55; }
+.party-tone-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px; margin-top: 5px; min-height: 30px; }
+.party-body .party-tones { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.party-body .party-tone-foot .btn, .party-form .party-tone-foot .btn { color: var(--text); }
+
+/* ---------------------------------------------------------------- iliskiler */
+.party-rel { display: grid; gap: 5px; min-width: 0; }
+.party-rel-name { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.party-rel-name .party-badge { width: calc(24px * min(var(--ui-scale), 1.2)); height: calc(24px * min(var(--ui-scale), 1.2)); }
+.party-seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 3px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface-2); }
+.party-seg > button { min-height: calc(28px * var(--ui-scale)); padding: 2px 4px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-2); font: var(--fs-small)/1.2 var(--font-ui); cursor: pointer; overflow-wrap: anywhere; }
+.party-seg > button:hover:not(:disabled) { background: var(--hover); color: var(--text); }
+.party-seg > button[aria-checked="true"] { background: var(--surface); color: var(--text); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--text); }
+.party-seg > button:disabled { opacity: 0.5; cursor: not-allowed; }
+.party-rel-rows { gap: 10px; }
+.party-rel-none { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 9px; min-height: 40px; padding-left: 19px; border-top: 1px solid var(--border); }
+details.party-adv { border-top: 1px solid var(--border); }
+details.party-adv > summary { display: flex; flex-wrap: wrap; align-items: center; align-content: center; width: auto; gap: 2px 8px; min-height: 40px; padding: 4px 0; font-size: var(--fs-row, var(--fs-body)); color: var(--text); }
+details.party-adv > summary > .hint { flex: 1 1 120px; min-width: 0; font-weight: 400; overflow-wrap: anywhere; }
+details.party-adv[open] > summary { margin-bottom: 4px; }
+details.party-adv > .stack { padding: 0 0 12px 19px; }
+.party-body details.party-adv > .stack { padding-left: 0; }
+
+/* ---------------------------------------------------------------- pencere */
+/* pencere de panel gibi en az 12,5 px yazi tasir */
+.modal.party-modal {
+  --fs-label: calc(12.5px * var(--ui-scale));
+  --fs-small: calc(13px * var(--ui-scale));
+  --fs-row: calc(14px * var(--ui-scale));
+  --fs-body: calc(15px * var(--ui-scale));
+}
+.modal.party-modal { width: min(calc(440px + 80px * var(--ui-scale)), 100%); overflow: clip; }
+.modal.party-modal.wide { width: min(760px, 100%); }
+.modal.party-modal .modal-head.party-dlg-head { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--border-strong); }
+.party-dlg-text { flex: 1 1 auto; min-width: 0; }
+.party-dlg-text h3 { overflow-wrap: anywhere; }
+.party-dlg-sub:empty { display: none; }
+.party-dlg-sub:not(:empty) { display: block; font-size: var(--fs-small); line-height: 1.35; color: var(--text-2); overflow-wrap: anywhere; }
+.party-dlg-head > .party-plate { align-self: stretch; height: auto; }
+.party-form { gap: 14px; }
+.party-form .form-error { margin: 0; }
+.party-queue { overflow-wrap: anywhere; }
+.party-name-input.input { min-height: calc(44px * var(--ui-scale)); font-size: calc(16px * var(--ui-scale)); font-weight: 600; }
+.party-same { margin-top: -8px; }
+.party-switch { display: flex; align-items: center; gap: 12px; min-height: calc(52px * var(--ui-scale)); padding: 6px 0; border-top: 1px solid var(--border); }
+.party-switch > .ico, .party-switch > .ico svg { width: 18px; height: 18px; color: var(--text-2); flex: none; }
+.party-switch-text { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; cursor: pointer; overflow-wrap: anywhere; }
+.party-switch .switch-track { width: 40px; height: 23px; border-radius: 12px; }
+.party-switch .switch-track::after { width: 17px; height: 17px; top: 3px; left: 3px; }
+.party-switch .switch input:checked + .switch-track::after { transform: translateX(17px); }
+.party-form > .party-rels, .party-form > details.party-adv { margin: 0; }
+.party-rels + details.party-adv { margin-top: -14px; }
+.party-switches + .party-rels { margin-top: -14px; }
+/* v38 T2: renk katli "Gelişmiş: renk" satirinda, iliskilerin altinda */
+.party-rels + .party-color, .party-color + details.party-adv { margin-top: -14px; }
+.party-color > p.hint { margin: 0; padding: 8px 0 0 19px; border-top: 1px solid var(--border); }
+.party-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.party-grid .row { gap: 4px; }
+.party-grid .row > .input { flex: 1 1 auto; min-width: 0; }
+.party-check { align-items: flex-start; }
+.party-check > input { margin-top: 3px; flex: none; }
+.party-check small.hint { display: block; margin-top: 2px; }
+.party-join { display: flex; flex-direction: column; gap: 6px; }
+.party-join:not(:has(> :not([hidden]))) { display: none; }
+.party-lines { display: grid; gap: 8px; margin: 0; padding-left: 18px; }
+.party-cell { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.party-cell > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.party-cell .party-badge { width: 24px; height: 24px; }
+.sign-card .table-wrap { max-height: 46vh; overflow: auto; }
+/* Vazgec solda, ekleyen dugmeler sagda */
+.party-modal .modal-foot > .btn:first-child { margin-right: auto; }
+.party-modal .modal-foot .ico svg { width: 16px; height: 16px; }
+.party-toast { display: flex; align-items: center; gap: 10px; }
+.toast .party-toast-act { flex: none; margin-left: auto; }
+
+/* ---------------------------------------------------------------- kabineler */
+#left-panel .groups-section { margin: 0 10px 12px; padding: 0; border: 1px solid var(--s-edge); border-radius: var(--radius); background: var(--surface); overflow: clip; }
+.groups-sum { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 5px 10px 5px 12px; list-style: none; cursor: pointer; }
+.groups-sum::-webkit-details-marker { display: none; }
+.groups-sum > .ico { flex: none; color: var(--text-2); }
+.groups-sum > .ico, .groups-sum > .ico svg { width: 18px; height: 18px; }
+.groups-sum-text { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+.groups-sum-text > .hint { font-size: var(--fs-small); color: var(--text-2); overflow-wrap: anywhere; }
+.groups-section[open] .groups-sum > .party-caret { rotate: 90deg; }
+.groups-body { display: flex; flex-direction: column; gap: 8px; padding: 4px 10px 10px; border-top: 1px solid var(--s-line, var(--border)); }
+.groups-add { display: flex; justify-content: flex-end; }
+#left-panel .groups-body > .group-row { margin: 0; }
+
+:root[data-ui-scale]:not([data-ui-scale="1"]) .party-body .party-seg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:root[data-ui-scale="1.3"] .party-grid { grid-template-columns: 1fr; }
+/* 1,3 yazida "Taraf ekle" basligin altinda tam satir olur */
+:root[data-ui-scale="1.3"] #left-panel .prof-head { grid-template-columns: minmax(0, 1fr) auto; }
+:root[data-ui-scale="1.3"] #left-panel .prof-head > .zm-pane-actions { display: contents; }
+:root[data-ui-scale="1.3"] #left-panel .prof-head > .zm-pane-actions > .more-btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+:root[data-ui-scale="1.3"] #left-panel .prof-head > .zm-pane-actions > .btn { grid-column: 1 / -1; grid-row: 3; margin: 4px 0; }
+
+@media (max-width: 720px) {
+  .modal-backdrop:has(> .party-modal) { padding: 0; }
+  .modal.party-modal, .modal.party-modal.wide { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
+  .party-modal .modal-body { padding-inline: 14px; }
+  .party-modal .modal-foot { flex-wrap: nowrap; padding: 10px 12px; border-radius: 0; }
+  .party-modal .modal-foot > .btn { flex: 1 1 0; min-height: 44px; min-width: 0; padding-inline: 8px; white-space: normal; }
+  /* Vazgec yerine × (form pencereleri) */
+  .party-modal:has(.party-form) .modal-foot > .btn:first-child { display: none; }
+  .party-modal:has(.sign-card) .modal-foot { flex-wrap: wrap; }
+  .party-modal:has(.sign-card) .modal-foot > .btn { flex: 1 1 40%; }
+  .party-modal .modal-head .icon-btn { width: 44px; height: 44px; }
+  .party-form :is(.input, .select), .party-confirm .input { min-height: 44px; font-size: 16px; }
+  .party-grid { grid-template-columns: 1fr; }
+  .party-grid .icon-btn { width: 44px; height: 44px; }
+  .party-seg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .party-seg > button { min-height: 40px; }
+  .party-switch .switch-track { width: 48px; height: 28px; border-radius: 14px; }
+  .party-switch .switch-track::after { width: 20px; height: 20px; top: 4px; left: 4px; }
+  .party-switch .switch input:checked + .switch-track::after { transform: translateX(20px); }
+  .party-tone-foot .btn, .party-logins-box > .btn, .party-actions > .btn { min-height: 40px; }
+  #left-panel .party-end > .more-btn, #left-panel .party-login-row > .icon-btn { width: 44px; height: 44px; }
+  .party-toast-act { min-height: 40px; }
+  .groups-sum { min-height: 48px; }
+}
+
+@media (forced-colors: active) {
+  .party-seg > button[aria-checked="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  /* anahtarin durumu ve acilir satirin oku zorlanan renkte de gorunur */
+  .party-switch .switch-track { forced-color-adjust: none; border: 1px solid CanvasText; background: Canvas; }
+  .party-switch .switch-track::after { top: 2px; left: 2px; background: CanvasText; }
+  .party-switch .switch input:checked + .switch-track { background: Highlight; }
+  .party-switch .switch input:checked + .switch-track::after { background: HighlightText; }
+  details.party-adv > summary::before { forced-color-adjust: none; background: CanvasText; }
+}
+
+/* giris tablolari: rozetli satirda yazi rozetin ortasinda */
+#modal-root .cred-table td { vertical-align: middle; }
+#left-panel .war-add-row { margin-top: 8px; }
+
+/* baglanti yokken plaka kullanicinin verisidir: kimlik rengi solmaz; gorunurluk yazisi da okunur (v24 duzeltme G-6) */
+#left-panel :is(.party-plate, .vis-badge)[data-zm-offline] { opacity: 1; }

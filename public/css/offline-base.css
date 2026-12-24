@@ -1,0 +1,45 @@
+/* Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v17 D: cevrimdisi sade altlik stilleri (.zm-bm-fallback,
+   --zm-off-* degiskenleri). Durum cubugu dugmesi ve kalici isaret bu turda yok (SPEC-v17 6, K-17). */
+
+/* Renk anlam tasimaz: tek notr kara, tek notr deniz. Degiskenler temaya degil altlik esine bagli (Siyasi cifti gibi:
+   acik temada koyu cevrimdisi altlik secilebilir). Kara rengini canvas'a offline-base.js okur. */
+:root {
+  --zm-off-dark-sea: #121a28;
+  --zm-off-dark-land: #2a3140;
+  --zm-off-light-sea: #cdd6df;
+  --zm-off-light-land: #ecebe6;
+}
+
+/* deniz: harita kabinin duz zemini (doseme yok) */
+body[data-basemap="offline-dark"] #map.leaflet-container { background: var(--zm-off-dark-sea); }
+body[data-basemap="offline-light"] #map.leaflet-container { background: var(--zm-off-light-sea); }
+
+/* gecis bildirimi: ui.toast gorunumu + "Yeniden dene" dugmesi */
+.toast.zm-bm-fallback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.toast.zm-bm-fallback .toast-text { flex: 1 1 100%; min-width: 0; } /* dugme hep metnin altinda */
+.toast.zm-bm-fallback .zm-bm-retry { flex: 0 0 auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .toast.zm-bm-fallback { animation: none; transition: none; }
+}
+
+/* v17 duzeltme R3-9: dokunmatikte ve dar ekranda dugmeler 44 px; masada oteki bildirimlerle ayni boyda */
+@media (pointer: coarse), (max-width: 720px) {
+  .toast.zm-bm-fallback .zm-bm-retry, .toast.zm-bm-fallback .toast-x { min-height: 44px; min-width: 44px; }
+}
+/* v17 duzeltme R3-14: altlik menusu acikken gecis bildirimleri menunun dugmelerini ortmesin (menu nedeni zaten yazar) */
+/* zm-sf-* siniflari ve :not(#zm-pad) ozgulluk dolgusu: public/js/shell-flags.js, SPEC-v33 3.1 (aciklama base.css) */
+body.zm-sf-bmenu:not(.zm-pad) #toast-root > :is(.zm-bm-fallback, .zm-bm-again) { display: none; }
+/* v24: kalici altlik bildirimi acik pencerenin dugmelerini ortmesin; pencere kapaninca geri gelir */
+body.zm-sf-backdrop:not(#zm-pad) #toast-root > :is(.zm-bm-fallback, .zm-bm-again) { display: none; }
+/* telefonda "Birlik koy" cipinin ustune binmesin (v24 duzeltme K11); cip kapaninca geri gelir */
+@media (max-width: 720px) {
+  body.zm-sf-chip:not(#zm-pad) #toast-root > :is(.zm-bm-fallback, .zm-bm-again) { display: none; }
+}
+/* v17 duzeltme R3-8: iki cevrimdisi kartin adi ayni onekle basladigi icin kesilmez, sarar */
+.basemap-opt.bm-offline .bm-name { white-space: normal; overflow-wrap: anywhere; }

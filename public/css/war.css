@@ -1,0 +1,572 @@
+/* Savas simulasyonu arayuzu (docs/SPEC-v5.md 5): Savas sekmesi, Birlikler bolumu, catisma ve rapor pencereleri,
+   menzil daireleri. Renkler base.css tokenlaridir; iki tema oradan gelir. Faction rengi kullanici verisidir ve
+   anlam tasimaz: iliski ve kazanan her yerde metinle yazilir. */
+
+/* ================================================================ Savas sekmesi */
+
+/* sol sekme cubugu base.css bilesen tabaninda: uc ve daha cok sekmede simge ustte, etiket altta (SPEC-v10 BM-5) */
+
+/* bolum basligi: olcu, ok ve bolum etiketi dili base.css bilesen tabaninda (akordeon, .war-sec-head > .war-sec-title);
+   burada yalniz dizilis. Kapali bolumde ikinci satir tek satir ozet (SPEC-v10 BM-7), "?" ipucu basligin icinde (BM-6) */
+.war-sec { border-bottom: 1px solid var(--border); }
+.war-sec-head { display: flex; flex-wrap: wrap; align-items: center; list-style: none; cursor: pointer; user-select: none; }
+details.war-sec > summary.war-sec-head { row-gap: 0; padding-block: 6px; }
+.war-sec-head::-webkit-details-marker { display: none; }
+.war-sec-head:hover { background: var(--hover); }
+.war-sec-title { font-size: var(--fs-body); font-weight: 600; color: var(--text); }
+.war-sec-action { display: flex; align-items: center; margin-left: auto; cursor: default; min-width: 0; }
+/* ozet: okun ve basligin hizasinda (ok --ico-sm + 8 px aralik) */
+/* yazi dili base.css .zm-sec-sum; burada yalniz yerlesim */
+.war-sec-sum { order: 10; flex: 0 0 calc(100% - var(--ico-sm) - 8px); margin: 0 0 0 calc(var(--ico-sm) + 8px); }
+.war-sec[open] > .war-sec-head > .war-sec-sum { display: none; }
+.war-sec-head > .war-hint { order: 11; flex: 0 0 calc(100% - var(--ico-sm) - 8px); margin: 4px 0 4px calc(var(--ico-sm) + 8px); }
+.war-sec-body { display: flex; flex-direction: column; gap: 8px; padding: 2px 12px 14px; }
+
+/* "?" ipucu dugmesi ve acilan kisa metin (BM-6, BM-2): .war-help/.war-hint, cizim base.css .zm-help/.zm-hint */
+.war-sec-head > .zm-help { vertical-align: middle; }
+
+/* ortak bos durum (BM-17): base.css .pnl-empty yatay kalip; bolum govdesinin icinde ek kenar boslugu yok */
+.war-sec-body > .empty-state, .war-empty { margin: 0; }
+
+.war-note { margin: 0; font-size: var(--fs-small); line-height: 1.45; color: var(--text-2); }
+.war-sub { margin-top: 6px; font-size: var(--fs-label); font-weight: 600; color: var(--text-2); }
+/* renk noktasi: base.css renk noktasi ailesiyle ayni notr halka (B-15); faction rengi kullanici verisidir */
+.war-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--text-3); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent); }
+/* .war-chip: base.css bilgi rozeti (20 px, --surface-3 dolgu, cercevesiz) */
+/* SPEC-v44 1.7 (D-10): sonucu haritaya islenmemis rapor; renk anlam tasimaz, cerceveyle ayrisir */
+#left-panel .war-chip-open { background: transparent; box-shadow: inset 0 0 0 1px currentColor; color: var(--text); font-weight: 600; }
+/* SPEC-v44 1.6: 50 rapor disina dusen catismalarin kucuk satirlari */
+.war-battle-olds { margin-top: 8px; }
+.war-battle-olds > summary { cursor: pointer; padding: 6px 0; font-size: var(--fs-small); font-weight: 600; }
+.war-battle-old { display: flex; flex-direction: column; gap: 2px; padding: 6px 0; border-top: 1px solid var(--border); font-size: var(--fs-small); }
+.war-battle-old > * { min-width: 0; overflow-wrap: anywhere; }
+.war-battle-old > b { font-weight: 600; }
+.war-battle-old > span { color: var(--text-2); }
+@media (max-width: 720px) { .war-battle-olds > summary { padding: 12px 0; } }
+/* SPEC-v44 1.1: uygulanmis raporda yan yana iki kuvvetin bakimi */
+.rep-upkeep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.rep-upkeep:not(:has(> .zm-upkeep:not([hidden]))) { display: none; }
+/* "Uygulandi", "Gosterildi": oteki bilgi rozetleri gibi dolgulu ve cercevesiz (base.css bilgi rozeti, G2-11) */
+
+/* factionlar */
+.war-factions { display: flex; flex-direction: column; gap: 6px; }
+.war-faction { display: flex; align-items: center; gap: 6px; min-width: 0; }
+/* "3 oge" satir ici sayi: duz --text-2 metin; rozet yalniz bolum basligi sayilarinda (G2-12) */
+.war-use { flex: none; font: var(--fs-small)/1.3 var(--font-ui); color: var(--text-2); white-space: nowrap; }
+/* SPEC-v36 6.6: ordu satirinda ad yalniz okunur (ad ve renk Taraflar sekmesinde) */
+.war-faction-name { flex: 1; min-width: 0; font: 600 var(--fs-small)/1.3 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.war-to-parties { max-width: 100%; white-space: normal; text-align: left; }
+.war-strike-btn .war-strike-label { margin-left: 4px; }
+
+.war-relations { display: flex; flex-direction: column; gap: 6px; }
+.war-pair { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 5px 0; border-top: 1px solid var(--border); }
+.war-pair-names { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.war-pair-name { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: var(--fs-small); }
+.war-pair-name > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.war-pair .input { flex: none; width: 116px; }
+
+/* birlik katalogu */
+.war-type { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.war-type.open { background: var(--surface-2); }
+.war-type-head {
+  display: flex; align-items: center; gap: 6px; width: 100%; min-height: 40px; padding: 4px 10px 4px 6px;
+  border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.war-type-head:hover { background: var(--hover); }
+.war-type-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.war-caret { flex: none; color: var(--text-2); }
+.war-caret svg { width: 13px; height: 13px; }
+.war-type-names { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.war-type-name { font-size: var(--fs-small); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.war-type-cat { font-size: var(--fs-label); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.war-type-value { flex: none; font: 600 var(--fs-small) var(--font-mono); color: var(--text); }
+.war-type-body { display: flex; flex-direction: column; gap: 10px; padding: 4px 10px 10px; }
+.war-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.war-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.war-field > span { font-size: var(--fs-label); font-weight: 600; color: var(--text-2); }
+.war-field .input { width: 100%; min-width: 0; }
+.war-field.inline { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+.war-field.inline .input { flex: none; width: 96px; }
+.war-scores { display: flex; flex-direction: column; gap: 6px; }
+.war-range { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 58px; align-items: center; gap: 8px; }
+.war-range-label { font-size: var(--fs-small); color: var(--text-2); }
+.war-range .insp-range { width: 100%; min-width: 0; margin: 0; }
+.war-range-num { width: 100%; min-width: 0; padding-inline: 6px; text-align: right; }
+.war-value { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px dashed var(--border-strong); font-size: var(--fs-small); color: var(--text-2); }
+.war-value strong { font: 600 var(--fs-title) var(--font-mono); color: var(--text); }
+.war-type-actions { display: flex; justify-content: space-between; gap: 6px; }
+
+/* catismalar */
+.war-battles { display: flex; flex-direction: column; gap: 6px; }
+.war-battle { display: flex; align-items: flex-start; gap: 4px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.war-battle-main {
+  display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; padding: 7px 9px;
+  border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.war-battle-main:hover { background: var(--hover); }
+.war-battle-main:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.war-battle-title { font-size: var(--fs-small); font-weight: 600; }
+.war-battle-sum { font-size: var(--fs-small); color: var(--text-2); }
+.war-battle-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--fs-label); color: var(--text-2); }
+
+/* ================================================================ inspector: Birlikler */
+
+.war-force-list { display: flex; flex-direction: column; gap: 6px; }
+.war-force-row { display: grid; grid-template-columns: minmax(0, 1fr) 84px 28px; align-items: center; gap: 6px; }
+.war-force-row .input { width: 100%; min-width: 0; }
+.war-forces-ro { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.war-forces-ro li { display: flex; align-items: baseline; gap: 8px; min-width: 0; font-size: var(--fs-small); }
+.war-forces-count { flex: none; min-width: 44px; font-family: var(--font-mono); text-align: right; }
+.war-forces-name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.war-forces-cat { margin-left: auto; color: var(--text-2); text-align: right; }
+/* SPEC-v22 3: ucak gemisi satirinin altindaki hava grubu (Kriz Masasi) ve delege ozetindeki hava grubu */
+.war-wing { display: flex; flex-direction: column; gap: 6px; margin: 0 0 4px 10px; padding: 6px 0 6px 10px; border-left: 2px solid var(--border); min-width: 0; }
+.war-wing-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.war-wing-head > .war-sub { margin-top: 0; }
+.war-wing-load { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--fs-small); }
+.war-wing-row { display: grid; grid-template-columns: minmax(0, 1fr) 72px 28px; align-items: center; gap: 6px; }
+.war-wing-row .input { width: 100%; min-width: 0; }
+.war-wing-name { display: flex; flex-direction: column; min-width: 0; font-size: var(--fs-small); }
+.war-wing-name > span:first-child { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.war-wing-name > .war-forces-cat { margin-left: 0; text-align: left; font-size: var(--fs-label); }
+.war-wing > select.input { width: 100%; min-width: 0; }
+/* Duzeltme U-6: ekleme secicisi ve "Katalogdan sec" dugmesi yan yana; dar ekranda alt alta */
+.war-wing-add { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.war-wing-add > select.input { flex: 1 1 160px; min-width: 0; }
+.war-wing-add > .btn { flex: none; }
+.war-wing-hint { font-size: var(--fs-label); }
+.war-wing .insp-row-btns:empty, .war-wing-suggest:empty { display: none; }
+.war-forces-ro li:has(> .war-wing-ro) { flex-wrap: wrap; }
+.war-wing-ro { flex-basis: 100%; padding-left: 16px; }
+.war-wing-ro li { font-size: var(--fs-label); }
+/* SPEC-v22 3: catisma ve uzaktan vurus penceresinde ucak gemisinden kalkacak hava araclari */
+.bat-sorties { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.bat-sorties-title { margin: 0; font-size: var(--fs-small); font-weight: 600; }
+.bat-sorties > p { margin: 0; }
+.bat-sortie { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 4px 0 0; border: none; border-top: 1px solid var(--border); min-width: 0; }
+.bat-sortie > legend { padding: 0; font-size: var(--fs-small); font-weight: 600; overflow-wrap: anywhere; }
+.bat-sortie-row { display: grid; grid-template-columns: minmax(0, 1fr) 72px auto; align-items: center; gap: 6px; }
+.bat-sortie-row .input { width: 100%; min-width: 0; }
+.bat-sortie-name { display: flex; flex-direction: column; min-width: 0; font-size: var(--fs-small); overflow-wrap: anywhere; }
+.bat-sortie-of { font-family: var(--font-mono); font-variant-numeric: tabular-nums; min-width: 3.5em; }
+/* Birlikler ozet seridi (SPEC-v10 BM-9): faction - tur ve birim - deger - menzil - cephane */
+.war-force-strip {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-2);
+  font-size: var(--fs-small); line-height: 1.4; color: var(--text-2);
+}
+
+/* ================================================================ catisma baslat penceresi */
+
+.modal.bat-modal, .modal.rep-modal { width: 860px; }
+/* sabit yukseklik: rapor kisalip uzayinca alttaki dugmeler yukari asagi kaymaz, icerik kendi icinde kayar */
+.modal.rep-modal { height: min(760px, calc(100vh - 32px)); height: min(760px, calc(100dvh - 32px)); }
+.bat-dialog { display: flex; flex-direction: column; gap: 10px; }
+.bat-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.bat-col { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.bat-col-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-bottom: 1px solid var(--border); background: var(--surface-2); border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+.bat-col-title { display: flex; flex-direction: column; min-width: 0; }
+.bat-col-kicker { font-size: var(--fs-label); font-weight: 600; color: var(--text-2); }
+.bat-col-name { font-size: var(--fs-small); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bat-posture { display: flex; align-items: center; gap: 6px; flex: none; font-size: var(--fs-small); }
+.bat-posture .input { width: 108px; }
+.bat-list { display: flex; flex-direction: column; gap: 8px; max-height: 320px; min-height: 120px; padding: 8px 10px; overflow: auto; }
+.bat-group { display: flex; flex-direction: column; gap: 2px; }
+.bat-group-head { display: flex; align-items: center; gap: 6px; min-height: var(--h-sm); }
+.bat-group-name { flex: 1; min-width: 0; font-size: var(--fs-small); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bat-all { flex: none; }
+.bat-item { align-items: flex-start; padding: 4px 0 4px 16px; }
+.bat-item input { margin-top: 2px; flex: none; }
+.bat-item-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.bat-item-name { font-size: var(--fs-small); overflow: hidden; text-overflow: ellipsis; }
+.bat-item-meta { font-size: var(--fs-label); color: var(--text-2); }
+.bat-warn { padding: 8px 10px; border: 1px solid var(--amber); border-radius: var(--radius-sm); background: var(--amber-soft); font-size: var(--fs-small); }
+.bat-warn ul { margin: 0 0 4px; padding-left: 18px; }
+.bat-options { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: var(--fs-small); }
+.bat-rounds { width: 72px; }
+.bat-empty { margin: 0; font-size: var(--fs-body); line-height: 1.5; color: var(--text-2); }
+/* uzaktan vur: vuran secilmeden hedef listesi soluk ve aciklamali (gelistirme plani 13) */
+.bat-wait { margin: 0; padding: 6px 8px; border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); font-size: var(--fs-small); color: var(--text-2); }
+.bat-item.bat-dim { opacity: 0.55; }
+.bat-item.bat-dim:hover, .bat-item.bat-dim:focus-within { opacity: 1; }
+/* SPEC-v36 6.6: oteki kuvvette secili birlik sonuk ve "Kuvvet A'da" yazili; secilemez (imlec de soyler) */
+.bat-item.bat-taken { opacity: 0.6; cursor: not-allowed; }
+.bat-taken-chip { font-weight: 600; }
+/* kolon basliginda secilen toplam deger: buyuk sayi ve uzunlugu degerle orantili notr cubuk (renk anlam tasimaz) */
+.bat-col-value { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; min-width: 0; }
+.bat-col-value[hidden] { display: none; }
+.bat-col-value-num { font: 700 var(--fs-body) var(--font-ui); color: var(--text); font-variant-numeric: tabular-nums; }
+.bat-col-bar { display: block; width: 140px; max-width: 100%; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.bat-col-bar-fill { display: block; height: 100%; width: 0; background: var(--text-2); }
+/* Simule et kapaliyken nedeni dugmenin solunda tek satir */
+.modal-foot .bat-sim-why { flex: 1 1 200px; align-self: center; min-width: 0; margin-right: auto; font-size: var(--fs-small); color: var(--text-2); text-align: left; }
+.modal-foot .bat-sim-why[hidden] { display: none; }
+
+/* SPEC-v25 6.6, 6.12: catismanin boyu, kapsam ve komutanlik gruplari. Renk anlam tasimaz (notr cizgi ve zemin) */
+.bat-size { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); min-width: 0; }
+.bat-size > legend { padding: 0 4px; font-size: var(--fs-small); font-weight: 600; }
+.bat-size-opt { align-items: flex-start; padding: 4px 0; min-height: 28px; }
+.bat-size-opt input { margin-top: 2px; flex: none; }
+.bat-size-opt.disabled { color: var(--text-2); }
+.bat-size-opt .bat-item-name, .bat-size-opt .bat-item-meta { overflow-wrap: anywhere; }
+.bat-scope-host { display: flex; flex-direction: column; gap: 8px; }
+.bat-scope > summary { cursor: pointer; padding: 6px 0; font-size: var(--fs-small); font-weight: 600; }
+.bat-scope > .bat-size { margin-top: 6px; }
+.bat-distance, .bat-scope-note { margin: 0; font-size: var(--fs-small); overflow-wrap: anywhere; }
+.bat-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; flex: none; max-width: 45%; justify-content: flex-end; }
+.bat-chips:empty { display: none; }
+.bat-cmd { display: flex; flex-direction: column; min-width: 0; }
+.bat-cmd-head { display: flex; align-items: center; gap: 6px; min-height: var(--h-sm); padding-left: 4px; }
+.bat-cmd-head > input { flex: none; }
+.bat-cmd-toggle { display: flex; align-items: baseline; gap: 6px; flex: 1; min-width: 0; padding: 4px 2px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.bat-cmd-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-small); font-weight: 600; }
+.bat-cmd-caret { flex: none; width: 0; height: 0; align-self: center; border: 4px solid transparent; border-left-color: currentColor; border-right-width: 0; }
+.bat-cmd-toggle[aria-expanded="true"] .bat-cmd-caret { transform: rotate(90deg); }
+.bat-cmd-count { flex: none; font-size: var(--fs-label); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.bat-cmd-body { margin-left: 10px; padding-left: 4px; border-left: 1px solid var(--border); }
+.bat-cmd-body:empty { display: none; }
+.bat-out { display: flex; flex-direction: column; gap: 4px; }
+.bat-out > p { margin: 0; }
+.bat-out summary { cursor: pointer; padding: 4px 0; font-size: var(--fs-small); font-weight: 600; }
+.rep-front { display: flex; flex-direction: column; gap: 6px; }
+.rep-group > summary { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; cursor: pointer; padding: 6px 0; }
+.rep-group-name { font-size: var(--fs-small); font-weight: 600; overflow-wrap: anywhere; }
+@media (pointer: coarse) {
+  .bat-cmd-head { min-height: 44px; }
+  .bat-size-opt, .bat-scope > summary, .bat-out summary, .rep-group > summary { min-height: 44px; }
+}
+
+/* ================================================================ rapor penceresi */
+
+.rep { display: flex; flex-direction: column; gap: 14px; }
+.rep-summary { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface-2); }
+.rep-summary-title { font-size: var(--fs-title); font-weight: 600; }
+.rep-summary p { margin: 0; font-size: var(--fs-body); line-height: 1.45; }
+.rep-summary-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: var(--fs-small); color: var(--text-2); }
+.rep-why { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--border); }
+.rep-why h4 { margin: 0 0 2px; font-size: var(--fs-body); font-weight: 600; }
+.rep-why ul { margin: 0; padding-left: 18px; font-size: var(--fs-body); line-height: 1.45; }
+.rep-days { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.rep-land:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--border); font-size: var(--fs-body); }
+.bat-conditions { margin-top: 8px; }
+.bat-conditions .input { width: auto; }
+.rep-sides { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.rep-side { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rep-side-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.rep-side-names { display: flex; flex: 1 1 auto; flex-wrap: wrap; gap: 4px 10px; min-width: 0; } /* yer yetmezse yongalar adin altina iner, ustune binmez */
+.rep-faction { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: var(--fs-body); font-weight: 600; }
+.rep-side-meta { font-size: var(--fs-small); color: var(--text-2); }
+.rep-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+.rep-table th { padding: 5px 6px; border-bottom: 1px solid var(--border-strong); font-size: var(--fs-label); font-weight: 600; color: var(--text-2); text-align: left; }
+.rep-table td { padding: 4px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.rep-table .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.rep-table tr.rep-unit td { padding-top: 8px; font-size: var(--fs-label); font-weight: 600; color: var(--text-2); }
+.rep-table tfoot td { border-top: 1px solid var(--border-strong); border-bottom: none; font-weight: 600; }
+.rep-line-name { display: block; overflow-wrap: anywhere; }
+.rep-line-cat { display: block; font-size: var(--fs-label); color: var(--text-2); }
+.rep-lost { color: var(--danger-text); font-weight: 600; }
+.rep-notes h4 { margin: 0 0 4px; font-size: var(--fs-small); font-weight: 600; color: var(--text-2); }
+.rep-notes ul, .rep-round ul { margin: 0; padding-left: 18px; font-size: var(--fs-small); line-height: 1.5; }
+.rep-log { border-top: 1px solid var(--border); padding-top: 8px; }
+.rep-log summary { font-size: var(--fs-small); font-weight: 600; color: var(--text-2); cursor: pointer; }
+.rep-foot { margin: 0; font-size: var(--fs-label); line-height: 1.45; color: var(--text-2); }
+.rep-round { margin-top: 8px; }
+.rep-round h5 { margin: 0 0 2px; font-size: var(--fs-small); font-weight: 600; }
+/* iki etiket ayni hucrede: dugme genisligi "Uygulandi"ya gecince degismez */
+.btn.rep-apply { display: inline-grid; justify-items: center; align-items: center; }
+.btn.rep-apply > span { grid-area: 1 / 1; }
+.btn.rep-apply > .off { visibility: hidden; }
+
+
+/* ================================================================ menzil daireleri (kalici oge degil) */
+
+.zm-range-ring { stroke: var(--info); }
+.zm-range-tag { width: 0 !important; height: 0 !important; pointer-events: none; }
+.zm-range-tag > span {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); padding: 1px 6px;
+  border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);
+  font: var(--fs-label) var(--font-ui); color: var(--text); white-space: nowrap;
+}
+
+/* ================================================================ dar ekran */
+
+@media (max-width: 720px) {
+  .bat-cols, .rep-sides { grid-template-columns: minmax(0, 1fr); }
+  /* inceleme A-13: telefonda tek kaydirma pencere govdesinde; kuvvet listeleri kendi icinde kaymaz */
+  .bat-list { max-height: none; overflow: visible; }
+  .bat-col-head { flex-wrap: wrap; }
+  /* SPEC-v36 6.6: Simule et nedeni telefonda dugmelerin ustunde kendi satirinda */
+  .modal-foot .bat-sim-why { flex-basis: 100%; }
+}
+
+/* Uzaktan vurus penceresi */
+/* baslik eylemleri tek satir: ikincil "Uzaktan vur" ve birincil "Yeni catisma", ikisi de yazili (SPEC-v36 6.6) */
+.war-battle-actions { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 6px; }
+.war-strike-btn { border-color: var(--border-strong); background: var(--surface); }
+.war-strike-btn:hover { border-color: var(--text-3); }
+.bat-forecast { margin: 10px 0 0; padding: 8px 10px 8px 26px; border: 1px solid var(--border); border-radius: var(--radius, 8px); font-size: var(--fs-small); color: var(--text-2); }
+
+/* Catisma animasyonu */
+.fx-canvas { position: absolute; inset: 0; z-index: 450; pointer-events: none; }
+.fx-banner {
+  position: absolute; top: 58px; left: 50%; transform: translateX(-50%); z-index: 1100; display: flex; align-items: center; gap: 10px;
+  max-width: calc(100% - 32px); padding: 6px 8px 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--panel, var(--surface));
+  box-shadow: var(--shadow-2); font-size: var(--fs-small); color: var(--text); white-space: nowrap;
+}
+/* sag panel acikken cubuk kalan harita alaninda ortalanir: altlik dugmesini ortmez (SPEC-v46 AR-24) */
+@media (min-width: 721px) {
+  body.zm-sf-right:not(#zm-pad) .fx-banner { left: calc((100% - var(--right-w)) / 2); max-width: calc(100% - var(--right-w) - 120px); }
+}
+.fx-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); animation: fx-pulse 0.9s ease-in-out infinite; }
+.fx-title { font-weight: 600; }
+.fx-step { color: var(--text-2); font-variant-numeric: tabular-nums; }
+@keyframes fx-pulse { 50% { opacity: 0.35; transform: scale(0.8); } }
+@media (prefers-reduced-motion: reduce) { .fx-dot { animation: none; } }
+
+/* Rapor: ucus yolundaki savunma ve onleme ucaklari */
+.rep-table.rep-support { margin-top: 12px; }
+.rep-support caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: var(--fs-small); font-weight: 600; color: var(--text-2); }
+
+/* ================================================================ SPEC-v6: taraflar, kosullar, istihbarat, denge */
+
+.war-faction-box { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.war-parties { margin-left: 30px; min-width: 0; }
+/* taraflar ve esirler ozeti tek satirda yan yana; acilan alan satirin tamamini alir (SPEC-v10 karar 5) */
+.war-faction-meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; min-width: 0; padding-left: 30px; }
+.war-faction-meta > .war-parties { flex: 0 1 auto; max-width: 100%; margin-left: 0; }
+.war-faction-meta > .war-parties[open] { flex-basis: 100%; }
+.war-parties-sum {
+  display: flex; align-items: center; gap: 6px; min-height: 26px; min-width: 0;
+  list-style: none; cursor: pointer; user-select: none;
+  font-size: var(--fs-label); color: var(--text-2);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.war-parties-sum::-webkit-details-marker { display: none; }
+/* ok cizimi base.css akordeon ailesinde (details.war-parties > summary.war-parties-sum::before) */
+.war-parties-sum:hover { color: var(--text); }
+.war-parties-sum:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.war-parties-body { display: flex; flex-direction: column; gap: 4px; padding: 2px 0 8px; }
+.war-party-list { display: flex; flex-direction: column; max-height: 200px; overflow: auto; }
+.war-party { flex: none; min-height: 28px; font-size: var(--fs-small); }
+.war-party > span { min-width: 0; overflow-wrap: anywhere; }
+
+.war-cond-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.war-cond-grid > .war-field:first-child { grid-column: 1 / -1; }
+.war-cond-grid > .war-field:first-child .input { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.war-cond-date { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.war-cond-date .input { flex: 1 1 auto; width: auto; min-width: 0; }
+.war-cond-date .btn { flex: none; }
+
+.war-intel-when { font-size: var(--fs-label); color: var(--text-2); }
+.war-intel-group { display: flex; flex-direction: column; gap: 2px; }
+.war-intel-head { display: flex; align-items: center; gap: 6px; min-height: var(--h-sm); font-size: var(--fs-small); font-weight: 600; }
+.war-intel-faction { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.war-intel-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; min-width: 0; padding: 5px 0; border-top: 1px solid var(--border); }
+.war-intel-text { display: flex; flex-direction: column; flex: 1 1 140px; min-width: 0; }
+.war-intel-name { font-size: var(--fs-small); font-weight: 600; overflow-wrap: anywhere; }
+.war-intel-meta { font-size: var(--fs-label); color: var(--text-2); overflow-wrap: anywhere; }
+.war-intel-actions { display: flex; align-items: center; gap: 4px; flex: none; margin-left: auto; }
+/* "Taraflarina goster" kapaliyken nedeni: dokunmatik ekranda title acilmaz, metin gorunur durur */
+.war-intel-why { margin: 0 0 4px; font-size: var(--fs-label); line-height: 1.4; color: var(--text-2); overflow-wrap: anywhere; }
+/* SPEC-v11 karar 5-7: tarama secenekleri, rapor ozeti, temassiz faction nedeni, acilir rapor listeleri, acilis onayi */
+.war-scan-opts { display: flex; flex-direction: column; min-width: 0; }
+.war-scan-opts > .war-sub { margin-top: 0; }
+.war-scan-opt { align-items: flex-start; font-size: var(--fs-small); line-height: 1.4; }
+.war-scan-opt > input { flex: none; margin-top: 2px; }
+.war-scan-opt > span { min-width: 0; overflow-wrap: anywhere; }
+.war-intel-when { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.war-intel-sum, .war-intel-none { margin: 0; font-size: var(--fs-label); line-height: 1.4; color: var(--text-2); overflow-wrap: anywhere; }
+.war-intel-none { padding-bottom: 4px; }
+.war-intel-name > .war-chip { margin-left: 6px; font-weight: 400; vertical-align: 1px; }
+.war-intel-more { margin-left: 0; }
+.war-intel-more > .war-parties-sum > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.war-intel-more-body { display: flex; flex-direction: column; gap: 2px; padding: 2px 0 8px; min-width: 0; }
+.war-intel-goto { display: flex; padding: 2px 0 4px; }
+.war-reveal { display: flex; flex-direction: column; gap: 8px; font-size: var(--fs-small); line-height: 1.45; }
+.war-reveal > p { margin: 0; overflow-wrap: anywhere; }
+.war-reveal-list { margin: 0; padding-left: 20px; }
+.war-reveal-notes { font-weight: 600; }
+/* Ozellikler: istihbarat acilisi ozeti ve geri alma dugmesi (IST-7, IST-13) */
+.war-intel-open { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+
+/* denge ayarlari (SPEC-v10 BM-2): bes alt baslik, 0/1 ayarlar anahtar, varsayilandan farkli satirda notr nokta */
+.war-balance-notice { font-size: var(--fs-label); line-height: 1.4; }
+.war-balance { display: flex; flex-direction: column; gap: 6px; }
+.war-balance-group { display: flex; flex-direction: column; gap: 6px; }
+.war-balance-group + .war-balance-group { padding-top: 4px; border-top: 1px solid var(--border); }
+.war-balance .war-range { grid-template-columns: minmax(0, 1.3fr) minmax(56px, 1fr) 58px; }
+/* etiket metni akar, "?" son sozcugun yaninda kalir (ayri satira dusmez) */
+.war-balance .war-range-label { position: relative; display: block; min-width: 0; padding-left: 10px; line-height: 1.35; }
+/* "?" son sozcukle ayni kirilmaz parcada (.zm-nowrap, G2-5) */
+.war-balance .war-range-label .zm-help { margin-left: 4px; }
+.war-range > .war-hint { grid-column: 1 / -1; }
+.war-range > .war-score-note { grid-column: 1 / -1; margin: -4px 0 4px; font-size: var(--fs-small); line-height: 1.4; color: var(--text-2); overflow-wrap: anywhere; }
+.war-mod { position: absolute; left: 0; top: calc(0.7em - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--text); }
+.war-range.is-changed .war-range-label > span:not(.war-mod) { color: var(--text); font-weight: 600; }
+.war-switch-row .war-switch { grid-column: 2 / -1; justify-self: start; min-height: var(--h-sm); }
+.war-switch-state { min-width: 3em; }
+.war-balance-foot { display: flex; justify-content: flex-end; }
+
+/* inspector: savas durumu */
+.war-state { display: flex; flex-direction: column; gap: 8px; }
+.war-state > .war-sub { margin-top: 0; }
+.war-repairs { display: flex; flex-direction: column; gap: 4px; }
+.war-fort-ro { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: var(--fs-small); font-weight: 600; }
+.war-fort-ico { display: inline-flex; flex: none; }
+.war-state > .war-fort-hint { margin-top: -4px; line-height: 1.4; overflow-wrap: anywhere; }
+.war-fort-ico svg { display: block; }
+.war-fort-ico .zm-fort-shield { fill: var(--surface-2); stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; }
+.war-fort-ico .zm-fort-mark { fill: none; stroke: var(--text); stroke-width: 1.7; stroke-linecap: round; }
+
+/* rapor: kosullar, haber bulteni, sivil kayiplar, onarilabilir, cephane */
+.rep-unit-meta { margin-left: 8px; font-weight: 500; white-space: nowrap; }
+.rep-unit-title + .rep-unit-meta { margin-left: 10px; }
+.rep-repairable { display: block; font: 500 var(--fs-label) var(--font-ui); color: var(--text-2); white-space: nowrap; }
+.rep-news { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); }
+.rep-news-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.rep-news-head > h4 { flex: 1 1 auto; }
+.rep-news h4, .rep-civ h4 { margin: 0; font-size: var(--fs-small); font-weight: 600; color: var(--text-2); }
+.rep-news-text { margin: 0; font-size: var(--fs-body); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.rep-civ { display: flex; flex-direction: column; gap: 4px; }
+.rep-civ ul { margin: 0; padding-left: 18px; font-size: var(--fs-small); line-height: 1.5; }
+.rep-civ li > span + span { margin-left: 6px; }
+.rep-civ-place { font-weight: 600; }
+.rep-civ-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.rep-civ-by, .rep-civ-target { color: var(--text-2); overflow-wrap: anywhere; }
+.rep-civ-total { margin: 0; font-size: var(--fs-small); font-weight: 600; }
+/* SPEC-v21: kamikaze ve ucak gemisi hava grubu satirlari; dar ekranda tablo kendi icinde kayar, sayfa yatay kaymaz */
+.rep-missiles, .rep-kamikaze, .rep-carrier, .rep-wing { display: flex; flex-direction: column; gap: 4px; overflow-x: auto; }
+.rep-missiles h4, .rep-kamikaze h4, .rep-carrier h4, .rep-wing h4 { margin: 0; font-size: var(--fs-small); font-weight: 600; color: var(--text-2); }
+.rep-missiles p, .rep-kamikaze p, .rep-carrier p, .rep-wing p { margin: 0; }
+.rep-civ p { margin: 0; }
+
+@media (max-width: 720px) {
+  /* raporun dort dugmesi uc satir tutmasin; saat ve hava yan yana */
+  .rep-modal > .modal-foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rep-modal > .modal-foot > .btn { height: auto; min-width: 0; padding-inline: 8px; line-height: 1.2; white-space: normal; } /* uzun etiket iki satira kirilir, kenardan tasmaz (SPEC-v48) */
+  .bat-conditions > .muted:first-child { flex: 1 0 100%; }
+  .bat-conditions > .input { flex: 1 1 130px; min-width: 0; }
+  .war-parties { margin-left: 0; }
+  .war-faction-meta { padding-left: 0; }
+  .rep-unit-meta { display: inline-block; margin-left: 0; margin-right: 8px; }
+  .rep-unit-title { display: block; }
+  /* SPEC-v21 duzeltme U-1: dar ekranda kamikaze ve hava grubu tablolari satir basina kucuk kart: ad ustte, sayilar altta
+     etiketiyle (data-label); hicbir sutun pencere disinda kalmaz */
+  .rep-cards, .rep-cards tbody { display: block; }
+  .rep-cards thead { display: none; }
+  .rep-cards tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .rep-cards td { display: block; padding: 0; border-bottom: none; }
+  .rep-cards td.rep-card-name { grid-column: 1 / -1; font-weight: 600; overflow-wrap: anywhere; }
+  .rep-cards td.num { display: flex; justify-content: space-between; gap: 8px; text-align: right; }
+  .rep-cards td.num::before { content: attr(data-label); font-family: var(--font-ui); font-size: var(--fs-label); color: var(--text-2); text-align: left; white-space: normal; }
+}
+
+/* SPEC-v11 temasa ilerleme: pencerede ilerleme ozeti ve uyarilari, raporda uyari kutusu */
+.bat-advance-notes { display: flex; flex-direction: column; gap: 6px; }
+.bat-advance-notes:empty { display: none; }
+.bat-advance-sum { margin: 0; }
+.bat-adv-chip { flex: none; }
+.rep-warn ul { margin: 0; }
+
+/* SPEC-v15 4 savas bilancosu (panels/war-tally.js): gercek tablo, renk yok. Dar panelde yatay kaydirma, faction
+   sutunu yapiskan (panel zemini --surface-panel); "Buyut" penceresinde zemin --surface (koyu temada bant olmasin) */
+.war-tally-range { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: end; margin-bottom: 6px; }
+.war-tally-range label { display: grid; gap: 2px; font-size: var(--fs-label); color: var(--text-2); min-width: 0; }
+.war-tally-range input.sm { width: 9.5em; }
+.war-tally-scroll { overflow-x: auto; max-width: 100%; margin-top: 6px; }
+.war-tally-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* SPEC-v40 3 (D-03): sifir sutunlar cizilmez; en az genislik cizilen sutun sayisina gore (6 sutunda 420 px) */
+.war-tally { min-width: calc(90px + var(--tally-cols, 6) * 55px); }
+.war-tally th[scope="row"], .war-tally thead th:first-child {
+  position: sticky; left: 0; background: var(--surface-panel); text-align: left; max-width: 9em; overflow-wrap: anywhere;
+}
+.war-tally th[scope="row"] { font-weight: 600; color: var(--text); }
+.war-tally thead th:first-child { z-index: 1; }
+.war-tally tfoot th[scope="row"], .war-tally tfoot td { border-top: 1px solid var(--border-strong); border-bottom: none; font-weight: 600; }
+.war-tally-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.war-tally-actions .btn svg { width: 14px; height: 14px; vertical-align: -2px; }
+.war-tally-privacy { margin-top: 6px; }
+.modal .war-tally { min-width: 0; }
+.modal .war-tally th[scope="row"], .modal .war-tally thead th:first-child { background: var(--surface); max-width: 14em; }
+/* pencerede faction adi sozcuk ortasindan bolunmez: break-word en uzun sozcugu en kucuk genislik sayar, dar ekranda
+   tablo kapta yatay kayar (inceleme R3-11) */
+.modal .war-tally th[scope="row"] { overflow-wrap: break-word; }
+.war-tally-wide .war-note { margin: 0 0 6px; }
+
+/* ================================================================ hazir katalog (SPEC-v20 3) */
+/* Birlik katalogu bolumu: "Kategoriden baslat" secimi aynen kalir, "Hazir katalogdan ekle" yaninda */
+.war-catalog-start { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.war-catalog-start > .war-start { flex: 1 1 180px; min-width: 0; }
+.war-catalog-start > .war-from-catalog { flex: 0 0 auto; }
+
+/* pencere: masaustunde genis, telefonda (375 px) ekran genisliginde; liste pencerenin govdesinde kayar.
+   Yukseklik icerikten bagimsiz sabit: arama listeyi kisaltinca ortalanmis pencere kuculup "Seçilenleri ekle" dugmesi
+   tiklama sirasinda kaymasin (Firefox s20 kopmasi, 4788de4; kullanici da yazdiktan hemen sonra tiklayabilir) */
+.modal.kat-modal { width: 900px; height: min(820px, calc(100vh - 32px)); height: min(820px, calc(100dvh - 32px)); }
+.kat { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.kat-status { font-size: var(--fs-small); color: var(--text-2); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.kat-filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px 10px; align-items: end; }
+.kat-f { display: flex; flex-direction: column; gap: 3px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.kat-f > .input, .kat-f select { width: 100%; min-width: 0; }
+.kat-f-label { font-size: var(--fs-label); font-weight: 600; color: var(--text-2); padding: 0; }
+.kat-bloc { flex-direction: row; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.kat-bloc > legend { width: 100%; margin-bottom: 3px; float: left; }
+.kat-radio { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-small); cursor: pointer; }
+.kat-period-boxes { display: flex; gap: 4px; align-items: center; min-width: 0; }
+.kat-period-boxes > .input { flex: 1 1 0; min-width: 0; width: 0; }
+.kat-year { min-width: 0; }
+.kat-reset { justify-self: start; }
+.kat-note { margin: 0; font-size: var(--fs-small); line-height: 1.45; color: var(--text-2); overflow-wrap: anywhere; }
+.kat-note p { margin: 0; }
+.kat-how { margin-top: 2px; }
+.kat-how > summary { cursor: pointer; width: fit-content; }
+.kat-how > p { margin-top: 4px; }
+.kat-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 32px; }
+.kat-count { font-size: var(--fs-small); color: var(--text-2); }
+.kat-warn { font-size: var(--fs-small); color: var(--danger-text); line-height: 1.45; }
+.kat-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+.kat-row { border-bottom: 1px solid var(--border); min-width: 0; }
+/* satira basmak secer (SPEC-v42 3.1): secili satir cerceveli, secim kutusunun dokunma alani 40 px */
+.kat-row.on { background: var(--surface-2); box-shadow: inset 3px 0 0 var(--text); }
+.kat-line { display: flex; align-items: center; min-width: 0; }
+.kat-tick { flex: none; display: grid; place-items: center; width: 40px; min-height: 40px; align-self: stretch; cursor: pointer; }
+.kat-check { width: 18px; height: 18px; margin: 0; }
+.kat-info { flex: none; width: 40px; height: 40px; }
+.kat-info::before { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.kat-info[aria-expanded="true"]::before { transform: translateY(2px) rotate(225deg); }
+.kat-main {
+  flex: 1 1 auto; min-width: 0; display: grid; align-items: baseline; gap: 2px 10px; text-align: left;
+  grid-template-columns: 3.2em minmax(0, 1fr) auto auto; grid-template-areas: "rank name klas val" ". meta meta meta";
+  min-height: 40px; align-content: center; padding: 7px 6px 7px 0; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; border-radius: var(--radius-sm);
+}
+/* sira numarasi yalniz kategori suzgecinde: yoksa bos sutun durmaz (v24 duzeltme G-15) */
+.kat-main:not(:has(> .kat-rank)) { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "name klas val" "meta meta meta"; }
+.kat-row:not(:has(.kat-rank)) > .kat-added { padding-left: 40px; }
+.kat-main:hover { background: var(--hover); }
+.kat-rank { grid-area: rank; font: 500 var(--fs-small) var(--font-mono); color: var(--text-2); }
+.kat-name { grid-area: name; font-weight: 600; overflow-wrap: anywhere; }
+.kat-meta { grid-area: meta; font-size: var(--fs-small); color: var(--text-2); overflow-wrap: anywhere; }
+.kat-klas { grid-area: klas; font: 600 var(--fs-small) var(--font-mono); padding: 0 6px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); }
+.kat-val { grid-area: val; font: 600 var(--fs-body) var(--font-mono); min-width: 3.2em; text-align: right; }
+.kat-added { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 6px 7px calc(40px + 3.2em + 10px); }
+.kat-added-tag { font-size: var(--fs-small); color: var(--text-2); padding: 1px 8px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.kat-row.added .kat-name { color: var(--text-2); }
+.kat-detail { padding: 2px 8px 10px 40px; display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-small); }
+.kat-desc { margin: 0; line-height: 1.45; overflow-wrap: anywhere; }
+.kat-facts { display: flex; flex-direction: column; gap: 2px; color: var(--text-2); overflow-wrap: anywhere; }
+.kat-scores { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 210px)); gap: 2px 16px; }
+.kat-score { display: flex; justify-content: space-between; gap: 8px; min-width: 0; }
+.kat-score > span { color: var(--text-2); overflow-wrap: anywhere; }
+.kat-empty { padding: 12px 6px; font-size: var(--fs-small); color: var(--text-2); }
+@media (max-width: 720px) {
+  /* telefonda iki sutun, bosluklar sik doldurulur; en cok kullanilan arama en ustte */
+  .kat-filters { grid-template-columns: 1fr 1fr; grid-auto-flow: row dense; gap: 6px 8px; }
+  .kat-filters > .kat-search, .kat-filters > .kat-bloc, .kat-filters > .kat-period { grid-column: 1 / -1; }
+  .kat-filters > .kat-search { order: -1; }
+  .kat-main { grid-template-columns: 2.6em minmax(0, 1fr) auto auto; gap: 2px 6px; }
+  .kat-added { padding-left: 40px; }
+  .kat-detail { padding-left: 12px; }
+  .kat-all, .kat-again { min-height: 40px; }
+}

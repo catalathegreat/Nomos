@@ -1,0 +1,74 @@
+/* Zorby Map: kurgusal Model BM kriz haritasi. Gelismeler sekmesinde "Anlaşmalar ve kararlar" ile "Yaklaşan işler" (docs/SPEC-v44.md 2.1,
+   2.2; public/js/pacts-panel.js, pacts-dialog.js, agenda-panel.js) ve tarih kutusundaki ozet. Pencere crisis.css'in parcalarini kullanir.
+   Yalniz tema belirtecleri; telefonda dokunma alani en az 44 px. */
+
+.upd-fold { padding-bottom: 8px; }
+.upd-fold-body { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 2px 12px 4px; }
+.upd-fold-body[hidden] { display: none; }
+.upd-fold-body > .btn { align-self: flex-start; }
+/* dar sutunda not alt satira iner, baslik kesilmez */
+.upd-fold .hist-toggle { flex-wrap: wrap; row-gap: 2px; font-family: inherit; }
+.upd-fold .hist-toggle .pane-title { flex: 0 0 auto; max-width: calc(100% - 28px); }
+.upd-fold-note { margin-left: 8px; padding: 1px 8px; border: 1px solid var(--amber); border-radius: var(--radius-pill); color: var(--text); font-size: var(--fs-label); white-space: nowrap; }
+
+.pact-list, .ag-list { display: flex; flex-direction: column; gap: 6px; }
+.pact-card { align-items: start; }
+.pact-card.due { border-left: 4px solid var(--amber); }
+.pact-card.over { opacity: 0.8; }
+.pact-card > .cr-card-text { grid-column: 2 / -1; }
+.pact-due { padding: 0 8px; border: 1px solid var(--amber); border-radius: var(--radius-pill); font-size: var(--fs-label); font-weight: var(--fw-medium); }
+.pact-who { color: var(--text); overflow-wrap: anywhere; }
+.pact-text, .pact-when { grid-column: 1 / -1; margin: 0; overflow-wrap: anywhere; }
+.pact-text { white-space: pre-line; }
+.pact-when { color: var(--text-2); font-size: var(--fs-small); }
+.pact-card > .cr-note { grid-column: 1 / -1; }
+.pact-btns { display: flex; flex-wrap: wrap; gap: 6px; grid-column: 1 / -1; }
+
+.pact-kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pact-who-host { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pact-who-host[hidden] { display: none; }
+.pact-textarea { width: 100%; resize: vertical; }
+.pact-chips, .day-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.day-pick .input { width: auto; flex: 0 1 160px; }
+.pact-see { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pact-lines { display: flex; flex-direction: column; gap: 4px; }
+.pact-line { margin: 0; padding: 4px 10px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; overflow-wrap: anywhere; }
+.pact-lines.off .pact-line { opacity: 0.5; text-decoration: line-through; }
+.pact-switch { align-self: flex-start; gap: 6px; }
+.pact-switch:not(.on) .ico { visibility: hidden; }
+.pact-head { display: flex; align-items: center; gap: 10px; }
+.pact-head .pact-who { display: block; }
+.cr-modal:not(.wide) .cr-form { min-width: 0; }
+
+.ag-all { display: flex; flex-wrap: wrap; gap: 6px; }
+.ag-all .btn { white-space: normal; text-align: left; }
+.ag-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; min-width: 0; padding: 6px 8px 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.ag-row.due { border-left: 4px solid var(--amber); }
+.ag-row > .ico { color: var(--text-2); }
+.ag-text { min-width: 0; overflow-wrap: anywhere; text-align: left; }
+.ag-open { padding: 0; border: 0; background: none; color: var(--text); font: inherit; cursor: pointer; }
+.ag-open:hover { text-decoration: underline; }
+.ag-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ag-when { grid-column: 2; grid-row: 2; color: var(--text-2); font-size: var(--fs-small); }
+.ag-btns { display: inline-flex; align-items: center; gap: 4px; grid-column: 3; grid-row: 1 / span 2; }
+
+.ag-due { display: flex; flex-direction: column; gap: 2px; margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--amber); background: var(--surface-2); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.ag-due-row { margin: 0; font-size: var(--fs-small); overflow-wrap: anywhere; }
+.ag-due-row b { font-variant-numeric: tabular-nums; }
+
+.march-line { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.march-days { min-width: 120px; text-align: center; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+
+/* 2.3 haberin kaynagi: yazma kutusunda yongalar, kartta ve sunumda baslik. Renk anlam tasimaz: yazi her zaman durur */
+.upd-source { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.upd-source > .upd-field-label { flex: 1 0 100%; }
+.upd-src { flex: 1 0 100%; color: var(--text); font-size: var(--fs-small); font-weight: 700; }
+.upd-src.src-press, .present-card .src-press { font-family: Georgia, "Times New Roman", serif; }
+.upd-src.src-leak { font-style: italic; }
+
+@media (max-width: 720px) {
+  .upd-fold-body > .btn, .upd-source .gov-chip, .pact-btns .btn, .ag-btns .btn, .ag-all .btn, .ag-x, .pact-chips .gov-chip, .pact-switch, .day-pick .gov-chip, .day-pick .input { min-height: 44px; }
+  .ag-x { min-width: 44px; }
+  .ag-open { min-height: 44px; }
+  .march-line .gov-step { min-width: 48px; min-height: 48px; }
+}

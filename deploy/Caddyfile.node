@@ -1,0 +1,15 @@
+# Zorby Map ters vekili, Docker'siz kurulum (deploy/zorby-map.service, docs/YAYIN.md bolum 3.9).
+# Docker Compose kurulumu bunun yerine deploy/Caddyfile'i kullanir (orada uygulamanin adi "app").
+# Kullanim: "harita.ornek.com"u kendi alan adinizla degistirip /etc/caddy/Caddyfile olarak kopyalayin,
+# sonra: systemctl reload caddy
+# Caddy HTTPS sertifikasini kendisi alir ve yeniler; WebSocket'i kendiliginden gecirir. Erisim gunlugu kapali
+# ("log" yonergesi yok): soket baglantisi oturum jetonunu adres sorgusunda (zt=...) tasir (docs/YAYIN.md bolum 8).
+harita.ornek.com {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:3000
+}
