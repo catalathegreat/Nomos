@@ -1,0 +1,59 @@
+/* Acilis gorunumu ve kayitli gorunumler (SPEC-v15 5). C kolu. Kurgusal Model BM kriz haritasi; zararsiz arayuz
+   stilleri. Onekler .zm-views-ctl, #zm-home-btn, #zm-views-btn, .views-*. Renk anlam tasimaz: dugmeler simge ve
+   etiketle ayrilir, renkler tema degiskenlerinden gelir (koyu ve acik tema ayri kural istemez). */
+
+/* sag alt harita denetimi: yakinlastirma dugmelerinin ustunde (Leaflet .leaflet-bar a karsiligi) */
+.zm-views-ctl { display: flex; flex-direction: column; }
+.zm-views-ctl[hidden], .zm-views-ctl button[hidden] { display: none !important; }
+.zm-views-ctl button {
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; margin: 0;
+  background: var(--surface); color: var(--text);
+  border: 0; border-bottom: 1px solid var(--border); border-radius: 0;
+  cursor: pointer;
+}
+.zm-views-ctl button:hover { background: var(--surface-2); }
+.zm-views-ctl button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.zm-views-ctl button:last-of-type,
+.zm-views-ctl button:has(+ button[hidden]) { border-bottom: 0; }
+.zm-views-ctl button.menu-open { background: var(--surface-2); }
+.zm-views-ctl .ico, .zm-views-ctl .ico svg { width: 18px; height: 18px; }
+
+@media (max-width: 720px), (hover: none) and (pointer: coarse) {
+  .zm-views-ctl button { width: 40px; height: 40px; }
+  .zm-views-ctl .ico, .zm-views-ctl .ico svg { width: 20px; height: 20px; }
+}
+
+/* dokunmatik telefonda dokunma hedefi en az 44 px; menu maddeleri de (inceleme R3-7) */
+@media (max-width: 720px) and (pointer: coarse) {
+  .zm-views-ctl button { width: 44px; height: 44px; }
+  .views-menu .menu-item { min-height: 44px; }
+}
+
+/* sunumda denetim gizli (1-9 tuslari calisir) */
+body.presenting .zm-views-ctl { display: none !important; }
+
+/* K-12: kisa yatay telefonda yakinlastirma dugmeleri gizlenir (iki parmakla yakinlastirma var); sag alt yigin sigar */
+@media (max-width: 720px) and (max-height: 500px) and (pointer: coarse) {
+  #map-wrap .leaflet-control-zoom { display: none; }
+}
+
+/* kayitli gorunum menusu: uzun ad tasmasin */
+.views-menu { max-width: min(320px, calc(100vw - 16px)); }
+.views-menu .menu-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* "Gorunumleri yonet" penceresi */
+.views-manage { display: flex; flex-direction: column; gap: 10px; }
+.views-list { display: flex; flex-direction: column; gap: 8px; }
+.views-row {
+  display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 6px 8px; align-items: center;
+  padding: 8px; border: 1px solid var(--border); border-radius: var(--radius);
+}
+.views-row .field { margin: 0; }
+.views-num { color: var(--text-3); font-variant-numeric: tabular-nums; text-align: right; }
+.views-actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; }
+.views-empty { margin: 4px 0; }
+
+/* taraf ayrintisi: acilis gorunumu satiri */
+.views-detail-val { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.views-privacy { line-height: 1.35; }

@@ -1,0 +1,333 @@
+/* Zorby Map: kabuk; ust bar, menuler, Harita sekmesi, Ozellikler paneli, baglam menusu, altlik secici
+   (SPEC-v10 asama 2, Kabuk yazicisi). Tokenlar ve ortak siniflar base.css'te (tokenlar ve "bilesen tabani");
+   burada yalniz farklar yazilir, sabit renk yok. */
+
+/* ---------------------------------------------------------------- ust cubuk ortasi (BM-10, B-23)
+   kayit durumunun sagina sessiz yonga: cevrimici taraf sayisi. Cerceveli degil, hover --hover-2; kayit durumu dugmesiyle
+   ayni boy ve yaricap. SPEC-v36 6.6: katilim kodu yongasi kalkti, kod "Davet et" penceresinde (buyuk yazi, Kodu kopyala). */
+.tb-live { display: inline-flex; align-items: center; gap: 2px; min-width: 0; flex: none; }
+.tb-live[hidden] { display: none; }
+.tb-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: var(--h-sm); padding: 0 10px; flex: none;
+  border: 1px solid transparent; border-radius: var(--radius-pill); background: transparent;
+  font: 500 var(--fs-small) var(--font-ui); color: var(--text-2); white-space: nowrap; cursor: pointer;
+}
+.tb-chip:hover { background: var(--hover-2); color: var(--text); }
+.tb-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* cevrimici noktasi: kayit durumunun "bagli" yesiliyle ayni dil; kimse yokken notr */
+.tb-chip-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--text-3); }
+.tb-online.on .tb-chip-dot { background: var(--ok); }
+/* "Gozuyle bak" metni yalniz genis ekranda; dar ekranda dugme yalniz ikon (title ve aria-label islevi soyler) */
+.btn.tb.viewas-btn { gap: 6px; }
+.viewas-idle-label { font-weight: 500; }
+/* SPEC-v37 1.5: delegenin "Ulkem" kisayolu (yalniz kendi karti olan delegede); dar ekranda da yazili kalir (kisa) */
+.tb-mine { display: inline-flex; align-items: center; flex: none; }
+.tb-mine[hidden] { display: none; }
+.btn.tb.tb-mine-btn { gap: 6px; }
+.tb-mine-btn .tb-label { font-weight: 500; }
+
+/* 22 Kasim 2026 (R-3): esik 1280'den 1320 px'e; 8 karakterli kodla 1281-1300 px'te komite adi 9 piksele iniyordu */
+@media (max-width: 1320px) {
+  .viewas-idle-label { display: none; }
+}
+@media (max-width: 900px) {
+  .tb-live { display: none; }
+}
+
+/* hesap dugmesinin ikinci satiri kullanici adi (karar 3) */
+.user-role { font-family: var(--font-ui); }
+
+/* acilir menu grup basligi ve aciklama (BM-21, BM-23): base.css menu ailesinde */
+
+/* ---------------------------------------------------------------- Harita sekmesi: ozet satiri (BM-18) */
+/* arama satiri yapiskan baslik; ozet onun altinda, kaydirmada da gorunur */
+#layers-host > .pane-head.layers-head { flex-wrap: wrap; row-gap: 6px; padding-bottom: 8px; }
+.layers-head > .layer-summary { flex: 1 0 100%; order: 3; padding: 0 2px; }
+.layers-head > .layer-summary[hidden] { display: none; }
+
+/* gorunurluk rozeti notr (renkler base.css'te), ayrimi ikon yapar (G-9) */
+.vis-badge { gap: 4px; padding: 0 7px 0 6px; }
+.vis-badge .vis-badge-ico, .vis-badge .vis-badge-ico svg { width: 12px; height: 12px; display: block; }
+.vis-badge:hover { color: var(--text); }
+
+/* ---------------------------------------------------------------- altlik secici (karar 7, BM-20) */
+/* kartta yalniz ad: saglayici aciklamasi title'da; ekran okuyucu icin gorunmez metin (base.css .sr-only ailesi) */
+.basemap-opt { min-height: 40px; padding-right: 26px; }
+/* secili kart: kalin vurgu halkasi ve sagda tik */
+.basemap-opt.active { box-shadow: inset 0 0 0 2px var(--accent); }
+.basemap-opt.active::after {
+  content: ""; position: absolute; top: 50%; right: 8px; width: 14px; height: 14px; transform: translateY(-50%);
+  background: var(--accent); -webkit-mask: var(--ico-check) center / 14px no-repeat; mask: var(--ico-check) center / 14px no-repeat;
+}
+.basemap-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ---------------------------------------------------------------- Ozellikler paneli basligi (.zm-pane-head dili) */
+.insp-head { align-items: flex-start; padding: 12px 12px 10px 16px; }
+.insp-head .insp-title, .insp-head .insp-title.compact {
+  margin: 0; padding-top: 2px;
+  font: 600 var(--fs-title)/1.25 var(--font-ui); color: var(--text); overflow-wrap: anywhere;
+}
+.insp-head .insp-type {
+  display: block; margin: 2px 0 0;
+  font: var(--fs-small)/1.35 var(--font-ui); letter-spacing: 0; color: var(--text-2);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.insp-head .insp-sub-title { margin-top: 2px; }
+/* bolum etiketi (.zm-sec-label) panelin 12 px araligina oturur */
+.insp-sec > .insp-sec-title.zm-sec-label { min-height: 0; }
+
+/* Gorunum satiri: ikon onizlemesi birlik buyuklugu rozetini (ornegin "Tug") kutunun icinde tasir; rozet "Gorunum"
+   etiketine degmez (koyu-06 karesindeki cakisma) */
+.insp-look .insp-icon-preview {
+  width: 64px; height: 72px; padding-top: 12px; box-sizing: border-box;
+}
+/* SPEC-v32 3.5: karargahli onizlemede bayrak ve flamanin sagindaki rozet kutunun icinde kalir */
+.insp-look .insp-icon-preview:has(.zm-ic-hq) {
+  width: 96px; justify-content: flex-start; padding: 18px 0 0 6px;
+}
+
+/* ---------------------------------------------------------------- baglam menusu basligi (BM-24) */
+.zm-cmenu-head.zm-cmenu-title {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 4px; padding: 8px 10px 9px;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: 0; white-space: normal;
+}
+.zm-cmenu-head-ico { color: var(--text-2); }
+.zm-cmenu-head-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.zm-cmenu-head-name {
+  font: 600 var(--fs-row)/1.3 var(--font-ui); color: var(--text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.zm-cmenu-head-sub {
+  font: var(--fs-label)/1.3 var(--font-ui); color: var(--text-2);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- bildirim kapatma dugmesi (B-27, A1-5) */
+.toast { padding-right: 40px; }
+.toast-text { display: block; }
+.toast-x {
+  position: absolute; top: 6px; right: 6px;
+  display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0;
+  border: none; border-radius: var(--radius-xs); background: transparent;
+  color: var(--text-2); font: 400 18px/1 var(--font-ui); cursor: pointer;
+}
+.toast-x::before, .toast-x::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 1.6px; border-radius: 1px;
+  background: currentColor; transform: translate(-50%, -50%) rotate(45deg);
+}
+.toast-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.toast-x:hover { background: var(--hover-2); color: var(--text); }
+.toast-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* SPEC-v28 1.8: bildirimde eylem dugmesi ("Geri al") metnin altinda */
+.toast-action.btn.sm { display: inline-flex; margin-top: 6px; pointer-events: auto; }
+@media (hover: none) and (pointer: coarse) {
+  .toast { padding-right: 48px; }
+  .toast-x { width: 40px; height: 40px; top: 2px; right: 2px; }
+  .toast-action.btn.sm { min-height: 44px; }
+}
+
+/* ---------------------------------------------------------------- geri al / ileri al (SPEC-v12 2)
+   ust cubugun saginda iki ok; yalniz Kriz Masasinda. Adim yoksa soluk (base.css disabled opakligi). Ince bir ayirac
+   onu tema ve dil dugmelerinden ayirir. */
+.undo-bar { display: inline-flex; align-items: center; gap: 2px; flex: none; padding-right: 6px; margin-right: 2px; border-right: 1px solid var(--border); }
+.undo-bar[hidden] { display: none; }
+.undo-btn:disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }
+.undo-btn:disabled:hover { background: transparent; color: inherit; }
+@media (max-width: 720px) {
+  .undo-bar { padding-right: 2px; margin-right: 0; border-right: none; gap: 0; }
+}
+/* v12 duzeltme A4/G-6: telefonda komite adi iki harfe iniyordu; ileri al oku kullanici menusune tasinir
+   (main.js isTiny ile ayni 560 px esigi) */
+@media (max-width: 560px) {
+  .undo-bar .undo-redo { display: none; }
+}
+/* SPEC-v36 6.6: telefonda yazisiz simgeler azalir. "Gozuyle bak" hesap menusunde ("Taraf gozuyle bak..."; main-account.js);
+   taraf gozuyle bakarken dugme gorunur kalir (kimin gozu oldugunu soyler). Bagli sunum ekrani yokken sunum yongasi gizli:
+   yonetecek ekran yok, "Sunum kipi" hesap menusunde. Ekran baglaninca yonga sayisiyla geri gelir. */
+@media (max-width: 560px) {
+  #viewas-container .viewas-btn:not(.on), #present-remote .pr-chip.pr-none { display: none; }
+}
+
+/* SPEC-v36 6.6: davet penceresinde kodun altinda "Kodu kopyala" (kod ust cubuktan buraya tasindi) */
+.invite-code-copy { display: flex; justify-content: center; margin-top: -6px; }
+
+/* SPEC-v36 6.6: telefonda bildirim kisa. Kisa metin tek satir, eylem dugmesi sagda, kapatma en sagda. Uzun metin (etki
+   bildirimi: "Zahrani Rafinerisi eklendi: Lubnan aylik neti ...") kesilip sonucu yok olmasin diye kendi satirlarina kirilir,
+   en cok uc satir; eylem altinda sagda. Daha uzunu uc noktayla biter, ilk dokunus acar (ui.js toastClipped, .open), ikincisi
+   kapatir. Hata bildirimi her zaman tam okunur (2B inceleme: tek satirda metnin dortte biri gorunuyordu). */
+@media (max-width: 560px) {
+  .toast:not(.error) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 4px; min-height: 44px; max-width: 100%; min-width: 0; padding-top: 6px; padding-bottom: 6px; }
+  .toast:not(.error)::before { top: 13px; margin-top: 0; }
+  .toast:not(.error) .toast-text {
+    flex: 1 1 100%; min-width: 0; overflow: hidden; white-space: pre-line; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3;
+  }
+  .toast.open:not(.error) .toast-text { display: block; overflow: visible; -webkit-line-clamp: none; line-clamp: none; }
+  .toast:not(.error) > .btn, .toast:not(.error) .toast-action.btn.sm { flex: none; margin-top: 0; margin-bottom: 0; }
+  .toast:not(.error) .toast-x { top: 22px; transform: translateY(-50%); }
+  #toast-root > .toast:not(.error):nth-last-child(n+3) { display: none; } /* en cok iki bildirim: harita gorunsun (SPEC-v46 AR-20) */
+}
+
+/* ---------------------------------------------------------------- oturum saati ve geri sayim (SPEC-v14 2.4, kol D)
+   Ust cubukta #session-info ardina #tb-clock (720 px ve ustu); dar pencerede ve telefonda #map-wrap icinde yuzen yonga
+   (.tb-clock.is-float, yalniz geri sayim varken); Kriz Masasinin acilir kutusu .tb-clock-pop; sunum yuvasinda
+   .tb-clock.is-present. Yalniz tokenlar; renk anlam tasimaz. "Doldu" durumu ters renktir (--text zemin, --surface yazi). */
+#tb-clock { display: inline-flex; align-items: center; flex: none; min-width: 0; }
+.tb-clock {
+  display: inline-flex; align-items: center; gap: 6px; height: var(--h-sm); padding: 0 10px; flex: none; min-width: 0;
+  border: 1px solid transparent; border-radius: var(--radius-pill); background: transparent;
+  font: 500 var(--fs-small) var(--font-ui); color: var(--text-2); white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+button.tb-clock { cursor: pointer; }
+button.tb-clock:hover { background: var(--hover-2); color: var(--text); }
+.tb-clock:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tb-clock .ico { display: inline-flex; flex: none; }
+.tb-clock .ico svg { display: block; width: 14px; height: 14px; }
+.tb-clock-time { font-family: var(--font-mono); color: var(--text); }
+.tb-clock-sep { width: 1px; height: 14px; flex: none; background: var(--border); }
+.tb-clock-label { min-width: 0; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+.tb-clock-left { font: 600 var(--fs-small) var(--font-mono); color: var(--text); }
+.tb-clock.expired, button.tb-clock.expired:hover {
+  background: var(--text); border-color: var(--text); color: var(--surface);
+  animation: tb-clock-pulse 0.5s ease-in-out 2;
+}
+.tb-clock.expired .tb-clock-time, .tb-clock.expired .tb-clock-left { color: inherit; }
+.tb-clock.expired .tb-clock-sep { background: currentColor; opacity: 0.5; }
+/* v14 duzeltme R3-13: "Süre doldu" metindir, rakam degil: es aralikli yazi tipi yalniz kalan sure rakamlarinda */
+.tb-clock.expired .tb-clock-left { font-family: var(--font-ui); }
+@keyframes tb-clock-pulse { 50% { transform: scale(1.07); } }
+@media (max-width: 900px) {
+  .tb-clock-label { max-width: 64px; }
+}
+/* (720 px alti icin ayri sikistirma kurali yok: o genislikte yonga ust cubukta durmaz, asagidaki yuzen yonga blogu) */
+.tb-clock .tb-clock-ico-count { display: none; }
+/* v14 duzeltme R3-1: ust cubuga sigdirma duzeyleri (sessionclock.js fitTopbar olcup #topbar[data-clock-fit] yazar).
+   1: etiket gizli; 2: kayit durumunun yazisi gizli (baglanti yokken yazi kalir); 3: yalniz kalan sure ya da yalniz simge.
+   Hala sigmiyorsa #session-info kirpilir; hicbir oge yonganin altina binmez. */
+#topbar:is([data-clock-fit="1"], [data-clock-fit="2"], [data-clock-fit="3"]) #tb-clock .tb-clock-label { display: none; }
+#topbar:is([data-clock-fit="2"], [data-clock-fit="3"]) #session-info .save-status:not(.offline) .save-text,
+#topbar:is([data-clock-fit="2"], [data-clock-fit="3"]) #session-info .tb-dot-sep { display: none; }
+#topbar[data-clock-fit="3"] #tb-clock .tb-clock :is(.tb-clock-time, .tb-clock-ico, .tb-clock-sep) { display: none; }
+#topbar[data-clock-fit="3"] #tb-clock .tb-clock:not(.has-count) .tb-clock-ico { display: inline-flex; }
+#topbar[data-clock-fit="3"] #tb-clock .tb-clock.has-count .tb-clock-ico-count { display: inline-flex; }
+#topbar[data-clock-clip="1"] #session-info { overflow: hidden; }
+/* SPEC-v18 K4 (K-3, U-2): arayuz yazisi buyutulunce (html[data-ui-scale]) ayni merdiven 8 duzeye uzar. 4-8 birikimlidir
+   (1-3'un sikistirmasi surer): 4-6 base.css'in 1280 / 1100 / 900 px kurallarinin aynisi, 7 logoyu gizler (560 px alti
+   telefon kurali; 800 px'te geri sayim acikken ad ancak boyle 120 px'e ulasti, olculdu). Carpan 1'de sessionclock.js en
+   cok 3'e cikar; bu kurallar hic eslesmez. */
+#topbar:is([data-clock-fit="4"], [data-clock-fit="5"], [data-clock-fit="6"], [data-clock-fit="7"], [data-clock-fit="8"]) #tb-clock .tb-clock-label { display: none; }
+#topbar:is([data-clock-fit="4"], [data-clock-fit="5"], [data-clock-fit="6"], [data-clock-fit="7"], [data-clock-fit="8"]) #session-info .save-status:not(.offline) .save-text,
+#topbar:is([data-clock-fit="4"], [data-clock-fit="5"], [data-clock-fit="6"], [data-clock-fit="7"], [data-clock-fit="8"]) #session-info .tb-dot-sep { display: none; }
+#topbar:is([data-clock-fit="4"], [data-clock-fit="5"], [data-clock-fit="6"], [data-clock-fit="7"], [data-clock-fit="8"]) #tb-clock .tb-clock :is(.tb-clock-time, .tb-clock-ico, .tb-clock-sep) { display: none; }
+#topbar:is([data-clock-fit="4"], [data-clock-fit="5"], [data-clock-fit="6"], [data-clock-fit="7"], [data-clock-fit="8"]) #tb-clock .tb-clock:not(.has-count) .tb-clock-ico { display: inline-flex; }
+#topbar:is([data-clock-fit="4"], [data-clock-fit="5"], [data-clock-fit="6"], [data-clock-fit="7"], [data-clock-fit="8"]) #tb-clock .tb-clock.has-count .tb-clock-ico-count { display: inline-flex; }
+#topbar:is([data-clock-fit="4"], [data-clock-fit="5"], [data-clock-fit="6"], [data-clock-fit="7"], [data-clock-fit="8"]) .session-name { max-width: 240px; }
+#topbar:is([data-clock-fit="4"], [data-clock-fit="5"], [data-clock-fit="6"], [data-clock-fit="7"], [data-clock-fit="8"]) .user-role { display: none; }
+#topbar:is([data-clock-fit="5"], [data-clock-fit="6"], [data-clock-fit="7"], [data-clock-fit="8"]) .brand-name { display: none; }
+#topbar:is([data-clock-fit="5"], [data-clock-fit="6"], [data-clock-fit="7"], [data-clock-fit="8"]) .tb-label { max-width: 100px; }
+#topbar:is([data-clock-fit="6"], [data-clock-fit="7"], [data-clock-fit="8"]) :is(.invite-btn, .viewas-btn) .tb-label, #topbar:is([data-clock-fit="6"], [data-clock-fit="7"], [data-clock-fit="8"]) .user-text { display: none; }
+#topbar:is([data-clock-fit="6"], [data-clock-fit="7"], [data-clock-fit="8"]) .btn.tb.invite-btn { padding: 0 9px; }
+#topbar:is([data-clock-fit="6"], [data-clock-fit="7"], [data-clock-fit="8"]) .session-name { max-width: 180px; }
+#topbar:is([data-clock-fit="7"], [data-clock-fit="8"]) #brand .logo { display: none; }
+#topbar:is([data-clock-fit="7"], [data-clock-fit="8"]) #brand { gap: 2px; }
+/* Duzeltme I-1: 8 yalniz 7 yetmezse (geri sayim bir saati asinca kalan sure saat haneli, yonga 92 yerine 111 px);
+   kum saati gizlenir, yonga yalniz kalan sureyi gosterir (title ve ekran okuyucu metni ayni) */
+#topbar[data-clock-fit="8"] #tb-clock .tb-clock.has-count .tb-clock-ico-count { display: none; }
+#topbar[data-clock-fit="8"] #tb-clock .tb-clock.has-count { gap: 0; padding-left: 8px; padding-right: 8px; }
+
+/* dar pencere ve telefon: ust cubukta yonga yok (oturum adini 375 px'te 28, 580-640 px'te 18-65 piksele indiriyordu);
+   geri sayim yuzen yongada, tarih cipinin altinda. v14 kapanis: esik 560'tan 720 px'e (sessionclock.js CLOCK_BAR_MIN_PX) */
+#map-wrap > .tb-clock-float { display: none; }
+@media (max-width: 719.98px) {
+  #tb-clock { display: none; }
+  #map-wrap > .tb-clock-float:not([hidden]) {
+    display: block; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 999;
+  }
+  /* zm-sf-* siniflari ve :not(#zm-pad) ozgulluk dolgusu: public/js/shell-flags.js, SPEC-v33 3.1 (aciklama base.css) */
+  #map-wrap.zm-sf-gamedate:not(.zm-pad) > .tb-clock-float { top: 48px; }
+  body.offline #map-wrap > .tb-clock-float { top: calc(var(--offline-h, 72px) + 12px); }
+  body.offline #map-wrap.zm-sf-gamedate:not(.zm-pad) > .tb-clock-float { top: calc(var(--offline-h, 72px) + 50px); }
+  .tb-clock.is-float {
+    height: 32px; min-height: 32px; padding: 0 12px;
+    border-color: var(--border); background: var(--surface); color: var(--text); box-shadow: var(--shadow-2);
+  }
+  button.tb-clock.is-float { min-height: 40px; }
+  .tb-clock.is-float.expired { background: var(--text); border-color: var(--text); color: var(--surface); }
+}
+body.presenting #map-wrap > .tb-clock-float { display: none; }
+
+/* v19 teknik (SPEC-v18 10.5): komite adi telefonda sag dugmelerin arasinda 48 px'e iniyordu (375 px). Ad bir satirda
+   110 px'e sigmiyorsa sessionclock.js fitTopbar html[data-name-line="1"] koyar (720 px altinda her zaman, 720 px ve
+   ustunde yalniz 8 basamak da yetmezse): ad ust cubugun ikinci satirina iner, ilk satir (menu, kayit durumu, yongalar,
+   sag dugmeler) yerinde ve ayni dikey ortada kalir. Ad mutlak konumludur, ilk satirin akisindan cikar; satirin
+   tasmasi ya da sarmasi olmaz. Cubuk ve izgaranin ilk satiri ayni --topbar-h ile birlikte uzar; ikinci satir yazi
+   carpaniyla buyur. Renk ve dugme dizilisi degismez. */
+:root[data-name-line="1"] { --zm-name-line-h: calc(26px * var(--ui-scale, 1)); --topbar-h: calc(56px + var(--zm-name-line-h)); }
+@media (max-width: 720px) {
+  :root[data-name-line="1"] { --topbar-h: calc(52px + var(--zm-name-line-h)); }
+}
+:root[data-name-line="1"] #topbar { padding-bottom: var(--zm-name-line-h); }
+:root[data-name-line="1"] #topbar .session-name {
+  position: absolute; left: 4px; right: 4px; top: calc(var(--topbar-h) - var(--zm-name-line-h));
+  max-width: none; height: var(--zm-name-line-h); margin: 0; padding: 0 6px;
+}
+/* 360 px altinda ad ikinci satirdayken ilk satirda yalniz dugmeler kalir; 320 px'te kayit durumu Geri Al dugmesinin
+   5 px altina giriyordu (ana dalda ad ilk satirdayken 19 px; olculdu). Bosluklar daralir, dokunma hedefleri 40 px kalir. */
+@media (max-width: 359.98px) {
+  :root[data-name-line="1"] #topbar { gap: 2px; }
+  :root[data-name-line="1"] #session-info { padding-left: 0; }
+}
+
+/* sunum basligindaki yuva (present.js yuvayi yerlestirir; burada yalniz yonganin ici) */
+.tb-clock.is-present {
+  flex-direction: column; align-items: flex-start; gap: 2px; height: auto; padding: 4px 10px;
+  font-size: inherit; color: var(--text); white-space: nowrap;
+}
+.tb-clock.is-present .tb-clock-row { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.tb-clock.is-present .tb-clock-left { font-size: 1.4em; }
+.tb-clock.is-present .tb-clock-label { max-width: 24ch; }
+/* v14 duzeltme R3-3: dar baslikta (1024 px alti, cikis kutusu genis) yuva basligin icinde kalir; etiket uc noktayla
+   kisalir, kalan sure ve saat tam kalir */
+.tb-clock.is-present { max-width: 100%; }
+.tb-clock.is-present .tb-clock-row { max-width: 100%; }
+.tb-clock.is-present .tb-clock-label { flex: 0 1 auto; }
+.tb-clock.is-present :is(.tb-clock-left, .tb-clock-time, .ico) { flex: none; }
+
+/* Kriz Masasinin acilir kutusu: masaustunde yonganin altinda (konum satir ici), telefonda ust cubugun altinda tam genislik */
+.tb-clock-pop {
+  position: fixed; top: 56px; right: 12px; z-index: 1150;
+  display: flex; flex-direction: column; gap: 10px;
+  width: 320px; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 12px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text);
+  box-shadow: var(--shadow-2); font: var(--fs-small)/1.35 var(--font-ui);
+}
+/* kutu tiklamayla odak alir (tabindex -1, klavyeyle ulasilmaz): kabin kendisine halka cizilmez */
+.tb-clock-pop:focus { outline: none; }
+.tb-clock-pop.is-anchored { right: auto; }
+.tb-clock-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tb-clock-pop-title { font: 600 var(--fs-row, 13.5px)/1.3 var(--font-ui); }
+.tb-clock-x { font-size: 18px; line-height: 1; }
+.tb-clock-big { font: 600 28px/1.1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.tb-clock-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tb-clock-flabel { font-size: var(--fs-label); font-weight: 600; color: var(--text-2); }
+.tb-clock-field .input { width: 100%; min-width: 0; box-sizing: border-box; }
+.tb-clock-note { margin: -4px 0 0; font-size: var(--fs-label); line-height: 1.4; color: var(--text-2); }
+.tb-clock-presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.tb-clock-custom { display: flex; gap: 6px; }
+.tb-clock-custom .tb-clock-min { flex: 1; min-width: 0; font-family: var(--font-mono); }
+.tb-clock-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.tb-clock-err { font-size: var(--fs-label); line-height: 1.4; color: var(--danger-text, var(--text)); }
+.tb-clock-err[hidden] { display: none; }
+@media (max-width: 559.98px) {
+  .tb-clock-pop, .tb-clock-pop.is-anchored { left: 12px !important; right: 12px; top: 56px !important; width: auto; }
+  :root[data-name-line="1"] .tb-clock-pop, :root[data-name-line="1"] .tb-clock-pop.is-anchored { top: calc(var(--topbar-h) + 4px) !important; }
+}
+@media (max-width: 720px) {
+  .tb-clock-pop .btn.sm, .tb-clock-pop .input.sm { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tb-clock.expired, button.tb-clock.expired:hover { animation: none; }
+}

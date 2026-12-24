@@ -1,0 +1,1445 @@
+/* Zorby Map: yuzen arac cubugu, harita ustu ogeler, sinir duzenleme, inspector (SPEC-v3 3).
+   Renkler base.css'in tema tokenlarindan gelir (docs/SPEC-v3.md 3.2). Burada yalniz harita ustu
+   ogelerin tema karsiliklari tanimlanir; eski tokenlar (--panel, --line, --muted) yedek olarak kalir. */
+
+:root {
+  --zm-surface: var(--surface, var(--panel, #121a2b));
+  --zm-surface-2: var(--surface-2, var(--panel-2, #18223a));
+  --zm-surface-3: var(--surface-3, #1f2b47);
+  --zm-border: var(--border, var(--line, #24314d));
+  --zm-text: var(--text, #e6ebf5);
+  --zm-text-2: var(--text-2, var(--muted, #9aa8c2));
+  --zm-text-3: var(--text-3, #8391ab);
+  --zm-accent: var(--accent, #8fb0ff);
+  --zm-accent-soft: var(--accent-soft, #24304d);
+  /* tehlike (SPEC-v10 G-1): silme satiri, hata metni; birincil vurgudan ayri */
+  --zm-danger: var(--danger, #dc2626);
+  --zm-danger-soft: var(--danger-soft, #3a1620);
+  --zm-danger-text: var(--danger-text, #fca5a5);
+  --zm-hover: var(--hover, rgba(148, 163, 184, 0.08));
+  --zm-hover-2: var(--hover-2, rgba(148, 163, 184, 0.14));
+  --zm-amber: var(--amber, #f59e0b);
+  --zm-info: var(--info, #8fb0ff);
+  --zm-info-soft: var(--info-soft, #24304d);
+  /* yazi ve kontrol olculeri (T12): 11.5 buyuk harf etiket, 12.5 ikincil, 14 govde, 17 panel basligi; 28 / 36 kontrol */
+  --zm-fs-label: var(--fs-label, 11.5px);
+  --zm-fs-small: var(--fs-small, 12.5px);
+  --zm-fs-body: var(--fs-body, 14px);
+  --zm-fs-title: var(--fs-title, 17px);
+  --zm-h-sm: var(--h-sm, 28px);
+  --zm-h-md: var(--h-md, 36px);
+  --zm-shadow-1: var(--shadow-1, 0 1px 2px rgba(0, 0, 0, 0.4));
+  --zm-shadow-2: var(--shadow-2, 0 10px 30px rgba(0, 0, 0, 0.45));
+  --zm-shadow-3: var(--shadow-3, 0 24px 56px rgba(0, 0, 0, 0.6));
+  --zm-radius: var(--radius, 10px);
+  --zm-radius-sm: var(--radius-sm, 6px);
+  --zm-font: var(--font-ui, "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif);
+  --zm-mono: var(--font-mono, "Cascadia Mono", Consolas, ui-monospace, monospace);
+
+  /* harita ustu yazilar: koyu altlikta acik yazi + koyu hale */
+  --zm-map-chip-bg: rgba(11, 17, 32, 0.8);
+  --zm-map-chip-fg: #f1f5f9;
+  --zm-map-halo: #0b1120;
+  --zm-map-country: #e2e8f0;
+  --zm-map-state: #fef3c7;
+  --zm-map-measure-bg: rgba(11, 17, 32, 0.9);
+  --zm-vx-fill: #ffffff;
+  --zm-vx-edge: #0b1020;
+  /* harita ustu durum, olcum ve yaricap renkleri (G-19): degerler eskisiyle ayni, yalniz tek yerde */
+  --zm-map-warn: #ca8a04;
+  --zm-map-warn-text: #eab308;
+  --zm-map-danger: #dc2626;
+  --zm-map-measure: #f59e0b;
+  --zm-map-measure-line: #f59e0b;
+  --zm-map-radius: #7dd3fc;
+  --zm-map-radius-line: #0ea5e9;
+  /* secim vurgusu (SPEC-v4 1): kutu yok; kontur parlamasi, ikon halkasi, metin alt cizgisi */
+  --zm-sel: #fbbf24;
+  --zm-sel-glow: rgba(251, 191, 36, 0.55);
+  --zm-sel-soft: rgba(251, 191, 36, 0.22);
+}
+:root[data-theme="light"] {
+  --zm-map-chip-bg: rgba(255, 255, 255, 0.92);
+  --zm-map-chip-fg: #0f172a;
+  --zm-map-halo: #ffffff;
+  --zm-map-country: #1e293b;
+  --zm-map-state: #7c2d12;
+  --zm-map-measure-bg: rgba(255, 255, 255, 0.95);
+  --zm-vx-fill: #ffffff;
+  --zm-vx-edge: #334155;
+  --zm-map-measure: #b45309;
+  --zm-map-radius: #0369a1;
+  --zm-sel: #d97706;
+  --zm-sel-glow: rgba(217, 119, 6, 0.45);
+  --zm-sel-soft: rgba(217, 119, 6, 0.18);
+}
+
+/* ------------------------------------------------------------ yuzen arac cubugu */
+
+#map-wrap { position: relative; }
+
+#map-wrap > #toolbar {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  max-width: calc(100% - 24px);
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid var(--zm-border);
+  border-radius: var(--zm-radius);
+  background: var(--zm-surface);
+  box-shadow: var(--zm-shadow-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#map-wrap > #toolbar::-webkit-scrollbar { display: none; }
+#map-wrap > #toolbar:empty { display: none; }
+
+#toolbar .tool-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: none;
+  min-width: var(--zm-h-md);
+  height: var(--zm-h-md);
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--zm-radius-sm);
+  background: transparent;
+  color: var(--zm-text-2);
+  font: 500 var(--zm-fs-small)/1 var(--zm-font);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+#toolbar .tool-btn svg { display: block; flex: none; }
+#toolbar .tool-btn:hover { background: var(--zm-hover-2); color: var(--zm-text); }
+#toolbar .tool-btn:focus-visible { outline: 2px solid var(--zm-accent); outline-offset: 2px; }
+#toolbar .tool-btn.active,
+#toolbar .tool-btn.active:hover { background: var(--zm-accent-soft); color: var(--zm-accent); box-shadow: inset 0 0 0 1px var(--zm-accent); }
+#toolbar .tool-btn.menu-open { background: var(--zm-hover-2); color: var(--zm-text); }
+#toolbar .tool-menu { padding: 0 6px 0 8px; }
+#toolbar .tool-menu-ico { display: inline-flex; }
+#toolbar .tool-menu-label { font-weight: 600; }
+#toolbar .tool-sep { flex: none; width: 1px; height: 22px; margin: 0 3px; background: var(--zm-border); }
+
+/* cubuk ipucu balonu (ad + kisayol) */
+.zm-tooltip {
+  position: absolute;
+  z-index: 1200;
+  padding: 5px 9px;
+  border-radius: var(--zm-radius-sm);
+  background: var(--zm-text);
+  color: var(--zm-surface);
+  font: 500 var(--zm-fs-small)/1.3 var(--zm-font);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--zm-shadow-1);
+}
+
+/* Sinirlar menusu */
+.menu-pop.zm-bmenu-pop { padding: 4px; min-width: 280px; }
+.zm-bmenu { display: flex; flex-direction: column; gap: 2px; }
+.zm-bmenu-item.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--zm-radius-sm);
+  text-align: left;
+}
+.zm-bmenu-item.menu-item.checked { background: var(--zm-accent-soft); }
+.zm-bmenu-item.menu-item.checked .zm-bmenu-ico { color: var(--zm-accent); }
+.zm-bmenu-item.menu-item.checked .menu-label::after { content: none; }
+.zm-bmenu-ico { display: inline-flex; flex: none; color: var(--zm-text-2); }
+.zm-bmenu-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.zm-bmenu-label { font: 600 var(--zm-fs-body)/1.25 var(--zm-font); color: var(--zm-text); }
+.zm-bmenu-desc { font: var(--zm-fs-small)/1.3 var(--zm-font); color: var(--zm-text-2); white-space: normal; }
+.zm-bmenu-key {
+  flex: none;
+  padding: 2px 5px;
+  border: 1px solid var(--zm-border);
+  border-radius: var(--radius-xs, 4px);
+  background: var(--zm-surface-2);
+  color: var(--zm-text-2);
+  font: 500 var(--zm-fs-label)/1 var(--zm-mono);
+}
+
+/* ------------------------------------------------------------ sag tik menusu (SPEC-v4 2) */
+
+.zm-cmenu {
+  position: fixed;
+  z-index: 1300;
+  display: flex;
+  flex-direction: column;
+  min-width: 228px;
+  max-width: min(320px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px);
+  padding: 4px;
+  border: 1px solid var(--zm-border);
+  border-radius: var(--zm-radius);
+  background: var(--zm-surface);
+  color: var(--zm-text);
+  box-shadow: var(--zm-shadow-3);
+  font: var(--zm-fs-body)/1.3 var(--zm-font);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  user-select: none;
+  animation: zm-cmenu-in 90ms ease-out;
+}
+.zm-cmenu:focus { outline: none; }
+.zm-cmenu-sub { min-width: 200px; z-index: 1301; }
+@keyframes zm-cmenu-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .zm-cmenu { animation: none; } }
+.zm-cmenu-head {
+  padding: 8px 10px 4px;
+  color: var(--zm-text-2);
+  font: 600 var(--zm-fs-label)/1.3 var(--zm-font);
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zm-cmenu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--zm-radius-sm);
+  background: transparent;
+  color: var(--zm-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.zm-cmenu-item:hover:not(:disabled),
+.zm-cmenu-item:focus:not(:disabled),
+.zm-cmenu-item.open { background: var(--zm-hover-2); outline: none; }
+.zm-cmenu-item:focus-visible { box-shadow: inset 0 0 0 2px var(--zm-accent); }
+.zm-cmenu-item:disabled { color: var(--zm-text-3); cursor: default; }
+.zm-cmenu-item.checked { font-weight: 600; }
+.zm-cmenu-item.danger, .zm-cmenu-item.danger .zm-cmenu-ico { color: var(--zm-danger-text); }
+.zm-cmenu-item.danger:hover:not(:disabled), .zm-cmenu-item.danger:focus:not(:disabled) { background: var(--zm-danger-soft); }
+.zm-cmenu-ico { display: inline-flex; flex: none; width: 16px; height: 16px; color: var(--zm-text-2); }
+.zm-cmenu-item.checked .zm-cmenu-ico { color: var(--zm-accent); }
+.zm-cmenu-ico svg { display: block; }
+.zm-cmenu-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* kisayol tus kutusu: Sinirlar menusundeki .zm-bmenu-key ile ayni (B-5) */
+.zm-cmenu-key {
+  flex: none;
+  padding: 2px 5px;
+  border: 1px solid var(--zm-border);
+  border-radius: var(--radius-xs, 4px);
+  background: var(--zm-surface-2);
+  color: var(--zm-text-2);
+  font: 500 var(--zm-fs-label)/1 var(--zm-mono);
+}
+.zm-cmenu-arrow { flex: none; color: var(--zm-text-2); font-size: 16px; line-height: 1; }
+.zm-cmenu-sep { flex: none; height: 1px; margin: 4px 6px; background: var(--zm-border); }
+@media (pointer: coarse) {
+  .zm-cmenu-item { min-height: 40px; }
+}
+
+/* sag panelde menuden one cikarilan bolum */
+.insp-sec.insp-flash { animation: zm-insp-flash 1.2s ease-out; }
+@keyframes zm-insp-flash { 0%, 30% { background: var(--zm-info-soft); } 100% { background: transparent; } }
+
+/* ------------------------------------------------------------ harita ipucu, yuzer cubuk, gosterge */
+
+#map-wrap > #map-hint {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  max-width: min(560px, calc(100% - 32px));
+  padding: 7px 12px;
+  border: 1px solid var(--zm-border);
+  border-radius: var(--zm-radius);
+  background: var(--zm-surface);
+  color: var(--zm-text-2);
+  font: var(--zm-fs-small)/1.4 var(--zm-font);
+  text-align: center;
+  pointer-events: none;
+  box-shadow: var(--zm-shadow-2);
+}
+#map-wrap > #map-hint[hidden] { display: none; }
+
+.zm-floatbar {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 32px);
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--zm-border);
+  border-radius: var(--zm-radius);
+  background: var(--zm-surface);
+  color: var(--zm-text);
+  font: var(--zm-fs-small)/1.35 var(--zm-font);
+  box-shadow: var(--zm-shadow-2);
+}
+.zm-floatbar-text { margin-right: 4px; }
+
+.zm-busy {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1150;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px 9px 12px;
+  border: 1px solid var(--zm-border);
+  border-radius: 999px;
+  background: var(--zm-surface);
+  color: var(--zm-text);
+  font: 600 var(--zm-fs-small)/1 var(--zm-font);
+  box-shadow: var(--zm-shadow-2);
+  pointer-events: none;
+}
+.zm-busy-spin {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--zm-border);
+  border-top-color: var(--zm-info);
+  border-radius: 50%;
+  animation: zm-spin 0.8s linear infinite;
+}
+@keyframes zm-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .zm-busy-spin { animation-duration: 2.4s; } }
+body.zm-is-busy .leaflet-container { cursor: progress !important; }
+
+/* ------------------------------------------------------------ sinir duzenleme dugumleri */
+
+.leaflet-marker-icon.zm-vx {
+  box-sizing: border-box;
+  border: 1.5px solid var(--zm-vx-edge);
+  border-radius: 50%;
+  background: var(--zm-vx-fill);
+  cursor: move;
+}
+.leaflet-marker-icon.zm-vx:hover { transform-origin: center; box-shadow: 0 0 0 3px var(--zm-sel-soft); }
+.leaflet-pane path.zm-edit-hit { cursor: copy; }
+
+/* imlecler */
+.leaflet-container.zm-tool-marker,
+.leaflet-container.zm-tool-label,
+.leaflet-container.zm-tool-circle,
+.leaflet-container.zm-tool-ruler,
+.leaflet-container.zm-tool-polygon,
+.leaflet-container.zm-tool-line,
+.leaflet-container.zm-tool-arrow,
+.leaflet-container.zm-tool-split,
+.leaflet-container.zm-tool-transfer { cursor: crosshair; }
+.leaflet-container.zm-tool-merge { cursor: copy; }
+/* baskent icin haritada nokta secimi (SPEC-v4 5): her yerde arti imleci */
+.leaflet-container.zm-capital-picking,
+.leaflet-container.zm-capital-picking .leaflet-interactive { cursor: crosshair; }
+.leaflet-container.zm-tool-marker .leaflet-interactive,
+.leaflet-container.zm-tool-label .leaflet-interactive,
+.leaflet-container.zm-tool-circle .leaflet-interactive,
+.leaflet-container.zm-tool-ruler .leaflet-interactive { cursor: crosshair; }
+
+/* Cetvel, menzil ve yerlestirme/cizim araclarinda ogeler tiklamayi yutmaz: tik haritaya gecer (C O1).
+   Ulke katmani (zCountries) ve duzenleme dugumleri (zMeasure) etkilenmez. */
+.leaflet-container:is(.zm-tool-ruler, .zm-tool-circle, .zm-tool-marker, .zm-tool-label, .zm-tool-polygon, .zm-tool-line, .zm-tool-arrow, .zm-tool-split, .zm-tool-transfer, .zm-tool-editBorders)
+  :is(.leaflet-zMarkers-pane, .leaflet-zItemLabels-pane, .leaflet-zRegions-pane, .leaflet-zLines-pane) .leaflet-interactive {
+  pointer-events: none !important;
+}
+
+/* ------------------------------------------------------------ harita ustu ogeler */
+
+.zm-tag-icon, .zm-label-icon, .zm-circle-center, .zm-measure-label {
+  background: none;
+  border: none;
+}
+.zm-tag-icon > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* etiket cakismasi (T21): dusuk oncelikli etiket gizlenir, yakinlasinca geri gelir */
+.zm-collide-hidden { visibility: hidden !important; }
+
+/* isaret altindaki baslik */
+.zm-item-title > span {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--zm-map-chip-bg);
+  color: var(--zm-map-chip-fg);
+  font: 600 11px/1.3 var(--zm-font);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.zm-z-low .zm-item-title { display: none; }
+/* SPEC-v44 1.7 (D-19), v49 P-2: ust uste binen birlikler yalniz ekranda itilir (render.js applyApart) */
+.zm-apart { translate: var(--zm-ax, 0) var(--zm-ay, 0); }
+
+/* yeni devlet etiketi: ulke adlariyla ayni tarz (SPEC-v4 4.2; degisikligi olan ulke gibi biraz belirgin) */
+.zm-state-label > span {
+  transform: translate(-50%, -50%);
+  color: var(--zm-cl-ink-on-dark, var(--zm-map-state));
+  opacity: 0.9;
+  font: 600 12px/1.12 var(--zm-font);
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  text-shadow: 0 0 2px var(--zm-cl-halo-on-dark, var(--zm-map-halo)), 0 0 4px var(--zm-cl-halo-on-dark, var(--zm-map-halo)), 0 0 1px var(--zm-cl-halo-on-dark, var(--zm-map-halo));
+}
+
+/* ulke degisikligi etiketi */
+.zm-country-label > span {
+  transform: translate(-50%, -50%);
+  color: var(--zm-map-country);
+  font: 700 12px/1.1 var(--zm-font);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: -1px -1px 0 var(--zm-map-halo), 1px -1px 0 var(--zm-map-halo), -1px 1px 0 var(--zm-map-halo), 1px 1px 0 var(--zm-map-halo), 0 0 6px var(--zm-map-halo);
+}
+.zm-z-verylow .zm-country-label, .zm-z-verylow .zm-state-label { display: none; }
+
+/* durum rozetleri (poligon/cizgi) */
+.zm-status-badge > span {
+  transform: translate(-50%, -50%);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font: 700 11px/1.3 var(--zm-mono);
+  background: var(--zm-map-chip-bg);
+}
+.zm-status-badge.st-unverified > span { color: var(--zm-map-warn); border: 1px dashed var(--zm-map-warn); }
+.zm-status-badge.st-destroyed > span { color: var(--zm-map-danger); border: 1px solid var(--zm-map-danger); }
+
+/* menzil cemberi merkez arti + yaricap */
+.zm-circle-center > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -52%);
+  color: var(--zm-map-chip-fg);
+  font: 700 16px/1 var(--zm-mono);
+  text-shadow: 0 0 3px var(--zm-map-halo), 0 0 1px var(--zm-map-halo);
+  pointer-events: none;
+}
+.zm-radius-label > span {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--zm-map-chip-bg);
+  color: var(--zm-amber);
+  font: 600 11px/1.3 var(--zm-mono);
+}
+
+/* metin etiketi ogesi */
+.zm-label-icon { width: 0 !important; height: 0 !important; }
+.zm-label-icon .zm-text {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  white-space: pre;
+  font-family: var(--zm-font);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  padding: 2px 4px;
+  border: 1px dashed transparent;
+  border-radius: 4px;
+}
+/* secili metin: kutu yerine alt cizgi (SPEC-v4 1) */
+.zm-label-icon.selected .zm-text {
+  text-decoration: underline 2px var(--zm-sel);
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+.zm-label-icon.selected .zm-text.st-destroyed { text-decoration-line: line-through underline; }
+.zm-text.st-destroyed { text-decoration: line-through; opacity: 0.6; filter: grayscale(1); }
+.zm-text.st-planned { opacity: 0.5; }
+.zm-text.st-unverified::after { content: ' ???'; color: var(--zm-map-warn-text); }
+.zm-text.st-disorganized { font-style: italic; }
+
+/* secim vurgusu (SPEC-v4 1). Kutu ya da kare yok: tarayicinin odak cercevesi (Chrome tiklanan SVG yolunun
+   etrafina sinir kutusu cizer) kapatilir; alan/cizgi/ok kendi konturunda kalinlasir (render.js) ve yumusak parlar. */
+.leaflet-container path.leaflet-interactive:focus,
+.leaflet-container path.leaflet-interactive:focus-visible,
+.leaflet-container canvas:focus { outline: none; }
+.leaflet-container .leaflet-marker-icon:focus:not(:focus-visible) { outline: none; }
+/* klavyeyle haritaya gelince iceri cizilen cerceve (v49 D-8): oklar o anda haritayi gezdirir */
+#map:focus-visible::after { content: ''; position: absolute; inset: 0; z-index: 1100; box-shadow: inset 0 0 0 3px var(--zm-accent); pointer-events: none; }
+.leaflet-pane path.zm-selected {
+  filter: drop-shadow(0 0 1.5px var(--zm-sel)) drop-shadow(0 0 5px var(--zm-sel-glow));
+}
+/* secili ikon: ikonun cevresinde halka */
+.leaflet-marker-icon.zm-icon.selected::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--zm-sel);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--zm-sel-soft), 0 0 10px var(--zm-sel-glow);
+  pointer-events: none;
+}
+.leaflet-marker-icon.zm-icon.selected .zm-ic { filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.5)); }
+.leaflet-pane path.zm-arrow-body { stroke-linecap: butt; }
+/* cizgi ust/alt yardimci yollari tiklama almaz */
+.leaflet-pane path.zm-line-companion { pointer-events: none; }
+
+/* ipucu (tooltip) */
+.leaflet-tooltip.zm-tip {
+  padding: 4px 8px;
+  border: 1px solid var(--zm-border);
+  border-radius: var(--zm-radius-sm);
+  background: var(--zm-surface);
+  color: var(--zm-text);
+  font: 600 var(--zm-fs-small)/1.3 var(--zm-font);
+  box-shadow: var(--zm-shadow-1);
+}
+.leaflet-tooltip.zm-tip::before { display: none; }
+
+/* cetvel */
+.zm-measure-label > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -140%);
+  white-space: nowrap;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--zm-map-measure-bg);
+  color: var(--zm-map-measure);
+  font: 600 11px/1.3 var(--zm-mono);
+  pointer-events: none;
+}
+.zm-measure-label.seg > span { transform: translate(-50%, -50%); }
+.zm-measure-label.total > span { transform: translate(10px, -50%); border: 1px solid var(--zm-map-measure-line); }
+.zm-measure-label.radius > span { transform: translate(10px, -50%); color: var(--zm-map-radius); border: 1px solid var(--zm-map-radius-line); }
+
+/* Geoman dugum tutamaclari: kucuk ve sade, beyaz dolgu ince kenar (SPEC-v4 1) */
+.marker-icon {
+  box-sizing: border-box;
+  width: 10px !important;
+  height: 10px !important;
+  margin: -5px 0 0 -5px !important;
+  background-color: var(--zm-vx-fill) !important;
+  border: 1.5px solid var(--zm-vx-edge) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.marker-icon.marker-icon-middle {
+  width: 7px !important;
+  height: 7px !important;
+  margin: -3.5px 0 0 -3.5px !important;
+  opacity: 0.6;
+}
+.marker-icon:hover { box-shadow: 0 0 0 3px var(--zm-sel-soft); }
+.leaflet-pm-toolbar { display: none !important; }
+
+/* ------------------------------------------------------------ inspector (yuzen kart) */
+
+#workspace > #right-panel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  max-width: calc(100% - 24px);
+  min-height: 0;
+  border: 1px solid var(--zm-border);
+  border-radius: var(--zm-radius);
+  background: var(--zm-surface);
+  box-shadow: var(--zm-shadow-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#workspace > #right-panel[hidden] { display: none; }
+/* panel acikken haritanin sag kenarindaki dugmeler panelin altinda kalmasin */
+/* zm-sf-* siniflari ve :not(#zm-pad) ozgulluk dolgusu: public/js/shell-flags.js, SPEC-v33 3.1 (aciklama base.css) */
+#workspace.zm-sf-right:not(#zm-pad) #map-wrap .leaflet-right,
+#workspace.zm-sf-right:not(#zm-pad) #map-wrap > #basemap-container { right: 372px; transition: right 150ms ease; }
+/* arac cubugu, ipucu ve gosterge panelin solunda kalan alanin ortasina gelir */
+#workspace.zm-sf-right:not(#zm-pad) #map-wrap > :is(#toolbar, #map-hint, .zm-busy, .zm-floatbar) { left: calc(50% - 186px); }
+#workspace.zm-sf-right:not(#zm-pad) #map-wrap > #toolbar { max-width: calc(100% - 396px); }
+/* Altlik dugmesi (46 px, cubukla ayni boy) arac cubugunun ustune binmesin (gece duzeltme: 1024 px'te sol panel ve
+   Ozellikler acikken "Sinirlar" dugmenin altinda kaliyordu). Panel acikken cubuk panelin solundaki alanin tamamini
+   kullanir, dugme cubuk satirinin altina iner (ust 12 + cubuk 46 + 8 px ara). Panel kapaliyken cubuk ortada; iki yanda
+   60 px pay birakir (dugme 12 + 46 = 58 px, 2 px ara; dar haritada dugmenin altina girmek yerine kayar). 720 px ve alti
+   (cubuk altta) dar ekran kurallari gecerli. */
+@media (min-width: 721px) {
+  #map-wrap > #toolbar { max-width: calc(100% - 120px); }
+  #workspace.zm-sf-right:not(#zm-pad) #map-wrap > #basemap-container { top: 66px; }
+  body.offline #workspace.zm-sf-right:not(#zm-pad) #map-wrap > #basemap-container { top: calc(var(--offline-h, 44px) + 66px); }
+}
+/* Sikisik cubuk (son dogrulama notu: 1024 px'te sol panel ve Ozellikler birlikte acikken cubuk 336 px, icerik 424 px;
+   "Sinirlar" gorunur alanin disinda kaliyordu). Tam cubuk icin harita en az 822 px ister (424 + 2 kenarlik + 396; EN
+   "Borders" 4 px daha genis). Sol panel 1100 px'e kadar 290, ustunde 320 px; uzun etiket ve yazi tipi farki icin 30 px
+   pay: iki panel acikken 1180 px altinda, yalniz sag panel acikken 860 px altinda dugmeler 32 px'e iner ve Sinirlar
+   menusu yalniz simge olur (adi ipucu balonunda ve aria-label'da kalir). Icerik 326 px. Daha darda cubuk eskisi gibi
+   yatay kayar. */
+@media (min-width: 721px) and (max-width: 1179.98px) {
+  body:not(.left-collapsed) #workspace.zm-sf-right:not(#zm-pad) #map-wrap > #toolbar { gap: 1px; padding: 3px; }
+  body:not(.left-collapsed) #workspace.zm-sf-right:not(#zm-pad) #toolbar .tool-btn { min-width: 32px; padding: 0 4px; }
+  body:not(.left-collapsed) #workspace.zm-sf-right:not(#zm-pad) #toolbar .tool-menu { padding: 0 4px; }
+  body:not(.left-collapsed) #workspace.zm-sf-right:not(#zm-pad) #toolbar .tool-sep { margin: 0 2px; }
+  body:not(.left-collapsed) #workspace.zm-sf-right:not(#zm-pad) #toolbar .tool-menu-label { display: none; }
+}
+@media (min-width: 721px) and (max-width: 859.98px) {
+  #workspace.zm-sf-right:not(#zm-pad) #map-wrap > #toolbar { gap: 1px; padding: 3px; }
+  #workspace.zm-sf-right:not(#zm-pad) #toolbar .tool-btn { min-width: 32px; padding: 0 4px; }
+  #workspace.zm-sf-right:not(#zm-pad) #toolbar .tool-menu { padding: 0 4px; }
+  #workspace.zm-sf-right:not(#zm-pad) #toolbar .tool-sep { margin: 0 2px; }
+  #workspace.zm-sf-right:not(#zm-pad) #toolbar .tool-menu-label { display: none; }
+}
+
+/* v49 F-3: yalniz sol panel acikken 910 px altinda tam cubuk (464 px) altlik dugmesine siginmadan kesiliyor, "Ekonomi gözlüğü" dugmesi de ucunun
+   ustune biniyordu. Cubuk sikisir; gozluk varken (iki dugme 112 px) haritanin kalan yerinde ortalanir. Sag panel acikken yukaridaki kurallar. */
+@media (min-width: 721px) and (max-width: 909.98px) {
+  body:not(.left-collapsed) #map-wrap > #toolbar { gap: 1px; padding: 3px; }
+  body:not(.left-collapsed) #toolbar .tool-btn { min-width: 32px; padding: 0 4px; }
+  body:not(.left-collapsed) #toolbar .tool-sep { margin: 0 2px; }
+  body:not(.left-collapsed) #toolbar .tool-menu-label { display: none; }
+}
+@media (min-width: 721px) and (max-width: 1019.98px) {
+  body:not(.left-collapsed) #map-wrap.has-lens-btn > #toolbar { left: calc(50% - 51px); max-width: calc(100% - 126px); }
+}
+
+.insp {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 6px;
+  color: var(--zm-text);
+  font: var(--zm-fs-body)/1.45 var(--zm-font);
+}
+
+.insp-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px 12px 12px 16px;
+  border-bottom: 1px solid var(--zm-border);
+  background: var(--zm-surface);
+  border-radius: var(--zm-radius) var(--zm-radius) 0 0;
+}
+.insp-head-text { flex: 1; min-width: 0; }
+.insp-type {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: var(--zm-text-2);
+  font: 600 var(--zm-fs-label)/1.3 var(--zm-font);
+  letter-spacing: 0.02em;
+}
+.insp-title {
+  margin: 0;
+  font: 600 var(--zm-fs-title)/1.3 var(--zm-font);
+  overflow-wrap: anywhere;
+}
+/* ad asagidaki kutuda: baslik yalniz "Tur · Katman" (T20) */
+.insp-title.compact { font-size: var(--zm-fs-body); color: var(--zm-text-2); padding-top: 5px; }
+.insp-sub-title { margin-top: 2px; color: var(--zm-text-2); font: var(--zm-fs-small)/1.35 var(--zm-font); }
+.insp-close {
+  flex: none;
+  width: var(--zm-h-sm);
+  height: var(--zm-h-sm);
+  border-radius: var(--zm-radius-sm);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.insp-banner {
+  margin: 10px 16px 0;
+  padding: 7px 10px;
+  border-radius: var(--zm-radius-sm);
+  background: var(--zm-surface-2);
+  color: var(--zm-amber);
+  font-size: var(--zm-fs-small);
+}
+.insp-banner.muted { color: var(--zm-text-2); }
+
+.insp-publish {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 16px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--zm-amber);
+  border-radius: var(--zm-radius-sm);
+  background: var(--zm-surface-2);
+  color: var(--zm-text);
+  font-size: var(--zm-fs-small);
+  line-height: 1.4;
+}
+.insp-publish strong { color: var(--zm-amber); font-weight: 600; }
+.insp-publish.pending { border-color: var(--zm-border); color: var(--zm-text-2); font-size: var(--zm-fs-small); }
+/* taslak (SPEC-v4 7): yalniz Kriz Masasinin gordugu, yayin bekleyen degisiklik; kesik cerceve taslak oldugunu soyler */
+.insp-publish.is-draft { border-style: dashed; }
+.insp-publish-sub { color: var(--zm-text-2); font-size: var(--zm-fs-small); overflow-wrap: anywhere; }
+
+.insp-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.insp-sec + .insp-sec { border-top: 1px solid var(--zm-border); }
+/* bolum etiketi dili (SPEC-v10 BM-8, B-20): buyuk harf ve harf araligi base.css bilesen tabaninda */
+.insp-sec-title { margin: 0; color: var(--zm-text-2); font: 600 var(--zm-fs-label)/1.3 var(--zm-font); }
+
+.insp-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.insp-field.ro { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; }
+.insp-label { color: var(--zm-text-2); font: 500 var(--zm-fs-small)/1.3 var(--zm-font); }
+.insp-field.ro .insp-label { flex: none; }
+.insp-value { text-align: right; overflow-wrap: anywhere; font-size: var(--zm-fs-small); }
+.insp-value.left { text-align: left; font-weight: 600; }
+.insp-desc {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 320px;
+  overflow-y: auto;
+  color: var(--zm-text);
+}
+
+.insp-links { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-size: var(--zm-fs-small); }
+.insp-links[hidden] { display: none; }
+.insp-links .text-link { padding: 4px 0; }
+
+.insp .input { width: 100%; box-sizing: border-box; }
+.insp-textarea { resize: vertical; min-height: 68px; font-family: var(--zm-font); line-height: 1.45; }
+.insp-num { font-family: var(--zm-mono); }
+
+/* gorunum satiri: ikon + renk dugmesi */
+.insp-look { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.insp-look-meta { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+.insp-look-name { font-weight: 600; font-size: var(--zm-fs-body); overflow-wrap: anywhere; }
+.insp-look-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.insp-icon-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  flex: none;
+  border-radius: var(--zm-radius-sm);
+  background: var(--zm-surface-2);
+}
+.insp-colorbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  height: var(--zm-h-sm);
+  padding: 0 10px 0 6px;
+  border: 1px solid var(--zm-border);
+  border-radius: var(--zm-radius-sm);
+  background: var(--zm-surface);
+  color: var(--zm-text);
+  font: 500 var(--zm-fs-small)/1 var(--zm-font);
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+.insp-colorbtn:hover { background: linear-gradient(var(--zm-hover-2), var(--zm-hover-2)), var(--zm-surface); }
+.insp-colorbtn:focus-visible { outline: 2px solid var(--zm-accent); outline-offset: 2px; }
+.insp-colorbtn-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* SPEC-v37 2.7: etiketsiz ve adsiz renkte dugme yalniz ornegi gosterir (hex yazmaz) */
+/* taraf satiri ve "Gelismis: ozel renk" (SPEC-v37 2.7-2.8): cipler icons-io.css .zm-party-chips */
+.insp-party-row .zm-party-chips { max-height: none; }
+.insp-adv { margin: 2px 0 0; }
+.insp-adv-sum { width: max-content; max-width: 100%; padding: 4px 0; font-size: var(--zm-fs-small); font-weight: 600; color: var(--zm-text-2); cursor: pointer; }
+.insp-adv-sum:hover { color: var(--zm-text); }
+.insp-adv-sum:focus-visible { outline: 2px solid var(--zm-accent); outline-offset: 2px; border-radius: 2px; }
+.insp-adv-body { padding: 4px 0 2px; }
+.insp-color-read { display: inline-flex; align-items: center; gap: 6px; font-size: var(--zm-fs-small); color: var(--zm-text-2); }
+.insp-swatch-svg { display: inline-flex; line-height: 0; flex: none; }
+
+/* durum yongalari */
+.insp-chipset { display: flex; flex-wrap: wrap; gap: 6px; }
+.insp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: var(--zm-h-sm);
+  padding: 0 11px;
+  border: 1px solid var(--zm-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--zm-text-2);
+  font: 500 var(--zm-fs-small)/1 var(--zm-font);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.insp-status:hover:not(:disabled) { background: var(--zm-hover-2); color: var(--zm-text); }
+.insp-status.on { border-color: var(--zm-accent); background: var(--zm-accent-soft); color: var(--zm-text); font-weight: 600; }
+.insp-status.on:hover:not(:disabled) { background: var(--zm-accent-soft); } /* secili yonga hover'da da secili gorunur (D Y-F) */
+/* "Dogrulanmamis" yongasindaki kucuk soru isareti (T19) */
+.insp-status-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border: 1px dashed currentColor;
+  border-radius: 50%;
+  font: 700 10px/1 var(--zm-font);
+}
+.insp-status.on .insp-status-ico { color: var(--zm-accent); }
+.insp-status:disabled { cursor: not-allowed; }
+.insp-status:focus-visible { outline: 2px solid var(--zm-accent); outline-offset: 2px; }
+
+/* kimler gorebilir */
+.insp-custom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--zm-radius-sm);
+  background: var(--zm-surface-2);
+}
+.insp-sub { color: var(--zm-text-2); font: 600 var(--zm-fs-small)/1.3 var(--zm-font); }
+.insp-checklist { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+/* renk noktasi ailesi (B-15): 10 px, notr halka; renk satir ici kalir (kullanici verisi) */
+.insp-dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--zm-text) 18%, transparent); }
+.insp-viewers { display: flex; flex-direction: column; gap: 2px; color: var(--zm-text-2); font-size: var(--zm-fs-small); }
+.insp-viewers > span:first-child { color: var(--zm-text); font-weight: 500; }
+.insp-viewers-names { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--zm-text-2); }
+
+.insp-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  font-size: var(--zm-fs-small);
+}
+.insp-check input { margin: 2px 0 0; accent-color: var(--zm-accent); flex: none; }
+/* SPEC-v32 3.6: karargah kutusunun yaninda kisa ipucu (tam aciklama title'da ve "?" ile altta); ipucu etiketin disinda
+   (duzeltme 2 K1: tiklamak kutuyu degistirmez) */
+.insp-hq-row { align-items: center; }
+.insp-hq-row > .insp-check { flex: 0 1 auto; min-width: 0; }
+.insp-hq-hint { margin-left: auto; padding-left: 8px; color: var(--zm-text-2); white-space: nowrap; cursor: help; }
+
+/* diger ayarlar */
+.insp-more { border-top: 1px solid var(--zm-border); }
+.insp-more-sum {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  color: var(--zm-text-2);
+  font: 600 var(--zm-fs-small)/1.3 var(--zm-font);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.insp-more-sum { flex-wrap: wrap; row-gap: 2px; }
+.insp-more-sum > .hist-count { flex: none; }
+/* kapaliyken ikinci satirda tek satir ozet (.zm-sec-sum, G2-4); okun hizasinda */
+.insp-more-sum > .zm-sec-sum { flex: 0 0 calc(100% - 22px); margin-left: 22px; }
+.insp-more[open] > .insp-more-sum > .zm-sec-sum { display: none; }
+.insp-more-sum::-webkit-details-marker { display: none; }
+/* onay kutusu ve yanindaki "?" (etiketin icinde dugme olmaz) */
+.insp-check-row { display: flex; align-items: flex-start; gap: 6px; }
+.insp-check-row > .zm-help { margin-top: 0; }
+/* tek ok cizimi (B-8, G-6): base.css --ico-chevron maskesi; kapali saga, acik asagi */
+.insp-more-sum::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: var(--ico-chevron) center / 14px no-repeat;
+  mask: var(--ico-chevron) center / 14px no-repeat;
+  transition: transform 150ms ease;
+}
+.insp-more[open] > .insp-more-sum::before { transform: rotate(90deg); }
+.insp-more-sum:hover { color: var(--zm-text); }
+.insp-more-sum:focus-visible { outline: 2px solid var(--zm-accent); outline-offset: -2px; }
+.insp-more-body { display: flex; flex-direction: column; gap: 12px; padding: 0 16px 14px; }
+.insp-group { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px dashed var(--zm-border); }
+
+.insp-range-wrap { display: flex; align-items: center; gap: 10px; }
+.insp-range { flex: 1; accent-color: var(--zm-accent); }
+.insp-range-val { min-width: 48px; text-align: right; color: var(--zm-text-2); font: var(--zm-fs-small) var(--zm-mono); }
+.insp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.insp-row-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.insp-muted { color: var(--zm-text-2); font-size: var(--zm-fs-small); }
+.insp-note {
+  padding: 7px 10px;
+  border-left: 3px solid var(--zm-border);
+  border-radius: 0 var(--zm-radius-sm) var(--zm-radius-sm) 0;
+  background: var(--zm-surface-2);
+  color: var(--zm-text-2);
+  font-size: var(--zm-fs-small);
+}
+
+.insp-img-link { display: block; }
+.insp-img-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px;
+  border: 1px dashed var(--zm-border);
+  border-radius: var(--zm-radius-sm);
+  overflow-wrap: anywhere;
+}
+.insp-img {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: var(--zm-radius-sm);
+  background: var(--zm-surface-2);
+}
+
+.insp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding: 12px 16px;
+  border-top: 1px solid var(--zm-border);
+  background: var(--zm-surface);
+  border-radius: 0 0 var(--zm-radius) var(--zm-radius);
+}
+.insp-actions .btn.danger { margin-left: auto; }
+/* ulke eylemleri tek satir (T7): birincil, ikincil, "⋯" */
+.insp-actions.one-row { flex-wrap: nowrap; align-items: center; }
+.insp-actions.one-row > .btn { white-space: nowrap; }
+/* il eylemleri (v29 duzeltme 2 K1): secim, goster, "Baska ulkeye ver…", sifirla. Tek satira zorlanmaz; panel dar gelince alt satira
+   sarar, tek dugme panelden genis olamaz (gerekirse kendi metni sarar). TR ve EN'de yatay tasma yok. */
+.insp-actions.insp-pt-actions { flex-wrap: wrap; align-items: center; }
+.insp-actions.insp-pt-actions > .btn { max-width: 100%; white-space: normal; line-height: 1.2; text-align: center; }
+.insp-more-btn { min-width: var(--zm-h-sm); margin-left: auto; padding: 0 8px; font-size: var(--zm-fs-body); letter-spacing: 0.05em; }
+
+/* ------------------------------------------------------------ toprak aktar penceresi */
+
+.zm-tr { display: flex; flex-direction: column; gap: 12px; }
+.zm-tr-lead { margin: 0; color: var(--zm-text-2); font-size: var(--zm-fs-small); }
+.zm-tr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--zm-border);
+  border-radius: var(--zm-radius-sm);
+}
+.zm-tr-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--zm-radius-sm);
+  cursor: pointer;
+}
+.zm-tr-opt:hover { background: var(--zm-surface-2); }
+.zm-tr-opt:has(input:checked) { background: var(--zm-surface-3); }
+.zm-tr-opt input { accent-color: var(--zm-accent); margin: 0; }
+.zm-tr-name { flex: 1; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.zm-tr-kind { color: var(--zm-text-2); font-size: var(--zm-fs-small); }
+.zm-tr-newname[hidden] { display: none; }
+.zm-tr-opt[hidden] { display: none; }
+.zm-tr-tag {
+  flex: none;
+  color: var(--zm-text-2);
+  font-size: var(--zm-fs-label);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.zm-tr-tag.near {
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: var(--zm-info);
+  background: var(--zm-info-soft);
+}
+.zm-tr-new .zm-tr-name { font-style: italic; }
+.zm-tr-search { width: 100%; }
+.zm-tr-empty { margin: 0; color: var(--zm-text-2); font-size: var(--zm-fs-small); }
+.zm-tr-empty[hidden] { display: none; }
+.zm-tr-note { margin: 0; color: var(--zm-text-2); font-size: var(--zm-fs-small); }
+.zm-tr-warn {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--zm-amber);
+  border-radius: var(--zm-radius-sm);
+  background: var(--zm-surface-2);
+  color: var(--zm-text);
+  font-size: var(--zm-fs-small);
+}
+
+/* Veren ve Alan yan yana (gelistirme plani 11): ust seritte iki kart ve yon cevirme dugmesi, altta iki sutun.
+   Serit telefonda da yan yana kalir; sutunlar dar ekranda alt alta iner. */
+.zm-tr-info { display: flex; flex-direction: column; gap: 8px; }
+.zm-tr-info:empty { display: none; }
+.zm-tr-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 8px;
+}
+.zm-tr-side {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--zm-border);
+  border-radius: var(--zm-radius-sm);
+  background: var(--zm-surface-2);
+}
+.zm-tr-side-label {
+  color: var(--zm-text-2);
+  font-size: var(--zm-fs-label);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.zm-tr-side-name { font-weight: 600; overflow-wrap: anywhere; }
+.zm-tr-swap { align-self: center; min-width: var(--zm-h-md); padding: 0 8px; font-size: var(--zm-fs-title); line-height: 1; }
+.zm-tr-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; align-items: start; }
+.zm-tr-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.zm-tr-col-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+  font-size: var(--zm-fs-small);
+  font-weight: 600;
+}
+.zm-tr-col-hint { color: var(--zm-text-2); font-weight: 400; }
+.zm-tr-status { margin: 0; color: var(--zm-text-2); font-size: var(--zm-fs-small); }
+.zm-tr-status.error { color: var(--zm-danger-text); }
+.zm-tr-status[hidden] { display: none; }
+@media (max-width: 600px) {
+  .zm-tr-cols { grid-template-columns: minmax(0, 1fr); }
+  .zm-tr-col-giver .zm-tr-list { max-height: 132px; }
+  .zm-tr-col-receiver .zm-tr-list { max-height: 220px; }
+}
+
+/* Toprak aktar: aktarilacak parcanin harita onizlemesi (SVG yolu; Leaflet'in stroke/fill ozniteliklerini ezer) */
+.leaflet-interactive.zm-tr-preview,
+path.zm-tr-preview {
+  stroke: var(--zm-info);
+  fill: var(--zm-info);
+  pointer-events: none;
+}
+
+/* Gecmis > Kaldirilan ulkeler > Haritaya geri getir onayi (SPEC-v4 8, Y-6) */
+.restore-ask { display: flex; flex-direction: column; gap: 10px; }
+.restore-ask p { margin: 0; }
+.restore-ask .restore-land { color: var(--zm-text); }
+.restore-ask .restore-note { margin: 0; color: var(--zm-text-2); font-size: var(--zm-fs-small); }
+.restore-ask .restore-note[hidden] { display: none; }
+
+/* ------------------------------------------------------------ dar ekran */
+
+@media (max-width: 720px) {
+  #map-wrap > #toolbar {
+    top: auto;
+    bottom: 12px;
+    max-width: calc(100% - 32px);
+  }
+  /* 375 px'te dokuz dugme kaydirmadan sigsin ("Sinirlar" tam gorunur, D-3): dugme 32 px, ara 1 px */
+  #map-wrap > #toolbar { gap: 1px; padding: 3px; }
+  /* yukseklik 40 px dokunma alani (deneyim D-8); genislik 32 px kalir, yoksa dokuz dugme 375 px'e sigmaz */
+  #toolbar .tool-btn { min-width: 32px; height: 40px; padding: 0 4px; }
+  .insp-close { width: 40px; height: 40px; }
+  .insp-status { min-height: 40px; }
+  #toolbar .tool-menu { padding: 0 4px; }
+  #toolbar .tool-sep { margin: 0 2px; }
+  #toolbar .tool-menu-label { display: none; }
+  /* alttaki cubuk yakinlastirma dugmelerini ve lejanti ortmesin (D-3): alt kosedeki Leaflet denetimleri cubugun
+     ustune cikar (cubuk 12 px + yukseklik + 8 px ara) */
+  #map-wrap .leaflet-bottom { bottom: calc(var(--zm-h-md) + 28px); }
+  #map-wrap > #map-hint { top: 10px; font-size: var(--zm-fs-small); }
+  .zm-busy { top: 10px; }
+  .zm-floatbar { bottom: 64px; flex-wrap: wrap; }
+
+  /* Gelistirme plani 6: Kriz Masasi ve duzenleme izinli delegede (sekiz ve daha fazla dugme, .tb-full) dugmeler 44 px
+     dokunma alani olur ve Sinirlar menusu adini gosterir. 640-720 px arasinda tek satira sigar (yukseklik 44 + 2 x 3
+     ic bosluk + 2 kenarlik = 52 px); daha darda iki satir (asagidaki 639 px kurali). */
+  #toolbar.tb-full .tool-btn { min-width: 44px; height: 44px; padding: 0 6px; }
+  #toolbar.tb-full .tool-sep { margin: 0 4px; }
+  #toolbar.tb-full .tool-menu { padding: 0 10px; }
+  #toolbar.tb-full .tool-menu-label { display: inline; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+  #map-wrap.zm-sf-tbfull:not(#zm-pad) .leaflet-bottom { bottom: 72px; }
+  #map-wrap.zm-sf-tbfull:not(#zm-pad) > .zm-floatbar { bottom: 72px; }
+  #workspace > #right-panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+    max-height: 62%;
+    border-radius: var(--zm-radius) var(--zm-radius) 0 0;
+  }
+  /* gecis 3: cekmece yeniden acilinca alt sayfa (1050) alt yarisini ortuyordu; acik cekmece ustte, ust cubugun (1100) altinda */
+  body:not(.left-collapsed) #workspace > #left-panel { z-index: 1060; }
+  #workspace.zm-sf-right:not(#zm-pad) #map-wrap .leaflet-right,
+  #workspace.zm-sf-right:not(#zm-pad) #map-wrap > #basemap-container { right: 0; }
+  #workspace.zm-sf-right:not(#zm-pad) #map-wrap > :is(#toolbar, #map-hint, .zm-busy, .zm-floatbar) { left: 50%; }
+  #workspace.zm-sf-right:not(#zm-pad) #map-wrap > #toolbar { max-width: calc(100% - 32px); }
+  .insp-actions { border-radius: 0; }
+}
+
+/* dokunmatik ekranda klavye kisayolu ipuclari anlamsiz (v4 dogrulama Y4) */
+/* Telefonda iki satir: ust satir cizim araclari, alt satir Olc ve Sinirlar (Olc'ten onceki ayirac satir sonu olur).
+   Cubuk yuksekligi 2 x 44 + 1 ara + 2 x 3 ic bosluk + 2 kenarlik = 97 px; alt kose denetimleri 12 + 97 + 8 px yukarida. */
+@media (max-width: 639px) {
+  /* genislik ust satirin kendisi (7 x 44 + 6 x 2 ara + 2 x 3 ic bosluk + 2 kenarlik): cubukta bos hap payi kalmaz */
+  #map-wrap > #toolbar.tb-full { flex-wrap: wrap; justify-content: center; row-gap: 1px; column-gap: 2px; overflow: visible; width: 328px; }
+  #toolbar.tb-full .tool-sep-row { flex: 0 0 100%; width: auto; height: 0; margin: 0; background: none; }
+  #toolbar.tb-full .tool-sep:not(.tool-sep-row) { margin: 0 6px; }
+  #map-wrap.zm-sf-tbfull:not(#zm-pad) .leaflet-bottom { bottom: 118px; }
+  #map-wrap.zm-sf-tbfull:not(#zm-pad) > .zm-floatbar { bottom: 120px; }
+  /* baslangic karti iki satirli cubugun ustunde biter (ust 12 ya da cip altinda 48 px; alt 118 px + 8 px ara) */
+  #map-wrap.zm-sf-tbfull:not(#zm-pad) > .start-card { max-height: calc(100% - 12px - 126px); }
+  #map-wrap.zm-sf-tbfull:not(#zm-pad).zm-sf-gamedate:not(.zm-pad) > .start-card:not(.compact) { max-height: calc(100% - 48px - 126px); }
+}
+/* En dar telefonlar: yedi dugme 44 px'te 360 px altina sigmaz; genislik 38 px'e (312 px altinda 34 px'e) iner, yukseklik
+   44 kalir. Sinirlar kesirli ekran genisligini de kapsasin diye .98 */
+@media (max-width: 359.98px) {
+  #toolbar.tb-full .tool-btn { min-width: 38px; padding: 0 3px; }
+  #map-wrap > #toolbar.tb-full { column-gap: 1px; width: 280px; }
+}
+@media (max-width: 311.98px) {
+  #toolbar.tb-full .tool-btn { min-width: 34px; padding: 0 2px; }
+  #map-wrap > #toolbar.tb-full { width: 252px; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .zm-cmenu-key { display: none; }
+  .insp-close { width: 40px; height: 40px; }
+  #toolbar .tool-btn { height: 40px; }
+}
+body.basemap-light .zm-state-label > span {
+  color: var(--zm-cl-ink-on-light, var(--zm-map-state));
+  text-shadow: 0 0 2px var(--zm-cl-halo-on-light, var(--zm-map-halo)), 0 0 4px var(--zm-cl-halo-on-light, var(--zm-map-halo)), 0 0 1px var(--zm-cl-halo-on-light, var(--zm-map-halo));
+}
+
+/* ---------------------------------------------------------------- baskent (SPEC-v4 5) */
+.insp-capital { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.insp-capital-star { color: var(--zm-amber); flex: none; line-height: 1; }
+.insp-capital-name { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.insp-capital-none { flex: 1; min-width: 0; color: var(--zm-text-2); }
+.insp-capital > .btn { flex: none; }
+
+.modal.zm-cap-modal { width: 460px; }
+.zm-cap-picker { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.zm-cap-now { margin: 0; color: var(--zm-text-2); font-size: var(--zm-fs-small); }
+.zm-cap-count { min-height: 1.3em; color: var(--zm-text-2); font-size: var(--zm-fs-small); }
+.zm-cap-list {
+  display: flex; flex-direction: column;
+  max-height: min(46vh, 380px); overflow-y: auto;
+  border: 1px solid var(--zm-border); border-radius: var(--zm-radius-sm);
+  background: var(--zm-surface-2);
+}
+.zm-cap-item {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr) auto auto; align-items: baseline; gap: 8px;
+  width: 100%; padding: 7px 10px; border: 0; border-bottom: 1px solid var(--zm-border);
+  background: transparent; color: var(--zm-text); text-align: left; cursor: pointer;
+  font: var(--zm-fs-body)/1.3 var(--zm-font);
+}
+.zm-cap-item:last-child { border-bottom: 0; }
+.zm-cap-item:hover { background: var(--zm-surface-3); }
+.zm-cap-item:focus-visible { outline: 2px solid var(--zm-accent); outline-offset: -2px; }
+.zm-cap-item.is-current { background: var(--zm-info-soft); }
+.zm-cap-mark { color: var(--zm-amber); text-align: center; }
+.zm-cap-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zm-cap-alt { color: var(--zm-text-2); font-size: var(--zm-fs-small); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
+.zm-cap-pop { color: var(--zm-text-2); font: var(--zm-fs-small)/1.3 var(--zm-mono); text-align: right; }
+.zm-cap-empty { padding: 14px 12px; color: var(--zm-text-2); font-size: var(--zm-fs-small); }
+@media (max-width: 520px) {
+  .zm-cap-alt { display: none; }
+}
+
+/* ---------------------------------------------------------------- oyun tarihi cipi (SPEC-v6 4) */
+/* arac cubugunun altinda, ortada (ust 12 + cubuk 46 + 6 px ara = 64; yukseklik 32 px, yuzer yuzeyler B-21). Delegede
+   cubuk bostur: cip yukari cikar. Renk anlam tasimaz: notr yuzey. */
+#map-wrap > .zm-gamedate {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 140px);
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--zm-border);
+  border-radius: 999px;
+  background: var(--zm-surface);
+  color: var(--zm-text);
+  box-shadow: var(--zm-shadow-2);
+  font: 600 var(--zm-fs-small)/1 var(--zm-font);
+  white-space: nowrap;
+  overflow: hidden;
+  user-select: none;
+}
+#map-wrap > .zm-gamedate[hidden] { display: none; }
+#map-wrap > #toolbar:empty ~ .zm-gamedate { top: 12px; }
+#map-wrap > .zm-gamedate.editable { cursor: pointer; }
+#map-wrap > .zm-gamedate.editable:hover { background: linear-gradient(var(--zm-hover-2), var(--zm-hover-2)), var(--zm-surface); }
+#map-wrap > .zm-gamedate:focus-visible { outline: 2px solid var(--zm-accent); outline-offset: 2px; }
+#map-wrap > .zm-gamedate.add { border-style: dashed; color: var(--zm-text-2); font-weight: 500; }
+/* catisma animasyonu seridi ayni yerdedir: oynarken cip cekilir */
+#map-wrap.zm-sf-fxbanner > .zm-gamedate { visibility: hidden; }
+.zm-gd-ico { display: inline-flex; flex: none; color: var(--zm-text-2); }
+.zm-gd-ico svg { display: block; }
+.zm-gd-date { font-family: var(--zm-mono); font-variant-numeric: tabular-nums; }
+.zm-gd-sep { flex: none; color: var(--zm-text-3); }
+.zm-gd-cond { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+
+.zm-gd-pop {
+  position: absolute;
+  top: 102px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1002;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 290px;
+  max-width: calc(100% - 24px);
+  padding: 12px;
+  border: 1px solid var(--zm-border);
+  border-radius: var(--zm-radius);
+  background: var(--zm-surface);
+  color: var(--zm-text);
+  box-shadow: var(--zm-shadow-2);
+  font: var(--zm-fs-small)/1.35 var(--zm-font);
+}
+#map-wrap > #toolbar:empty ~ .zm-gd-pop { top: 50px; }
+.zm-gd-row, .zm-gd-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.zm-gd-label { font-size: var(--zm-fs-label); font-weight: 600; color: var(--zm-text-2); }
+.zm-gd-date-row { position: relative; display: flex; align-items: center; gap: 6px; }
+.zm-gd-text { flex: 1; min-width: 0; font-family: var(--zm-mono); font-variant-numeric: tabular-nums; }
+.zm-gd-text.invalid { border-color: var(--zm-danger); }
+.zm-gd-cal { flex: none; }
+.zm-gd-cal svg { display: block; width: 16px; height: 16px; }
+/* yerel takvim gorunmez durur; showPicker icin cizilmis olmali (display:none olmaz) */
+.zm-gd-native {
+  position: absolute; right: 0; bottom: 0; width: 1px; height: 1px;
+  margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none;
+}
+.zm-gd-error { font-size: var(--zm-fs-label); line-height: 1.4; color: var(--zm-danger-text); overflow-wrap: anywhere; }
+.zm-gd-error[hidden] { display: none; }
+.zm-gd-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.zm-gd-grid .input { width: 100%; min-width: 0; }
+.zm-gd-note { margin: 0; font-size: var(--zm-fs-label); line-height: 1.4; color: var(--zm-text-2); }
+.zm-gd-foot { display: flex; justify-content: space-between; gap: 8px; }
+/* SPEC-v37 4.3: hizli ilerletme (+1 gun, +1 hafta, +1 ay); tarih yokken pasif, nedeni altta yazili */
+.zm-gd-quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.zm-gd-step { justify-content: center; min-width: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.zm-gd-quick-note { margin: -4px 0 0; font-size: var(--zm-fs-label); line-height: 1.4; color: var(--zm-text-2); }
+.zm-gd-quick-note[hidden] { display: none; }
+#map-wrap.has-game-date > #map-hint { top: 104px; }
+/* sag panel acikken arac cubugu gibi haritanin gorunen ortasina kayar */
+#workspace.zm-sf-right:not(#zm-pad) #map-wrap > :is(.zm-gamedate, .zm-gd-pop) { left: calc(50% - 186px); }
+#workspace.zm-sf-right:not(#zm-pad) #map-wrap > .zm-gamedate { max-width: calc(100% - 520px); }
+
+/* ---------------------------------------------------------------- tahkimat rozeti (SPEC-v6 4) */
+/* ikonun sag alt kosesinde (ust kosede askeri ikonun birlik buyuklugu yazisi durur) notr kalkan: siper tek cizgi, savunma agi uc cizgi. Iki temada ve her altlikta ayni
+   (beyaz kalkan, koyu kontur), renk anlam tasimaz; anlami ipucunda yaziyla da durur. */
+.zm-fort-badge {
+  position: absolute;
+  right: -8px;
+  bottom: -4px;
+  display: flex;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+}
+.zm-fort-badge svg { display: block; width: 16px; height: 16px; }
+.zm-fort-badge .zm-fort-shield { fill: #f8fafc; stroke: #0f172a; stroke-width: 1.6; stroke-linejoin: round; }
+.zm-fort-badge .zm-fort-mark { fill: none; stroke: #0f172a; stroke-width: 1.7; stroke-linecap: round; }
+.zm-tip-fort { display: block; margin-top: 2px; font-size: var(--zm-fs-label); font-weight: 500; opacity: 0.85; }
+
+/* ---------------------------------------------------------------- sarsilmis birlik rozeti (SPEC-v8 2, ogle turu) */
+/* ikonun sol alt kosesinde (sag altta tahkimat, ust kenarda birlik buyuklugu) notr daire icinde kirik cizgi. Tahkimat
+   rozetiyle ayni beyaz-koyu cizim, renk anlam tasimaz; anlami ipucunda yaziyla durur. Savas sirridir: delegeye gitmez,
+   sunum kipinde ayrica gizlenir (base.css body.presenting). */
+.zm-shaken-badge {
+  position: absolute;
+  left: -8px;
+  bottom: -4px;
+  display: flex;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+}
+.zm-shaken-badge svg { display: block; width: 16px; height: 16px; }
+.zm-shaken-badge .zm-shaken-ring { fill: #f8fafc; stroke: #0f172a; stroke-width: 1.6; }
+.zm-shaken-badge .zm-shaken-mark { fill: none; stroke: #0f172a; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 720px) {
+  /* arac cubugu altta: cip en ustte, kose dugmelerinin arasinda */
+  #map-wrap > .zm-gamedate,
+  #map-wrap > #toolbar:empty ~ .zm-gamedate { top: 6px; height: 40px; max-width: calc(100% - 120px); padding: 0 10px; }
+  .zm-gd-pop,
+  #map-wrap > #toolbar:empty ~ .zm-gd-pop { top: 50px; }
+  #map-wrap.has-game-date > #map-hint { top: 50px; }
+  #workspace.zm-sf-right:not(#zm-pad) #map-wrap > :is(.zm-gamedate, .zm-gd-pop) { left: 50%; }
+  #workspace.zm-sf-right:not(#zm-pad) #map-wrap > .zm-gamedate { max-width: calc(100% - 120px); }
+  .zm-gd-step { min-height: 44px; }
+}
+
+/* Gelismeler sekmesi "Haritada goster" vurgusu (SPEC-v9 2.2): renksiz, birkac saniye. Isaretcinin kendi ogesi Leaflet
+   konumunu transform ile tasir; bu yuzden olcek icerige uygulanir. Alan ve cizgide cizgi kalinlasir. */
+@keyframes zm-pulse-scale { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.45); } }
+@keyframes zm-pulse-stroke { 0%, 100% { stroke-width: 3px; } 50% { stroke-width: 9px; } }
+.leaflet-marker-icon.zm-pulse > * { animation: zm-pulse-scale 0.8s ease-in-out 4; transform-origin: center; }
+path.zm-pulse { animation: zm-pulse-stroke 0.8s ease-in-out 4; }
+@media (prefers-reduced-motion: reduce) {
+  .leaflet-marker-icon.zm-pulse > * { animation: none; outline: 2px dashed currentColor; outline-offset: 3px; }
+  path.zm-pulse { animation: none; stroke-width: 7px; }
+}
+
+/* v19 son bilinen konum isareti (public/js/lastseen.js): soluk, gri tonlu, hareketsiz; saat rozeti ve "son goruldu" yazisi.
+   Renk anlam tasimaz: isaret tarafin gordugu rengi korur, yalniz soldurulur. */
+.leaflet-marker-icon.zm-lastseen { background: none; border: none; }
+.zm-lastseen .zm-lastseen-glyph { display: block; position: relative; opacity: 0.5; filter: grayscale(0.7); }
+.zm-lastseen .zm-lastseen-glyph::after {
+  content: ""; position: absolute; inset: -3px; border: 1.5px dashed var(--zm-map-chip-fg, #475569);
+  border-radius: 50%; opacity: 0.7; pointer-events: none;
+}
+.zm-lastseen .zm-lastseen-clock {
+  position: absolute; right: -6px; top: -6px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--zm-map-chip-bg, #fff); color: var(--zm-map-chip-fg, #1f2937);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); display: flex; align-items: center; justify-content: center;
+}
+.zm-lastseen .zm-lastseen-clock svg { width: 10px; height: 10px; }
+.zm-lastseen .zm-lastseen-tag {
+  position: absolute; left: 50%; top: calc(100% + 3px); transform: translateX(-50%);
+  white-space: nowrap; padding: 1px 5px; border-radius: 4px; font: italic 600 11px/1.3 var(--zm-font);
+  background: var(--zm-map-chip-bg); color: var(--zm-map-chip-fg); opacity: 0.75; pointer-events: none;
+  max-width: 180px; overflow: hidden; text-overflow: ellipsis;
+}
+.zm-z-low .zm-lastseen .zm-lastseen-tag { display: none; }
+.zm-lastseen-pop { display: grid; gap: 4px; font-size: var(--fs-small); max-width: 260px; }
+.zm-lastseen-pop-title { font-weight: var(--fw-semibold); font-size: var(--fs-row); overflow-wrap: anywhere; }
+.zm-lastseen-pop-kind, .zm-lastseen-pop-note { color: var(--muted, #64748b); }
+.zm-lastseen-pop-forces { margin: 0; padding-left: 16px; }
+.zm-lastseen-pop-who { overflow-wrap: anywhere; }
+.zm-lastseen-pop .btn { justify-self: start; margin-top: 4px; }
+.war-lastseen .war-lastseen-all { margin-left: auto; }
+.war-conceal-lastseen { margin-top: var(--sp-2); }
+
+/* SPEC-v25 8.7: kontrol gruplari (coklu panel); 8.8 kisayol penceresi */
+.zm-groups { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.zm-group-chips { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.zm-group-chip { display: inline-flex; align-items: baseline; gap: 4px; max-width: 160px; }
+.zm-group-chip-n { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.zm-group-chip-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shortcut-groups { display: flex; flex-direction: column; gap: 12px; }
+.shortcut-group h4 { margin: 0 0 4px; font-size: var(--fs-small); }
+.shortcut-single { align-items: flex-start; }
+.shortcut-group .shortcut-table { table-layout: fixed; }
+.shortcut-group .shortcut-table th:first-child { width: 34%; }
+.shortcut-group .shortcut-table th:nth-child(3) { width: 22%; }
+.shortcut-group .shortcut-keys { white-space: normal; }
+.shortcut-group .kbd-keys { display: inline-flex; flex-wrap: wrap; gap: 2px 3px; align-items: center; }
+.kbd-combo { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+@media (pointer: coarse) { .zm-group-chip { min-height: 44px; } }
+
+/* v29 (SPEC-v29 4.2) "Il aktar" penceresi: v28 bolme penceresi gibi saga yaslanir (zm-side-backdrop), hafif perde. Birinci kat
+   il ve alici listeleri ayni anda gorunur (1366x768'de kaydirmasiz); ikinci kat yalniz yeni devletin adi. Renk anlam tasimaz. */
+.modal.zm-pt-modal { width: 600px; max-width: 100%; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+.zm-pt-modal .modal-head { padding-top: 12px; }
+.zm-pt-modal .modal-body { padding-top: 4px; }
+.zm-pt { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.zm-pt section { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.zm-pt-q { margin: 0; font: 600 var(--zm-fs-body)/1.3 var(--zm-font); }
+.zm-pt-searchrow { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.zm-pt-searchrow .input { flex: 1; min-width: 0; }
+.zm-pt-pick { flex: none; }
+.zm-pt-pick[aria-pressed="true"] { outline: 2px solid var(--zm-accent); outline-offset: 1px; }
+.zm-pt-pickhint { margin: 0; padding: 6px 10px; border: 1px solid var(--zm-border); border-radius: var(--zm-radius-sm); background: var(--zm-surface-2); font-size: var(--zm-fs-small); }
+.zm-pt-pickhint[hidden], .zm-pt-more[hidden], .zm-pt-error[hidden] { display: none; }
+.zm-pt-list, .zm-pt-recv {
+  display: flex; flex-direction: column; gap: 1px; overflow-y: auto; min-width: 0;
+  border: 1px solid var(--zm-border); border-radius: var(--zm-radius-sm); background: var(--zm-surface-2);
+}
+.zm-pt-list { max-height: min(30vh, 220px); }
+.zm-pt-recv { max-height: min(24vh, 180px); }
+.zm-pt-row, .zm-pt-opt {
+  display: grid; flex: none; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 2px 10px;
+  padding: 6px 10px; cursor: pointer; min-width: 0;
+}
+.zm-pt-row:hover, .zm-pt-opt:hover { background: var(--zm-surface-3); }
+.zm-pt-row:has(input:checked), .zm-pt-opt:has(input:checked) { background: var(--zm-info-soft); }
+.zm-pt-row input, .zm-pt-opt input { accent-color: var(--zm-accent); margin: 0; }
+.zm-pt-name, .zm-pt-optname { font-weight: 500; overflow-wrap: anywhere; min-width: 0; }
+.zm-pt-alt { grid-column: 2; color: var(--zm-text-2); font-size: var(--zm-fs-small); overflow-wrap: anywhere; }
+.zm-pt-alt:empty { display: none; }
+.zm-pt-meta { grid-column: 3; grid-row: 1; color: var(--zm-text-2); font-size: var(--zm-fs-label); text-align: right; white-space: nowrap; }
+.zm-pt-tag { white-space: nowrap; }
+.zm-pt-count { margin: 0; min-height: 1.3em; font-size: var(--zm-fs-small); }
+.zm-pt-summary { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.zm-pt-summary:empty { display: none; }
+.zm-pt-warn { margin: 0; padding-left: 18px; font-size: var(--zm-fs-small); }
+.zm-pt-warn:empty { display: none; }
+.zm-pt-error { margin: 0; padding: 6px 10px; border: 1px solid var(--zm-border-strong, var(--zm-border)); border-radius: var(--zm-radius-sm); font-weight: 600; }
+.zm-pt-more summary { cursor: pointer; font-weight: 600; }
+.zm-pt-field { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+/* Haritadan sec: perde ve pencere disi tiklari haritaya birakir */
+.modal-backdrop.zm-pt-picking { pointer-events: none; background: transparent; }
+.modal-backdrop.zm-pt-picking .modal { pointer-events: auto; }
+.zm-pt-mapping { cursor: crosshair; }
+@media (pointer: coarse) {
+  .zm-pt-row, .zm-pt-opt { min-height: 44px; }
+  .zm-pt .btn.sm, .zm-pt .input, .zm-pt-modal .modal-foot .btn { min-height: 44px; }
+  .zm-pt-modal .modal-head .icon-btn { width: 44px; height: 44px; }
+}
+@media (max-width: 720px) {
+  .modal.zm-pt-modal { width: 100%; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; }
+  .zm-pt-modal .modal-foot { border-radius: 0; }
+  .zm-pt-row, .zm-pt-opt { grid-template-columns: auto minmax(0, 1fr); }
+  /* alici satirinin etiketi (Sinir komsusu, uzaklik) ad sutununa iner: radyo sutunu genislemez, adlar ayni hizadan baslar (K3) */
+  .zm-pt-opt .zm-pt-tag { grid-column: 2; }
+  .zm-pt-meta { grid-column: 2; grid-row: auto; text-align: left; white-space: normal; }
+  /* dar ekranda haritadan secerken pencere alta kucuk serit olur */
+  .modal.zm-pt-modal.zm-pt-picking { height: auto; max-height: 34vh; margin-top: auto; }
+  .zm-pt-modal.zm-pt-picking .zm-pt-to, .zm-pt-modal.zm-pt-picking .zm-pt-list, .zm-pt-modal.zm-pt-picking .zm-pt-count { display: none; }
+}
+
+/* SPEC-v46 3.7: devlet silinince topragi ne olsun (countries-state.js) */
+.zm-state-opts { display: grid; gap: 8px; margin-top: 12px; }
+.zm-state-opt {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start;
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer;
+}
+.zm-state-opt:has(input:checked) { border-color: var(--zm-accent); background: var(--zm-info-soft); }
+.zm-state-opt input { margin: 3px 0 0; accent-color: var(--zm-accent); }
+.zm-state-opt small { display: block; margin-top: 2px; color: var(--zm-text-2); }

@@ -1,0 +1,8 @@
+node_modules/
+data/
+paket/
+raw/
+.env
+.env.*
+.DS_Store
+BEN* OKU.txt

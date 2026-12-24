@@ -1,0 +1,38 @@
+/* Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v17 A: sablon penceresi stilleri (onek .zm-tpl-*). Renk anlam tasimaz: "Gelir" ve "Gelmez" listeleri yalniz baslik metniyle ayrilir, ikisi ayni notr kenarlik; yalniz var olan --zm-* belirtecleri. */
+.zm-tpl-lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.zm-tpl-list {
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--zm-surface-2);
+  border: 1px solid var(--zm-border);
+  border-radius: var(--zm-r-sm);
+}
+.zm-tpl-list h3 {
+  margin: 0 0 6px;
+  font-size: var(--zm-fs-small);
+  font-weight: 600;
+  color: var(--zm-text);
+}
+.zm-tpl-list ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: var(--zm-fs-small);
+  line-height: 1.4;
+  color: var(--zm-text);
+}
+.zm-tpl-list li { overflow-wrap: anywhere; }
+.zm-tpl-count { color: var(--zm-text-2); font-variant-numeric: tabular-nums; }
+.zm-tpl-source { display: flex; flex-direction: column; gap: 4px; }
+.zm-tpl-source select { width: 100%; max-width: 100%; }
+.zm-tpl-form { display: flex; flex-direction: column; gap: 10px; }
+.zm-tpl-form .form-error[hidden] { display: none; }
+@media (max-width: 560px) {
+  .zm-tpl-lists { grid-template-columns: 1fr; }
+}

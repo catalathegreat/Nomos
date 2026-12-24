@@ -1,0 +1,65 @@
+/* Bultene ilistirilen konum (SPEC-v15 6). D kolu. Kurgusal Model BM kriz haritasi; zararsiz arayuz stilleri.
+   Onekler .upd-place-*, .zm-place-ring, .present-card-place. Renk anlam tasimaz: yalniz tema tokenlari
+   (--text, --text-2, --surface, --border), sabit renk yok; acik ve koyu temada kendiliginden uyar. */
+
+/* ---------------------------------------------------------------- yazma kutusu: "Konum" satiri */
+.upd-place { display: flex; flex-direction: column; gap: var(--sp-1); margin: 6px 0 2px; }
+.upd-place-body { display: flex; flex-direction: column; gap: var(--sp-1); }
+.upd-place-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); }
+/* yonga ve "Konumu kaldir" bir arada kalir (R3-8) */
+.upd-place-chipgroup { display: inline-flex; align-items: center; gap: 2px; min-width: 0; max-width: 100%; }
+.upd-place-chip {
+  display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%;
+  padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px;
+  color: var(--text); font-size: var(--fs-small); font-variant-numeric: tabular-nums;
+}
+.upd-place-chip svg { width: 13px; height: 13px; flex: none; }
+.upd-place-chip-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.upd-place-hint, .upd-place-stale { color: var(--text-2); }
+/* uyari satiri: renk tek basina isaret degil, metin "Uyari:" ile baslar */
+.upd-place-warn { color: var(--text); }
+
+/* ---------------------------------------------------------------- kart: "Haritada goster" */
+.upd-bulletin .upd-place-btn { align-self: flex-start; margin: 4px 0 0; gap: 4px; }
+.upd-bulletin .upd-place-btn svg { width: 14px; height: 14px; }
+.upd-bulletin .upd-place-stale { margin-top: 4px; }
+@media (max-width: 720px) {
+  .upd-bulletin .upd-place-btn, .upd-place .btn { min-height: 40px; }
+  .upd-place .icon-btn { min-width: 40px; min-height: 40px; }
+}
+/* dokunmatikte en az 44 px (inceleme R3-7) */
+@media (max-width: 720px) and (pointer: coarse) {
+  .upd-bulletin .upd-place-btn, .upd-place .btn { min-height: 44px; }
+  .upd-place .icon-btn { min-width: 44px; min-height: 44px; }
+}
+
+/* ---------------------------------------------------------------- haritada notr halka */
+/* Leaflet divIcon kutusu 28x28 ve konumu transform ile verir. Kutunun kendisi olceklenirse (transform ya da scale)
+   konum da olceklenip nokta kayar; bu yuzden gorunen halka ve animasyonu ::after ogesinde.
+   Iki halka (ic --text, dis --surface) her altlikta ve temada gorunur. */
+.leaflet-marker-icon.zm-place-ring { background: transparent; border: 0; pointer-events: none; }
+.leaflet-marker-icon.zm-place-ring::after {
+  content: ''; position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%;
+  border: 2px solid var(--text); box-shadow: 0 0 0 3px var(--surface), inset 0 0 0 2px var(--surface);
+  animation: zm-place-ring 0.8s ease-out 4;
+}
+@keyframes zm-place-ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* hareket azaltma: animasyon yok, duragan kesik halka (.zm-pulse'un hareket azaltma hali gibi) */
+  .leaflet-marker-icon.zm-place-ring::after { animation: none; border-style: dashed; }
+}
+
+/* ---------------------------------------------------------------- sunum karti yongasi */
+.present-card .present-card-place {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+  border: 1px solid var(--border); border-radius: 999px; color: var(--text);
+  font-size: clamp(12px, 1vw, 15px);
+}
+.present-card .present-card-place svg { width: 1em; height: 1em; flex: none; }
+
+/* ---------------------------------------------------------------- yazdirma: halka ve yonga kagitta yok */
+body.zm-printing :is(.zm-place-ring, .upd-place, .present-card-place) { display: none !important; }
+@media print { .zm-place-ring, .upd-place, .present-card-place { display: none !important; } }

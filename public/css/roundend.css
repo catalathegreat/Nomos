@@ -1,0 +1,57 @@
+/* Tur sonu penceresi (SPEC-v15 3). A kolu. Kurgusal Model BM kriz haritasi; zararsiz arayuz stilleri.
+   Sinif oneki .re-*. Renk anlam tasimaz: yapildi ve hata durumu her zaman yaziyla da soylenir; renkler base.css tema
+   degiskenlerinden gelir (acik ve koyu tema kendiliginden). Pencere 390 px'te yatay kaydirmasiz. */
+
+/* Gecmis paneli "Kriz turlari" basligindaki iki dugme */
+.re-head-actions { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-left: auto; min-width: 0; }
+/* iki dugme dar panelde basligi ("Kriz turlari") kesmesin: sigmazsa dugmeler alt satira iner */
+.hist-head:has(> .re-head-actions) { flex-wrap: wrap; row-gap: 2px; }
+.hist-head:has(> .re-head-actions) > .hist-toggle { flex: 1 1 11em; min-width: 11em; }
+
+.re-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+.re-step {
+  margin: 0; min-width: 0;
+  padding: 4px 12px 10px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm, 6px);
+  background: var(--surface);
+}
+.re-legend { padding: 0 4px; max-width: 100%; }
+.re-check { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.re-check .re-cb { margin-top: 3px; flex: none; width: 16px; height: 16px; }
+.re-step-title { min-width: 0; }
+.re-step-done { font-weight: 600; }
+.re-check:has(.re-cb:disabled) { cursor: default; }
+
+.re-step-body { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; min-width: 0; }
+.re-field { min-width: 0; }
+.re-field .input, .re-field .select { width: 100%; min-width: 0; }
+.re-note { margin: 0; overflow-wrap: anywhere; }
+
+.re-days-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 12px; min-width: 0; }
+.re-days-field { flex: 0 0 7.5em; }
+.re-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.re-preview { margin: 0 0 8px; font-variant-numeric: tabular-nums; color: var(--text-2); min-width: 0; overflow-wrap: anywhere; }
+.re-error { margin: 0; font-size: var(--fs-small); font-weight: 600; color: var(--text); }
+.re-error::before { content: "! "; }
+
+.re-cond { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; }
+
+.re-status { margin: 6px 0 0; font-size: var(--fs-small); color: var(--text-2); overflow-wrap: anywhere; }
+.re-status[hidden] { display: none; }
+
+/* yapildi: kalin olmayan soluk baslik + yazili "(Yapildi)"; alanlar disabled ozniteligiyle pasif (opacity yok) */
+.re-step[data-state="done"] .re-step-title { color: var(--text-2); }
+.re-step[data-state="done"] .re-status { color: var(--text); }
+/* hata: kenarda kalin cizgi + yazili hata metni */
+.re-step[data-state="error"] { border-left-width: 4px; border-left-color: var(--text); }
+.re-step[data-state="error"] .re-status { color: var(--text); font-weight: 600; }
+.re-step[data-state="off"] .re-step-body { color: var(--text-2); }
+
+.re-reason { margin: 0; font-size: var(--fs-small); color: var(--text-2); }
+.re-reason[hidden] { display: none; }
+
+@media (max-width: 480px) {
+  .re-cond { grid-template-columns: 1fr; }
+  .re-step { padding: 4px 10px 10px; }
+}

@@ -1,0 +1,205 @@
+/* Zorby Map: sol panelin Gelismeler, Taraflar ve Gecmis sekmeleri (SPEC-v10 asama 2, Paneller yazicisi).
+   Tokenlar ve ortak siniflar base.css'te (tokenlar ve "bilesen tabani"); burada yalniz farklar yazilir, sabit renk yok. */
+
+/* ================================================================ ortak */
+
+/* Panel basligi (BM-8): Gelismeler ve Gecmis'te baslik kaydirmayla gider; yapiskan bolum basliklari (.hist-head)
+   ayni ust cizgiye oturup basligin ustune binmesin. Taraflar'da bolum basligi yapiskan degil, baslik yapiskan kalir.
+   Ezilmeme (flex-shrink: 0), ozet ikonu, bolum sayaci, bos durum ve gorunmez metin base.css bilesen tabaninda. */
+#panel-updates > .zm-pane-head, #panel-log > .zm-pane-head { position: static; }
+
+/* ================================================================ Gelismeler */
+
+/* ozet satiri: "2 okunmamis bulten · haritada 5 yenilik"; ikinci parca bolume kaydirir */
+.upd-sum-link {
+  padding: 0; border: 0; background: none; font: inherit; color: var(--accent); cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px;
+}
+.upd-sum-link:hover { color: var(--accent-hover); }
+.upd-sum-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-xs); }
+
+/* Yazma kutusu (BM-11, BM-3): kapaliyken tek satir alan; acikken metin, sayac, "Kimler gorebilir?", eylem satiri */
+.upd-composer { gap: var(--sp-2); padding: 2px 12px 8px; }
+.upd-composer.is-collapsed > :not(.upd-text) { display: none; }
+.upd-composer.is-collapsed .upd-text { min-height: var(--h-md); height: var(--h-md); padding-top: 7px; padding-bottom: 7px; resize: none; overflow: hidden; }
+.upd-counter { align-self: flex-end; margin-top: -4px; font-variant-numeric: tabular-nums; }
+div.upd-vis { display: flex; flex-direction: column; gap: 6px; }
+.upd-field { flex-direction: row; align-items: center; gap: var(--sp-2); }
+.upd-field-label { flex: none; }
+.upd-field > select.upd-vis { flex: 1 1 auto; min-width: 0; color: var(--text); }
+.upd-custom { margin-top: 0; }
+.upd-composer-row { justify-content: flex-end; flex-wrap: wrap; row-gap: 6px; }
+.upd-composer-row > .upd-spacer { display: none; }
+.upd-submit { max-width: 100%; }
+.upd-readonly-note { font-size: var(--fs-label); }
+.upd-add-sum { width: fit-content; padding: 4px 0; font-size: var(--fs-small); color: var(--text-2); cursor: pointer; }
+.upd-add-sum:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-xs); }
+.upd-add-body { display: flex; flex-direction: column; gap: var(--sp-2); padding-top: 4px; }
+
+/* Bulten karti (BM-19): duzenle ve sil meta satirinin sagina; tek satirlik bulten yaklasik 64 px */
+.upd-bulletin {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--sp-1);
+  padding: 6px 6px 10px 12px;
+}
+.upd-bulletin-meta { grid-column: 1; grid-row: 1; min-height: var(--h-sm); }
+.upd-bulletin-actions { grid-column: 2; grid-row: 1; margin-top: 0; }
+.upd-bulletin-text { grid-column: 1 / -1; grid-row: 2; margin: 2px 6px 0 0; }
+.text-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.text-link:hover { color: var(--accent); }
+.text-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: var(--radius-xs); }
+.upd-vis-tag { gap: 4px; padding-left: 6px; }
+.upd-vis-tag .ico, .upd-vis-tag .ico svg { width: 12px; height: 12px; }
+.upd-bulletin-actions .icon-btn { width: 26px; height: 26px; }
+/* v14 duzeltme R3-10: telefonda (720 px alti) bu kural base.css 40 px dokunma hedefini eziyordu (sabitle, duzenle, sil) */
+@media (max-width: 720px), (hover: none) and (pointer: coarse) { .upd-bulletin-actions .icon-btn { width: 40px; height: 40px; } }
+
+/* ---------------------------------------------------------------- gorselli bulten (SPEC-v11 karar 11) */
+
+/* Yazma kutusu: eklenen gorseller (kucuk kare, ad, boyut ve ilerleme, Kaldir), "Gorsel ekle", ust bilgi uyarisi */
+.upd-attach { display: flex; flex-direction: column; gap: 6px; }
+.upd-attach[hidden], .upd-file { display: none; }
+.upd-attach-item {
+  display: flex; align-items: center; gap: var(--sp-2); padding: 6px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface);
+}
+/* yuklenemeyen gorsel: kesik kenar + metin (durum yalniz renkle anlatilmaz) */
+.upd-attach-item.is-error { border-style: dashed; border-color: var(--border-strong); }
+.upd-attach-thumb { flex: none; width: 44px; height: 44px; border-radius: var(--radius-xs); overflow: hidden; background: var(--surface-3); }
+.upd-attach-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.upd-attach-img[hidden] { display: none; }
+/* reddedilen ya da cozulemeyen ek (SPEC-v13 A-6): kirik gorsel yerine notr dosya simgesi */
+.upd-attach-file { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: var(--text-2); }
+.upd-attach-file .ico, .upd-attach-file .ico svg { width: 20px; height: 20px; }
+.upd-attach-file[hidden] { display: none; }
+.upd-attach-main { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.upd-attach-name { font-size: var(--fs-small); font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.upd-attach-meta { font-size: var(--fs-label); color: var(--text-2); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.upd-attach-meta.is-error { color: var(--danger-text); }
+.upd-attach-bar { display: block; width: 100%; height: 4px; accent-color: var(--accent); }
+.upd-attach-remove { flex: none; width: 28px; height: 28px; }
+.upd-attach-row { display: flex; align-items: center; gap: var(--sp-2); }
+.upd-exif-note { font-size: var(--fs-label); }
+.upd-exif-note[hidden] { display: none; }
+/* dosya kutunun ustune suruklenirken */
+.upd-composer.is-drop { outline: 2px dashed var(--accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+
+/* Kart: gorseller notun ustunde. 1 gorsel tam genislik (en cok 240 px), 2-4 gorsel iki sutun. Dugmenin orani bastan
+   ayrilir (tek gorselde gercek oran satir ici stilden), gorsel gelince liste ziplamaz. */
+.upd-media { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 4px 6px 0 0; }
+.upd-bulletin.has-media .upd-bulletin-text { grid-row: 3; margin-top: 6px; }
+.upd-media-2, .upd-media-3, .upd-media-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.upd-media-btn {
+  position: relative; display: block; width: 100%; min-width: 0; padding: 0; aspect-ratio: 4 / 3;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden;
+  background: var(--surface-3); color: var(--text-2); font: inherit; cursor: zoom-in;
+}
+.upd-media-1 .upd-media-btn { max-height: 240px; }
+.upd-media-2 .upd-media-btn, .upd-media-3 .upd-media-btn, .upd-media-4 .upd-media-btn { aspect-ratio: 4 / 3 !important; }
+.upd-media-3 .upd-media-btn:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9 !important; }
+.upd-media-btn:hover { border-color: var(--border-strong); }
+.upd-media-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.upd-media-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.upd-media-img[hidden] { display: none; }
+/* yer tutucu: yukleniyor, baglanti yok, dosya yok */
+.upd-media-note {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px;
+  text-align: center; font-size: var(--fs-label); line-height: 1.35;
+}
+.upd-media-note[hidden] { display: none; }
+.upd-media-btn.is-missing { border-style: dashed; cursor: default; }
+
+/* Buyuk gorunum (ui.modal ustunde): gorsel sigacak bicimde, altinda gezinme, dosya adi, "Orijinali indir", not */
+.modal.zm-lightbox-modal { width: min(1100px, 96vw); }
+.zm-lightbox-modal .modal-body { display: flex; flex-direction: column; padding-bottom: 12px; }
+.zm-lightbox { display: flex; flex-direction: column; gap: var(--sp-2); flex: 1 1 auto; min-height: 0; }
+.zm-lightbox-stage {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  height: min(64vh, 760px); min-height: 160px; overflow: hidden;
+  background: var(--surface-3); border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.zm-lightbox-img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.zm-lightbox-img[hidden] { display: none; }
+.zm-lightbox-status {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 6px 10px; text-align: center;
+  font-size: var(--fs-small); color: var(--text); background: var(--surface); border-top: 1px solid var(--border);
+}
+.zm-lightbox-status[hidden] { display: none; }
+.zm-lightbox-bar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); }
+.zm-lightbox-nav { display: flex; align-items: center; gap: 6px; }
+.zm-lightbox-nav > [hidden] { display: none; }
+.zm-lightbox-count { min-width: 44px; text-align: center; font-size: var(--fs-small); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.zm-lightbox-name { flex: 1 1 120px; min-width: 0; font-size: var(--fs-small); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zm-lightbox-dl { flex: none; }
+.zm-lightbox-note { margin: 0; max-height: 20vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+
+/* Telefon: pencere tam ekran, dugmeler en az 44 px, indirme dugmesi tam genislik */
+@media (max-width: 720px) {
+  .modal-backdrop:has(> .zm-lightbox-modal) { padding: 0; }
+  .modal.zm-lightbox-modal { width: 100%; height: 100%; max-height: 100dvh; border: 0; border-radius: 0; }
+  .zm-lightbox-modal .modal-foot { border-radius: 0; }
+  .zm-lightbox-stage { flex: 1 1 auto; height: auto; }
+  .zm-lightbox-nav { flex: 1 1 100%; justify-content: space-between; }
+  .zm-lightbox-nav .btn { height: auto; min-height: 44px; min-width: 88px; }
+  .zm-lightbox-name { flex-basis: 100%; }
+  .zm-lightbox-bar .btn.zm-lightbox-dl { flex: 1 1 100%; height: auto; min-height: 44px; }
+  .upd-attach-remove { width: 36px; height: 36px; }
+}
+
+/* ================================================================ Taraflar */
+
+/* Grup karti (BM-4, A1-1): ustte renk, tam ad ve uye sayisi; altinda uye adlari; en altta "+ uye" ve dugmeler */
+.group-row.group-card { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 6px; padding: 8px 8px 8px 10px; }
+.group-top { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.group-card .group-name {
+  flex: 1 1 auto; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip;
+  overflow-wrap: anywhere; line-height: 1.35;
+}
+.group-card .group-count { flex: none; white-space: nowrap; font-size: var(--fs-small); }
+.group-members {
+  padding-left: calc(28px + var(--sp-2)); font-size: var(--fs-label); color: var(--text-2);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.group-actions { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.group-actions > .icon-btn:nth-last-child(2) { margin-left: auto; }
+.group-card .chip-add { max-width: 100%; }
+
+/* ================================================================ Gecmis */
+
+/* Katlanir bolum basligi (BM-13): etiket ve sayac, altinda son durum ("son: Tur 1 sonu · 17:20", "son 17:28") */
+.hist-toggle-main { display: flex; flex-direction: column; gap: 1px; flex: 1 1 auto; min-width: 0; padding: 4px 0; }
+.hist-toggle-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+/* .hist-sum yazi dili base.css .zm-sec-sum (Savas bolum ozetiyle ayni boy, K-5) */
+/* bos bolum soluk ve sayacsiz */
+.hist-section.is-empty .hist-toggle .pane-title { color: var(--text-3); }
+.hist-section.is-empty .hist-toggle:hover .pane-title { color: var(--text); }
+/* yedek satiri simgesi tur satiriyla ayni sessiz renkte: "her sey yolunda" isareti ekranin en renkli ogesi olmasin */
+.backup-row .snap-ico { color: var(--text-3); }
+
+/* Olay gunlugu (BM-14, G-18): renkli sol kenar yerine kategori simgesi (renk anlam tasimaz; kenar kurallari base.css
+   ve war.css'ten silindi, K-6). Saat dakikayla. */
+/* duz bolum etiketi akordeon etiketleriyle ayni hizada: okun genisligi kadar iceride (G2-9) */
+.log-head > .zm-sec-label { padding-left: calc(var(--ico-sm) + 8px); }
+/* "Nasil calisir?" ipucu kutusu panel basliginin altinda */
+.hist-pane-head + .zm-hint { margin: 0 12px 8px; }
+.log-time { min-width: 34px; }
+.log-cat { display: inline-flex; flex: none; padding-top: 1px; color: var(--text-2); }
+.log-cat .ico, .log-cat .ico svg { width: 14px; height: 14px; }
+/* ayni aktorun ard arda satirlari tek blok: aradaki cizgi kalkar */
+#panel-log .log-entry:has(+ .log-entry.same-actor) { border-bottom-color: transparent; }
+#panel-log .log-entry.same-actor { padding-top: 4px; }
+
+/* ---------------------------------------------------------------- bulten okundu bilgisi (v19, yalniz Kriz Masasi) */
+/* Kartin altinda "3/4 taraf okudu"; acilinca taraf taraf durum ve saat. Renk anlam tasimaz: durum yazilidir */
+.upd-reads-host { grid-column: 1 / -1; margin-top: 4px; min-width: 0; }
+.upd-reads-host[hidden] { display: none; }
+.upd-reads-sum {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 24px; cursor: pointer;
+  font-size: var(--fs-label); color: var(--text-2);
+}
+.upd-reads-sum .ico, .upd-reads-sum .ico svg { width: 12px; height: 12px; flex: none; }
+.upd-reads-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-small); }
+.upd-reads-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.upd-reads-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.upd-reads-state { flex: none; color: var(--text-2); }
+.upd-reads-row.is-unread .upd-reads-state { font-weight: 600; color: var(--text); }
+@media (max-width: 720px), (hover: none) and (pointer: coarse) { .upd-reads-sum { min-height: 40px; } .upd-add-sum { padding: 12px 0; } }

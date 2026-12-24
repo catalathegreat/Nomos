@@ -1,0 +1,41 @@
+# Zorby Map, Fly.io yedek yolu (docs/YAYIN.md "Yedek yol: Fly.io"). Depo kokunden calistirin:
+#   fly deploy --config deploy/fly.toml --dockerfile Dockerfile
+# "app" adini ve ZORBY_PUBLIC_URL'i kendi uygulama adinizla degistirin. Kurulum anahtari sir olarak verilir:
+#   fly secrets set ZORBY_SETUP_KEY=<openssl rand -base64 24 ciktisi> --config deploy/fly.toml
+app = "zorby-map-ornek"
+primary_region = "fra"
+# Kapanista son kayit ve yedek yazilir
+kill_signal = "SIGTERM"
+kill_timeout = 30
+
+[env]
+  TRUST_PROXY = "1"
+  ZORBY_PUBLIC_URL = "https://zorby-map-ornek.fly.dev"
+  ZORBY_WAR_HEAP_MB = "320"
+  # 1 GB makinede ana is parcacigi + savas iscisi birlikte sigsin
+  NODE_OPTIONS = "--max-old-space-size=512"
+
+# Kalici disk: komiteler burada. Birim tek makineye baglidir ve kopyalanmaz; site disi yedek sarttir.
+[mounts]
+  source = "zorby_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # Uyku yok, tek makine: bellekteki komiteler ve soketler tek surecte yasar
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "30s"
+    method = "GET"
+    path = "/api/health"
+
+[[vm]]
+  memory = "1gb"
+  cpu_kind = "shared"
+  cpus = 1

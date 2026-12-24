@@ -1,0 +1,40 @@
+/* Sunumu uzaktan yonetme (SPEC-v16 4, kol B). Kurgusal Model BM kriz haritasi; zararsiz arayuz stilleri.
+   Onekler .pr-*, #present-remote. Renk anlam tasimaz: ekran var/yok metinle soylenir; yalniz var olan tema
+   degiskenleri. Yonga .tb-chip gorunumunu kullanir. */
+
+.pr-wrap { display: inline-flex; align-items: center; flex: none; }
+.pr-wrap[hidden] { display: none; }
+.pr-chip .pr-ico { display: inline-flex; }
+.pr-chip.pr-none .pr-label { color: var(--text-3); }
+.pr-chip[aria-busy="true"] { cursor: progress; }
+/* rozet yalniz dar ekranda (genis ekranda sayi metnin icinde) */
+.pr-badge { display: none; }
+
+/* gizlilik uyarisi: maddenin altinda gorunur satir (K-19); notr sol cizgi, renk anlam tasimaz */
+.menu-note.pr-warn {
+  margin: 0 10px 6px 34px; padding: 2px 0 2px 8px; max-width: 260px; border-left: 2px solid var(--border-strong);
+  font-size: var(--fs-label); line-height: 1.4; color: var(--text-2);
+}
+.pr-menu { max-width: 320px; }
+
+/* bulten kartinda "Sunumda goster": pasifken soluk, tiklaninca nedeni bildirim olarak yazar */
+.pr-bulletin-btn[aria-disabled="true"] { opacity: 0.5; }
+
+/* sunum ekraninda yok */
+body.presenting #present-remote { display: none; }
+
+/* v16 duzeltme R3-2: 1440 px altinda yalniz simge ve rozet (metin erisilebilir adda); yoksa komite adi bir iki harfe
+   iniyordu (1024 px'te "D") */
+@media (max-width: 1439.98px) {
+  .pr-chip .pr-label { display: none; }
+  .pr-chip .pr-badge {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px;
+    border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: var(--surface);
+    font: 600 var(--fs-label) var(--font-ui); color: var(--text); line-height: 1;
+  }
+  .pr-chip.pr-none .pr-badge { color: var(--text-3); }
+}
+/* dar ekran (oturum saatinin esigi 720 px): 40 px dokunma alani */
+@media (max-width: 719.98px) {
+  .pr-chip { gap: 2px; min-width: 40px; height: 40px; padding: 0 6px; justify-content: center; }
+}

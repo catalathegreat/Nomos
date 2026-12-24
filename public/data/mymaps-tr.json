@@ -1,0 +1,3468 @@
+{
+ "categories": {
+  "Shapes": "Şekiller",
+  "Sports and Recreation": "Spor ve Eğlence",
+  "Places": "Yerler",
+  "Transportation": "Ulaşım",
+  "Crisis": "Kriz",
+  "Weather": "Hava Durumu",
+  "Animals": "Hayvanlar",
+  "Other": "Diğer",
+  "Classic My Maps icons": "Eski My Maps ikonları"
+ },
+ "icons": {
+  "1498": "Kare (küçük)",
+  "1499": "Daire",
+  "1500": "Kare",
+  "1501": "Eşkenar dörtgen",
+  "1502": "Yıldız",
+  "1503": "Yetişkin Eğlencesi",
+  "1504": "Havalimanı",
+  "1505": "Ambulans",
+  "1506": "Hayvan Hizmetleri",
+  "1507": "Hayvan",
+  "1508": "Hayvan Barınağı",
+  "1509": "Sanat",
+  "1510": "ATM",
+  "1511": "Etkinlik",
+  "1512": "Dolar",
+  "1513": "Euro",
+  "1514": "Sterlin",
+  "1515": "Yen/Yuan",
+  "1516": "Berber/Kuaför",
+  "1517": "Kokteyl",
+  "1518": "Pub",
+  "1519": "Beyzbol",
+  "1520": "Basketbol",
+  "1521": "Plaj",
+  "1522": "Bisiklet",
+  "1523": "Manzara Noktası",
+  "1524": "Biyolojik Tehlike",
+  "1525": "Tekne Rampası",
+  "1526": "Kitaplar",
+  "1527": "Bowling",
+  "1528": "Köprü",
+  "1529": "Radyo Kulesi",
+  "1530": "Hamburger",
+  "1531": "İş Yeri",
+  "1532": "Otobüs",
+  "1533": "Teleferik",
+  "1534": "Kafe",
+  "1535": "Fotoğraf",
+  "1536": "Kano",
+  "1537": "Araba Vapuru",
+  "1538": "Araba",
+  "1539": "Oto Tamir",
+  "1540": "Kumar",
+  "1541": "Dikkat",
+  "1542": "Mezarlık",
+  "1543": "Yağmur İhtimali",
+  "1544": "Kimyasal",
+  "1545": "Tavuk",
+  "1546": "Şehir",
+  "1547": "Şehir Merkezi",
+  "1548": "Kamu Binası",
+  "1549": "Giyim",
+  "1550": "Bulutlu",
+  "1551": "İnşaat",
+  "1552": "Adliye",
+  "1553": "İnek",
+  "1554": "Kriket",
+  "1555": "Döviz Bürosu",
+  "1556": "Ölüm",
+  "1557": "Diş Hekimi",
+  "1558": "Sağlık Hizmetleri",
+  "1559": "Yurt",
+  "1560": "Deprem",
+  "1561": "Elektrikçi",
+  "1562": "Park Yeri",
+  "1563": "Merkez Üssü",
+  "1564": "Patlama",
+  "1565": "Fabrika",
+  "1566": "Çiftlik",
+  "1567": "Fast Food",
+  "1568": "Lunapark",
+  "1569": "Vapur",
+  "1570": "Finans Hizmetleri",
+  "1571": "Yangın",
+  "1572": "Balık (Tropikal)",
+  "1573": "Balık",
+  "1574": "Bayrak",
+  "1575": "Sel",
+  "1576": "Sis",
+  "1577": "Restoran",
+  "1578": "Market",
+  "1579": "Amerikan Futbolu",
+  "1580": "Çeşme",
+  "1581": "Benzin İstasyonu",
+  "1582": "Bahçe",
+  "1583": "Güvenlikli Site",
+  "1584": "Hediyelik Eşya",
+  "1585": "Golf",
+  "1586": "Gondol",
+  "1587": "Sağlıklı Gıda",
+  "1588": "Silah",
+  "1589": "Spor Salonu",
+  "1590": "Hırdavat",
+  "1591": "Genel Merkez",
+  "1592": "Buluşma",
+  "1593": "Helikopter",
+  "1594": "Yardım",
+  "1595": "Doğa Yürüyüşü (Grup)",
+  "1596": "Doğa Yürüyüşü",
+  "1597": "Patika Başlangıcı",
+  "1598": "Tarihî Bina",
+  "1599": "Anıt",
+  "1600": "Plaket",
+  "1601": "At",
+  "1602": "Otel",
+  "1603": "Ev",
+  "1604": "Mahalle",
+  "1605": "Kasırga (Güçlü)",
+  "1606": "Kasırga (Zayıf)",
+  "1607": "Dondurma",
+  "1608": "Bilgi",
+  "1609": "İnternet Hizmetleri",
+  "1610": "Mezarlık (Japonya)",
+  "1611": "İlgi Çekici Yer",
+  "1612": "Postane (Japonya)",
+  "1613": "Kuyumcu",
+  "1614": "Karaoke",
+  "1615": "Kayak Kanosu",
+  "1616": "Heyelan",
+  "1617": "Çamaşırhane",
+  "1618": "Deniz Feneri",
+  "1619": "Yıldırım",
+  "1620": "Gekko",
+  "1621": "Gözetleme Kulesi",
+  "1622": "Yat",
+  "1623": "Yat Limanı",
+  "1624": "Hastane (Haç)",
+  "1625": "Sivil Karışıklık",
+  "1626": "Metro",
+  "1627": "Maden",
+  "1628": "Kayıp Kişi",
+  "1629": "Monoray",
+  "1630": "Canavar",
+  "1631": "Bakkal",
+  "1632": "Moped",
+  "1633": "Motosiklet",
+  "1634": "Dağ",
+  "1635": "Sinema",
+  "1636": "Müze",
+  "1637": "Müzik",
+  "1638": "Gazete Bayii",
+  "1639": "STK",
+  "1640": "Erişte",
+  "1641": "Atom",
+  "1642": "Radyoaktif",
+  "1643": "Gözlükçü",
+  "1644": "Otopark",
+  "1645": "Parçalı Bulutlu",
+  "1646": "Eczane",
+  "1647": "Cep Telefonu",
+  "1648": "Telefon",
+  "1649": "Konser Salonu",
+  "1650": "Piknik",
+  "1651": "Pizza",
+  "1652": "Çocuk Parkı",
+  "1653": "Zehir",
+  "1654": "Buradasınız",
+  "1655": "Karakol",
+  "1656": "Polis Arabası",
+  "1657": "Polis",
+  "1658": "Sızıntı",
+  "1659": "Postane",
+  "1660": "Elektrik",
+  "1661": "Yarış",
+  "1662": "Demiryolu",
+  "1663": "Yağmur",
+  "1664": "Kütüphane",
+  "1665": "Emlak",
+  "1666": "Bahai",
+  "1667": "Budist (Hindu)",
+  "1668": "Budist (Çark)",
+  "1669": "Budist (Zen)",
+  "1670": "Hristiyan",
+  "1671": "İbadethane",
+  "1672": "Hindu",
+  "1673": "İslam",
+  "1674": "Jain",
+  "1675": "Yahudi",
+  "1676": "Dua",
+  "1677": "Şinto",
+  "1678": "Sih",
+  "1679": "Fare",
+  "1680": "Koşu",
+  "1681": "Yelken",
+  "1682": "Okul",
+  "1683": "Ayakkabı",
+  "1684": "Alışveriş",
+  "1685": "Alışveriş Arabası",
+  "1686": "Dükkân",
+  "1687": "Duş",
+  "1688": "Kayak (Alp Disiplini)",
+  "1689": "Kayak Asansörü",
+  "1690": "Kayak (Kros)",
+  "1691": "Kızak",
+  "1692": "Karla Karışık Yağmur",
+  "1693": "Kirlilik",
+  "1694": "Kar Tanesi",
+  "1695": "Kar",
+  "1696": "Futbol",
+  "1697": "Spa",
+  "1698": "Stadyum",
+  "1699": "Seyahat",
+  "1700": "Güneşli",
+  "1701": "Yüzme",
+  "1702": "Susuz",
+  "1703": "Su",
+  "1704": "Taksi",
+  "1705": "Çay Evi",
+  "1706": "Tapınak",
+  "1707": "Tenis",
+  "1708": "Amfi Tiyatro",
+  "1709": "Tiyatro",
+  "1710": "Sıcaklık",
+  "1711": "Gök Gürültülü Fırtına",
+  "1712": "Bilet",
+  "1713": "Bilet (Yıldız)",
+  "1714": "Hortum",
+  "1715": "Kule",
+  "1716": "Tren",
+  "1717": "Tren (Buharlı)",
+  "1718": "Tramvay",
+  "1719": "Yeraltı Treni",
+  "1720": "Park",
+  "1721": "Rüzgâr Fırtınası",
+  "1722": "Kamyon",
+  "1723": "Tsunami",
+  "1724": "Tünel",
+  "1725": "Televizyon",
+  "1726": "Üniversite",
+  "1727": "Video",
+  "1728": "Manzara (Kısmi)",
+  "1729": "Manzara",
+  "1730": "Yanardağ",
+  "1731": "Yürüyüş",
+  "1732": "Tuvalet (Erkek)",
+  "1733": "Tuvalet",
+  "1734": "Tuvalet (Kadın)",
+  "1735": "Engelli",
+  "1736": "Rüzgâr",
+  "1737": "Yoga",
+  "1738": "Sıra Numarası",
+  "1739": "Nokta",
+  "1740": "Akademi",
+  "1741": "Araç Kiralama",
+  "1742": "Kreş",
+  "1743": "Hayvanat Bahçesi",
+  "1747": "Bilardo",
+  "1748": "Kaza",
+  "1749": "Defibrilatör (AED)",
+  "1750": "Hava Pisti",
+  "1751": "Uzaylı",
+  "1752": "Okçuluk",
+  "1753": "ATM (Genel)",
+  "1754": "ATV",
+  "1755": "Badminton",
+  "1756": "Banka",
+  "1757": "Banka (Japonya)",
+  "1758": "Won",
+  "1759": "Ayı",
+  "1760": "Kuş Gözlemi",
+  "1761": "Boks",
+  "1762": "Doğum Günü",
+  "1763": "Kamp Aracı",
+  "1764": "Kamp Ateşi",
+  "1765": "Kamp",
+  "1766": "Kedi",
+  "1767": "Mağara",
+  "1768": "Mağaracılık",
+  "1769": "Onay İşareti",
+  "1770": "Şehir Dairesi (Japonya)",
+  "1771": "Tırmanış (Karabina)",
+  "1772": "Tırmanış (İp)",
+  "1773": "Dans",
+  "1774": "Geyik",
+  "1775": "Dinozor",
+  "1776": "Kartal",
+  "1777": "Dalış",
+  "1778": "Köpek",
+  "1779": "Yunus",
+  "1780": "Ördek",
+  "1781": "Atık Boşaltma İstasyonu",
+  "1782": "Asansör",
+  "1783": "Kapı",
+  "1784": "Yürüyen Merdiven (Aşağı)",
+  "1785": "Yürüyen Merdiven (Yukarı)",
+  "1786": "Yürüyen Merdiven",
+  "1787": "Elektrikli Araç Şarj İstasyonu",
+  "1788": "Eskrim",
+  "1789": "İspinoz",
+  "1790": "Yangın Söndürücü",
+  "1791": "İtfaiye (Japonya)",
+  "1792": "Gıda Deposu",
+  "1793": "Tilki",
+  "1794": "Frizbi",
+  "1795": "Timsah",
+  "1796": "Hayalet",
+  "1797": "Zürafa",
+  "1798": "Bardak",
+  "1799": "Golf Sahası",
+  "1800": "Izgara",
+  "1801": "Gitar",
+  "1802": "Balta",
+  "1803": "Burada",
+  "1804": "Tarihî Bina (Çin)",
+  "1805": "Hokey",
+  "1806": "Hastane (Hilal)",
+  "1807": "Hastane",
+  "1808": "Hastane (Kalkan)",
+  "1809": "Jakuzi",
+  "1810": "Sosisli",
+  "1811": "Kaplıca",
+  "1812": "Avcılık",
+  "1813": "Denizanası",
+  "1814": "Jet Ski",
+  "1815": "Kanguru",
+  "1816": "Mutfak",
+  "1817": "Kitesurf",
+  "1818": "Kivi",
+  "1819": "Kraken",
+  "1820": "Dizüstü Bilgisayar",
+  "1821": "Çamaşır Merkezi",
+  "1822": "Aslan",
+  "1823": "Dolap",
+  "1824": "Kayıp Eşya",
+  "1825": "Dövüş Sanatları",
+  "1826": "Buluşma Noktası",
+  "1827": "Şişede Mesaj",
+  "1828": "Maymun",
+  "1829": "Mus Geyiği",
+  "1830": "Mormon",
+  "1831": "Sivrisinek",
+  "1832": "Bıyık",
+  "1833": "Yürüyen Bant",
+  "1834": "Müze (Japonya)",
+  "1835": "Suşi",
+  "1836": "Sigara İçilmez",
+  "1837": "Nordik Yürüyüşü",
+  "1838": "Paraşüt",
+  "1839": "Papağan",
+  "1840": "Penguen",
+  "1841": "Eczane (Avrupa)",
+  "1842": "Polis (Japonya)",
+  "1843": "Polo",
+  "1844": "Bebek Arabası",
+  "1845": "Yazıcı",
+  "1846": "Alıntı",
+  "1847": "Tavşan",
+  "1848": "Rakun",
+  "1849": "Raketbol",
+  "1850": "Geri Dönüşüm",
+  "1851": "Gergedan",
+  "1852": "Hamamböceği",
+  "1853": "Yol Çalışması",
+  "1854": "Robot",
+  "1855": "Taş Koleksiyonu",
+  "1856": "Roket",
+  "1857": "Çöp",
+  "1858": "Ragbi",
+  "1859": "Karavan",
+  "1860": "Okul (Japonya)",
+  "1861": "Tüplü Dalış",
+  "1862": "Fok",
+  "1863": "Köpekbalığı",
+  "1864": "Gemi Enkazı",
+  "1865": "Duşlar",
+  "1866": "Kaykay",
+  "1867": "Buz Pateni",
+  "1868": "Sigara İçilir",
+  "1869": "Yılan",
+  "1870": "Şnorkel",
+  "1871": "Snowboard",
+  "1872": "Kar Motosikleti",
+  "1873": "Kar Ayakkabısı Yürüyüşü",
+  "1874": "Kuş",
+  "1875": "Squash",
+  "1876": "Sincap",
+  "1877": "Merdiven",
+  "1878": "Yıldız Gözlemi",
+  "1879": "Bira",
+  "1880": "Sörf",
+  "1881": "Yelkenli Gemi",
+  "1882": "Gelgit Havuzu",
+  "1883": "Traktör",
+  "1884": "Trafik Lambası",
+  "1885": "Hazine Sandığı",
+  "1886": "Ağaç",
+  "1887": "Ağaç (Palmiye)",
+  "1888": "Kaplumbağa",
+  "1889": "UFO",
+  "1890": "Voleybol",
+  "1891": "Bekleme Salonu",
+  "1892": "Şelale",
+  "1893": "Halter",
+  "1894": "Balina",
+  "1895": "Wi-Fi",
+  "1896": "Rüzgâr Sörfü",
+  "1897": "Wingsuit",
+  "1898": "X",
+  "1899": "İğne"
+ },
+ "older": {
+  "0": {
+   "tr": "Nokta (kırmızı)",
+   "en": "Dot (red)"
+  },
+  "1": {
+   "tr": "Nokta (mavi)",
+   "en": "Dot (blue)"
+  },
+  "2": {
+   "tr": "Nokta (sarı)",
+   "en": "Dot (yellow)"
+  },
+  "3": {
+   "tr": "Nokta (yeşil)",
+   "en": "Dot (green)"
+  },
+  "4": {
+   "tr": "Nokta (kahverengi)",
+   "en": "Dot (brown)"
+  },
+  "5": {
+   "tr": "Nokta (gri)",
+   "en": "Dot (grey)"
+  },
+  "6": {
+   "tr": "Nokta (mor)",
+   "en": "Dot (purple)"
+  },
+  "7": {
+   "tr": "Nokta (turkuaz)",
+   "en": "Dot (turquoise)"
+  },
+  "8": {
+   "tr": "Nokta (kırmızı)",
+   "en": "Dot (red)"
+  },
+  "9": {
+   "tr": "Nokta (yeşil)",
+   "en": "Dot (green)"
+  },
+  "10": {
+   "tr": "Nokta (mavi)",
+   "en": "Dot (blue)"
+  },
+  "11": {
+   "tr": "Nokta (beyaz)",
+   "en": "Dot (white)"
+  },
+  "12": {
+   "tr": "Kan hücresi (küçük)",
+   "en": "Blood cell (small)"
+  },
+  "13": {
+   "tr": "Kan hücresi (orta)",
+   "en": "Blood cell (medium)"
+  },
+  "14": {
+   "tr": "Kan hücresi (büyük)",
+   "en": "Blood cell (large)"
+  },
+  "15": {
+   "tr": "Nokta (turuncu)",
+   "en": "Dot (orange)"
+  },
+  "16": {
+   "tr": "İlgi çekici yer",
+   "en": "Point of interest"
+  },
+  "18": {
+   "tr": "Sanat",
+   "en": "Arts"
+  },
+  "20": {
+   "tr": "Bar",
+   "en": "Bar"
+  },
+  "22": {
+   "tr": "Nokta (mavi)",
+   "en": "Dot (blue)"
+  },
+  "24": {
+   "tr": "İğne (mavi)",
+   "en": "Pin (blue)"
+  },
+  "25": {
+   "tr": "Otobüs",
+   "en": "Bus"
+  },
+  "27": {
+   "tr": "Taksi",
+   "en": "Taxi"
+  },
+  "29": {
+   "tr": "Kamp ateşi",
+   "en": "Campfire"
+  },
+  "31": {
+   "tr": "Kamp alanı",
+   "en": "Campground"
+  },
+  "33": {
+   "tr": "Dikkat",
+   "en": "Caution"
+  },
+  "35": {
+   "tr": "Kafe",
+   "en": "Coffee shop"
+  },
+  "37": {
+   "tr": "Bakkal",
+   "en": "Convenience store"
+  },
+  "39": {
+   "tr": "Bisiklet",
+   "en": "Cycling"
+  },
+  "41": {
+   "tr": "Dolar",
+   "en": "Dollar"
+  },
+  "43": {
+   "tr": "İçme suyu",
+   "en": "Drinking water"
+  },
+  "45": {
+   "tr": "Deprem",
+   "en": "Earthquake"
+  },
+  "47": {
+   "tr": "Elektronik",
+   "en": "Electronics"
+  },
+  "49": {
+   "tr": "Vapur",
+   "en": "Ferry"
+  },
+  "51": {
+   "tr": "İtfaiye",
+   "en": "Fire department"
+  },
+  "53": {
+   "tr": "Balık tutma",
+   "en": "Fishing"
+  },
+  "55": {
+   "tr": "Bayrak",
+   "en": "Flag"
+  },
+  "57": {
+   "tr": "Benzin istasyonu",
+   "en": "Gas station"
+  },
+  "59": {
+   "tr": "Golfçü",
+   "en": "Golfer"
+  },
+  "61": {
+   "tr": "Nokta (yeşil)",
+   "en": "Dot (green)"
+  },
+  "62": {
+   "tr": "İğne (yeşil)",
+   "en": "Pin (green)"
+  },
+  "63": {
+   "tr": "Market",
+   "en": "Grocery store"
+  },
+  "65": {
+   "tr": "Helikopter",
+   "en": "Helicopter"
+  },
+  "67": {
+   "tr": "Yürüyüşçü",
+   "en": "Hiker"
+  },
+  "69": {
+   "tr": "Ev ve bahçe",
+   "en": "Home and garden"
+  },
+  "71": {
+   "tr": "Binicilik",
+   "en": "Horseback riding"
+  },
+  "73": {
+   "tr": "Hastane",
+   "en": "Hospital"
+  },
+  "75": {
+   "tr": "Kaplıca",
+   "en": "Hot springs"
+  },
+  "77": {
+   "tr": "Bilgi",
+   "en": "Information"
+  },
+  "79": {
+   "tr": "Simge yapı (Japonya)",
+   "en": "Landmark (Japan)"
+  },
+  "81": {
+   "tr": "Konaklama",
+   "en": "Lodging"
+  },
+  "83": {
+   "tr": "Yat limanı",
+   "en": "Marina"
+  },
+  "85": {
+   "tr": "Tamirci",
+   "en": "Mechanic"
+  },
+  "87": {
+   "tr": "Motosiklet",
+   "en": "Motorcycling"
+  },
+  "89": {
+   "tr": "Sinema",
+   "en": "Movies"
+  },
+  "91": {
+   "tr": "Nokta (turuncu)",
+   "en": "Dot (orange)"
+  },
+  "92": {
+   "tr": "İğne (turuncu)",
+   "en": "Pin (orange)"
+  },
+  "93": {
+   "tr": "Otopark",
+   "en": "Parking lot"
+  },
+  "95": {
+   "tr": "Eczane (ABD)",
+   "en": "Pharmacy (US)"
+  },
+  "97": {
+   "tr": "Telefon",
+   "en": "Phone"
+  },
+  "99": {
+   "tr": "Piknik",
+   "en": "Picnic"
+  },
+  "101": {
+   "tr": "Nokta (pembe)",
+   "en": "Dot (pink)"
+  },
+  "102": {
+   "tr": "İğne (pembe)",
+   "en": "Pin (pink)"
+  },
+  "103": {
+   "tr": "Uçak",
+   "en": "Plane"
+  },
+  "105": {
+   "tr": "Polis",
+   "en": "Police"
+  },
+  "107": {
+   "tr": "Postane (Japonya)",
+   "en": "Post office (Japan)"
+  },
+  "109": {
+   "tr": "Postane (ABD)",
+   "en": "Post office (US)"
+  },
+  "111": {
+   "tr": "Nokta (mor)",
+   "en": "Dot (purple)"
+  },
+  "112": {
+   "tr": "İğne (mor)",
+   "en": "Pin (purple)"
+  },
+  "113": {
+   "tr": "Soru işareti",
+   "en": "Question mark"
+  },
+  "115": {
+   "tr": "Demiryolu",
+   "en": "Rail"
+  },
+  "117": {
+   "tr": "Park bekçisi istasyonu",
+   "en": "Ranger station"
+  },
+  "119": {
+   "tr": "Emlak",
+   "en": "Real estate"
+  },
+  "121": {
+   "tr": "Geri dönüşüm",
+   "en": "Recycling"
+  },
+  "123": {
+   "tr": "Nokta (kırmızı)",
+   "en": "Dot (red)"
+  },
+  "124": {
+   "tr": "İğne (kırmızı)",
+   "en": "Pin (red)"
+  },
+  "125": {
+   "tr": "Restoran",
+   "en": "Restaurant"
+  },
+  "127": {
+   "tr": "Yelken",
+   "en": "Sailing"
+  },
+  "129": {
+   "tr": "Kuaför",
+   "en": "Salon"
+  },
+  "131": {
+   "tr": "Alışveriş",
+   "en": "Shopping"
+  },
+  "133": {
+   "tr": "Büfe",
+   "en": "Snack bar"
+  },
+  "135": {
+   "tr": "Kar tanesi",
+   "en": "Snowflake"
+  },
+  "137": {
+   "tr": "Spor tesisi",
+   "en": "Sports venue"
+  },
+  "139": {
+   "tr": "Yüzme",
+   "en": "Swimming"
+  },
+  "141": {
+   "tr": "Tuvaletler",
+   "en": "Restrooms"
+  },
+  "143": {
+   "tr": "Patika",
+   "en": "Trail"
+  },
+  "145": {
+   "tr": "Ağaç",
+   "en": "Tree"
+  },
+  "147": {
+   "tr": "Kamyon",
+   "en": "Truck"
+  },
+  "149": {
+   "tr": "Su",
+   "en": "Water"
+  },
+  "151": {
+   "tr": "Şelale",
+   "en": "Waterfall"
+  },
+  "153": {
+   "tr": "Web kamerası",
+   "en": "Webcam"
+  },
+  "155": {
+   "tr": "Engelli erişimi",
+   "en": "Wheelchair accessible"
+  },
+  "157": {
+   "tr": "Nokta (sarı)",
+   "en": "Dot (yellow)"
+  },
+  "158": {
+   "tr": "İğne (sarı)",
+   "en": "Pin (yellow)"
+  },
+  "159": {
+   "tr": "Raptiye (mavi)",
+   "en": "Pushpin (blue)"
+  },
+  "161": {
+   "tr": "Raptiye (yeşil)",
+   "en": "Pushpin (green)"
+  },
+  "163": {
+   "tr": "İğne (açık mavi)",
+   "en": "Pin (light blue)"
+  },
+  "164": {
+   "tr": "Raptiye (açık mavi)",
+   "en": "Pushpin (light blue)"
+  },
+  "165": {
+   "tr": "Raptiye (pembe)",
+   "en": "Pushpin (pink)"
+  },
+  "166": {
+   "tr": "Raptiye (mor)",
+   "en": "Pushpin (purple)"
+  },
+  "167": {
+   "tr": "Raptiye (kırmızı)",
+   "en": "Pushpin (red)"
+  },
+  "168": {
+   "tr": "Raptiye (sarı)",
+   "en": "Pushpin (yellow)"
+  },
+  "169": {
+   "tr": "Nokta (açık mavi)",
+   "en": "Dot (light blue)"
+  },
+  "170": {
+   "tr": "Market",
+   "en": "Grocery store"
+  },
+  "172": {
+   "tr": "İğne (gri)",
+   "en": "Pin (grey)"
+  },
+  "175": {
+   "tr": "Ok (gri)",
+   "en": "Arrow (grey)"
+  },
+  "177": {
+   "tr": "Kamera",
+   "en": "Camera"
+  },
+  "179": {
+   "tr": "Kaya düşmesi",
+   "en": "Falling rocks"
+  },
+  "181": {
+   "tr": "Bilgi (daire)",
+   "en": "Information (circle)"
+  },
+  "183": {
+   "tr": "Erkek",
+   "en": "Man"
+  },
+  "185": {
+   "tr": "Parçalı bulutlu",
+   "en": "Partly cloudy"
+  },
+  "187": {
+   "tr": "Yağmurlu",
+   "en": "Rainy"
+  },
+  "189": {
+   "tr": "Kayak",
+   "en": "Skiing"
+  },
+  "191": {
+   "tr": "Yeraltı treni",
+   "en": "Subway"
+  },
+  "193": {
+   "tr": "Güneşli",
+   "en": "Sunny"
+  },
+  "195": {
+   "tr": "Tramvay",
+   "en": "Tram"
+  },
+  "197": {
+   "tr": "Yanardağ",
+   "en": "Volcano"
+  },
+  "199": {
+   "tr": "Kadın",
+   "en": "Woman"
+  },
+  "201": {
+   "tr": "Euro",
+   "en": "Euro"
+  },
+  "203": {
+   "tr": "Yen",
+   "en": "Yen"
+  },
+  "205": {
+   "tr": "Havalimanı",
+   "en": "Airport"
+  },
+  "207": {
+   "tr": "Arena",
+   "en": "Arena"
+  },
+  "209": {
+   "tr": "Ters ok",
+   "en": "Reverse arrow"
+  },
+  "211": {
+   "tr": "Bar",
+   "en": "Bar"
+  },
+  "213": {
+   "tr": "Dürbün",
+   "en": "Binoculars"
+  },
+  "215": {
+   "tr": "Tekne rampası",
+   "en": "Boat launch"
+  },
+  "217": {
+   "tr": "Kopuk bağlantı",
+   "en": "Broken link"
+  },
+  "219": {
+   "tr": "Binalar",
+   "en": "Buildings"
+  },
+  "221": {
+   "tr": "Kano",
+   "en": "Canoeing"
+  },
+  "223": {
+   "tr": "Başkent (büyük, vurgulu)",
+   "en": "Capital (large, highlighted)"
+  },
+  "225": {
+   "tr": "Başkent (büyük)",
+   "en": "Capital (large)"
+  },
+  "227": {
+   "tr": "Başkent (küçük, vurgulu)",
+   "en": "Capital (small, highlighted)"
+  },
+  "229": {
+   "tr": "Başkent (küçük)",
+   "en": "Capital (small)"
+  },
+  "231": {
+   "tr": "Araba vapuru",
+   "en": "Car ferry"
+  },
+  "233": {
+   "tr": "Mezarlık (Japonya)",
+   "en": "Cemetery (Japan)"
+  },
+  "235": {
+   "tr": "Mezarlık",
+   "en": "Cemetery"
+  },
+  "237": {
+   "tr": "Kilise",
+   "en": "Church"
+  },
+  "239": {
+   "tr": "Kahve",
+   "en": "Coffee"
+  },
+  "241": {
+   "tr": "Bakkal",
+   "en": "Convenience store"
+  },
+  "243": {
+   "tr": "Nişangâh (vurgulu)",
+   "en": "Crosshairs (highlighted)"
+  },
+  "245": {
+   "tr": "Nişangâh",
+   "en": "Crosshairs"
+  },
+  "247": {
+   "tr": "Kayaklı koşu",
+   "en": "Cross-country skiing"
+  },
+  "249": {
+   "tr": "Yemek",
+   "en": "Dining"
+  },
+  "251": {
+   "tr": "Donut",
+   "en": "Donut"
+  },
+  "253": {
+   "tr": "Kaya düşmesi",
+   "en": "Falling rocks"
+  },
+  "255": {
+   "tr": "Yasak",
+   "en": "Forbidden"
+  },
+  "257": {
+   "tr": "Füniküler",
+   "en": "Funicular"
+  },
+  "259": {
+   "tr": "Benzin istasyonu",
+   "en": "Gas station"
+  },
+  "261": {
+   "tr": "Coğrafi özellikler",
+   "en": "Geographic features"
+  },
+  "263": {
+   "tr": "Golf",
+   "en": "Golf"
+  },
+  "265": {
+   "tr": "Gondol",
+   "en": "Gondola"
+  },
+  "267": {
+   "tr": "Devlet daireleri",
+   "en": "Government buildings"
+  },
+  "269": {
+   "tr": "Market",
+   "en": "Grocery"
+  },
+  "271": {
+   "tr": "Helikopter pisti",
+   "en": "Heliport"
+  },
+  "273": {
+   "tr": "Otoyol",
+   "en": "Highway"
+  },
+  "275": {
+   "tr": "Hindu tapınağı",
+   "en": "Hindu temple"
+  },
+  "277": {
+   "tr": "Bilgi (i)",
+   "en": "Information (i)"
+  },
+  "279": {
+   "tr": "Simge yapı",
+   "en": "Landmark"
+  },
+  "281": {
+   "tr": "Kütüphane",
+   "en": "Library"
+  },
+  "283": {
+   "tr": "Deniz feneri",
+   "en": "Lighthouse"
+  },
+  "285": {
+   "tr": "Cami",
+   "en": "Mosque"
+  },
+  "287": {
+   "tr": "Dağlar",
+   "en": "Mountains"
+  },
+  "289": {
+   "tr": "Müze",
+   "en": "Museum"
+  },
+  "291": {
+   "tr": "Boş eşkenar dörtgen",
+   "en": "Open diamond"
+  },
+  "293": {
+   "tr": "Otopark",
+   "en": "Parking lot"
+  },
+  "295": {
+   "tr": "Park",
+   "en": "Park"
+  },
+  "297": {
+   "tr": "Eczane (artı)",
+   "en": "Pharmacy (plus)"
+  },
+  "299": {
+   "tr": "Eczane (Rx)",
+   "en": "Pharmacy (Rx)"
+  },
+  "300": {
+   "tr": "Mini iğne (kırmızı)",
+   "en": "Mini pin (red)"
+  },
+  "302": {
+   "tr": "Yer işareti (daire, vurgulu)",
+   "en": "Placemark (circle, highlighted)"
+  },
+  "304": {
+   "tr": "Yer işareti (daire)",
+   "en": "Placemark (circle)"
+  },
+  "306": {
+   "tr": "Yer işareti (kare, vurgulu)",
+   "en": "Placemark (square, highlighted)"
+  },
+  "308": {
+   "tr": "Yer işareti (kare)",
+   "en": "Placemark (square)"
+  },
+  "310": {
+   "tr": "Dar mini iğne (kırmızı)",
+   "en": "Mini pin, narrow (red)"
+  },
+  "311": {
+   "tr": "Oynat",
+   "en": "Play"
+  },
+  "313": {
+   "tr": "İlgi çekici yer",
+   "en": "Point of interest"
+  },
+  "315": {
+   "tr": "Polis rozeti",
+   "en": "Police badge"
+  },
+  "317": {
+   "tr": "Çokgen",
+   "en": "Polygon"
+  },
+  "319": {
+   "tr": "Postane (Japonya)",
+   "en": "Post office (Japan)"
+  },
+  "321": {
+   "tr": "Postane",
+   "en": "Post office"
+  },
+  "323": {
+   "tr": "Dua",
+   "en": "Prayer"
+  },
+  "325": {
+   "tr": "Park bekçisi istasyonu",
+   "en": "Ranger station"
+  },
+  "327": {
+   "tr": "Gözetleme kulesi",
+   "en": "Ranger tower"
+  },
+  "329": {
+   "tr": "Otobüs (alternatif)",
+   "en": "Bus (alternative)"
+  },
+  "331": {
+   "tr": "Bakkal (alternatif)",
+   "en": "Convenience store (alternative)"
+  },
+  "333": {
+   "tr": "Yemek (alternatif)",
+   "en": "Dining (alternative)"
+  },
+  "335": {
+   "tr": "Benzin istasyonu (alternatif)",
+   "en": "Gas station (alternative)"
+  },
+  "337": {
+   "tr": "Bilgi dairesi (alternatif)",
+   "en": "Information circle (alternative)"
+  },
+  "339": {
+   "tr": "Konaklama (alternatif)",
+   "en": "Lodging (alternative)"
+  },
+  "341": {
+   "tr": "Otopark (alternatif)",
+   "en": "Parking lot (alternative)"
+  },
+  "343": {
+   "tr": "Telefon (alternatif)",
+   "en": "Phone (alternative)"
+  },
+  "345": {
+   "tr": "Engelli erişimi (alternatif)",
+   "en": "Wheelchair accessible (alternative)"
+  },
+  "347": {
+   "tr": "Yol levhası 1",
+   "en": "Road shield 1"
+  },
+  "349": {
+   "tr": "Yol levhası 2",
+   "en": "Road shield 2"
+  },
+  "351": {
+   "tr": "Yol levhası 3",
+   "en": "Road shield 3"
+  },
+  "353": {
+   "tr": "Cetvel",
+   "en": "Ruler"
+  },
+  "355": {
+   "tr": "Okul",
+   "en": "School"
+  },
+  "357": {
+   "tr": "Deniz limanı",
+   "en": "Seaport"
+  },
+  "359": {
+   "tr": "Duş",
+   "en": "Shower"
+  },
+  "361": {
+   "tr": "Şinto mabedi (Japonya)",
+   "en": "Shrine (Japan)"
+  },
+  "363": {
+   "tr": "Kayak asansörü",
+   "en": "Ski lift"
+  },
+  "365": {
+   "tr": "Kızak",
+   "en": "Sledding"
+  },
+  "367": {
+   "tr": "Kare",
+   "en": "Square"
+  },
+  "369": {
+   "tr": "Ahır",
+   "en": "Stable"
+  },
+  "371": {
+   "tr": "Yıldız",
+   "en": "Star"
+  },
+  "373": {
+   "tr": "Sinagog",
+   "en": "Synagogue"
+  },
+  "375": {
+   "tr": "Hedef",
+   "en": "Target"
+  },
+  "377": {
+   "tr": "Tapınak (Japonya)",
+   "en": "Temple (Japan)"
+  },
+  "379": {
+   "tr": "Arazi",
+   "en": "Terrain"
+  },
+  "381": {
+   "tr": "Gök gürültülü fırtına",
+   "en": "Thunderstorm"
+  },
+  "383": {
+   "tr": "Üçgen",
+   "en": "Triangle"
+  },
+  "385": {
+   "tr": "Trafik",
+   "en": "Traffic"
+  },
+  "387": {
+   "tr": "Trafik (liste)",
+   "en": "Traffic (list)"
+  },
+  "389": {
+   "tr": "Tarım",
+   "en": "Agriculture"
+  },
+  "390": {
+   "tr": "Fabrika",
+   "en": "Factory"
+  },
+  "391": {
+   "tr": "Gölgeli nokta",
+   "en": "Shaded dot"
+  },
+  "392": {
+   "tr": "Güzergâh",
+   "en": "Route"
+  },
+  "393": {
+   "tr": "Rakam 10 (mavi)",
+   "en": "Number 10 (blue)"
+  },
+  "394": {
+   "tr": "Rakam 10",
+   "en": "Number 10"
+  },
+  "395": {
+   "tr": "Rakam 1 (mavi)",
+   "en": "Number 1 (blue)"
+  },
+  "396": {
+   "tr": "Rakam 1",
+   "en": "Number 1"
+  },
+  "397": {
+   "tr": "Rakam 2 (mavi)",
+   "en": "Number 2 (blue)"
+  },
+  "398": {
+   "tr": "Rakam 2",
+   "en": "Number 2"
+  },
+  "399": {
+   "tr": "Rakam 3 (mavi)",
+   "en": "Number 3 (blue)"
+  },
+  "400": {
+   "tr": "Rakam 3",
+   "en": "Number 3"
+  },
+  "401": {
+   "tr": "Rakam 4 (mavi)",
+   "en": "Number 4 (blue)"
+  },
+  "402": {
+   "tr": "Rakam 4",
+   "en": "Number 4"
+  },
+  "403": {
+   "tr": "Rakam 5 (mavi)",
+   "en": "Number 5 (blue)"
+  },
+  "404": {
+   "tr": "Rakam 5",
+   "en": "Number 5"
+  },
+  "405": {
+   "tr": "Rakam 6 (mavi)",
+   "en": "Number 6 (blue)"
+  },
+  "406": {
+   "tr": "Rakam 6",
+   "en": "Number 6"
+  },
+  "407": {
+   "tr": "Rakam 7 (mavi)",
+   "en": "Number 7 (blue)"
+  },
+  "408": {
+   "tr": "Rakam 7",
+   "en": "Number 7"
+  },
+  "409": {
+   "tr": "Rakam 8 (mavi)",
+   "en": "Number 8 (blue)"
+  },
+  "410": {
+   "tr": "Rakam 8",
+   "en": "Number 8"
+  },
+  "411": {
+   "tr": "Rakam 9 (mavi)",
+   "en": "Number 9 (blue)"
+  },
+  "412": {
+   "tr": "Rakam 9",
+   "en": "Number 9"
+  },
+  "413": {
+   "tr": "Harf A (mavi)",
+   "en": "Letter A (blue)"
+  },
+  "414": {
+   "tr": "Harf A",
+   "en": "Letter A"
+  },
+  "415": {
+   "tr": "Harf B (mavi)",
+   "en": "Letter B (blue)"
+  },
+  "416": {
+   "tr": "Harf B",
+   "en": "Letter B"
+  },
+  "417": {
+   "tr": "Harf C (mavi)",
+   "en": "Letter C (blue)"
+  },
+  "418": {
+   "tr": "Harf C",
+   "en": "Letter C"
+  },
+  "419": {
+   "tr": "Harf D (mavi)",
+   "en": "Letter D (blue)"
+  },
+  "420": {
+   "tr": "Harf D",
+   "en": "Letter D"
+  },
+  "421": {
+   "tr": "Harf E (mavi)",
+   "en": "Letter E (blue)"
+  },
+  "422": {
+   "tr": "Harf E",
+   "en": "Letter E"
+  },
+  "423": {
+   "tr": "Harf F (mavi)",
+   "en": "Letter F (blue)"
+  },
+  "424": {
+   "tr": "Harf F",
+   "en": "Letter F"
+  },
+  "425": {
+   "tr": "Harf G (mavi)",
+   "en": "Letter G (blue)"
+  },
+  "426": {
+   "tr": "Harf G",
+   "en": "Letter G"
+  },
+  "427": {
+   "tr": "Harf H (mavi)",
+   "en": "Letter H (blue)"
+  },
+  "428": {
+   "tr": "Harf H",
+   "en": "Letter H"
+  },
+  "429": {
+   "tr": "Harf I (mavi)",
+   "en": "Letter I (blue)"
+  },
+  "430": {
+   "tr": "Harf I",
+   "en": "Letter I"
+  },
+  "431": {
+   "tr": "Harf J (mavi)",
+   "en": "Letter J (blue)"
+  },
+  "432": {
+   "tr": "Harf J",
+   "en": "Letter J"
+  },
+  "433": {
+   "tr": "Harf K (mavi)",
+   "en": "Letter K (blue)"
+  },
+  "434": {
+   "tr": "Harf K",
+   "en": "Letter K"
+  },
+  "435": {
+   "tr": "Harf L (mavi)",
+   "en": "Letter L (blue)"
+  },
+  "436": {
+   "tr": "Harf L",
+   "en": "Letter L"
+  },
+  "437": {
+   "tr": "Harf M (mavi)",
+   "en": "Letter M (blue)"
+  },
+  "438": {
+   "tr": "Harf M",
+   "en": "Letter M"
+  },
+  "439": {
+   "tr": "Harf N (mavi)",
+   "en": "Letter N (blue)"
+  },
+  "440": {
+   "tr": "Harf N",
+   "en": "Letter N"
+  },
+  "441": {
+   "tr": "Harf O (mavi)",
+   "en": "Letter O (blue)"
+  },
+  "442": {
+   "tr": "Harf O",
+   "en": "Letter O"
+  },
+  "443": {
+   "tr": "Harf P (mavi)",
+   "en": "Letter P (blue)"
+  },
+  "444": {
+   "tr": "Harf P",
+   "en": "Letter P"
+  },
+  "445": {
+   "tr": "Harf Q (mavi)",
+   "en": "Letter Q (blue)"
+  },
+  "446": {
+   "tr": "Harf Q",
+   "en": "Letter Q"
+  },
+  "447": {
+   "tr": "Harf R (mavi)",
+   "en": "Letter R (blue)"
+  },
+  "448": {
+   "tr": "Harf R",
+   "en": "Letter R"
+  },
+  "449": {
+   "tr": "Harf S (mavi)",
+   "en": "Letter S (blue)"
+  },
+  "450": {
+   "tr": "Harf S",
+   "en": "Letter S"
+  },
+  "451": {
+   "tr": "Harf T (mavi)",
+   "en": "Letter T (blue)"
+  },
+  "452": {
+   "tr": "Harf T",
+   "en": "Letter T"
+  },
+  "453": {
+   "tr": "Harf U (mavi)",
+   "en": "Letter U (blue)"
+  },
+  "454": {
+   "tr": "Harf U",
+   "en": "Letter U"
+  },
+  "455": {
+   "tr": "Harf V (mavi)",
+   "en": "Letter V (blue)"
+  },
+  "456": {
+   "tr": "Harf V",
+   "en": "Letter V"
+  },
+  "457": {
+   "tr": "Harf W (mavi)",
+   "en": "Letter W (blue)"
+  },
+  "458": {
+   "tr": "Harf W",
+   "en": "Letter W"
+  },
+  "459": {
+   "tr": "Harf X (mavi)",
+   "en": "Letter X (blue)"
+  },
+  "460": {
+   "tr": "Harf X",
+   "en": "Letter X"
+  },
+  "461": {
+   "tr": "Harf Y (mavi)",
+   "en": "Letter Y (blue)"
+  },
+  "462": {
+   "tr": "Harf Y",
+   "en": "Letter Y"
+  },
+  "463": {
+   "tr": "Harf Z (mavi)",
+   "en": "Letter Z (blue)"
+  },
+  "464": {
+   "tr": "Harf Z",
+   "en": "Letter Z"
+  },
+  "465": {
+   "tr": "Boş (mavi)",
+   "en": "Blank (blue)"
+  },
+  "466": {
+   "tr": "Daire (mavi)",
+   "en": "Circle (blue)"
+  },
+  "467": {
+   "tr": "Eşkenar dörtgen (mavi)",
+   "en": "Diamond (blue)"
+  },
+  "468": {
+   "tr": "Kare (mavi)",
+   "en": "Square (blue)"
+  },
+  "469": {
+   "tr": "Yıldız (mavi)",
+   "en": "Star (blue)"
+  },
+  "470": {
+   "tr": "Başla",
+   "en": "Go"
+  },
+  "471": {
+   "tr": "Boş (yeşil)",
+   "en": "Blank (green)"
+  },
+  "472": {
+   "tr": "Daire (yeşil)",
+   "en": "Circle (green)"
+  },
+  "473": {
+   "tr": "Eşkenar dörtgen (yeşil)",
+   "en": "Diamond (green)"
+  },
+  "474": {
+   "tr": "Kare (yeşil)",
+   "en": "Square (green)"
+  },
+  "475": {
+   "tr": "Yıldız (yeşil)",
+   "en": "Star (green)"
+  },
+  "476": {
+   "tr": "Boş (açık mavi)",
+   "en": "Blank (light blue)"
+  },
+  "477": {
+   "tr": "Daire (açık mavi)",
+   "en": "Circle (light blue)"
+  },
+  "478": {
+   "tr": "Eşkenar dörtgen (açık mavi)",
+   "en": "Diamond (light blue)"
+  },
+  "479": {
+   "tr": "Kare (açık mavi)",
+   "en": "Square (light blue)"
+  },
+  "480": {
+   "tr": "Yıldız (açık mavi)",
+   "en": "Star (light blue)"
+  },
+  "481": {
+   "tr": "Boş (turuncu)",
+   "en": "Blank (orange)"
+  },
+  "482": {
+   "tr": "Daire (turuncu)",
+   "en": "Circle (orange)"
+  },
+  "483": {
+   "tr": "Eşkenar dörtgen (turuncu)",
+   "en": "Diamond (orange)"
+  },
+  "484": {
+   "tr": "Kare (turuncu)",
+   "en": "Square (orange)"
+  },
+  "485": {
+   "tr": "Yıldız (turuncu)",
+   "en": "Star (orange)"
+  },
+  "486": {
+   "tr": "Duraklat",
+   "en": "Pause"
+  },
+  "487": {
+   "tr": "Boş (pembe)",
+   "en": "Blank (pink)"
+  },
+  "488": {
+   "tr": "Daire (pembe)",
+   "en": "Circle (pink)"
+  },
+  "489": {
+   "tr": "Eşkenar dörtgen (pembe)",
+   "en": "Diamond (pink)"
+  },
+  "490": {
+   "tr": "Kare (pembe)",
+   "en": "Square (pink)"
+  },
+  "491": {
+   "tr": "Yıldız (pembe)",
+   "en": "Star (pink)"
+  },
+  "492": {
+   "tr": "Boş (mor)",
+   "en": "Blank (purple)"
+  },
+  "493": {
+   "tr": "Daire (mor)",
+   "en": "Circle (purple)"
+  },
+  "494": {
+   "tr": "Eşkenar dörtgen (mor)",
+   "en": "Diamond (purple)"
+  },
+  "495": {
+   "tr": "Kare (mor)",
+   "en": "Square (purple)"
+  },
+  "496": {
+   "tr": "Yıldız (mor)",
+   "en": "Star (purple)"
+  },
+  "497": {
+   "tr": "Boş (kırmızı)",
+   "en": "Blank (red)"
+  },
+  "498": {
+   "tr": "Daire (kırmızı)",
+   "en": "Circle (red)"
+  },
+  "499": {
+   "tr": "Eşkenar dörtgen (kırmızı)",
+   "en": "Diamond (red)"
+  },
+  "500": {
+   "tr": "Kare (kırmızı)",
+   "en": "Square (red)"
+  },
+  "501": {
+   "tr": "Yıldız (kırmızı)",
+   "en": "Star (red)"
+  },
+  "502": {
+   "tr": "Dur",
+   "en": "Stop"
+  },
+  "504": {
+   "tr": "Daire (beyaz)",
+   "en": "Circle (white)"
+  },
+  "505": {
+   "tr": "Eşkenar dörtgen (beyaz)",
+   "en": "Diamond (white)"
+  },
+  "506": {
+   "tr": "Kare (beyaz)",
+   "en": "Square (white)"
+  },
+  "507": {
+   "tr": "Yıldız (beyaz)",
+   "en": "Star (white)"
+  },
+  "508": {
+   "tr": "Boş (sarı)",
+   "en": "Blank (yellow)"
+  },
+  "509": {
+   "tr": "Daire (sarı)",
+   "en": "Circle (yellow)"
+  },
+  "510": {
+   "tr": "Eşkenar dörtgen (sarı)",
+   "en": "Diamond (yellow)"
+  },
+  "511": {
+   "tr": "Kare (sarı)",
+   "en": "Square (yellow)"
+  },
+  "512": {
+   "tr": "Yıldız (sarı)",
+   "en": "Star (yellow)"
+  },
+  "513": {
+   "tr": "Adsız",
+   "en": "Unnamed"
+  },
+  "514": {
+   "tr": "Raptiye (beyaz)",
+   "en": "Pushpin (white)"
+  },
+  "515": {
+   "tr": "Saydam (1)",
+   "en": "Transparent (1)"
+  },
+  "516": {
+   "tr": "Saydam (2)",
+   "en": "Transparent (2)"
+  },
+  "517": {
+   "tr": "Saydam (3)",
+   "en": "Transparent (3)"
+  },
+  "518": {
+   "tr": "Saydam (4)",
+   "en": "Transparent (4)"
+  },
+  "519": {
+   "tr": "Vikipedi (küçük)",
+   "en": "Wikipedia (small)"
+  },
+  "520": {
+   "tr": "Vikipedi",
+   "en": "Wikipedia"
+  },
+  "521": {
+   "tr": "YouTube (küçük)",
+   "en": "YouTube (small)"
+  },
+  "523": {
+   "tr": "YouTube (küçük, 10)",
+   "en": "YouTube (small, 10)"
+  },
+  "530": {
+   "tr": "Sokak Görünümü fotoğrafı",
+   "en": "Street View photo"
+  },
+  "531": {
+   "tr": "Sokak Görünümü fotoğrafı (5 px)",
+   "en": "Street View photo (5 px)"
+  },
+  "532": {
+   "tr": "Sokak Görünümü fotoğrafı (6 px)",
+   "en": "Street View photo (6 px)"
+  },
+  "533": {
+   "tr": "Sokak Görünümü fotoğrafı (7 px)",
+   "en": "Street View photo (7 px)"
+  },
+  "534": {
+   "tr": "Sokak Görünümü fotoğrafı (8 px)",
+   "en": "Street View photo (8 px)"
+  },
+  "535": {
+   "tr": "Sokak Görünümü fotoğrafı (9 px)",
+   "en": "Street View photo (9 px)"
+  },
+  "552": {
+   "tr": "Haritada yıldız (15 px)",
+   "en": "Star on map (15 px)"
+  },
+  "553": {
+   "tr": "Haritada yıldız (12 px)",
+   "en": "Star on map (12 px)"
+  },
+  "554": {
+   "tr": "Haritada yıldız (8 px)",
+   "en": "Star on map (8 px)"
+  },
+  "590": {
+   "tr": "Rakam 1 (sade)",
+   "en": "Number 1 (plain)"
+  },
+  "591": {
+   "tr": "Rakam 2 (sade)",
+   "en": "Number 2 (plain)"
+  },
+  "592": {
+   "tr": "Rakam 3 (sade)",
+   "en": "Number 3 (plain)"
+  },
+  "593": {
+   "tr": "Rakam 5 (sade)",
+   "en": "Number 5 (plain)"
+  },
+  "594": {
+   "tr": "Rakam 7 (sade)",
+   "en": "Number 7 (plain)"
+  },
+  "595": {
+   "tr": "Rakam 9 (sade)",
+   "en": "Number 9 (plain)"
+  },
+  "596": {
+   "tr": "Rakam 10 (sade)",
+   "en": "Number 10 (plain)"
+  },
+  "600": {
+   "tr": "Dolar (küçük)",
+   "en": "Dollar (small)"
+  },
+  "601": {
+   "tr": "Bar (küçük)",
+   "en": "Bar (small)"
+  },
+  "602": {
+   "tr": "Turistik yer (küçük)",
+   "en": "Tourist destination (small)"
+  },
+  "603": {
+   "tr": "Kafe (küçük)",
+   "en": "Cafe (small)"
+  },
+  "604": {
+   "tr": "Restoran (küçük)",
+   "en": "Restaurant (small)"
+  },
+  "605": {
+   "tr": "Atıştırmalık (küçük)",
+   "en": "Snack (small)"
+  },
+  "606": {
+   "tr": "Yangın (küçük)",
+   "en": "Fire (small)"
+  },
+  "607": {
+   "tr": "Benzin istasyonu (küçük)",
+   "en": "Gas station (small)"
+  },
+  "608": {
+   "tr": "Alışveriş arabası (küçük)",
+   "en": "Shopping cart (small)"
+  },
+  "609": {
+   "tr": "Sağlık (küçük)",
+   "en": "Medical (small)"
+  },
+  "610": {
+   "tr": "Dinlenme alanı (küçük)",
+   "en": "Rest area (small)"
+  },
+  "611": {
+   "tr": "Otopark (küçük)",
+   "en": "Parking (small)"
+  },
+  "612": {
+   "tr": "Sinema (küçük)",
+   "en": "Cinema (small)"
+  },
+  "613": {
+   "tr": "Hukuk (küçük)",
+   "en": "Legal (small)"
+  },
+  "614": {
+   "tr": "Okul (küçük)",
+   "en": "School (small)"
+  },
+  "619": {
+   "tr": "Yanardağ (küçük)",
+   "en": "Volcano (small)"
+  },
+  "621": {
+   "tr": "Discovery (küçük)",
+   "en": "Discovery (small)"
+  },
+  "623": {
+   "tr": "ESA (küçük)",
+   "en": "ESA (small)"
+  },
+  "625": {
+   "tr": "NASA (küçük)",
+   "en": "NASA (small)"
+  },
+  "627": {
+   "tr": "National Geographic (küçük)",
+   "en": "National Geographic (small)"
+  },
+  "629": {
+   "tr": "Web kamerası (küçük)",
+   "en": "Webcam (small)"
+  },
+  "634": {
+   "tr": "Akyuvar (küçük)",
+   "en": "White blood cell (small)"
+  },
+  "635": {
+   "tr": "Akyuvar (orta)",
+   "en": "White blood cell (medium)"
+  },
+  "636": {
+   "tr": "Akyuvar (büyük)",
+   "en": "White blood cell (large)"
+  },
+  "637": {
+   "tr": "Depremler",
+   "en": "Earthquakes"
+  },
+  "639": {
+   "tr": "National Geographic: Görüntüler ve Sesler",
+   "en": "National Geographic: Sights and Sounds"
+  },
+  "641": {
+   "tr": "National Geographic: Afrika Megaflyover",
+   "en": "National Geographic: Africa Megaflyover"
+  },
+  "643": {
+   "tr": "Disney: Magic Kingdom",
+   "en": "Disney: Magic Kingdom"
+  },
+  "645": {
+   "tr": "Disney: Magic Kingdom (logosuz)",
+   "en": "Disney: Magic Kingdom (no logo)"
+  },
+  "647": {
+   "tr": "Disney: Epcot",
+   "en": "Disney: Epcot"
+  },
+  "649": {
+   "tr": "Disney: Epcot (logosuz)",
+   "en": "Disney: Epcot (no logo)"
+  },
+  "651": {
+   "tr": "Disney: Hollywood Studios",
+   "en": "Disney: Hollywood Studios"
+  },
+  "653": {
+   "tr": "Disney: Hollywood Studios (logosuz)",
+   "en": "Disney: Hollywood Studios (no logo)"
+  },
+  "655": {
+   "tr": "Disney: Animal Kingdom",
+   "en": "Disney: Animal Kingdom"
+  },
+  "657": {
+   "tr": "Disney: Animal Kingdom (logosuz)",
+   "en": "Disney: Animal Kingdom (no logo)"
+  },
+  "659": {
+   "tr": "Disney: Tatil köyleri",
+   "en": "Disney: Resorts"
+  },
+  "661": {
+   "tr": "Disney: Tatil köyleri (logosuz)",
+   "en": "Disney: Resorts (no logo)"
+  },
+  "663": {
+   "tr": "Disney: Wide World of Sports (menü)",
+   "en": "Disney: Wide World of Sports (menu)"
+  },
+  "665": {
+   "tr": "Disney: Wide World of Sports (normal)",
+   "en": "Disney: Wide World of Sports (normal)"
+  },
+  "667": {
+   "tr": "Disney: Mickey",
+   "en": "Disney: Mickey"
+  },
+  "669": {
+   "tr": "Disney: Stüdyolar",
+   "en": "Disney: Studios"
+  },
+  "671": {
+   "tr": "Disney: Park",
+   "en": "Disney: Park"
+  },
+  "673": {
+   "tr": "Disney: Otel",
+   "en": "Disney: Hotel"
+  },
+  "675": {
+   "tr": "Trimble: Yolculuk noktaları",
+   "en": "Trimble: Trip points"
+  },
+  "677": {
+   "tr": "EveryTrail: Geziler",
+   "en": "EveryTrail: Trips"
+  },
+  "679": {
+   "tr": "Yeni Zelanda Turizmi: Destinasyonlar",
+   "en": "New Zealand Tourism: Destinations"
+  },
+  "681": {
+   "tr": "Yeni Zelanda Turizmi: Manzara durakları",
+   "en": "New Zealand Tourism: Scenic highlights"
+  },
+  "683": {
+   "tr": "Yeni Zelanda Turizmi: Ziyaretçi merkezleri",
+   "en": "New Zealand Tourism: Visitor centers"
+  },
+  "685": {
+   "tr": "Japonya Ulusal Turizm Örgütü iğnesi",
+   "en": "Japan National Tourism Organization pin"
+  },
+  "687": {
+   "tr": "Kyoto turizmi: Maiko",
+   "en": "Kyoto tourism: Maiko"
+  },
+  "689": {
+   "tr": "Güney Afrika Turizmi: Öne çıkanlar",
+   "en": "South Africa Tourism: Highlights"
+  },
+  "691": {
+   "tr": "Güney Afrika Turizmi: Macera",
+   "en": "South Africa Tourism: Adventure"
+  },
+  "693": {
+   "tr": "Güney Afrika Turizmi: Dünya Kupası",
+   "en": "South Africa Tourism: World Cup"
+  },
+  "695": {
+   "tr": "Güney Afrika Turizmi: Rotalar",
+   "en": "South Africa Tourism: Routes"
+  },
+  "697": {
+   "tr": "Güney Afrika Turizmi: Doğa",
+   "en": "South Africa Tourism: Nature"
+  },
+  "699": {
+   "tr": "Güney Afrika Turizmi: Safari",
+   "en": "South Africa Tourism: Safari"
+  },
+  "701": {
+   "tr": "Güney Afrika Turizmi: Miras",
+   "en": "South Africa Tourism: Heritage"
+  },
+  "703": {
+   "tr": "Güney Afrika Turizmi: Kent hayatı",
+   "en": "South Africa Tourism: Urban vibes"
+  },
+  "705": {
+   "tr": "Google Earth simgesi (köşeli, gölgeli)",
+   "en": "Google Earth icon (square, shadow)"
+  },
+  "707": {
+   "tr": "Bosatlas: Yer",
+   "en": "Bosatlas: Place"
+  },
+  "709": {
+   "tr": "Bosatlas: Yer (üzerine gelince)",
+   "en": "Bosatlas: Place (hover)"
+  },
+  "711": {
+   "tr": "Klokhuis simgesi",
+   "en": "Klokhuis icon"
+  },
+  "713": {
+   "tr": "TBS: Miras",
+   "en": "TBS: Heritage"
+  },
+  "715": {
+   "tr": "Rumsey: Pusula",
+   "en": "Rumsey: Compass"
+  },
+  "717": {
+   "tr": "Mısır turizmi: Kültür",
+   "en": "Egypt tourism: Culture"
+  },
+  "719": {
+   "tr": "Mısır turizmi: Nil turları",
+   "en": "Egypt tourism: Nile cruises"
+  },
+  "721": {
+   "tr": "Mısır turizmi: Sahil",
+   "en": "Egypt tourism: Seaside"
+  },
+  "723": {
+   "tr": "Appalachian Voices: Anıt",
+   "en": "Appalachian Voices: Memorial"
+  },
+  "725": {
+   "tr": "Appalachian Voices: Hedef işareti",
+   "en": "Appalachian Voices: Target marker"
+  },
+  "727": {
+   "tr": "Appalachian Voices: Baret",
+   "en": "Appalachian Voices: Hard hat"
+  },
+  "729": {
+   "tr": "Arkive: Küre",
+   "en": "Arkive: Globe"
+  },
+  "731": {
+   "tr": "Earthwatch",
+   "en": "Earthwatch"
+  },
+  "733": {
+   "tr": "Fairtrade: Kakao",
+   "en": "Fairtrade: Cocoa"
+  },
+  "735": {
+   "tr": "Fairtrade: Kahve",
+   "en": "Fairtrade: Coffee"
+  },
+  "737": {
+   "tr": "Fairtrade: Meyve",
+   "en": "Fairtrade: Fruit"
+  },
+  "739": {
+   "tr": "Fairtrade: Pirinç",
+   "en": "Fairtrade: Rice"
+  },
+  "741": {
+   "tr": "Fairtrade: Çay",
+   "en": "Fairtrade: Tea"
+  },
+  "743": {
+   "tr": "Global Heritage Fund",
+   "en": "Global Heritage Fund"
+  },
+  "745": {
+   "tr": "Jane Goodall Enstitüsü: Dürbün",
+   "en": "Jane Goodall Institute: Binoculars"
+  },
+  "747": {
+   "tr": "Jane Goodall Enstitüsü: Şempanze",
+   "en": "Jane Goodall Institute: Chimpanzee"
+  },
+  "749": {
+   "tr": "BM Binyıl Kalkınma Hedefleri",
+   "en": "UN Millennium Development Goals"
+  },
+  "751": {
+   "tr": "WaterAid: Damla",
+   "en": "WaterAid: Droplet"
+  },
+  "753": {
+   "tr": "WWF: Panda",
+   "en": "WWF: Panda"
+  },
+  "755": {
+   "tr": "Greenpeace",
+   "en": "Greenpeace"
+  },
+  "757": {
+   "tr": "Witness: Yer işareti",
+   "en": "Witness: Placemark"
+  },
+  "759": {
+   "tr": "The Elders",
+   "en": "The Elders"
+  },
+  "761": {
+   "tr": "Lombar (DSFA)",
+   "en": "Porthole (DSFA)"
+  },
+  "763": {
+   "tr": "National Geographic Society",
+   "en": "National Geographic Society"
+  },
+  "765": {
+   "tr": "BBC",
+   "en": "BBC"
+  },
+  "767": {
+   "tr": "Cousteau Topluluğu",
+   "en": "Cousteau Society"
+  },
+  "769": {
+   "tr": "WannaSurf noktası",
+   "en": "WannaSurf spot"
+  },
+  "771": {
+   "tr": "WannaDive noktası",
+   "en": "WannaDive spot"
+  },
+  "773": {
+   "tr": "WannaKite noktası",
+   "en": "WannaKite spot"
+  },
+  "775": {
+   "tr": "SWC",
+   "en": "SWC"
+  },
+  "777": {
+   "tr": "SWC (dikey)",
+   "en": "SWC (vertical)"
+  },
+  "779": {
+   "tr": "Keşif gemisi",
+   "en": "Expedition ship"
+  },
+  "781": {
+   "tr": "Keşif gemisi (parıltılı)",
+   "en": "Expedition ship (glow)"
+  },
+  "783": {
+   "tr": "Deniz koruma alanı",
+   "en": "Marine protected area"
+  },
+  "785": {
+   "tr": "Okyanus gözlem şamandırası",
+   "en": "Ocean observation buoy"
+  },
+  "787": {
+   "tr": "Deniz yüzeyi sıcaklığı",
+   "en": "Sea surface temperature"
+  },
+  "789": {
+   "tr": "NSIDC",
+   "en": "NSIDC"
+  },
+  "791": {
+   "tr": "NCEAS",
+   "en": "NCEAS"
+  },
+  "793": {
+   "tr": "Ölü bölge",
+   "en": "Dead zone"
+  },
+  "795": {
+   "tr": "Monterey Bay Akvaryumu",
+   "en": "Monterey Bay Aquarium"
+  },
+  "797": {
+   "tr": "MCS logosu",
+   "en": "MCS logo"
+  },
+  "799": {
+   "tr": "Deniz Yaşamı Sayımı",
+   "en": "Census of Marine Life"
+  },
+  "801": {
+   "tr": "Tharp",
+   "en": "Tharp"
+  },
+  "803": {
+   "tr": "T4A: Etkinlikler",
+   "en": "T4A: Activities"
+  },
+  "805": {
+   "tr": "T4A: Gezilecek yerler",
+   "en": "T4A: Attractions"
+  },
+  "807": {
+   "tr": "T4A: Eğlence",
+   "en": "T4A: Entertainment"
+  },
+  "809": {
+   "tr": "T4A: Yeme içme",
+   "en": "T4A: Food and drink"
+  },
+  "811": {
+   "tr": "T4A: Konaklama",
+   "en": "T4A: Lodging"
+  },
+  "813": {
+   "tr": "T4A: Yerler",
+   "en": "T4A: Places"
+  },
+  "815": {
+   "tr": "T4A: Yol işaretleri",
+   "en": "T4A: Road markers"
+  },
+  "817": {
+   "tr": "T4A: Hizmetler",
+   "en": "T4A: Services"
+  },
+  "819": {
+   "tr": "Wikiloc",
+   "en": "Wikiloc"
+  },
+  "821": {
+   "tr": "Macera",
+   "en": "Adventure"
+  },
+  "823": {
+   "tr": "Kültür",
+   "en": "Culture"
+  },
+  "825": {
+   "tr": "Öne çıkanlar",
+   "en": "Highlights"
+  },
+  "827": {
+   "tr": "Doğa",
+   "en": "Nature"
+  },
+  "829": {
+   "tr": "Rotalar",
+   "en": "Routes"
+  },
+  "831": {
+   "tr": "Safari",
+   "en": "Safari"
+  },
+  "833": {
+   "tr": "Futbol",
+   "en": "Soccer"
+  },
+  "835": {
+   "tr": "Kent",
+   "en": "Urban"
+  },
+  "900": {
+   "tr": "Buzz balonu",
+   "en": "Buzz bubble"
+  },
+  "901": {
+   "tr": "Buzz fotoğraf balonu",
+   "en": "Buzz photo bubble"
+  },
+  "902": {
+   "tr": "Buzz balonu (küçük)",
+   "en": "Buzz bubble (small)"
+  },
+  "903": {
+   "tr": "Buzz fotoğraf balonu (küçük)",
+   "en": "Buzz photo bubble (small)"
+  },
+  "950": {
+   "tr": "Desteklenmeyen model",
+   "en": "Unsupported model"
+  },
+  "951": {
+   "tr": "Desteklenmeyen fotoğraf katmanı",
+   "en": "Unsupported photo overlay"
+  },
+  "952": {
+   "tr": "Desteklenmeyen tur",
+   "en": "Unsupported tour"
+  },
+  "953": {
+   "tr": "Futbol topu (16 px)",
+   "en": "Soccer ball (16 px)"
+  },
+  "954": {
+   "tr": "Futbol topu (14 px)",
+   "en": "Soccer ball (14 px)"
+  },
+  "955": {
+   "tr": "Futbol topu (18 px)",
+   "en": "Soccer ball (18 px)"
+  },
+  "956": {
+   "tr": "Futbol topu (26 px)",
+   "en": "Soccer ball (26 px)"
+  },
+  "957": {
+   "tr": "Nokta (Kennedy)",
+   "en": "Dot (Kennedy)"
+  },
+  "958": {
+   "tr": "Nokta (Kennedy, büyük)",
+   "en": "Dot (Kennedy, large)"
+  },
+  "963": {
+   "tr": "Yetişkin eğlencesi",
+   "en": "Adult entertainment"
+  },
+  "965": {
+   "tr": "Hayvan",
+   "en": "Animal"
+  },
+  "967": {
+   "tr": "ATM",
+   "en": "ATM"
+  },
+  "969": {
+   "tr": "Bebek",
+   "en": "Baby"
+  },
+  "971": {
+   "tr": "Banka (dolar)",
+   "en": "Bank (dollar)"
+  },
+  "973": {
+   "tr": "Banka (euro)",
+   "en": "Bank (euro)"
+  },
+  "975": {
+   "tr": "Banka (sterlin)",
+   "en": "Bank (pound)"
+  },
+  "977": {
+   "tr": "Banka (yen)",
+   "en": "Bank (yen)"
+  },
+  "979": {
+   "tr": "Bar",
+   "en": "Bar"
+  },
+  "981": {
+   "tr": "Berber",
+   "en": "Barber"
+  },
+  "983": {
+   "tr": "Bisiklet",
+   "en": "Bicycle"
+  },
+  "985": {
+   "tr": "Kitap",
+   "en": "Book"
+  },
+  "987": {
+   "tr": "İş yeri",
+   "en": "Business"
+  },
+  "989": {
+   "tr": "Kasap",
+   "en": "Butcher"
+  },
+  "991": {
+   "tr": "Kafe",
+   "en": "Cafe"
+  },
+  "993": {
+   "tr": "Kamera",
+   "en": "Camera"
+  },
+  "995": {
+   "tr": "Oto galeri",
+   "en": "Car dealer"
+  },
+  "997": {
+   "tr": "Araç kiralama",
+   "en": "Car rental"
+  },
+  "999": {
+   "tr": "Oto tamir",
+   "en": "Car repair"
+  },
+  "1001": {
+   "tr": "Sinema",
+   "en": "Cinema"
+  },
+  "1003": {
+   "tr": "Giyim",
+   "en": "Clothing"
+  },
+  "1005": {
+   "tr": "Bakkal",
+   "en": "Convenience store"
+  },
+  "1007": {
+   "tr": "Döviz bürosu",
+   "en": "Currency exchange"
+  },
+  "1009": {
+   "tr": "Buluşma",
+   "en": "Dating"
+  },
+  "1011": {
+   "tr": "Diş hekimi",
+   "en": "Dentist"
+  },
+  "1013": {
+   "tr": "Doktor",
+   "en": "Doctor"
+  },
+  "1015": {
+   "tr": "Yurt",
+   "en": "Dormitory"
+  },
+  "1017": {
+   "tr": "Elektrik",
+   "en": "Electrical"
+  },
+  "1019": {
+   "tr": "Finans",
+   "en": "Finance"
+  },
+  "1021": {
+   "tr": "Çiçek",
+   "en": "Flower"
+  },
+  "1023": {
+   "tr": "Yiyecek",
+   "en": "Food"
+  },
+  "1025": {
+   "tr": "Oyun",
+   "en": "Gaming"
+  },
+  "1027": {
+   "tr": "Benzin istasyonu",
+   "en": "Gas station"
+  },
+  "1029": {
+   "tr": "Hediyelik eşya",
+   "en": "Gifts"
+  },
+  "1031": {
+   "tr": "Spor salonu",
+   "en": "Gym"
+  },
+  "1033": {
+   "tr": "Hırdavat",
+   "en": "Hardware"
+  },
+  "1035": {
+   "tr": "Otel",
+   "en": "Hotel"
+  },
+  "1037": {
+   "tr": "Ev",
+   "en": "House"
+  },
+  "1039": {
+   "tr": "İnternet",
+   "en": "Internet"
+  },
+  "1041": {
+   "tr": "Kuyumcu",
+   "en": "Jewelry"
+  },
+  "1043": {
+   "tr": "Karaoke",
+   "en": "Karaoke"
+  },
+  "1045": {
+   "tr": "Çamaşırhane",
+   "en": "Laundry"
+  },
+  "1047": {
+   "tr": "Sağlık",
+   "en": "Medical"
+  },
+  "1049": {
+   "tr": "Motosiklet",
+   "en": "Motorcycle"
+  },
+  "1051": {
+   "tr": "Konser salonu",
+   "en": "Music hall"
+  },
+  "1053": {
+   "tr": "Müzik",
+   "en": "Music"
+  },
+  "1055": {
+   "tr": "Gazete bayii",
+   "en": "Newsstand"
+  },
+  "1057": {
+   "tr": "Gözlükçü",
+   "en": "Optometrist"
+  },
+  "1059": {
+   "tr": "Açık hava",
+   "en": "Outdoor"
+  },
+  "1061": {
+   "tr": "Eczane",
+   "en": "Pharmacy"
+  },
+  "1063": {
+   "tr": "Cep telefonu",
+   "en": "Mobile phone"
+  },
+  "1065": {
+   "tr": "Telefon",
+   "en": "Phone"
+  },
+  "1067": {
+   "tr": "Tesisatçı",
+   "en": "Plumber"
+  },
+  "1069": {
+   "tr": "Postane",
+   "en": "Post office"
+  },
+  "1071": {
+   "tr": "Pub",
+   "en": "Pub"
+  },
+  "1073": {
+   "tr": "Emlak",
+   "en": "Real estate"
+  },
+  "1075": {
+   "tr": "Asya restoranı",
+   "en": "Asian restaurant"
+  },
+  "1077": {
+   "tr": "Hamburgerci",
+   "en": "Burger restaurant"
+  },
+  "1079": {
+   "tr": "Tavukçu",
+   "en": "Chicken restaurant"
+  },
+  "1081": {
+   "tr": "Fast food",
+   "en": "Fast food"
+  },
+  "1083": {
+   "tr": "Balık lokantası",
+   "en": "Fish restaurant"
+  },
+  "1085": {
+   "tr": "Restoran",
+   "en": "Restaurant"
+  },
+  "1087": {
+   "tr": "Dondurma",
+   "en": "Ice cream"
+  },
+  "1089": {
+   "tr": "Pizza",
+   "en": "Pizza"
+  },
+  "1091": {
+   "tr": "Et lokantası",
+   "en": "Steakhouse"
+  },
+  "1093": {
+   "tr": "Ayakkabı",
+   "en": "Shoes"
+  },
+  "1095": {
+   "tr": "Alışveriş",
+   "en": "Shopping"
+  },
+  "1097": {
+   "tr": "Sosyal",
+   "en": "Social"
+  },
+  "1099": {
+   "tr": "Spor",
+   "en": "Sports"
+  },
+  "1101": {
+   "tr": "Süpermarket",
+   "en": "Supermarket"
+  },
+  "1103": {
+   "tr": "Taksi",
+   "en": "Taxi"
+  },
+  "1105": {
+   "tr": "Çay",
+   "en": "Tea"
+  },
+  "1107": {
+   "tr": "Tiyatro",
+   "en": "Theater"
+  },
+  "1109": {
+   "tr": "Biletler",
+   "en": "Tickets"
+  },
+  "1111": {
+   "tr": "Seyahat",
+   "en": "Travel"
+  },
+  "1113": {
+   "tr": "Televizyon",
+   "en": "Television"
+  },
+  "1115": {
+   "tr": "Video",
+   "en": "Video"
+  },
+  "1117": {
+   "tr": "Yoga",
+   "en": "Yoga"
+  },
+  "1119": {
+   "tr": "Kriz: hava kalitesi",
+   "en": "Crisis: air quality"
+  },
+  "1121": {
+   "tr": "Kriz: hayvan",
+   "en": "Crisis: animal"
+  },
+  "1123": {
+   "tr": "Kriz: biyolojik tehlike",
+   "en": "Crisis: biohazard"
+  },
+  "1125": {
+   "tr": "Kriz: dikkat",
+   "en": "Crisis: caution"
+  },
+  "1127": {
+   "tr": "Kriz: kimyasal",
+   "en": "Crisis: chemical"
+  },
+  "1129": {
+   "tr": "Kriz: sivil karışıklık",
+   "en": "Crisis: civil disturbance"
+  },
+  "1131": {
+   "tr": "Kriz: suç",
+   "en": "Crisis: crime"
+  },
+  "1133": {
+   "tr": "Kriz: siklon (güçlü)",
+   "en": "Crisis: cyclone (strong)"
+  },
+  "1135": {
+   "tr": "Kriz: siklon (zayıf)",
+   "en": "Crisis: cyclone (weak)"
+  },
+  "1137": {
+   "tr": "Kriz: ölüm",
+   "en": "Crisis: death"
+  },
+  "1139": {
+   "tr": "Kriz: deprem",
+   "en": "Crisis: earthquake"
+  },
+  "1141": {
+   "tr": "Kriz: elektrik tehlikesi",
+   "en": "Crisis: electrical hazard"
+  },
+  "1143": {
+   "tr": "Kriz: merkez üssü",
+   "en": "Crisis: epicenter"
+  },
+  "1145": {
+   "tr": "Kriz: patlama",
+   "en": "Crisis: explosion"
+  },
+  "1147": {
+   "tr": "Kriz: yangın",
+   "en": "Crisis: fire"
+  },
+  "1149": {
+   "tr": "Kriz: sel",
+   "en": "Crisis: flood"
+  },
+  "1151": {
+   "tr": "Kriz: kasırga (güçlü)",
+   "en": "Crisis: hurricane (strong)"
+  },
+  "1153": {
+   "tr": "Kriz: kasırga (zayıf)",
+   "en": "Crisis: hurricane (weak)"
+  },
+  "1155": {
+   "tr": "Kriz: canavar istilası",
+   "en": "Crisis: monster infestation"
+  },
+  "1157": {
+   "tr": "Kriz: kemirgen istilası",
+   "en": "Crisis: rodent infestation"
+  },
+  "1159": {
+   "tr": "Kriz: tropikal istila",
+   "en": "Crisis: tropical infestation"
+  },
+  "1161": {
+   "tr": "Kriz: heyelan",
+   "en": "Crisis: landslide"
+  },
+  "1163": {
+   "tr": "Kriz: kayıp kişi",
+   "en": "Crisis: missing person"
+  },
+  "1165": {
+   "tr": "Kriz: nükleer (atom)",
+   "en": "Crisis: nuclear (atomic)"
+  },
+  "1167": {
+   "tr": "Kriz: nükleer (radyoaktif)",
+   "en": "Crisis: nuclear (radioactive)"
+  },
+  "1169": {
+   "tr": "Kriz: zehirli gaz",
+   "en": "Crisis: poison gas"
+  },
+  "1171": {
+   "tr": "Kriz: kirlilik sızıntısı",
+   "en": "Crisis: pollution spill"
+  },
+  "1173": {
+   "tr": "Kriz: elektrik kesintisi",
+   "en": "Crisis: power outage"
+  },
+  "1175": {
+   "tr": "Kriz: sıcaklık",
+   "en": "Crisis: temperature"
+  },
+  "1177": {
+   "tr": "Kriz: hortum (alternatif)",
+   "en": "Crisis: tornado (alternative)"
+  },
+  "1179": {
+   "tr": "Kriz: hortum",
+   "en": "Crisis: tornado"
+  },
+  "1181": {
+   "tr": "Kriz: tsunami",
+   "en": "Crisis: tsunami"
+  },
+  "1183": {
+   "tr": "Kriz: yanardağ",
+   "en": "Crisis: volcano"
+  },
+  "1185": {
+   "tr": "Kriz: kuraklık",
+   "en": "Crisis: drought"
+  },
+  "1187": {
+   "tr": "Kriz: su kalitesi",
+   "en": "Crisis: water quality"
+  },
+  "1189": {
+   "tr": "Kriz: rüzgâr (alternatif)",
+   "en": "Crisis: wind (alternative)"
+  },
+  "1191": {
+   "tr": "Kriz: rüzgâr",
+   "en": "Crisis: wind"
+  },
+  "1193": {
+   "tr": "Hayvan barınağı",
+   "en": "Animal shelter"
+  },
+  "1195": {
+   "tr": "Bayrak",
+   "en": "Flag"
+  },
+  "1197": {
+   "tr": "Genel merkez",
+   "en": "Headquarters"
+  },
+  "1199": {
+   "tr": "Yardım",
+   "en": "Help"
+  },
+  "1201": {
+   "tr": "Bilgi (alternatif)",
+   "en": "Information (alternative)"
+  },
+  "1203": {
+   "tr": "Bilgi",
+   "en": "Information"
+  },
+  "1205": {
+   "tr": "Sağlık",
+   "en": "Medical"
+  },
+  "1207": {
+   "tr": "Otopark",
+   "en": "Parking"
+  },
+  "1209": {
+   "tr": "Telefon",
+   "en": "Phone"
+  },
+  "1211": {
+   "tr": "İlgi çekici yer",
+   "en": "Point of interest"
+  },
+  "1213": {
+   "tr": "Polis",
+   "en": "Police"
+  },
+  "1215": {
+   "tr": "Duş",
+   "en": "Shower"
+  },
+  "1217": {
+   "tr": "Tuvalet (erkek)",
+   "en": "Restroom (men)"
+  },
+  "1219": {
+   "tr": "Tuvalet (karma)",
+   "en": "Restroom (unisex)"
+  },
+  "1221": {
+   "tr": "Tuvalet (kadın)",
+   "en": "Restroom (women)"
+  },
+  "1223": {
+   "tr": "Engelli erişimi",
+   "en": "Wheelchair accessible"
+  },
+  "1225": {
+   "tr": "Akademi",
+   "en": "Academy"
+  },
+  "1227": {
+   "tr": "Lunapark",
+   "en": "Amusement park"
+  },
+  "1229": {
+   "tr": "Sanat",
+   "en": "Art"
+  },
+  "1231": {
+   "tr": "Ambar",
+   "en": "Barn"
+  },
+  "1233": {
+   "tr": "Köprü",
+   "en": "Bridge"
+  },
+  "1235": {
+   "tr": "Kumarhane",
+   "en": "Casino"
+  },
+  "1237": {
+   "tr": "Mezarlık",
+   "en": "Cemetery"
+  },
+  "1239": {
+   "tr": "Kamu binası",
+   "en": "Civic building"
+  },
+  "1241": {
+   "tr": "İnşaat",
+   "en": "Construction"
+  },
+  "1243": {
+   "tr": "Adliye",
+   "en": "Courthouse"
+  },
+  "1245": {
+   "tr": "Büyükelçilik",
+   "en": "Embassy"
+  },
+  "1247": {
+   "tr": "Etkinlikler",
+   "en": "Events"
+  },
+  "1249": {
+   "tr": "Fabrika",
+   "en": "Factory"
+  },
+  "1251": {
+   "tr": "Çeşme",
+   "en": "Fountain"
+  },
+  "1253": {
+   "tr": "Bahçe",
+   "en": "Garden"
+  },
+  "1255": {
+   "tr": "Güvenlikli site",
+   "en": "Gated community"
+  },
+  "1257": {
+   "tr": "Hükûmet",
+   "en": "Government"
+  },
+  "1259": {
+   "tr": "Değirmen",
+   "en": "Grain mill"
+  },
+  "1261": {
+   "tr": "Tarihî bina",
+   "en": "Historic building"
+  },
+  "1263": {
+   "tr": "Tarihî anıt",
+   "en": "Historic monument"
+  },
+  "1265": {
+   "tr": "Tarihî plaket",
+   "en": "Historic plaque"
+  },
+  "1267": {
+   "tr": "Hastane (ambulans)",
+   "en": "Hospital (ambulance)"
+  },
+  "1269": {
+   "tr": "Hastane (haç)",
+   "en": "Hospital (cross)"
+  },
+  "1271": {
+   "tr": "Konut sitesi",
+   "en": "Housing development"
+  },
+  "1273": {
+   "tr": "Mezarlık (Japonya)",
+   "en": "Cemetery (Japan)"
+  },
+  "1275": {
+   "tr": "Genel (Japonya)",
+   "en": "Generic (Japan)"
+  },
+  "1277": {
+   "tr": "Postane (Japonya)",
+   "en": "Post office (Japan)"
+  },
+  "1279": {
+   "tr": "Kütüphane",
+   "en": "Library"
+  },
+  "1281": {
+   "tr": "Deniz feneri",
+   "en": "Lighthouse"
+  },
+  "1283": {
+   "tr": "Manzara noktası",
+   "en": "Lookout point"
+  },
+  "1285": {
+   "tr": "Gözetleme kulesi",
+   "en": "Lookout tower"
+  },
+  "1287": {
+   "tr": "Maden",
+   "en": "Mine"
+  },
+  "1289": {
+   "tr": "Müze",
+   "en": "Museum"
+  },
+  "1291": {
+   "tr": "Konser salonu",
+   "en": "Music hall"
+  },
+  "1293": {
+   "tr": "Müzik",
+   "en": "Music"
+  },
+  "1295": {
+   "tr": "STK",
+   "en": "NGO"
+  },
+  "1297": {
+   "tr": "Çocuk parkı",
+   "en": "Playground"
+  },
+  "1299": {
+   "tr": "Polis arabası",
+   "en": "Police car"
+  },
+  "1301": {
+   "tr": "Polis",
+   "en": "Police"
+  },
+  "1303": {
+   "tr": "Postane",
+   "en": "Post office"
+  },
+  "1305": {
+   "tr": "Demiryolu",
+   "en": "Railway"
+  },
+  "1307": {
+   "tr": "Bahai",
+   "en": "Bahá'í"
+  },
+  "1309": {
+   "tr": "Budist (Hindu)",
+   "en": "Buddhist (Hindu)"
+  },
+  "1311": {
+   "tr": "Budist (çark)",
+   "en": "Buddhist (wheel)"
+  },
+  "1313": {
+   "tr": "Budist (Zen)",
+   "en": "Buddhist (Zen)"
+  },
+  "1315": {
+   "tr": "Hristiyan",
+   "en": "Christian"
+  },
+  "1317": {
+   "tr": "İbadethane",
+   "en": "Place of worship"
+  },
+  "1319": {
+   "tr": "Hindu",
+   "en": "Hindu"
+  },
+  "1321": {
+   "tr": "İslam",
+   "en": "Islamic"
+  },
+  "1323": {
+   "tr": "Jain",
+   "en": "Jain"
+  },
+  "1325": {
+   "tr": "Yahudi",
+   "en": "Jewish"
+  },
+  "1327": {
+   "tr": "Dua (diz çökmüş)",
+   "en": "Prayer (kneeling)"
+  },
+  "1329": {
+   "tr": "Şinto",
+   "en": "Shinto"
+  },
+  "1331": {
+   "tr": "Sih",
+   "en": "Sikh"
+  },
+  "1333": {
+   "tr": "Okul",
+   "en": "School"
+  },
+  "1335": {
+   "tr": "Stadyum",
+   "en": "Stadium"
+  },
+  "1337": {
+   "tr": "Tapınak",
+   "en": "Temple"
+  },
+  "1339": {
+   "tr": "Konferans salonu",
+   "en": "Lecture theater"
+  },
+  "1341": {
+   "tr": "Tiyatro",
+   "en": "Theater"
+  },
+  "1343": {
+   "tr": "Kule",
+   "en": "Tower"
+  },
+  "1345": {
+   "tr": "TV ve radyo",
+   "en": "TV and radio"
+  },
+  "1347": {
+   "tr": "Üniversite",
+   "en": "University"
+  },
+  "1349": {
+   "tr": "Hayvanat bahçesi",
+   "en": "Zoo"
+  },
+  "1351": {
+   "tr": "Beyzbol",
+   "en": "Baseball"
+  },
+  "1353": {
+   "tr": "Basketbol",
+   "en": "Basketball"
+  },
+  "1355": {
+   "tr": "Plaj",
+   "en": "Beach"
+  },
+  "1357": {
+   "tr": "Bowling",
+   "en": "Bowling"
+  },
+  "1359": {
+   "tr": "Kano",
+   "en": "Canoe"
+  },
+  "1361": {
+   "tr": "Kriket",
+   "en": "Cricket"
+  },
+  "1363": {
+   "tr": "Balık tutma",
+   "en": "Fishing"
+  },
+  "1365": {
+   "tr": "Amerikan futbolu",
+   "en": "American football"
+  },
+  "1367": {
+   "tr": "Golf",
+   "en": "Golf"
+  },
+  "1369": {
+   "tr": "Yürüyüş parkuru",
+   "en": "Hiking trail"
+  },
+  "1371": {
+   "tr": "Doğa yürüyüşü",
+   "en": "Hiking"
+  },
+  "1373": {
+   "tr": "Binicilik",
+   "en": "Horseback riding"
+  },
+  "1375": {
+   "tr": "Kayak kanosu",
+   "en": "Kayak"
+  },
+  "1377": {
+   "tr": "Dağ",
+   "en": "Mountain"
+  },
+  "1379": {
+   "tr": "Park",
+   "en": "Park"
+  },
+  "1381": {
+   "tr": "Piknik",
+   "en": "Picnic"
+  },
+  "1383": {
+   "tr": "Çocuk parkı",
+   "en": "Playground"
+  },
+  "1385": {
+   "tr": "Yarış pisti",
+   "en": "Racetrack"
+  },
+  "1387": {
+   "tr": "Yelken",
+   "en": "Sailing"
+  },
+  "1389": {
+   "tr": "Futbol",
+   "en": "Soccer"
+  },
+  "1391": {
+   "tr": "Spa",
+   "en": "Spa"
+  },
+  "1393": {
+   "tr": "Stadyum",
+   "en": "Stadium"
+  },
+  "1395": {
+   "tr": "Yüzme",
+   "en": "Swimming"
+  },
+  "1397": {
+   "tr": "Tenis",
+   "en": "Tennis"
+  },
+  "1399": {
+   "tr": "Seyir terası",
+   "en": "Viewing platform"
+  },
+  "1401": {
+   "tr": "Seyir kulesi",
+   "en": "Viewing tower"
+  },
+  "1403": {
+   "tr": "Manzara (kısmi)",
+   "en": "Vista (partial)"
+  },
+  "1405": {
+   "tr": "Manzara",
+   "en": "Vista"
+  },
+  "1407": {
+   "tr": "Kayaklı koşu",
+   "en": "Cross-country skiing"
+  },
+  "1409": {
+   "tr": "Alp kayağı",
+   "en": "Downhill skiing"
+  },
+  "1411": {
+   "tr": "Kayak asansörü",
+   "en": "Ski lift"
+  },
+  "1413": {
+   "tr": "Kızak",
+   "en": "Sledding"
+  },
+  "1415": {
+   "tr": "Kar",
+   "en": "Snow"
+  },
+  "1417": {
+   "tr": "Havalimanı",
+   "en": "Airport"
+  },
+  "1419": {
+   "tr": "Bisiklet",
+   "en": "Bicycle"
+  },
+  "1421": {
+   "tr": "Tekne rampası",
+   "en": "Boat launch"
+  },
+  "1423": {
+   "tr": "Otobüs",
+   "en": "Bus"
+  },
+  "1425": {
+   "tr": "Teleferik",
+   "en": "Cable car"
+  },
+  "1427": {
+   "tr": "Kano",
+   "en": "Canoe"
+  },
+  "1429": {
+   "tr": "Araba vapuru",
+   "en": "Car ferry"
+  },
+  "1431": {
+   "tr": "Kapalı trafik",
+   "en": "Enclosed traffic"
+  },
+  "1433": {
+   "tr": "Vapur",
+   "en": "Ferry"
+  },
+  "1435": {
+   "tr": "Füniküler",
+   "en": "Funicular"
+  },
+  "1437": {
+   "tr": "Helikopter",
+   "en": "Helicopter"
+  },
+  "1439": {
+   "tr": "Deniz feneri",
+   "en": "Lighthouse"
+  },
+  "1441": {
+   "tr": "Yat limanı",
+   "en": "Marina"
+  },
+  "1443": {
+   "tr": "Deniz",
+   "en": "Marine"
+  },
+  "1445": {
+   "tr": "Metro",
+   "en": "Metro"
+  },
+  "1447": {
+   "tr": "Monoray",
+   "en": "Monorail"
+  },
+  "1449": {
+   "tr": "Moped",
+   "en": "Moped"
+  },
+  "1451": {
+   "tr": "Motosiklet",
+   "en": "Motorcycle"
+  },
+  "1453": {
+   "tr": "Otopark",
+   "en": "Parking"
+  },
+  "1455": {
+   "tr": "Buharlı tren",
+   "en": "Steam train"
+  },
+  "1457": {
+   "tr": "Taksi",
+   "en": "Taxi"
+  },
+  "1459": {
+   "tr": "Tren",
+   "en": "Train"
+  },
+  "1461": {
+   "tr": "Tramvay (alternatif)",
+   "en": "Tram (alternative)"
+  },
+  "1463": {
+   "tr": "Tramvay",
+   "en": "Tram"
+  },
+  "1465": {
+   "tr": "Kamyon",
+   "en": "Truck"
+  },
+  "1467": {
+   "tr": "Tünel",
+   "en": "Tunnel"
+  },
+  "1469": {
+   "tr": "Yürüyüş",
+   "en": "Walking"
+  },
+  "1471": {
+   "tr": "Yağmur ihtimali",
+   "en": "Chance of rain"
+  },
+  "1473": {
+   "tr": "Bulutlu",
+   "en": "Cloudy"
+  },
+  "1475": {
+   "tr": "Sis",
+   "en": "Fog"
+  },
+  "1477": {
+   "tr": "Parçalı bulutlu",
+   "en": "Partly cloudy"
+  },
+  "1479": {
+   "tr": "Yağmur",
+   "en": "Rain"
+  },
+  "1481": {
+   "tr": "Karla karışık yağmur",
+   "en": "Sleet"
+  },
+  "1483": {
+   "tr": "Kar",
+   "en": "Snow"
+  },
+  "1485": {
+   "tr": "Güneşli",
+   "en": "Sunny"
+  },
+  "1487": {
+   "tr": "Gök gürültülü fırtına",
+   "en": "Thunderstorm"
+  },
+  "1489": {
+   "tr": "Rüzgâr",
+   "en": "Wind"
+  }
+ }
+}

@@ -1,0 +1,686 @@
+{
+ "not": "Kurgusal Model BM oyunu; sayilar soyut oyun puani. Gecis 5 eslestirilmis tarama (fuzz5), tohum 224 senaryo 3116, ilk 2 islem 2a8b957. 2a8b957 ile uretilmis dosyanin v27 yuklemesinden sonraki aile ogeleri; v27 islemleri. Komutanlik bolmesinin command.order icerigi 2a8b957 ile ayni olmali, kaynagin rowOrder kaydi birinci kata yazilmamali (1.3 a).",
+ "items": [
+  {
+   "id": "i_3yn5gmigke2f",
+   "type": "marker",
+   "layerId": "l_pgn2ebbo7ere",
+   "title": "Kiyi 3116",
+   "titleEn": "",
+   "description": "",
+   "descriptionEn": "",
+   "imageUrl": "",
+   "status": "active",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     35.83712,
+     34.441105
+    ]
+   },
+   "style": {
+    "paletteId": "",
+    "color": "#dc2626",
+    "color2": "",
+    "pattern": "solid",
+    "fg": "",
+    "border": "",
+    "fillOpacity": 0.3,
+    "opacity": 1,
+    "weight": 2,
+    "dashArray": "",
+    "fontSize": 14
+   },
+   "visibility": {
+    "mode": "inherit",
+    "isPublic": false,
+    "allowedProfiles": [],
+    "allowedGroups": []
+   },
+   "editors": [],
+   "createdBy": "p_s2zgkkphndh4",
+   "createdAt": 1795863066929,
+   "updatedAt": 1795863066931,
+   "icon": {
+    "key": "zm:infantry",
+    "shape": "circle",
+    "echelon": "battalion",
+    "size": 36,
+    "headquarters": false,
+    "paletteId": "",
+    "color": "#64748b",
+    "color2": "",
+    "pattern": "solid",
+    "fg": "",
+    "border": ""
+   },
+   "factionId": "f_rqunwv3g26bx",
+   "forces": [
+    {
+     "typeId": "u_fo6ek6qqmbsb",
+     "count": 0
+    },
+    {
+     "typeId": "u_z3k8qeu3idmi",
+     "count": 0
+    },
+    {
+     "typeId": "u_gyomsbcgns2j",
+     "count": 0
+    }
+   ],
+   "command": {
+    "level": "brigade",
+    "order": {
+     "forces": [
+      "u_fo6ek6qqmbsb",
+      "u_iuoh2fqkjuyw",
+      "u_7czt9hfbrvdq",
+      "u_mstdxenxq2fz",
+      "u_z3k8qeu3idmi",
+      "u_fj5bcq2nrsdi",
+      "u_gyomsbcgns2j"
+     ],
+     "embarked": {
+      "u_mstdxenxq2fz": [
+       "u_mwois2adrogw",
+       "u_fo6ek6qqmbsb",
+       "u_somari4mzerh"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "i_56vpd2f6dtr7",
+   "type": "marker",
+   "layerId": "l_pgn2ebbo7ere",
+   "title": "Kiyi 3116 2",
+   "titleEn": "",
+   "description": "",
+   "descriptionEn": "",
+   "imageUrl": "",
+   "status": "active",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     35.855986,
+     34.450088
+    ]
+   },
+   "style": {
+    "paletteId": "",
+    "color": "#dc2626",
+    "color2": "",
+    "pattern": "solid",
+    "fg": "",
+    "border": "",
+    "fillOpacity": 0.3,
+    "opacity": 1,
+    "weight": 2,
+    "dashArray": "",
+    "fontSize": 14
+   },
+   "visibility": {
+    "mode": "inherit",
+    "isPublic": false,
+    "allowedProfiles": [],
+    "allowedGroups": []
+   },
+   "editors": [],
+   "createdBy": "p_s2zgkkphndh4",
+   "createdAt": 1795863066931,
+   "updatedAt": 1795863066933,
+   "icon": {
+    "key": "zm:infantry",
+    "shape": "circle",
+    "echelon": "battalion",
+    "size": 36,
+    "headquarters": false,
+    "paletteId": "",
+    "color": "#64748b",
+    "color2": "",
+    "pattern": "solid",
+    "fg": "",
+    "border": ""
+   },
+   "factionId": "f_rqunwv3g26bx",
+   "forces": [
+    {
+     "typeId": "u_iuoh2fqkjuyw",
+     "count": 2
+    },
+    {
+     "typeId": "u_7czt9hfbrvdq",
+     "count": 6198
+    },
+    {
+     "typeId": "u_mstdxenxq2fz",
+     "count": 7177,
+     "embarked": [
+      {
+       "typeId": "u_mwois2adrogw",
+       "count": 0
+      },
+      {
+       "typeId": "u_somari4mzerh",
+       "count": 2
+      },
+      {
+       "typeId": "u_fo6ek6qqmbsb",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "typeId": "u_fj5bcq2nrsdi",
+     "count": 2016
+    }
+   ],
+   "recovering": [
+    {
+     "typeId": "u_7czt9hfbrvdq",
+     "count": 39,
+     "readyOn": "2026-12-05"
+    },
+    {
+     "typeId": "u_z3k8qeu3idmi",
+     "count": 11,
+     "readyOn": "2027-01-20"
+    }
+   ],
+   "commandId": "i_3yn5gmigke2f"
+  }
+ ],
+ "unitTypes": [
+  {
+   "id": "u_a6nf2cjcnqo9",
+   "name": "Mekanize piyade",
+   "category": "infantry",
+   "scores": {
+    "health": 55,
+    "damage": 50,
+    "speed": 45,
+    "defense": 55,
+    "morale": 70,
+    "concealment": 50
+   },
+   "multiplier": 1,
+   "rangeKm": 1,
+   "targets": null,
+   "notes": ""
+  },
+  {
+   "id": "u_wkdahcipy6by",
+   "name": "MANPADS timi",
+   "category": "manpads",
+   "scores": {
+    "health": 40,
+    "damage": 70,
+    "accuracy": 65,
+    "detection": 50,
+    "concealment": 60
+   },
+   "multiplier": 1,
+   "rangeKm": 5,
+   "targets": null,
+   "notes": ""
+  },
+  {
+   "id": "u_wjzcw779jbvm",
+   "name": "Javelin ATGM timi",
+   "category": "atgm",
+   "scores": {
+    "health": 40,
+    "damage": 85,
+    "accuracy": 80,
+    "concealment": 55
+   },
+   "multiplier": 1,
+   "rangeKm": 4,
+   "targets": null,
+   "notes": ""
+  },
+  {
+   "id": "u_3cydpfxymbyp",
+   "name": "Leopard 2A4",
+   "category": "tank",
+   "scores": {
+    "health": 75,
+    "damage": 75,
+    "armor": 80,
+    "speed": 60,
+    "accuracy": 75,
+    "defense": 70
+   },
+   "multiplier": 1.2,
+   "rangeKm": 3,
+   "targets": null,
+   "notes": ""
+  },
+  {
+   "id": "u_7nwt92eybxo2",
+   "name": "155 mm obüs",
+   "category": "artillery",
+   "scores": {
+    "health": 45,
+    "damage": 75,
+    "accuracy": 60,
+    "rateOfFire": 45,
+    "speed": 30
+   },
+   "multiplier": 1,
+   "rangeKm": 30,
+   "targets": null,
+   "notes": ""
+  },
+  {
+   "id": "u_kyo7fq34otwi",
+   "name": "Hava arama radarı",
+   "category": "radar",
+   "scores": {
+    "health": 40,
+    "detection": 75,
+    "concealment": 25
+   },
+   "multiplier": 1,
+   "rangeKm": 200,
+   "targets": null,
+   "notes": ""
+  },
+  {
+   "id": "u_somari4mzerh",
+   "name": "F-16",
+   "category": "fighter",
+   "scores": {
+    "health": 55,
+    "damage": 75,
+    "speed": 80,
+    "accuracy": 75,
+    "maneuver": 75,
+    "stealth": 35,
+    "countermeasures": 60
+   },
+   "multiplier": 1.1,
+   "rangeKm": 500,
+   "targets": null,
+   "notes": ""
+  },
+  {
+   "id": "u_fj5bcq2nrsdi",
+   "name": "Milis",
+   "category": "militia",
+   "scores": {
+    "health": 40,
+    "damage": 35,
+    "speed": 45,
+    "defense": 35,
+    "morale": 50,
+    "concealment": 65
+   },
+   "multiplier": 1,
+   "rangeKm": 1,
+   "targets": null,
+   "notes": ""
+  },
+  {
+   "id": "u_iuoh2fqkjuyw",
+   "name": "Ağır makineli tüfek",
+   "category": "machine_gun",
+   "scores": {
+    "health": 40,
+    "damage": 50,
+    "accuracy": 45,
+    "rateOfFire": 70,
+    "concealment": 45
+   },
+   "multiplier": 1,
+   "rangeKm": 1.8,
+   "targets": null,
+   "notes": ""
+  },
+  {
+   "id": "u_mywzm7mxkeob",
+   "name": "T-55",
+   "category": "tank",
+   "scores": {
+    "health": 55,
+    "damage": 50,
+    "armor": 40,
+    "speed": 40,
+    "accuracy": 40,
+    "defense": 40
+   },
+   "multiplier": 0.8,
+   "rangeKm": 3,
+   "targets": null,
+   "notes": ""
+  },
+  {
+   "id": "u_qckybbq6mzdw",
+   "name": "120 mm havan",
+   "category": "mortar",
+   "scores": {
+    "health": 40,
+    "damage": 50,
+    "accuracy": 45,
+    "rateOfFire": 55,
+    "concealment": 50
+   },
+   "multiplier": 1,
+   "rangeKm": 7,
+   "targets": null,
+   "notes": ""
+  },
+  {
+   "id": "u_7czt9hfbrvdq",
+   "name": "Uçaksavar",
+   "category": "aa_gun",
+   "scores": {
+    "health": 45,
+    "damage": 45,
+    "accuracy": 40,
+    "rateOfFire": 60,
+    "detection": 35
+   },
+   "multiplier": 1,
+   "rangeKm": 4,
+   "targets": null,
+   "notes": ""
+  },
+  {
+   "id": "u_gyomsbcgns2j",
+   "name": "Karargah",
+   "category": "hq",
+   "scores": {
+    "health": 50,
+    "defense": 50,
+    "concealment": 50,
+    "command": 50
+   },
+   "multiplier": 1,
+   "rangeKm": 50,
+   "targets": null,
+   "notes": ""
+  },
+  {
+   "id": "u_mstdxenxq2fz",
+   "name": "Helikopter gemisi",
+   "category": "carrier",
+   "scores": {
+    "health": 50,
+    "armor": 50,
+    "damage": 50,
+    "detection": 50,
+    "countermeasures": 50,
+    "speed": 50,
+    "command": 50
+   },
+   "multiplier": 1,
+   "rangeKm": 600,
+   "targets": null,
+   "notes": "",
+   "airWingMax": 6
+  },
+  {
+   "id": "u_z3k8qeu3idmi",
+   "name": "Firkateyn",
+   "category": "carrier",
+   "scores": {
+    "health": 50,
+    "armor": 50,
+    "damage": 50,
+    "detection": 50,
+    "countermeasures": 50,
+    "speed": 50,
+    "command": 50
+   },
+   "multiplier": 1,
+   "rangeKm": 600,
+   "targets": null,
+   "notes": "",
+   "airWingMax": 2
+  },
+  {
+   "id": "u_mwois2adrogw",
+   "name": "Helikopter",
+   "category": "helicopter",
+   "scores": {
+    "health": 50,
+    "damage": 50,
+    "speed": 50,
+    "armor": 50,
+    "accuracy": 50,
+    "maneuver": 50,
+    "stealth": 50,
+    "countermeasures": 50
+   },
+   "multiplier": 1,
+   "rangeKm": 80,
+   "targets": null,
+   "notes": ""
+  },
+  {
+   "id": "u_fo6ek6qqmbsb",
+   "name": "IHA",
+   "category": "drone",
+   "scores": {
+    "health": 50,
+    "damage": 50,
+    "accuracy": 50,
+    "maneuver": 50,
+    "stealth": 50,
+    "detection": 50
+   },
+   "multiplier": 1,
+   "rangeKm": 150,
+   "targets": null,
+   "notes": ""
+  }
+ ],
+ "original": {
+  "id": "i_3yn5gmigke2f",
+  "type": "marker",
+  "layerId": "l_pgn2ebbo7ere",
+  "title": "Kiyi 3116",
+  "titleEn": "",
+  "description": "",
+  "descriptionEn": "",
+  "imageUrl": "",
+  "status": "active",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    35.83712,
+    34.441105
+   ]
+  },
+  "style": {
+   "paletteId": "",
+   "color": "#dc2626",
+   "color2": "",
+   "pattern": "solid",
+   "fg": "",
+   "border": "",
+   "fillOpacity": 0.3,
+   "opacity": 1,
+   "weight": 2,
+   "dashArray": "",
+   "fontSize": 14
+  },
+  "visibility": {
+   "mode": "inherit",
+   "isPublic": false,
+   "allowedProfiles": [],
+   "allowedGroups": []
+  },
+  "editors": [],
+  "createdBy": "p_s2zgkkphndh4",
+  "createdAt": 1795863066929,
+  "updatedAt": 1795863066929,
+  "icon": {
+   "key": "zm:infantry",
+   "shape": "circle",
+   "echelon": "battalion",
+   "size": 36,
+   "headquarters": false,
+   "paletteId": "",
+   "color": "#64748b",
+   "color2": "",
+   "pattern": "solid",
+   "fg": "",
+   "border": ""
+  },
+  "factionId": "f_rqunwv3g26bx",
+  "forces": [
+   {
+    "typeId": "u_fo6ek6qqmbsb",
+    "count": 0
+   },
+   {
+    "typeId": "u_iuoh2fqkjuyw",
+    "count": 2
+   },
+   {
+    "typeId": "u_7czt9hfbrvdq",
+    "count": 6198
+   },
+   {
+    "typeId": "u_mstdxenxq2fz",
+    "count": 7177,
+    "embarked": [
+     {
+      "typeId": "u_mwois2adrogw",
+      "count": 0
+     },
+     {
+      "typeId": "u_fo6ek6qqmbsb",
+      "count": 1
+     },
+     {
+      "typeId": "u_somari4mzerh",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "typeId": "u_z3k8qeu3idmi",
+    "count": 0
+   },
+   {
+    "typeId": "u_fj5bcq2nrsdi",
+    "count": 2016
+   },
+   {
+    "typeId": "u_gyomsbcgns2j",
+    "count": 0
+   }
+  ],
+  "recovering": [
+   {
+    "typeId": "u_7czt9hfbrvdq",
+    "count": 39,
+    "readyOn": "2026-12-05"
+   },
+   {
+    "typeId": "u_z3k8qeu3idmi",
+    "count": 11,
+    "readyOn": "2027-01-20"
+   }
+  ]
+ },
+ "ops": [
+  {
+   "kind": "unit:split",
+   "id": "i_56vpd2f6dtr7",
+   "plan": {
+    "keep": "first",
+    "spreadKm": 8,
+    "rows": [
+     {
+      "count": 4,
+      "mode": "equal",
+      "pattern": "{ad} {n}"
+     },
+     {
+      "count": 1,
+      "mode": "equal",
+      "pattern": "Ek {n}"
+     }
+    ],
+    "rest": "main"
+   },
+   "out": [
+    "i_sxb6u89sa7y9",
+    "i_5g5utchv527f",
+    "i_osycfk4utr45",
+    "i_n4f5ztso7twv"
+   ]
+  },
+  {
+   "kind": "unit:merge",
+   "ids": [
+    "i_3yn5gmigke2f",
+    "i_n4f5ztso7twv",
+    "i_sxb6u89sa7y9",
+    "i_56vpd2f6dtr7"
+   ],
+   "into": "i_sxb6u89sa7y9",
+   "dissolve": false
+  },
+  {
+   "kind": "unit:split",
+   "id": "i_5g5utchv527f",
+   "plan": {
+    "keep": "command",
+    "spreadKm": 8,
+    "rows": [
+     {
+      "count": 3,
+      "mode": "percent",
+      "value": 25,
+      "pattern": "{ad} {n}"
+     }
+    ],
+    "rest": "main",
+    "command": {
+     "level": "regiment"
+    }
+   },
+   "out": [
+    "i_kd4nxcqgxkef",
+    "i_zorc3d3tc7dr",
+    "i_fmijr96yfgjx"
+   ]
+  },
+  {
+   "kind": "unit:merge",
+   "ids": [
+    "i_osycfk4utr45",
+    "i_sxb6u89sa7y9",
+    "i_fmijr96yfgjx"
+   ],
+   "into": "i_fmijr96yfgjx",
+   "dissolve": false
+  },
+  {
+   "kind": "unit:merge",
+   "ids": [
+    "i_fmijr96yfgjx",
+    "i_5g5utchv527f",
+    "i_kd4nxcqgxkef"
+   ],
+   "into": "i_fmijr96yfgjx",
+   "dissolve": false
+  },
+  {
+   "kind": "unit:merge",
+   "ids": [
+    "i_zorc3d3tc7dr",
+    "i_fmijr96yfgjx"
+   ],
+   "into": "i_fmijr96yfgjx",
+   "dissolve": false
+  }
+ ]
+}

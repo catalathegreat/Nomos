@@ -1,0 +1,82 @@
+/* Telefonda alt sekme cubugu (SPEC-v15 7). E kolu. Kurgusal Model BM kriz haritasi; zararsiz arayuz stilleri.
+   Onekler .zm-bottombar, .zm-bb-*, body.zm-bb. Renk anlam tasimaz: secili dugme aria-current + ust cizgi + kalinlik.
+   Cubuk #screen-app izgarasinin 8. satiridir (sabit konumlu degil): #workspace ve #map-wrap cubuk kadar kisalir,
+   haritadaki yuzen ogeler ek kural istemeden ustunde kalir. --zm-bottombar-h yalniz kabuk disindaki sabit ogeler
+   icindir (bugun bildirim kutusu). Izgara satir dizisi base.css #screen-app'in kopyasi + "auto"; base degisirse
+   test/v15-alt-sekme.test.js duser. Yalniz tema tokenlari (iki temada base.css'te tanimli). */
+
+:root { --zm-bottombar-h: 0px; }
+
+.zm-bottombar { display: none; }
+
+@media (max-width: 720px) {
+  body.zm-bb { --zm-bottombar-h: calc(56px + env(safe-area-inset-bottom, 0px)); }
+  body.zm-bb #screen-app {
+    grid-template-rows: var(--topbar-h) auto auto auto auto minmax(0, 1fr) var(--status-h) auto;
+  }
+  body.zm-bb .zm-bottombar {
+    grid-row: 8;
+    display: flex; align-items: stretch;
+    min-height: 56px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--surface);
+    /* ust kenar cizgisi golge ile: yukseklige eklenmez, cubuk tam 56 px kalir (--zm-bottombar-h ile esit) */
+    box-shadow: inset 0 1px 0 var(--border);
+    position: relative; z-index: 1100;
+  }
+  .zm-bb-btn {
+    flex: 1 1 0; min-width: 0; min-height: 56px; position: relative;
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    margin: 0; padding: 4px 8px;
+    border: none; border-radius: 0; background: transparent; color: var(--text-2);
+    font: 500 var(--fs-label)/1.1 var(--font-ui);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .zm-bb-btn .ico, .zm-bb-btn .ico svg { width: 22px; height: 22px; flex: none; }
+  /* secili: yazi tam kontrast ve kalin, simge vurgu renginde, ustte 2 px cizgi (sol sekmedeki vurgu cizgisinin karsiligi) */
+  .zm-bb-btn[aria-current="true"] { color: var(--text); font-weight: 700; }
+  .zm-bb-btn[aria-current="true"] .ico { color: var(--accent); }
+  .zm-bb-btn[aria-current="true"]::before {
+    content: ""; position: absolute; top: 0; left: 28%; right: 28%; height: 2px;
+    border-radius: 0 0 2px 2px; background: var(--accent);
+  }
+  .zm-bb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  .zm-bb-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .zm-bb-badge {
+    position: absolute; top: 5px; left: calc(50% + 6px);
+    min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; box-sizing: border-box;
+    font: 700 var(--fs-label)/15px var(--font-ui); text-align: center;
+    color: var(--text); background: var(--seg-on); border: 1.5px solid currentColor;
+  }
+  .zm-bb-badge[hidden] { display: none; }
+
+  /* bildirimler cubugun ustunde baslar (base.css toast kurallarinin karsiligi; bir sinif daha belirgin) */
+  /* zm-sf-* siniflari ve :not(#zm-pad) ozgulluk dolgusu: public/js/shell-flags.js, SPEC-v33 3.1 (aciklama base.css) */
+  body.zm-bb.zm-sf-app:not(#zm-pad) #toast-root { bottom: calc(var(--status-h) + 124px + var(--zm-bottombar-h)); }
+  body.zm-bb.zm-sf-right:not(#zm-pad) #toast-root { bottom: calc(62% + 8px + var(--zm-bottombar-h)); }
+
+  /* cekmece elle acildiginda ozellikler alt sayfasinin (map.css, 1050) altinda kalmasin; 1002 alt sayfadan kucuktu (gecis 3) */
+  body.zm-bb:not(.left-collapsed) #left-panel { z-index: 1060; }
+
+  /* sanal klavye: dokunmatikte metin kutusu odaktayken cubuk cekilir (bottombar.js) */
+  body.zm-bb.zm-bb-typing .zm-bottombar { display: none; }
+  body.zm-bb.zm-bb-typing { --zm-bottombar-h: 0px; }
+}
+
+@media (hover: hover) and (max-width: 720px) {
+  .zm-bb-btn:hover { background: var(--hover-2); color: var(--text); }
+}
+
+/* kisa yatay telefon: 48 px, simge ve metin yan yana */
+@media (max-width: 720px) and (max-height: 500px) {
+  body.zm-bb { --zm-bottombar-h: calc(48px + env(safe-area-inset-bottom, 0px)); }
+  body.zm-bb .zm-bottombar, .zm-bb-btn { min-height: 48px; }
+  .zm-bb-btn { flex-direction: row; gap: 8px; font-size: var(--fs-small); }
+  .zm-bb-btn .ico, .zm-bb-btn .ico svg { width: 20px; height: 20px; }
+  .zm-bb-badge { position: static; }
+  body.zm-bb.zm-bb-typing { --zm-bottombar-h: 0px; }
+}
+
+body.presenting .zm-bottombar, body.zm-printing .zm-bottombar { display: none !important; }
+@media print { .zm-bottombar { display: none !important; } }

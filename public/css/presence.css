@@ -1,0 +1,71 @@
+/* Kim duzenliyor (SPEC-v16 5, kol C). Kurgusal Model BM kriz haritasi; zararsiz arayuz stilleri.
+   Onekler .zm-presence-*, .insp-presence. Renk anlam tasimaz; yalniz var olan tema degiskenleri. Profil rengi
+   kullanilmaz: herkes icin ayni notr yonga. Yazdirmada .zm-noprint (print.css) yongayi duser; sag panel zaten gizli. */
+
+/* ------------------------------------------------------------ harita yongasi (bolme zPresence, etkilesimsiz) */
+.zm-presence-chip { background: none; border: none; pointer-events: none; }
+.zm-presence-chip > .zm-presence-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 160px;
+  padding: 1px 7px 1px 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: var(--shadow-1);
+  pointer-events: none;
+  user-select: none;
+}
+/* kalem isareti: maske + currentColor (renk anlam tasimaz) */
+.zm-presence-ico {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.zm-presence-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.zm-presence-count { display: none; font-variant-numeric: tabular-nums; }
+
+/* Dusuk yakinlikta kalabalik etmesin (tasarim raporu 2.4): z<5 yalniz kalem ve kisi sayisi, z<3 hic */
+.zm-z-low .zm-presence-chip .zm-presence-name { display: none; }
+.zm-z-low .zm-presence-chip .zm-presence-count { display: inline; }
+.zm-z-low .zm-presence-chip > .zm-presence-pill { padding: 1px 5px; }
+.zm-z-verylow .zm-presence-chip { display: none; }
+
+/* ------------------------------------------------------------ sag panelin tepesindeki satir */
+.insp-presence {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.insp-presence::before {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  background-color: currentColor;
+  -webkit-mask: var(--ico-info) center / 16px no-repeat;
+  mask: var(--ico-info) center / 16px no-repeat;
+}

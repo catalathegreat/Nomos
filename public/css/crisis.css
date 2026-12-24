@@ -1,0 +1,99 @@
+/* Zorby Map: kurgusal Model BM kriz haritasi. Hazir olaylar (docs/SPEC-v42.md 1.6, 1.8; public/js/crisis-ui.js): olay penceresi (kart,
+   agirlik, ulke yongalari, "Ne olacak?"), Dunya bolumunde suren olay kartlari, hazir guncellemenin olaylari. Yon renkle birlikte ok ve
+   yaziyla anlatilir. Yalniz tema belirtecleri; telefonda pencere tam ekran, dokunma alani en az 44 px, "Başlat" altta hep gorunur. */
+
+.cr-ico { flex: 0 0 auto; color: var(--text-2); }
+.ico.cr-ico, .ico.cr-ico svg { width: 24px; height: 24px; }
+.cr-note { margin: 0; color: var(--text-2); font-size: var(--fs-small); overflow-wrap: anywhere; }
+.cr-note.warn { color: var(--text); font-weight: var(--fw-semibold); padding-left: 8px; border-left: 3px solid var(--amber); }
+.cr-size { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); white-space: nowrap; }
+.cr-pips { display: inline-flex; gap: 2px; }
+.cr-pips > i { width: 7px; height: 7px; border: 1px solid var(--text-2); border-radius: 50%; }
+.cr-pips > i.on { background: currentColor; border-color: currentColor; }
+.cr-start { display: inline-flex; align-items: center; gap: 6px; }
+.cr-start svg { width: 16px; height: 16px; }
+.gov-head > .cr-start { margin-left: auto; align-self: center; flex: 0 0 auto; }
+
+/* ---------------------------------------------------------------- pencere */
+.modal.cr-modal.wide { width: 820px; }
+.cr-form { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.cr-step { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cr-step-title { margin: 0; color: var(--text-2); font: var(--fw-semibold) var(--fs-small)/1.3 var(--font-ui); }
+.cr-kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.cr-kind {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: start; gap: 4px 8px; min-width: 0; padding: 10px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); font: inherit; text-align: left; cursor: pointer;
+}
+.cr-kind:hover { background: var(--hover-2); }
+.cr-kind:focus-visible, .cr-size-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cr-kind.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--seg-on); }
+.cr-kind.on .cr-ico { color: var(--text); }
+.cr-kind-name { font-weight: var(--fw-semibold); line-height: 1.2; overflow-wrap: anywhere; }
+.cr-kind-desc { grid-column: 1 / -1; color: var(--text-2); font-size: var(--fs-small); line-height: 1.35; }
+.cr-about { display: none; margin: 0; color: var(--text-2); font-size: var(--fs-small); }
+.cr-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-width: 0; }
+.cr-line > .cr-find { flex: 0 1 220px; width: auto; min-width: 0; margin-left: auto; }
+.cr-find[hidden] { display: none; }
+.cr-sizes { display: grid; flex: 0 1 370px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cr-size-btn { display: flex; align-items: center; justify-content: center; min-height: 36px; padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); font: inherit; cursor: pointer; }
+.cr-size-btn:hover { background: var(--hover-2); }
+.cr-size-btn.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--seg-on); }
+.cr-countries { display: flex; flex-wrap: wrap; gap: 6px; max-height: 112px; overflow: auto; padding: 2px; }
+.cr-country { gap: 6px; border-left-width: 5px; border-radius: var(--radius-sm); }
+.cr-country[data-v="*"] { border-left-width: 1px; }
+.cr-country[hidden] { display: none; }
+.cr-country svg { width: 16px; height: 16px; }
+.cr-prev-host { min-height: 108px; }
+.cr-prev { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cr-eff { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: baseline; gap: 2px 12px; min-width: 0; padding: 6px 10px; border-left: 4px solid var(--border-strong); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--surface-2); }
+.cr-eff-name { font-weight: var(--fw-semibold); overflow-wrap: anywhere; }
+.cr-eff-list { display: flex; flex-wrap: wrap; gap: 2px 16px; min-width: 0; }
+.cr-chg { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+.cr-chg-lab, .cr-chg-from { color: var(--text-2); }
+.cr-chg-dir { font-size: 0.8em; color: var(--text-2); }
+.cr-chg.tone-good .cr-chg-dir { color: var(--ok); }
+.cr-chg.tone-bad .cr-chg-dir { color: var(--danger-text); }
+
+/* ---------------------------------------------------------------- suren olay kartlari */
+.cr-world { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin: 2px 12px 10px; }
+.cr-world > .cr-start, .cr-world > .btn.ghost { align-self: flex-start; }
+.cr-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; min-width: 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.cr-card-text { display: flex; flex-direction: column; min-width: 0; }
+.cr-card-name { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-weight: var(--fw-semibold); }
+.cr-card-name .cr-size { color: var(--text-2); font-size: var(--fs-small); }
+.cr-card-where { color: var(--text-2); font-size: var(--fs-small); overflow-wrap: anywhere; }
+.cr-left { grid-column: 1 / -1; height: 5px; }
+.cr-left > i { background: var(--amber); }
+.cr-mini { display: inline-flex; align-items: center; gap: 5px; }
+.cr-mini .ico.cr-ico, .cr-mini .ico.cr-ico svg { width: 18px; height: 18px; }
+.cr-mini .cr-size { color: var(--text-2); font-size: var(--fs-small); }
+
+/* hazir guncelleme */
+.prep-crises, .prep-effects { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.modal.prep-modal:has(.prep-effects) { width: 560px; }
+
+@media (max-width: 720px) {
+  .modal-backdrop:has(> .cr-modal) { padding: 0; }
+  .modal.cr-modal, .modal.cr-modal.wide { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
+  .cr-modal .modal-head { padding: 6px 4px 6px 12px; }
+  .cr-modal .modal-head .icon-btn { width: 44px; height: 44px; }
+  .cr-modal .modal-body { padding: 8px 12px; }
+  .cr-modal .modal-foot { flex-wrap: nowrap; padding: 10px 12px; border-radius: 0; }
+  .cr-modal .modal-foot > .btn { flex: 1 1 0; min-height: 44px; }
+  .cr-form { gap: 10px; }
+  .cr-step { gap: 4px; }
+  /* on iki olay tek bakista: simge ve ad; secilenin cumlesi altta yazar */
+  .cr-kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .cr-kind { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 60px; padding: 5px 4px; text-align: center; }
+  .cr-kind-name { font-size: var(--fs-small); line-height: 1.15; }
+  .cr-kind-desc { display: none; }
+  .cr-about:not(:empty) { display: block; }
+  .cr-line { gap: 4px 10px; }
+  .cr-line > .cr-sizes { flex: 1 1 100%; }
+  .cr-line > .cr-find { flex: 1 1 160px; min-height: 44px; }
+  .cr-sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .cr-size-btn { min-height: 44px; }
+  .cr-countries { gap: 6px; max-height: 104px; }
+  .cr-eff { grid-template-columns: minmax(0, 1fr); }
+  .cr-world .btn, .prep-crises .btn, .gov-head > .cr-start { min-height: 44px; min-width: 44px; }
+}

@@ -1,0 +1,202 @@
+/* Sunum kipi ekrani (SPEC-v14 3): baslik, olcek, bulten karti ve seridi, QR paneli. C kolu.
+   Kurgusal Model BM kriz haritasi; zararsiz arayuz stilleri. Renk anlam tasimaz: butun renkler tema belirteclerinden;
+   tek istisna QR zemini (telefon kamerasi her temada acik zemin, koyu modul okur). */
+
+/* ---------------------------------------------------------------- baslik */
+/* #present-exit (main.js, base.css) sag ustte yerinde kalir; baslik onun genisligi kadar yer birakir (--present-exit-w,
+   present.js olcer). Denetimler #present-exit disindadir; kapanista DOM'dan kaldirilir. */
+#map-wrap > #present-head {
+  position: absolute; top: 12px; left: 12px; z-index: 1003;
+  right: calc(var(--present-exit-w, 220px) + 24px);
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px;
+  min-height: 40px; padding: 5px 8px 5px 14px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-2);
+}
+#present-head .present-info { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 14px; min-width: 0; flex: 1 1 auto; }
+#present-head .present-title {
+  min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-weight: 700; font-size: clamp(16px, 1.5vw, 22px); line-height: 1.25;
+}
+#present-head .present-date { color: var(--text-2); font-size: clamp(14px, 1.2vw, 18px); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#present-head .present-slot { display: flex; align-items: center; min-width: 0; max-width: 100%; font-size: clamp(14px, 1.2vw, 18px); font-variant-numeric: tabular-nums; }
+#present-head .present-slot[hidden] { display: none; }
+#present-head .present-controls { display: flex; align-items: center; gap: 8px; margin-left: auto; transition: opacity 0.3s ease; }
+#present-head .present-scale {
+  display: inline-flex; border: 1px solid var(--border-strong); border-radius: var(--radius-pill, 999px); overflow: hidden;
+}
+#present-head .present-scale-btn {
+  min-width: 40px; min-height: 30px; padding: 0 10px;
+  border: 0; background: transparent; color: var(--text-2); font: inherit; font-weight: 600; font-size: var(--fs-small, 13px);
+  cursor: pointer;
+}
+#present-head .present-scale-btn + .present-scale-btn { border-left: 1px solid var(--border-strong); }
+#present-head .present-scale-btn[aria-checked="true"] { background: var(--text); color: var(--surface); }
+/* v14 duzeltme R3-4: odak (gezinen tabindex yuzunden hep secili, dolu dugmede) zeminle ayni renkteydi. Ic halka zeminin
+   tersi, grubun disina da vurgu halkasi (grubun overflow: hidden'i ic halkayi kesmesin diye halka grubun kendisinde). */
+#present-head .present-scale-btn:focus-visible { outline: 2px solid var(--text); outline-offset: -4px; }
+#present-head .present-scale-btn[aria-checked="true"]:focus-visible { outline-color: var(--surface); }
+#present-head .present-scale:has(.present-scale-btn:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+#present-head .present-qr-btn { min-height: 30px; font-weight: 700; letter-spacing: 0.04em; }
+#present-head .present-qr-btn.is-on { background: var(--text); color: var(--surface); border-color: var(--text); }
+
+/* oyun tarihi basliktadir: cip ve acilir kutusu sunumda gizli */
+body.presenting:not(.zm-printing) #map-wrap > :is(.zm-gamedate, .zm-gd-pop) { display: none !important; }
+/* catisma animasyonu bandi basligin altina iner */
+body.presenting #map-wrap > .fx-banner { top: calc(var(--present-head-h, 52px) + 20px); }
+/* sunumda ipucu yok: buyuyen ikonda konumu kayar, imlec bostayken gizlenir */
+body.presenting .leaflet-tooltip.zm-tip { display: none !important; }
+
+/* ---------------------------------------------------------------- fare bostayken (3 sn) */
+/* Yalniz denetimler (olcek, QR dugmesi, cikis kutusu) soluklasir; ad, tarih, saat ve acik QR paneli soluklasmaz.
+   Hicbir sey erisilebilirlik agacindan cikmaz (visibility ya da hidden yok); klavye odagi icerideyse tam gorunur
+   (fareyle tiklanan dugmede kalan odak soluklasmayi engellemez: :focus-visible). */
+#map-wrap.present-idle :is(#present-head .present-controls, #present-exit):not(:has(:focus-visible)) { opacity: 0.15; }
+#map-wrap > #present-exit { transition: opacity 0.3s ease; }
+#map-wrap.present-idle, #map-wrap.present-idle .leaflet-container, #map-wrap.present-idle .leaflet-interactive { cursor: none !important; }
+
+/* ---------------------------------------------------------------- QR paneli */
+#map-wrap > #present-qr {
+  position: absolute; z-index: 1003; right: 12px; top: calc(var(--present-head-h, 52px) + 20px);
+  width: min(260px, calc(100% - 24px)); padding: 12px 14px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: var(--radius); box-shadow: var(--shadow-2);
+  text-align: center;
+}
+#map-wrap > #present-qr[hidden] { display: none; }
+#present-qr p { margin: 0; }
+#present-qr .present-qr-title { font-weight: 700; margin-bottom: 8px; }
+#present-qr .present-qr-code { display: block; margin: 0 auto 8px; padding: 0; background: #fff; color: #000; border-radius: 4px; line-height: 0; }
+#present-qr .present-qr-code svg { display: block; width: 100%; height: auto; }
+#present-qr .present-qr-note { color: var(--text-2); font-size: var(--fs-small, 13px); margin-bottom: 6px; }
+#present-qr .present-qr-url { font-family: var(--font-mono, monospace); font-size: var(--fs-small, 13px); overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------- bulten karti */
+/* Ekranin ortasinda, haritanin ustunde; olcek tercihinden bagimsiz (zaten buyuk). Vurgu kenar kalinligi ve konumla. */
+#map-wrap > .present-card {
+  position: absolute; z-index: 1080; left: 50%; top: calc(var(--present-head-h, 52px) + 24px);
+  transform: translateX(-50%);
+  width: min(960px, calc(100% - 64px));
+  max-height: calc(100% - var(--present-head-h, 52px) - var(--present-strip-h, 0px) - 48px);
+  overflow: auto; padding: 18px 24px 22px;
+  background: var(--surface); color: var(--text);
+  border: 2px solid var(--border-strong); border-radius: var(--radius); box-shadow: var(--shadow-3, var(--shadow-2));
+  animation: present-card-in 0.2s ease-out;
+}
+/* v14 duzeltme R3-6: QR paneli acikken kart solda ve panelin solunda biter (kart en cok 20 sn acik; o surede salon QR'i
+   okutabilsin). Panel: sag 12 px, genislik 260 px; arada 24 px. */
+@media (min-width: 721px) {
+  /* zm-sf-* siniflari ve :not(#zm-pad) ozgulluk dolgusu: public/js/shell-flags.js, SPEC-v33 3.1 (aciklama base.css) */
+  #map-wrap.zm-sf-qr:not(#zm-pad) > .present-card {
+    left: 24px; transform: none; width: min(960px, calc(100% - 320px));
+  }
+}
+@keyframes present-card-in { from { opacity: 0; } to { opacity: 1; } }
+.present-card .present-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.present-card .present-card-kicker { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: clamp(13px, 1.1vw, 16px); }
+.present-card .present-card-time { color: var(--text-2); font-size: clamp(13px, 1.1vw, 16px); font-variant-numeric: tabular-nums; }
+.present-card .present-card-x { margin-left: auto; }
+.present-card .present-card-text {
+  margin: 0; max-width: 40em; white-space: pre-wrap; overflow-wrap: anywhere;
+  font-size: clamp(20px, 2.4vw, 36px); line-height: 1.35;
+}
+/* v14 duzeltme R3-7: uzun metin (400 karakter ustu) daha kucuk puntoyla; yine sigmazsa altta yapiskan not */
+.present-card .present-card-text.is-long { font-size: clamp(16px, 1.7vw, 26px); }
+.present-card .present-card-more {
+  position: sticky; bottom: -22px; margin: 10px -24px -22px; padding: 8px 24px;
+  background: var(--surface); border-top: 1px solid var(--border-strong); color: var(--text-2);
+  font-size: clamp(13px, 1.1vw, 16px); font-weight: 600;
+}
+.present-card .present-card-media { display: grid; gap: 10px; margin-bottom: 14px; }
+.present-card .present-card-media-1 { grid-template-columns: 1fr; }
+.present-card :is(.present-card-media-2, .present-card-media-3, .present-card-media-4) { grid-template-columns: 1fr 1fr; }
+.present-card .present-card-fig { display: flex; align-items: center; justify-content: center; min-height: 60px; background: var(--surface-2); border-radius: var(--radius); overflow: hidden; }
+.present-card .present-card-img { display: block; width: 100%; max-height: min(52vh, 560px); object-fit: contain; }
+.present-card :is(.present-card-media-2, .present-card-media-3, .present-card-media-4) .present-card-img { max-height: 26vh; }
+.present-card .present-card-img[hidden], .present-card .present-card-note[hidden] { display: none; }
+.present-card .present-card-note { padding: 12px; color: var(--text-2); }
+
+/* ---------------------------------------------------------------- serit */
+/* Haritanin altinda tam genislik, tek satir; tiklaninca kart elle acilir. Lejant, olcek ve yakinlastirma seridin ustune. */
+#map-wrap > .present-strip {
+  position: absolute; z-index: 1002; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 16px;
+  background: var(--surface); color: var(--text); border: 0; border-top: 1px solid var(--border-strong);
+  font: inherit; font-size: clamp(15px, 1.35vw, 20px); text-align: left; cursor: pointer;
+  animation: present-card-in 0.2s ease-out;
+}
+#map-wrap > .present-strip:focus-visible { outline: 2px solid var(--text); outline-offset: -4px; }
+.present-strip .present-strip-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.present-strip :is(.present-strip-time, .present-strip-media) { flex: none; color: var(--text-2); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 4px; }
+/* SPEC-v44 3.5 (D-23): dokunulan ulkenin herkese acik durumu; sol altta, olcegin ustunde, salondan okunacak boyda */
+#map-wrap > #present-gov {
+  position: absolute; z-index: 1050; left: 12px; bottom: calc(var(--present-strip-h, 0px) + 34px); width: min(560px, calc(100% - 24px));
+  max-height: calc(100% - var(--present-head-h, 52px) - var(--present-strip-h, 0px) - 70px); overflow: auto; padding: 14px 16px 16px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: var(--shadow-2, var(--shadow-1));
+  animation: present-card-in 0.2s ease-out;
+}
+#present-gov .pgov-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+#present-gov .pgov-stripe { width: 10px; align-self: stretch; border-radius: 3px; background: var(--text-2); }
+#present-gov .pgov-name { flex: 1 1 auto; min-width: 0; margin: 0; font-size: clamp(20px, 2vw, 32px); overflow-wrap: anywhere; }
+#present-gov .gov-dials.compact { gap: 10px; }
+#present-gov .gov-dials.compact .gov-dial { padding: 10px 12px; font-size: clamp(14px, 1.2vw, 18px); }
+#present-gov :is(.gov-dial-top, .gov-dial-sub, .gov-dial-detail, .gov-dial-unit) { font-size: clamp(13px, 1.1vw, 17px); }
+#present-gov .gov-dials.compact .gov-dial-val { font-size: clamp(20px, 2vw, 32px); }
+@media (max-width: 720px) { #present-gov .pgov-x { width: 44px; height: 44px; } }
+
+body.presenting #map-wrap .leaflet-bottom { bottom: var(--present-strip-h, 0px); }
+
+/* ---------------------------------------------------------------- olcek (SPEC-v14 3.3) */
+/* Yalniz CSS: iconSize ve iconAnchor degismez, yeniden cizim yok. Kagitta olcek her zaman 1 (:not(.zm-printing)).
+   Ikon ve rozet scale: ozelligiyle capadan buyur (daire merkez, igne alt orta; rozet kokeni render.js satir ici yazar).
+   transform yerine scale: "Haritada goster" titresimi (map.css transform animasyonu) ile carpismaz. */
+body.presenting:not(.zm-printing) #map-wrap { --zm-ps: 1; }
+body.presenting:not(.zm-printing) #map-wrap[data-present-scale="1.5"] { --zm-ps: 1.5; }
+body.presenting:not(.zm-printing) #map-wrap[data-present-scale="2"] { --zm-ps: 2; }
+body.presenting:not(.zm-printing) .leaflet-marker-icon.zm-icon > .zm-ic { scale: var(--zm-ps); transform-origin: 50% 50%; }
+body.presenting:not(.zm-printing) .leaflet-marker-icon.zm-icon > .zm-ic.zm-shape-pin { transform-origin: 50% 100%; }
+body.presenting:not(.zm-printing) .leaflet-marker-icon.zm-icon > :is(.zm-fort-badge, .zm-shaken-badge) { scale: var(--zm-ps); }
+/* metin etiketi: yalniz scale: ozelligi etiketi kaydirir (olculdu), transform icinde translate ile birlikte */
+body.presenting:not(.zm-printing) .zm-label-icon .zm-text { transform: translate(-50%, -50%) scale(var(--zm-ps)); }
+/* isaret basligi ve durum rozeti: tagIcon satir ici translate(-50%, Ypx) ile --zm-ty yazar; buyuyen ikonun altina itilir */
+body.presenting:not(.zm-printing) .zm-tag-icon > span { translate: 0 calc((var(--zm-ps) - 1) * var(--zm-ty, 0px)); }
+body.presenting:not(.zm-printing) .zm-item-title > span { font-size: calc(11px * var(--zm-ps)); }
+body.presenting:not(.zm-printing) :is(.zm-state-label, .zm-country-label:not(.zm-cl)) > span { font-size: calc(12px * var(--zm-ps)); }
+body.presenting:not(.zm-printing) :is(.zm-status-badge, .zm-radius-label) > span { font-size: calc(11px * var(--zm-ps)); }
+body.presenting:not(.zm-printing) .leaflet-container .zm-cl > :is(.zm-cl-text, .zm-cl-old) { font-size: calc(var(--zm-cl-size, 11px) * var(--zm-ps)); }
+/* yer adlari: yazi, satir yuksekligi ve ust bosluk birlikte (nokta ile yazi hizasi korunur; nokta boyu sabit) */
+body.presenting:not(.zm-printing) .zm-place { font-size: calc(11px * var(--zm-ps)); line-height: calc(16px * var(--zm-ps)); margin-top: calc(-8px * var(--zm-ps)); }
+body.presenting:not(.zm-printing) .zm-place.big { font-size: calc(12px * var(--zm-ps)); }
+body.presenting:not(.zm-printing) .zm-place .pl-star { font-size: calc(12px * var(--zm-ps)); line-height: calc(16px * var(--zm-ps)); width: calc(12px * var(--zm-ps)); }
+
+/* ---------------------------------------------------------------- telefon */
+@media (max-width: 720px) {
+  #map-wrap > #present-head { padding: 4px 6px 4px 10px; gap: 4px 8px; }
+  #present-head .present-info { flex-basis: 100%; }
+  /* v14 duzeltme R3-10: telefonda dokunma hedefi en az 40 px; R3-3: dar baslikta denetimler alt satira kayar */
+  #present-head .present-scale-btn { min-width: 40px; min-height: 40px; padding: 0 6px; }
+  #present-head .present-qr-btn { min-height: 40px; }
+  #present-head .present-controls { flex-wrap: wrap; max-width: 100%; }
+  #map-wrap > .present-card { width: calc(100% - 24px); padding: 14px 16px 16px; }
+  .present-card :is(.present-card-media-2, .present-card-media-3, .present-card-media-4) { grid-template-columns: 1fr; }
+  #map-wrap > #present-qr { width: min(200px, calc(100% - 24px)); }
+}
+
+/* ---------------------------------------------------------------- acik tema: yari saydam yuzey duzeltmesi (base.css G-22) */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-theme="light"] #map-wrap > :is(#present-head, .present-strip) {
+    background-color: color-mix(in srgb, var(--surface) 92%, transparent);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+  }
+}
+
+/* ---------------------------------------------------------------- hareket azaltma */
+@media (prefers-reduced-motion: reduce) {
+  #map-wrap > .present-card, #map-wrap > .present-strip { animation: none; }
+  #present-head .present-controls, #map-wrap > #present-exit { transition: none; }
+}
+
+/* ---------------------------------------------------------------- yazdirma (SPEC-v14 3.7) */
+/* .zm-noprint D kolunda tanimlanir; burada yalniz bu kolun ogeleri ayrica gizlenir (D birlesmeden once de guvenli). */
+body.zm-printing :is(#present-head, #present-qr, .present-card, .present-strip) { display: none !important; }
+@media print { #present-head, #present-qr, .present-card, .present-strip, #present-live { display: none !important; } }

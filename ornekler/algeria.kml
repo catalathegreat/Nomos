@@ -1,0 +1,4344 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Algerian War Map</name>
+    <description/>
+    <Style id="icon-1504-1A237E-normal">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1504-1A237E-highlight">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1504-1A237E">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1504-1A237E-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1504-1A237E-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1529-000000-normal">
+      <IconStyle>
+        <color>ff000000</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1529-000000-highlight">
+      <IconStyle>
+        <color>ff000000</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1529-000000">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1529-000000-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1529-000000-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1529-0F9D58-normal">
+      <IconStyle>
+        <color>ff589d0f</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1529-0F9D58-highlight">
+      <IconStyle>
+        <color>ff589d0f</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1529-0F9D58">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1529-0F9D58-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1529-0F9D58-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1548-0288D1-normal">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1548-0288D1-highlight">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1548-0288D1">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1548-0288D1-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1548-0288D1-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1548-0F9D58-normal">
+      <IconStyle>
+        <color>ff589d0f</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1548-0F9D58-highlight">
+      <IconStyle>
+        <color>ff589d0f</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1548-0F9D58">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1548-0F9D58-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1548-0F9D58-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1548-9C27B0-normal">
+      <IconStyle>
+        <color>ffb0279c</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1548-9C27B0-highlight">
+      <IconStyle>
+        <color>ffb0279c</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1548-9C27B0">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1548-9C27B0-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1548-9C27B0-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1556-1A237E-normal">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1556-1A237E-highlight">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1556-1A237E">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1556-1A237E-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1556-1A237E-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1588-1A237E-normal">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1588-1A237E-highlight">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1588-1A237E">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1588-1A237E-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1588-1A237E-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1591-0288D1-normal">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1591-0288D1-highlight">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1591-0288D1">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1591-0288D1-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1591-0288D1-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1593-1A237E-normal">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1593-1A237E-highlight">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1593-1A237E">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1593-1A237E-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1593-1A237E-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1593-9C27B0-normal">
+      <IconStyle>
+        <color>ffb0279c</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1593-9C27B0-highlight">
+      <IconStyle>
+        <color>ffb0279c</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1593-9C27B0">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1593-9C27B0-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1593-9C27B0-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1621-0288D1-normal">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1621-0288D1-highlight">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1621-0288D1">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1621-0288D1-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1621-0288D1-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1622-1A237E-normal">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1622-1A237E-highlight">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1622-1A237E">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1622-1A237E-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1622-1A237E-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1623-0288D1-normal">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1623-0288D1-highlight">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1623-0288D1">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1623-0288D1-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1623-0288D1-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1623-0F9D58-normal">
+      <IconStyle>
+        <color>ff589d0f</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1623-0F9D58-highlight">
+      <IconStyle>
+        <color>ff589d0f</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1623-0F9D58">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1623-0F9D58-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1623-0F9D58-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1653-1A237E-normal">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1653-1A237E-highlight">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1653-1A237E">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1653-1A237E-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1653-1A237E-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1655-000000-normal">
+      <IconStyle>
+        <color>ff000000</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1655-000000-highlight">
+      <IconStyle>
+        <color>ff000000</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1655-000000">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1655-000000-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1655-000000-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1655-0288D1-normal">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1655-0288D1-highlight">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1655-0288D1">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1655-0288D1-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1655-0288D1-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1722-1A237E-normal">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1722-1A237E-highlight">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1722-1A237E">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1722-1A237E-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1722-1A237E-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1731-673AB7-normal">
+      <IconStyle>
+        <color>ffb73a67</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1731-673AB7-highlight">
+      <IconStyle>
+        <color>ffb73a67</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1731-673AB7">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1731-673AB7-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1731-673AB7-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1750-1A237E-normal">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1750-1A237E-highlight">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1750-1A237E">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1750-1A237E-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1750-1A237E-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1750-9C27B0-normal">
+      <IconStyle>
+        <color>ffb0279c</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1750-9C27B0-highlight">
+      <IconStyle>
+        <color>ffb0279c</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1750-9C27B0">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1750-9C27B0-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1750-9C27B0-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1814-1A237E-normal">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1814-1A237E-highlight">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1814-1A237E">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1814-1A237E-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1814-1A237E-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1838-1A237E-normal">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1838-1A237E-highlight">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1838-1A237E">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1838-1A237E-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1838-1A237E-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1859-1A237E-normal">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1859-1A237E-highlight">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1859-1A237E">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1859-1A237E-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1859-1A237E-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1863-1A237E-normal">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1863-1A237E-highlight">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1863-1A237E">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1863-1A237E-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1863-1A237E-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1881-1A237E-normal">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1881-1A237E-highlight">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1881-1A237E">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1881-1A237E-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1881-1A237E-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1892-000000-normal">
+      <IconStyle>
+        <color>ff000000</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1892-000000-highlight">
+      <IconStyle>
+        <color>ff000000</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1892-000000">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1892-000000-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1892-000000-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1892-0F9D58-normal">
+      <IconStyle>
+        <color>ff589d0f</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1892-0F9D58-highlight">
+      <IconStyle>
+        <color>ff589d0f</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1892-0F9D58">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1892-0F9D58-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1892-0F9D58-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="poly-0288D1-1200-77-normal">
+      <LineStyle>
+        <color>ffd18802</color>
+        <width>1.2</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4dd18802</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <Style id="poly-0288D1-1200-77-highlight">
+      <LineStyle>
+        <color>ffd18802</color>
+        <width>1.8</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4dd18802</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <StyleMap id="poly-0288D1-1200-77">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#poly-0288D1-1200-77-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#poly-0288D1-1200-77-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="poly-0F9D58-1200-77-normal">
+      <LineStyle>
+        <color>ff589d0f</color>
+        <width>1.2</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4d589d0f</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <Style id="poly-0F9D58-1200-77-highlight">
+      <LineStyle>
+        <color>ff589d0f</color>
+        <width>1.8</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4d589d0f</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <StyleMap id="poly-0F9D58-1200-77">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#poly-0F9D58-1200-77-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#poly-0F9D58-1200-77-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="poly-1A237E-1200-77-nodesc-normal">
+      <LineStyle>
+        <color>ff7e231a</color>
+        <width>1.2</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4d7e231a</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+      <BalloonStyle>
+        <text><![CDATA[<h3>$[name]</h3>]]></text>
+      </BalloonStyle>
+    </Style>
+    <Style id="poly-1A237E-1200-77-nodesc-highlight">
+      <LineStyle>
+        <color>ff7e231a</color>
+        <width>1.8</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4d7e231a</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+      <BalloonStyle>
+        <text><![CDATA[<h3>$[name]</h3>]]></text>
+      </BalloonStyle>
+    </Style>
+    <StyleMap id="poly-1A237E-1200-77-nodesc">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#poly-1A237E-1200-77-nodesc-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#poly-1A237E-1200-77-nodesc-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="poly-558B2F-1200-77-normal">
+      <LineStyle>
+        <color>ff2f8b55</color>
+        <width>1.2</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4d2f8b55</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <Style id="poly-558B2F-1200-77-highlight">
+      <LineStyle>
+        <color>ff2f8b55</color>
+        <width>1.8</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4d2f8b55</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <StyleMap id="poly-558B2F-1200-77">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#poly-558B2F-1200-77-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#poly-558B2F-1200-77-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="poly-673AB7-1200-77-nodesc-normal">
+      <LineStyle>
+        <color>ffb73a67</color>
+        <width>1.2</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4db73a67</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+      <BalloonStyle>
+        <text><![CDATA[<h3>$[name]</h3>]]></text>
+      </BalloonStyle>
+    </Style>
+    <Style id="poly-673AB7-1200-77-nodesc-highlight">
+      <LineStyle>
+        <color>ffb73a67</color>
+        <width>1.8</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4db73a67</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+      <BalloonStyle>
+        <text><![CDATA[<h3>$[name]</h3>]]></text>
+      </BalloonStyle>
+    </Style>
+    <StyleMap id="poly-673AB7-1200-77-nodesc">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#poly-673AB7-1200-77-nodesc-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#poly-673AB7-1200-77-nodesc-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="poly-CE93D8-1200-77-normal">
+      <LineStyle>
+        <color>ffd893ce</color>
+        <width>1.2</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4dd893ce</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <Style id="poly-CE93D8-1200-77-highlight">
+      <LineStyle>
+        <color>ffd893ce</color>
+        <width>1.8</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4dd893ce</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <StyleMap id="poly-CE93D8-1200-77">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#poly-CE93D8-1200-77-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#poly-CE93D8-1200-77-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Folder>
+      <name>General Data</name>
+      <Placemark>
+        <name>Assemblée Nationale</name>
+        <description>National Assembly of France</description>
+        <styleUrl>#icon-1548-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            2.3186484,48.8619033,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Bureau du Premier Ministre</name>
+        <description>Prime Ministry Office of France</description>
+        <styleUrl>#icon-1548-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            2.3172341,48.870744,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name><![CDATA[Ministère de l'Intérieur]]></name>
+        <description>Ministry of Internal Affairs of France</description>
+        <styleUrl>#icon-1548-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            2.3166386,48.8715787,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name><![CDATA[Ministère de l'Europe et des Affaires étrangères]]></name>
+        <description>Ministry of Foreign Affairs of France</description>
+        <styleUrl>#icon-1548-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            2.3161418,48.8623223,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name><![CDATA[Ministère de l'Économie et des Finances]]></name>
+        <description>Ministry of Finance and Economic Affairs of France</description>
+        <styleUrl>#icon-1548-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            2.3778696,48.840971,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Hexagone Balard</name>
+        <description>Hexagone Balard is the headquarters of the French Armed Forces and the Ministry of the Armed Forces</description>
+        <styleUrl>#icon-1548-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            2.2792226,48.8348783,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Paris Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout France.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            2.3490852,48.8651099,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Military Zones</name>
+      <Placemark>
+        <name>Saint-Cyr Military Academy</name>
+        <description><![CDATA[It is where the officer corps of the French army is trained. All of the young lieutenants who fought in Algeria were trained here in the doctrine of "Guerre Révolutionnaire" (Revolutionary War).]]></description>
+        <styleUrl>#icon-1548-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -2.1491309,47.9451511,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Camp de Mailly Armored Unit Camp</name>
+        <description>A massive armored unit training camp. AMX-13 and Panhard EBR crews sent to Algeria are completing their heavy ammunition training here. IN THE HAND OF THE PROTESTERS</description>
+        <styleUrl>#icon-1548-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            4.2141393,48.6639285,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Gouvernement Général Military Headquarters</name>
+        <description>The headquarters of the Algerian War. It is the administrative building where political and military decisions are made.</description>
+        <styleUrl>#icon-1591-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            3.0590521,36.7573117,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Toulon Naval Base</name>
+        <description>The largest and most strategic naval base of the French Navy. All aircraft carriers, battleships, and submarines bound for Algeria departed from here. It is the main base of the logistical line within the Algerian War.</description>
+        <styleUrl>#icon-1623-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            5.9161348,43.1192916,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Marseille Naval Base</name>
+        <description>Marseille is a vital port between mainland France and Algeria. Throughout the war, millions of soldiers and millions of tons of ammunition passed through this port. Marseille was the point where the army had the most contact with the civilian population, but also the most heavily protected against logistical sabotage by the FLN.</description>
+        <styleUrl>#icon-1623-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            5.3271887,43.3475307,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Bastia Naval Base</name>
+        <description>It is the main port from which troops stationed in Corsica are deployed to the Algerian regions of Constantine and Kabylie. It is the main logistical port on the island of Corsica.</description>
+        <styleUrl>#icon-1623-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            9.4503231,42.6959425,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Algiers Naval Base</name>
+        <description><![CDATA[The heart of logistics and troop deployments in Algeria. As the most important military base in Algeria, all heavy logistics are provided from this port, and it is also the main base of Algeria's naval forces.]]></description>
+        <styleUrl>#icon-1623-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            3.0654581,36.7650256,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name><![CDATA[Mersü'l-Kebir Naval Base]]></name>
+        <description>One of the most strategic naval bases in the Mediterranean. A significant naval base for the French navy in North Africa.</description>
+        <styleUrl>#icon-1623-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -0.7043928,35.7297647,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Annaba Naval Base</name>
+        <description>It provides supplies to the east coast and is an important port for patrol forces in the region.</description>
+        <styleUrl>#icon-1623-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            7.7697103,36.9004294,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Dijon-Longvic Air Base</name>
+        <description>It is the main air base considered the brain of the Air Force. It is the main jet base protecting the eastern border and Paris. The units here are responsible for providing air defense for the mainland.</description>
+        <styleUrl>#poly-0288D1-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                2.066504,48.8104108,0
+                2.0673194,48.8101282,0
+                2.0672336,48.8094782,0
+                2.0744005,48.8057756,0
+                2.0773616,48.8097325,0
+                2.0780054,48.8126435,0
+                2.0717826,48.8136891,0
+                2.0627704,48.8159781,0
+                2.0592514,48.8134065,0
+                2.066504,48.8104108,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Solenzara Air Base</name>
+        <description>Located in the middle of the Mediterranean, it is the most critical base controlling air traffic to Algeria. It is mostly used for refueling fighter jets and conducting air patrols over the Mediterranean.</description>
+        <styleUrl>#poly-0288D1-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                9.3926435,41.9360618,0
+                9.3905836,41.9238017,0
+                9.3933302,41.9192674,0
+                9.394961,41.9112837,0
+                9.4070631,41.9078983,0
+                9.4074922,41.9223329,0
+                9.4146162,41.9233546,0
+                9.4151312,41.9354233,0
+                9.4051748,41.939318,0
+                9.4017416,41.9391903,0
+                9.3926435,41.9360618,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Le Tube Air Base</name>
+        <description><![CDATA[It is the main departure point for heavy transport aircraft bound for Algeria, due to having one of the longest runways in Europe. It is also the site where the first tests and training of France's Force de Frappe (Strategic Air Force) units, which have nuclear weapons carrying capabilities, were conducted.]]></description>
+        <styleUrl>#poly-0288D1-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                4.9576573,43.519456,0
+                4.9571847,43.526907,0
+                4.9610257,43.5275605,0
+                4.9596738,43.5315431,0
+                4.9535369,43.5390721,0
+                4.9492025,43.5363966,0
+                4.9403405,43.5325387,0
+                4.9331736,43.5388543,0
+                4.9160075,43.5318854,0
+                4.9275914,43.5263436,0
+                4.932312,43.5142071,0
+                4.9418392,43.5075154,0
+                4.9555722,43.508387,0
+                4.95716,43.5115305,0
+                4.9576573,43.519456,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>La Senia Air Base</name>
+        <description>It is the largest air base in western Algeria. It serves as the operational base for jet fighters and heavy bombers used to stop guerrillas attempting to infiltrate from the Moroccan border.</description>
+        <styleUrl>#poly-0288D1-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                -0.6496084,35.6181999,0
+                -0.6448019,35.6061282,0
+                -0.6216276,35.6073145,0
+                -0.6174219,35.6117805,0
+                -0.603689,35.6097569,0
+                -0.6013716,35.6153391,0
+                -0.5893553,35.6198046,0
+                -0.6045473,35.6320835,0
+                -0.6088388,35.6301999,0
+                -0.6121004,35.6331997,0
+                -0.6502092,35.6195953,0
+                -0.6496084,35.6181999,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Boufarik Air Base</name>
+        <description>It is a hub for transport aircraft and air logistics. It is the main logistical hub from which troops arriving by air from France are distributed inland.</description>
+        <styleUrl>#poly-0288D1-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                2.8566303,36.5331077,0
+                2.8612651,36.5301766,0
+                2.8923021,36.5585619,0
+                2.8929458,36.5637325,0
+                2.886251,36.5638704,0
+                2.8856073,36.5582517,0
+                2.874106,36.5571486,0
+                2.8671108,36.5473578,0
+                2.8661237,36.5414966,0
+                2.8566303,36.5331077,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Reghaia Air Base</name>
+        <description><![CDATA[It is the coordination center for air operations and helicopter operations in Algeria. "Vertical encirclement" operations in mountainous areas throughout Algeria are managed from here.]]></description>
+        <styleUrl>#poly-0288D1-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                3.16499,36.6903669,0
+                3.2142568,36.6885086,0
+                3.2170893,36.6865814,0
+                3.2249857,36.6923628,0
+                3.2488466,36.7088788,0
+                3.2517649,36.7081219,0
+                3.2582022,36.7136264,0
+                3.2525373,36.717273,0
+                3.2222391,36.7072273,0
+                3.2184625,36.7042684,0
+                3.2115961,36.7086723,0
+                3.2027555,36.7048189,0
+                3.1936575,36.6969739,0
+                3.1906534,36.6958039,0
+                3.1693674,36.6954598,0
+                3.1641317,36.6937393,0
+                3.1638742,36.6909175,0
+                3.16499,36.6903669,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Telergma Air Base</name>
+        <description>It is the air operations control center for eastern Algeria. It serves as the most important supply point for the troops intervening in the Morice Line on the Tunisian border.</description>
+        <styleUrl>#poly-0288D1-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                6.3594049,36.1117799,0
+                6.3592547,36.110081,0
+                6.3598984,36.1068393,0
+                6.3770431,36.1066659,0
+                6.3785451,36.1109305,0
+                6.3776439,36.1119012,0
+                6.3594049,36.1117799,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Constantine Army Base</name>
+        <description>Military Base for the Mostly Land Forces</description>
+        <styleUrl>#poly-0288D1-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                6.6481055,36.3666771,0
+                6.6544569,36.3691651,0
+                6.6502512,36.3768362,0
+                6.6493071,36.3774927,0
+                6.6471613,36.3799804,0
+                6.644801,36.3796004,0
+                6.6417969,36.378702,0
+                6.640252,36.3785638,0
+                6.6379345,36.3782874,0
+                6.6378916,36.377389,0
+                6.6377629,36.3752122,0
+                6.6384924,36.3740028,0
+                6.6391362,36.373761,0
+                6.639737,36.3738646,0
+                6.6408528,36.3735882,0
+                6.6426552,36.3723442,0
+                6.643771,36.3718259,0
+                6.6444577,36.370962,0
+                6.6462601,36.371584,0
+                6.6481913,36.3690269,0
+                6.6481055,36.3666771,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Algeria Army Base</name>
+        <description>Military Base for the Mostly Land Forces</description>
+        <styleUrl>#poly-0288D1-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                3.0565287,36.7613335,0
+                3.055606,36.7587377,0
+                3.0604769,36.7545258,0
+                3.0631377,36.7513624,0
+                3.0669142,36.7545946,0
+                3.0590178,36.7613335,0
+                3.0565287,36.7613335,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.1</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -2.0395663,34.962691,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.2</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -1.8315525,34.7903683,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.3</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -1.8376058,34.6203042,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.4</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -1.6941944,34.3031557,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.5</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -1.649674,34.053514,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.6</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -1.6883804,33.7198279,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.7</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -1.4352842,32.9034947,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.8</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -1.1298427,32.3714864,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.9</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -2.870188,32.0803409,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.10</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -3.6808419,31.2296105,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.11</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -4.2467775,30.4968703,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.12</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -5.6862923,29.4964188,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.13</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -7.1301034,29.421257,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.14</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -8.5551732,28.6629691,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.15</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -8.3905555,27.3330745,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.16</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            9.4079032,29.9817573,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.17</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>92x Military Police<br>47x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            9.1814708,31.6365923,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.18</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>94x Military Police<br>47x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            8.9480449,32.1189583,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.19</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>92x Military Police<br>47x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            8.0691244,33.0777971,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.20</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>84x Military Police<br>47x Infantry<br>5x Machine-Gun-Mounted Jeep<br>9x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            7.6817644,33.3916198,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.21</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>91x Military Police<br>49x Infantry<br>5x Machine-Gun-Mounted Jeep<br>9x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            7.5254955,33.7258865,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.22</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            7.7768974,34.2181751,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.23</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            7.9919624,34.4653565,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.24</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            8.2902131,34.7374007,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.25</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            8.4120298,35.1757053,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.26</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            8.2662355,35.3434293,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.27</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            8.3557827,35.539267,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.28</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            8.3445106,35.6674369,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.29</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            8.24539,35.7896274,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.30</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            8.2642148,35.9012137,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.31</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            8.3420895,36.2286387,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.32</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            8.3692541,36.4282284,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.33</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            8.1179308,36.5234244,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.34</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            8.4499144,36.6575155,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.35</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            8.636698,36.8048066,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.36</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            9.8528119,28.6127756,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.37</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            9.7765343,26.6574208,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.38</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            9.99701,25.1603199,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.39</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            11.7629271,23.5566981,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.40</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            9.9188908,22.458881,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.41</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            7.4261248,20.9375166,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Biskra Military Outpost</name>
+        <description><![CDATA[It monitors insurgent activities in its area and maintains order. The following number of soldiers are responsible for maintaining order in the area:<br><br>200x Infantry<br>5x Machine-Gun-Mounted Jeep<br>20x Off-road Jeep]]></description>
+        <styleUrl>#icon-1655-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            5.7107868,34.8743841,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Djelfa Military Outpost</name>
+        <description><![CDATA[It monitors insurgent activities in its area and maintains order. The following number of soldiers are responsible for maintaining order in the area:<br><br>200x Infantry<br>5x Machine-Gun-Mounted Jeep<br>20x Off-road Jeep]]></description>
+        <styleUrl>#icon-1655-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            3.2502775,34.6587601,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>N-111 Military Outpost</name>
+        <description><![CDATA[It monitors insurgent activities in its area and maintains order. The following number of soldiers are responsible for maintaining order in the area:<br><br>200x Infantry<br>5x Machine-Gun-Mounted Jeep<br>20x Off-road Jeep]]></description>
+        <styleUrl>#icon-1655-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            1.2485584,34.0566991,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Beni Ounif Military Outpost</name>
+        <description><![CDATA[It monitors insurgent activities in its area and maintains order. The following number of soldiers are responsible for maintaining order in the area:<br><br>200x Infantry<br>5x Machine-Gun-Mounted Jeep<br>20x Off-road Jeep]]></description>
+        <styleUrl>#icon-1655-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -1.2406271,32.0455017,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Tebessa Military Outpost</name>
+        <description><![CDATA[It monitors insurgent activities in its area and maintains order. The following number of soldiers are responsible for maintaining order in the area:<br><br>200x Infantry<br>5x Machine-Gun-Mounted Jeep<br>20x Off-road Jeep]]></description>
+        <styleUrl>#icon-1655-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            8.0990023,35.4157215,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Tissemsilt Military Outpost</name>
+        <description><![CDATA[It monitors insurgent activities in its area and maintains order. The following number of soldiers are responsible for maintaining order in the area:<br><br>200x Infantry<br>5x Machine-Gun-Mounted Jeep<br>20x Off-road Jeep]]></description>
+        <styleUrl>#icon-1655-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            2.0416768,35.534107,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>El Mehara Military Outpost [DESTROYED]</name>
+        <description>[DESTROYED]</description>
+        <styleUrl>#icon-1655-000000</styleUrl>
+        <Point>
+          <coordinates>
+            -0.1968341,34.9115327,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>St. Joseph Military Outpost</name>
+        <description><![CDATA[It monitors insurgent activities in its area and maintains order. The following number of soldiers are responsible for maintaining order in the area:<br><br>200x Infantry<br>5x Machine-Gun-Mounted Jeep<br>20x Off-road Jeep]]></description>
+        <styleUrl>#icon-1655-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -1.2365089,34.2355743,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>De Gaulle Military Outpost</name>
+        <description><![CDATA[It monitors insurgent activities in its area and maintains order. The following number of soldiers are responsible for maintaining order in the area:<br><br>200x Infantry<br>5x Machine-Gun-Mounted Jeep<br>20x Off-road Jeep]]></description>
+        <styleUrl>#icon-1655-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            0.9014478,35.5984267,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Morice Line Outpost No.42</name>
+        <description><![CDATA[A security outpost responsible for ensuring border security along the Morice Line and preventing insurgent crossings. The following forces are assigned to this outpost:<br><br>100x Military Police<br>50x Infantry<br>5x Machine-Gun-Mounted Jeep<br>10x Off-road Jeep]]></description>
+        <styleUrl>#icon-1621-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            5.7438481,19.5756277,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Military Units in Algeria</name>
+      <Placemark>
+        <name>Waffen-SS Totenkopf Extermination Division</name>
+        <description><![CDATA[15.000x Nazi SS Officers<br>5.000x Japanese Kempeitai Officers<br><br>(Some officers: Otto Skorzeny, Adolf Eichmann, Josef Mengele, Klaus Barbie, Franz Stangl)<br><br>500x Machine-Gun-Mounted Jeep<br>100x M8 Greyhound<br>50x M47 Patton<br>150x AMX-13<br>300x M3 half-track<br>50x Panhard EBR]]></description>
+        <styleUrl>#icon-1556-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            2.17915,32.9771531,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>French Foreign Legion Division</name>
+        <description><![CDATA[10.000x Veteran Infantry<br><br>500x Machine-Gun-Mounted Jeep<br>100x M8 Greyhound<br>20x M47 Patton<br>15x AMX-13<br>300x M3 half-track<br>50x Panhard EBR]]></description>
+        <styleUrl>#icon-1653-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            0.1370829,35.9352086,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>11. Paratrooper Division</name>
+        <description><![CDATA[15.000x Commandos<br><br>400x Machine-Gun-Mounted Jeep<br>300x M8 Greyhound<br>10x M47 Patton<br>8x AMX-13<br>300x M3 half-track<br>100x Panhard EBR]]></description>
+        <styleUrl>#icon-1838-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            6.3654135,36.1104316,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>1. Infantry Division [Disorganized]</name>
+        <description><![CDATA[7.543x Infantry<br><br>49x Machine-Gun-Mounted Jeep<br>4x M8 Greyhound<br>4x AMX-13<br>36x M3 half-track<br>3x Panhard EBR]]></description>
+        <styleUrl>#icon-1588-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            0.0965825,32.3532462,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>2. Infantry Division [Disorganized]</name>
+        <description><![CDATA[5.578x Infantry<br><br>34x Machine-Gun-Mounted Jeep<br>5x M8 Greyhound<br>3x AMX-13<br>46x M3 half-track<br>5x Panhard EBR ]]></description>
+        <styleUrl>#icon-1588-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            -0.822583,32.8154581,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>3. Infantry Division [Disorganized]</name>
+        <description><![CDATA[11.766x Infantry<br><br>100x Machine-Gun-Mounted Jeep<br>20x M8 Greyhound<br>10x AMX-13<br>100x M3 half-track<br>10x Panhard EBR]]></description>
+        <styleUrl>#icon-1588-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            5.8699576,36.7293249,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>4. Infantry Division</name>
+        <description><![CDATA[5.529x Infantry<br><br>52x Machine-Gun-Mounted Jeep<br>11x M8 Greyhound<br>4x AMX-13<br>63x M3 half-track<br>5x Panhard EBR]]></description>
+        <styleUrl>#icon-1588-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            5.1204723,34.3368515,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>6. Infantry Division</name>
+        <description><![CDATA[7.145x Infantry<br><br>42x Machine-Gun-Mounted Jeep<br>8x M8 Greyhound<br>4x AMX-13<br>37x M3 half-track<br>3x Panhard EBR]]></description>
+        <styleUrl>#icon-1588-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            -0.1490996,35.6372088,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>7. Infantry Division</name>
+        <description><![CDATA[8.120x Infantry<br><br>84x Machine-Gun-Mounted Jeep<br>14x M8 Greyhound<br>7x AMX-13<br>94x M3 half-track<br>9x Panhard EBR]]></description>
+        <styleUrl>#icon-1588-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            3.0767709,36.7504318,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>8. Infantry Division</name>
+        <description><![CDATA[4.754x Infantry<br><br>24x Machine-Gun-Mounted Jeep<br>4x M8 Greyhound<br>3x AMX-13<br>35x M3 half-track<br>4x Panhard EBR]]></description>
+        <styleUrl>#icon-1588-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            -0.1215831,35.7039414,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>9. Infantry Division</name>
+        <description><![CDATA[5.457x Infantry<br><br>42x Machine-Gun-Mounted Jeep<br>8x M8 Greyhound<br>4x AMX-13<br>38x M3 half-track<br>5x Panhard EBR]]></description>
+        <styleUrl>#icon-1588-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            5.2354515,32.5242958,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>10. Infantry Division</name>
+        <description><![CDATA[6.083x Infantry<br><br>77x Machine-Gun-Mounted Jeep<br>14x M8 Greyhound<br>7x AMX-13<br>83x M3 half-track<br>6x Panhard EBR]]></description>
+        <styleUrl>#icon-1588-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            5.0190659,34.5575622,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>1. Mechanized Division</name>
+        <description><![CDATA[3.878x Infantry<br><br>187x Machine-Gun-Mounted Jeep<br>317x M8 Greyhound<br>41x M47 Patton<br>24x AMX-13<br>145x M3 half-track<br>51x Panhard EBR]]></description>
+        <styleUrl>#icon-1859-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            4.8855075,34.4806163,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>2. Mechanized Division</name>
+        <description><![CDATA[4.076x Infantry<br><br>152x Machine-Gun-Mounted Jeep<br>198x M8 Greyhound<br>23x M47 Patton<br>17x AMX-13<br>84x M3 half-track<br>34x Panhard EBR]]></description>
+        <styleUrl>#icon-1859-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            5.0060606,34.2834837,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>3. Mechanized Division [Disorganized]</name>
+        <description><![CDATA[7.109x Infantry<br><br>221x Machine-Gun-Mounted Jeep<br>376x M8 Greyhound<br>50x M47 Patton<br>38x AMX-13<br>184x M3 half-track<br>68x Panhard EBR]]></description>
+        <styleUrl>#icon-1859-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            -0.0796382,33.7972933,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>1. Armored Division</name>
+        <description><![CDATA[3.495x Infantry<br><br>178x Machine-Gun-Mounted Jeep<br>264x M8 Greyhound<br>91x M47 Patton<br>69x AMX-13<br>278x M3 half-track<br>86x Panhard EBR]]></description>
+        <styleUrl>#icon-1722-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            5.1969243,34.5178572,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>1. Multirole Squadron</name>
+        <description>24x Dassault Mystère IV</description>
+        <styleUrl>#icon-1504-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            -0.6387244,35.6163712,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>2. Multirole Squadron</name>
+        <description>24x Dassault Mystère IV</description>
+        <styleUrl>#icon-1504-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            -0.6325135,35.6185628,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>3. Multirole Squadron</name>
+        <description>24x Dassault Ouragan</description>
+        <styleUrl>#icon-1504-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            2.8802629,36.5538303,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>4. Multirole Squadron</name>
+        <description>24x F-84F Thunderstreak</description>
+        <styleUrl>#icon-1504-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            3.2057349,36.694266,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>5. Multirole Squadron</name>
+        <description>24x Dassault Ouragan</description>
+        <styleUrl>#icon-1504-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            3.1952069,36.6945284,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>1. Attack Squadron</name>
+        <description>48x T-28 Trojan  (CAS)</description>
+        <styleUrl>#icon-1750-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            2.8908446,36.5620669,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>2. Attack Squadron</name>
+        <description>48x Douglas B-26 Invader (Light Bomber)</description>
+        <styleUrl>#icon-1750-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            2.8903219,36.5602359,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>3. Attack Squadron</name>
+        <description>48x T-28 Trojan (CAS)</description>
+        <styleUrl>#icon-1750-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            3.2174695,36.6980514,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>4. Attack Squadron</name>
+        <description>48x T-28 Trojan (CAS)</description>
+        <styleUrl>#icon-1750-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            6.3641653,36.1077746,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>5. Attack Squadron</name>
+        <description>48x Douglas B-26 Invader (Light Bomber)</description>
+        <styleUrl>#icon-1750-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            6.3716412,36.1084478,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>6. Attack Squadron</name>
+        <description>48x T-28 Trojan (CAS)</description>
+        <styleUrl>#icon-1750-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            3.2225295,36.7001091,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>1. Attack Helicopter Squadron</name>
+        <description><![CDATA[27x Sud-Aviation Alouette II (Medium Attack Helicopter)<br><br>[ON MISSION]]]></description>
+        <styleUrl>#icon-1593-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            0.4849855,35.9466142,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>2. Attack Helicopter Squadron</name>
+        <description>48x Sud-Aviation Alouette II (Medium Attack Helicopter)</description>
+        <styleUrl>#icon-1593-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            2.8779778,36.5519482,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>3. Attack Helicopter Squadron</name>
+        <description>48x Sud-Aviation Alouette II (Medium Attack Helicopter)</description>
+        <styleUrl>#icon-1593-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            3.2338915,36.7071469,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>4. Attack Helicopter Squadron</name>
+        <description>48x Bell 47 (Light Attack Helicopter)</description>
+        <styleUrl>#icon-1593-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            6.3677719,36.1079136,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>1. Transport Helicopter Squadron</name>
+        <description>100x H-21 Shawnee (20 troops capacity)</description>
+        <styleUrl>#icon-1593-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            3.2265999,36.7029539,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>2. Transport Helicopter Squadron</name>
+        <description>100x H-34 Choctaw (12 troops capacity)</description>
+        <styleUrl>#icon-1593-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            3.2297734,36.7045396,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>3. Transport Helicopter Squadron</name>
+        <description>75x H-34 Choctaw (12 troops capacity)</description>
+        <styleUrl>#icon-1593-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            6.3613844,36.1075472,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>4. Transport Helicopter Squadron</name>
+        <description>100x H-34 Choctaw (12 troops capacity)</description>
+        <styleUrl>#icon-1593-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            -0.6123246,35.622567,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>1. Transport Plane Squadron</name>
+        <description>100x Nord Noratlas (40 troops capacity)</description>
+        <styleUrl>#icon-1750-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            3.2375966,36.7092549,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>2. Transport Plane Squadron</name>
+        <description>100x Nord Noratlas (40 troops capacity)</description>
+        <styleUrl>#icon-1750-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            3.2415347,36.7109039,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>3. Transport Plane Squadron</name>
+        <description>100x Nord Noratlas (40 troops capacity)</description>
+        <styleUrl>#icon-1750-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            3.2447529,36.7120406,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>4. Transport Plane Squadron</name>
+        <description>100x Nord Noratlas (40 troops capacity)</description>
+        <styleUrl>#icon-1750-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            6.3695622,36.1082164,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>5. Transport Plane Squadron</name>
+        <description>100x Nord Noratlas (40 troops capacity)</description>
+        <styleUrl>#icon-1750-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            -0.6064389,35.6246077,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>1. Task Force Fleet</name>
+        <description><![CDATA[1x Aircraft Carrier<br>(40x Vought F4U Corsair [Multirole]<br>10x P2V-7 Neptune [Maritime Patrol]<br>10x Grumman TBF Avenger [Torpedo Bomber])<br><br>2x Heavy Cruiser<br>5x Light Cruiser<br>23x Destroyer]]></description>
+        <styleUrl>#icon-1622-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            -0.0082904,35.978778,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>2. Task Force Fleet</name>
+        <description><![CDATA[1x Aircraft Carrier<br>(40x Vought F4U Corsair [Multirole]<br>10x P2V-7 Neptune [Maritime Patrol]<br>10x Grumman TBF Avenger [Torpedo Bomber])<br><br>2x Heavy Cruiser<br>5x Light Cruiser<br>23x Destroyer]]></description>
+        <styleUrl>#icon-1622-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            3.1819175,37.3162914,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>1. Patrol Fleet</name>
+        <description><![CDATA[1x Destroyer<br>4x Frigate<br>10x Patrol Boats]]></description>
+        <styleUrl>#icon-1814-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            6.4356446,37.2598329,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>2. Patrol Fleet</name>
+        <description><![CDATA[1x Destroyer<br>4x Frigate<br>10x Patrol Boats]]></description>
+        <styleUrl>#icon-1814-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            -1.8552391,35.2947309,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>3. Patrol Fleet</name>
+        <description><![CDATA[1x Destroyer<br>4x Frigate<br>10x Patrol Boats]]></description>
+        <styleUrl>#icon-1814-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            0.2484967,36.1868186,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>4. Patrol Fleet</name>
+        <description><![CDATA[1x Destroyer<br>4x Frigate<br>10x Patrol Boats]]></description>
+        <styleUrl>#icon-1814-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            4.2381658,37.0718558,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>5. Patrol Fleet</name>
+        <description><![CDATA[1x Destroyer<br>4x Frigate<br>10x Patrol Boats]]></description>
+        <styleUrl>#icon-1814-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            5.6480735,36.8747433,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>6. Patrol Fleet</name>
+        <description><![CDATA[1x Destroyer<br>4x Frigate<br>10x Patrol Boats]]></description>
+        <styleUrl>#icon-1814-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            8.4130979,37.1741868,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>1. Submarine Fleet</name>
+        <description>8x Submarine</description>
+        <styleUrl>#icon-1863-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            -2.4168344,36.277294,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>2. Submarine Fleet</name>
+        <description>8x Submarine</description>
+        <styleUrl>#icon-1863-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            8.6248662,38.1534796,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>1. Landing Fleet</name>
+        <description>100x Landing Ship (200 Troops Capacity)</description>
+        <styleUrl>#icon-1881-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            3.1085616,36.7498431,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>2. Landing Fleet</name>
+        <description>100x Landing Ship (200 Troops Capacity)</description>
+        <styleUrl>#icon-1881-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            3.1251625,36.7474,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>3. Landing Fleet</name>
+        <description>100x Landing Ship (200 Troops Capacity)</description>
+        <styleUrl>#icon-1881-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            7.7788139,36.9055121,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Civilian Zones in Algeria</name>
+      <Placemark>
+        <name>Annaba International Airport</name>
+        <description>An airport that hosts international flights, which are quite important for the local community.</description>
+        <styleUrl>#poly-0F9D58-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                7.8101256,36.8443493,0
+                7.8085806,36.836862,0
+                7.8057482,36.8361751,0
+                7.7999975,36.8303358,0
+                7.8014567,36.820992,0
+                7.8066065,36.8159761,0
+                7.812958,36.8147393,0
+                7.8158762,36.8174191,0
+                7.829695,36.8214043,0
+                7.8260042,36.8295114,0
+                7.8295233,36.8332899,0
+                7.8175928,36.8464786,0
+                7.8101256,36.8443493,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Constantine International Airport</name>
+        <description>An airport that hosts international flights, which are quite important for the local community.</description>
+        <styleUrl>#poly-0F9D58-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                6.6217435,36.2592525,0
+                6.6304124,36.2618132,0
+                6.6386521,36.2694948,0
+                6.631099,36.2789747,0
+                6.6189111,36.2892145,0
+                6.6110146,36.2915667,0
+                6.6067231,36.2899063,0
+                6.6217435,36.2592525,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Setif International Airport</name>
+        <description>An airport that hosts international flights, which are quite important for the local community.</description>
+        <styleUrl>#poly-0F9D58-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                5.3110944,36.1762653,0
+                5.3258572,36.1719003,0
+                5.3384744,36.1762653,0
+                5.3506623,36.1779281,0
+                5.3501473,36.1824312,0
+                5.3328095,36.1883196,0
+                5.321394,36.1880425,0
+                5.3183041,36.1863107,0
+                5.3097211,36.1799372,0
+                5.3110944,36.1762653,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Tlemcen Airport</name>
+        <description>An airport that hosts domestic flights that are quite important for the local population.</description>
+        <styleUrl>#poly-0F9D58-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                -1.4754685,35.0098824,0
+                -1.4721211,35.0051722,0
+                -1.4489897,35.006051,0
+                -1.441222,35.0168067,0
+                -1.443282,35.0210242,0
+                -1.4754685,35.0098824,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Busfar Airport</name>
+        <description>An airport that hosts domestic flights that are quite important for the local population.</description>
+        <styleUrl>#poly-0F9D58-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                -0.8222127,35.7298867,0
+                -0.8188653,35.7228492,0
+                -0.7848763,35.7375855,0
+                -0.7896828,35.7426712,0
+                -0.8222127,35.7298867,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Belouz Airport</name>
+        <description>An airport that hosts domestic flights that are quite important for the local population.</description>
+        <styleUrl>#poly-0F9D58-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                2.9237839,36.7755578,0
+                2.9366156,36.7778093,0
+                2.9347488,36.7817278,0
+                2.9272171,36.7819856,0
+                2.9225823,36.778239,0
+                2.9237839,36.7755578,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Biskra Airport</name>
+        <description>An airport that hosts domestic flights that are quite important for the local population.</description>
+        <styleUrl>#poly-0F9D58-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                5.7084716,34.8084433,0
+                5.7256377,34.7842677,0
+                5.7524169,34.7807429,0
+                5.7569659,34.7851136,0
+                5.7428039,34.8124602,0
+                5.7308734,34.8129534,0
+                5.7308734,34.8106279,0
+                5.7228911,34.8075272,0
+                5.7084716,34.8084433,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Mascara Airport</name>
+        <description>An airport that hosts domestic flights that are quite important for the local population.</description>
+        <styleUrl>#poly-0F9D58-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                0.1374468,35.2079002,0
+                0.1376185,35.2050248,0
+                0.1509223,35.2032014,0
+                0.1615653,35.2043235,0
+                0.1616511,35.2073391,0
+                0.1575312,35.2137908,0
+                0.1374468,35.2079002,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Tiaret Airport</name>
+        <description>An airport that hosts domestic flights that are quite important for the local population.</description>
+        <styleUrl>#poly-0F9D58-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                1.4709605,35.3468366,0
+                1.4441813,35.342846,0
+                1.4448679,35.3371748,0
+                1.4842642,35.3421458,0
+                1.4805735,35.3471866,0
+                1.4709605,35.3468366,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Bejaia Airport</name>
+        <description>An airport that hosts domestic flights that are quite important for the local population.</description>
+        <styleUrl>#poly-0F9D58-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                5.072463,36.7174464,0
+                5.0528078,36.7140062,0
+                5.0530653,36.7069878,0
+                5.0877409,36.7118044,0
+                5.0848226,36.7176528,0
+                5.072463,36.7174464,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Messaoud Airport</name>
+        <description>An airport that hosts domestic flights that are quite important for the local population.</description>
+        <styleUrl>#poly-0F9D58-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                6.1365727,31.6561233,0
+                6.1676434,31.660653,0
+                6.1681584,31.6713186,0
+                6.1492757,31.6790614,0
+                6.1487607,31.6951293,0
+                6.1381177,31.6935226,0
+                6.1365727,31.6561233,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Timimoun Airport</name>
+        <description>An airport that hosts domestic flights that are quite important for the local population.</description>
+        <styleUrl>#poly-0F9D58-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                0.2610694,29.2298025,0
+                0.2623568,29.2277052,0
+                0.2908526,29.243883,0
+                0.2861748,29.2468412,0
+                0.2765189,29.2451936,0
+                0.2772055,29.240438,0
+                0.2610694,29.2298025,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Tamanrasset Airport</name>
+        <description>An airport that hosts domestic flights that are quite important for the local population.</description>
+        <styleUrl>#poly-0F9D58-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                5.4124709,22.8135891,0
+                5.4102393,22.8042531,0
+                5.4459449,22.7904852,0
+                5.4605361,22.8088421,0
+                5.465171,22.8317847,0
+                5.4516097,22.8325757,0
+                5.4198524,22.82688,0
+                5.4124709,22.8135891,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Beni Abbas Airport</name>
+        <description>An airport that hosts domestic flights that are quite important for the local population.</description>
+        <styleUrl>#poly-0F9D58-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                -2.1481702,30.1247496,0
+                -2.1466682,30.1213346,0
+                -2.1255109,30.1275335,0
+                -2.1283862,30.1302802,0
+                -2.1453807,30.127682,0
+                -2.1481702,30.1247496,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Ain Amenas Airport</name>
+        <description>An airport that hosts domestic flights that are quite important for the local population.</description>
+        <styleUrl>#poly-0F9D58-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                9.6237029,28.041671,0
+                9.630226,28.0351559,0
+                9.6714247,28.0678789,0
+                9.6537436,28.0789358,0
+                9.6216429,28.074695,0
+                9.6237029,28.041671,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Bechar Airport</name>
+        <description>An airport that hosts domestic flights that are quite important for the local population.</description>
+        <styleUrl>#poly-0F9D58-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                -2.2940724,31.6277927,0
+                -2.2461788,31.6295467,0
+                -2.2524445,31.6611123,0
+                -2.2721855,31.658117,0
+                -2.3039429,31.6397775,0
+                -2.2940724,31.6277927,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Port of Ghazaouet</name>
+        <description>A port that provides significant commercial and tourist traffic for the local population. An important logistics center in the region for the transportation of people and goods.</description>
+        <styleUrl>#icon-1623-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -1.8599418,35.1038801,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Port of Marsa Benmhidi</name>
+        <description>A port that provides significant commercial and tourist traffic for the local population. An important logistics center in the region for the transportation of people and goods.</description>
+        <styleUrl>#icon-1623-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -2.1974299,35.0863481,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Port of Oran</name>
+        <description>A port that provides significant commercial and tourist traffic for the local population. An important logistics center in the region for the transportation of people and goods.</description>
+        <styleUrl>#icon-1623-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -0.6440809,35.7119187,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Port of Mostaganem</name>
+        <description>A port that provides significant commercial and tourist traffic for the local population. An important logistics center in the region for the transportation of people and goods.</description>
+        <styleUrl>#icon-1623-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            0.077128,35.9367886,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Port of Picard</name>
+        <description>A port that provides significant commercial and tourist traffic for the local population. An important logistics center in the region for the transportation of people and goods.</description>
+        <styleUrl>#icon-1623-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            0.5862569,36.2843869,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Port of Cherchell</name>
+        <description>A port that provides significant commercial and tourist traffic for the local population. An important logistics center in the region for the transportation of people and goods.</description>
+        <styleUrl>#icon-1623-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            2.190259,36.6108613,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Port of Algiers</name>
+        <description>A port that provides significant commercial and tourist traffic for the local population. An important logistics center in the region for the transportation of people and goods.</description>
+        <styleUrl>#icon-1623-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            3.0930387,36.7497599,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Port of Azeffoun</name>
+        <description>A port that provides significant commercial and tourist traffic for the local population. An important logistics center in the region for the transportation of people and goods.</description>
+        <styleUrl>#icon-1623-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            4.4198048,36.9028666,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Port of Bejaia</name>
+        <description>A port that provides significant commercial and tourist traffic for the local population. An important logistics center in the region for the transportation of people and goods.</description>
+        <styleUrl>#icon-1623-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            5.0830806,36.7441608,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Port of Jetee</name>
+        <description>A port that provides significant commercial and tourist traffic for the local population. An important logistics center in the region for the transportation of people and goods.</description>
+        <styleUrl>#icon-1623-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            5.7767658,36.8254496,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Port of Skikda</name>
+        <description>A port that provides significant commercial and tourist traffic for the local population. An important logistics center in the region for the transportation of people and goods.</description>
+        <styleUrl>#icon-1623-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            6.9052253,36.8887558,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Port of Annaba</name>
+        <description>A port that provides significant commercial and tourist traffic for the local population. An important logistics center in the region for the transportation of people and goods.</description>
+        <styleUrl>#icon-1623-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            7.764682,36.8816308,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Port of El Kala</name>
+        <description>A port that provides significant commercial and tourist traffic for the local population. An important logistics center in the region for the transportation of people and goods.</description>
+        <styleUrl>#icon-1623-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            8.4224621,36.9006052,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Boughezoul Dam</name>
+        <description>An important dam that contributes to meeting the electricity and clean water needs of Algeria as a whole. It generates energy through its hydroelectric infrastructure while providing a source of clean water for drinking. Its absence could create a major humanitarian crisis for the people in the region.</description>
+        <styleUrl>#icon-1892-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            2.7755459,35.750429,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Boukerdane Dam</name>
+        <description>An important dam that contributes to meeting the electricity and clean water needs of Algeria as a whole. It generates energy through its hydroelectric infrastructure while providing a source of clean water for drinking. Its absence could create a major humanitarian crisis for the people in the region.</description>
+        <styleUrl>#icon-1892-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            2.2906846,36.5236258,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Sidi Abdelli Dam</name>
+        <description>An important dam that contributes to meeting the electricity and clean water needs of Algeria as a whole. It generates energy through its hydroelectric infrastructure while providing a source of clean water for drinking. Its absence could create a major humanitarian crisis for the people in the region.</description>
+        <styleUrl>#icon-1892-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -1.136786,35.0920001,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Sarno Dam</name>
+        <description>An important dam that contributes to meeting the electricity and clean water needs of Algeria as a whole. It generates energy through its hydroelectric infrastructure while providing a source of clean water for drinking. Its absence could create a major humanitarian crisis for the people in the region.</description>
+        <styleUrl>#icon-1892-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -0.5786379,35.2987858,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Qued El Hammam Dam</name>
+        <description>An important dam that contributes to meeting the electricity and clean water needs of Algeria as a whole. It generates energy through its hydroelectric infrastructure while providing a source of clean water for drinking. Its absence could create a major humanitarian crisis for the people in the region.</description>
+        <styleUrl>#icon-1892-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -0.0763169,35.2921261,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>El Ardjem Dam</name>
+        <description>An important dam that contributes to meeting the electricity and clean water needs of Algeria as a whole. It generates energy through its hydroelectric infrastructure while providing a source of clean water for drinking. Its absence could create a major humanitarian crisis for the people in the region.</description>
+        <styleUrl>#icon-1892-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            1.3116125,35.9769325,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Koudiat Dam</name>
+        <description>An important dam that contributes to meeting the electricity and clean water needs of Algeria as a whole. It generates energy through its hydroelectric infrastructure while providing a source of clean water for drinking. Its absence could create a major humanitarian crisis for the people in the region.</description>
+        <styleUrl>#icon-1892-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            3.5923121,36.4887024,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Chott Hodna Dam [DESTROYED]</name>
+        <description>[DESTROYED]</description>
+        <styleUrl>#icon-1892-000000</styleUrl>
+        <Point>
+          <coordinates>
+            5.0978701,35.3568646,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Sebkret Dam</name>
+        <description>An important dam that contributes to meeting the electricity and clean water needs of Algeria as a whole. It generates energy through its hydroelectric infrastructure while providing a source of clean water for drinking. Its absence could create a major humanitarian crisis for the people in the region.</description>
+        <styleUrl>#icon-1892-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            6.4904459,35.8570799,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Tilesdit Dam</name>
+        <description>An important dam that contributes to meeting the electricity and clean water needs of Algeria as a whole. It generates energy through its hydroelectric infrastructure while providing a source of clean water for drinking. Its absence could create a major humanitarian crisis for the people in the region.</description>
+        <styleUrl>#icon-1892-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            4.1028285,36.3546027,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Taksebt Dam</name>
+        <description>An important dam that contributes to meeting the electricity and clean water needs of Algeria as a whole. It generates energy through its hydroelectric infrastructure while providing a source of clean water for drinking. Its absence could create a major humanitarian crisis for the people in the region.</description>
+        <styleUrl>#icon-1892-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            4.1186658,36.6764163,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Erraguene Dam</name>
+        <description>An important dam that contributes to meeting the electricity and clean water needs of Algeria as a whole. It generates energy through its hydroelectric infrastructure while providing a source of clean water for drinking. Its absence could create a major humanitarian crisis for the people in the region.</description>
+        <styleUrl>#icon-1892-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            5.5746668,36.6076553,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Boussiaba Dam [DESTROYED]</name>
+        <description>[DESTROYED]</description>
+        <styleUrl>#icon-1892-000000</styleUrl>
+        <Point>
+          <coordinates>
+            6.3153498,36.7887301,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Cheffia Dam</name>
+        <description>An important dam that contributes to meeting the electricity and clean water needs of Algeria as a whole. It generates energy through its hydroelectric infrastructure while providing a source of clean water for drinking. Its absence could create a major humanitarian crisis for the people in the region.</description>
+        <styleUrl>#icon-1892-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            8.0789367,36.5943085,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>El Ma Dam</name>
+        <description>An important dam that contributes to meeting the electricity and clean water needs of Algeria as a whole. It generates energy through its hydroelectric infrastructure while providing a source of clean water for drinking. Its absence could create a major humanitarian crisis for the people in the region.</description>
+        <styleUrl>#icon-1892-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -7.7857206,27.757551,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Oum Erraneb Dam</name>
+        <description>An important dam that contributes to meeting the electricity and clean water needs of Algeria as a whole. It generates energy through its hydroelectric infrastructure while providing a source of clean water for drinking. Its absence could create a major humanitarian crisis for the people in the region.</description>
+        <styleUrl>#icon-1892-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            5.3883169,32.0245142,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Khadra Dam [DESTROYED]</name>
+        <description>[DESTROYED]</description>
+        <styleUrl>#icon-1892-000000</styleUrl>
+        <Point>
+          <coordinates>
+            0.6552201,34.0950631,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Melah Dam</name>
+        <description>An important dam that contributes to meeting the electricity and clean water needs of Algeria as a whole. It generates energy through its hydroelectric infrastructure while providing a source of clean water for drinking. Its absence could create a major humanitarian crisis for the people in the region.</description>
+        <styleUrl>#icon-1892-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -1.0952929,29.1106075,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Chellif Dam [DESTROYED]</name>
+        <description>[DESTROYED]</description>
+        <styleUrl>#icon-1892-000000</styleUrl>
+        <Point>
+          <coordinates>
+            0.412638,35.9835734,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Algiers Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            3.0802839,36.694782,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Blida Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            2.8111402,36.4693074,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Chlef Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            1.3480201,36.1515053,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Bordj Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            4.7356419,36.0846257,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Bejaia Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            5.0326516,36.7499938,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Setif Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            5.4135164,36.2142783,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Semmache Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            4.1700018,36.3467233,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Jiel Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            5.7764995,36.7953631,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Elkaria Radio Tower [DESTROYED]</name>
+        <description>[DESTROYED]</description>
+        <styleUrl>#icon-1529-000000</styleUrl>
+        <Point>
+          <coordinates>
+            6.5472223,37.0025725,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Batna Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            6.1410127,35.5586942,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Kenchela Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            7.1581266,35.4384137,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Constantine Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            6.6369495,36.3446888,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Haloufa Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            6.6576352,36.6260778,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Skikda Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            6.9462627,36.8592921,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Annaba Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            7.7682495,36.8325629,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Guelma Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            7.4555474,36.4582163,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Djeffal Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            8.4328906,36.8831166,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Djelfa Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            3.2608835,34.67686,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Bou Saada Radio Tower [DESTROYED]</name>
+        <description>[DESTROYED]</description>
+        <styleUrl>#icon-1529-000000</styleUrl>
+        <Point>
+          <coordinates>
+            4.1773124,35.2165048,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ksar Boukhari Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            2.7478566,35.88209,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Dutertre Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            2.1140674,35.9500537,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Biskra Radio Tower [DESTROYED]</name>
+        <description>[DESTROYED]</description>
+        <styleUrl>#icon-1529-000000</styleUrl>
+        <Point>
+          <coordinates>
+            5.7101203,34.8308907,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Mrhaier Radio Tower [DESTROYED]</name>
+        <description>[DESTROYED]</description>
+        <styleUrl>#icon-1529-000000</styleUrl>
+        <Point>
+          <coordinates>
+            5.9224056,33.960794,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Kiosques Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            7.6109729,34.2065058,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Moudjehaf Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            1.7074759,34.6571703,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Picard Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            0.578471,36.2647732,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Rhiou Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            0.9337972,35.9603265,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Relizane Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            0.5457132,35.7514082,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Oran Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -0.6074137,35.6789589,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Mascara Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            0.125701,35.4160952,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Sidi Belebbas Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -0.650882,35.1935756,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Bossuet Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -0.6239693,34.6778897,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Tlemcen Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -1.3174268,34.8905357,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ghazaouet Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -1.8545173,35.0896551,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Tiaret Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            1.320838,35.3698695,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Saida Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            0.1604362,34.8266926,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Salhi Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            0.069014,34.1445647,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Cnep Radio Tower [DESTROYED]</name>
+        <description>[DESTROYED]</description>
+        <styleUrl>#icon-1529-000000</styleUrl>
+        <Point>
+          <coordinates>
+            1.0229745,33.6795738,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Mechria Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -0.2657866,33.5469447,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Laghouat Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            2.8658027,33.8002857,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Touggourt Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            6.0429138,33.1231218,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Beni Ounif Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -1.2588052,32.0520067,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Tebessa Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            8.1606234,35.4010823,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ouargla Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            5.2502675,31.9463532,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Gardaya Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            3.641035,32.4945086,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Bendjouka Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            1.2068985,32.9764878,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Menia Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            2.8961349,30.596133,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Chateau Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            0.2516918,32.3091981,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Timimoun Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            0.2373056,29.2624211,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Bechar Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -2.2033067,31.6112139,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>El Ain Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            6.818079,28.1410755,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Tamanrasset Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            5.5447598,22.8104387,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ain Amenas Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            9.551396,28.0403088,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Beni Abbas Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -2.1730953,30.134748,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Reggane Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            0.1762516,26.7223179,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Naftal Radio Tower</name>
+        <description>Equipped with powerful radio transmitters enabling broadcasting and communication throughout Algeria, this telecommunications hub also serves as part of a network connecting Paris and Algeria by facilitating communication with other French radio towers in the Mediterranean.</description>
+        <styleUrl>#icon-1529-0F9D58</styleUrl>
+        <Point>
+          <coordinates>
+            -6.9736239,28.6184297,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>FLN Data</name>
+      <Placemark>
+        <name>FLN Supporter Zone</name>
+        <description>This region has provided significant support to the FLN rebels. Although full administrative and military control remains under French control, there is intense FLN rebel activity in the area, and they receive considerable support from the local population.</description>
+        <styleUrl>#poly-558B2F-1200-77</styleUrl>
+        <MultiGeometry>
+          <Polygon>
+            <outerBoundaryIs>
+              <LinearRing>
+                <tessellate>1</tessellate>
+                <coordinates>
+                  2.2432306,35.2780163,0
+                  2.2732574,35.2754893,0
+                  2.2583853,35.2767006,0
+                  2.2432306,35.2780163,0
+                </coordinates>
+              </LinearRing>
+            </outerBoundaryIs>
+          </Polygon>
+          <Polygon>
+            <outerBoundaryIs>
+              <LinearRing>
+                <tessellate>1</tessellate>
+                <coordinates>
+                  5.2909051,32.4261719,0
+                  4.9691315,32.554516,0
+                  4.9131928,32.9583458,0
+                  4.9099622,32.8457226,0
+                  4.4045959,32.7256529,0
+                  3.8333102,32.6609331,0
+                  2.4710164,32.5521931,0
+                  0.1858664,32.5221007,0
+                  -0.3543405,32.1957901,0
+                  -0.8574898,32.0236639,0
+                  -1.2117967,32.0050334,0
+                  -1.9114803,32.0165956,0
+                  -2.6612932,31.7507296,0
+                  -3.1666617,31.4747282,0
+                  -3.471531,31.2190523,0
+                  -3.3754014,31.1038888,0
+                  -3.4797717,30.7032609,0
+                  -4.1279619,30.3910333,0
+                  -4.5014955,30.1443302,0
+                  -4.9409471,29.7826523,0
+                  -5.3474399,29.3622296,0
+                  -6.5998745,29.323925,0
+                  -7.2041198,29.1321757,0
+                  -7.5666667,29.1321765,0
+                  -8.2917624,28.4775551,0
+                  -8.2368344,27.3124176,0
+                  -6.2791972,25.9206446,0
+                  1.1660458,21.1170789,0
+                  1.3651629,20.7552908,0
+                  1.7826416,20.426189,0
+                  2.2660382,20.2819843,0
+                  2.3978736,20.0344649,0
+                  2.6615445,20.0963814,0
+                  2.8812702,19.9518713,0
+                  3.2328314,19.8485686,0
+                  3.2548039,19.4968381,0
+                  3.1179835,19.1535064,0
+                  3.3541887,18.9665947,0
+                  10.1431428,23.8236771,0
+                  9.456499,25.2279292,0
+                  8.9686184,26.393114,0
+                  9.0719774,27.6596176,0
+                  9.2982036,29.6749257,0
+                  8.9368257,30.2879951,0
+                  5.7343295,31.4009857,0
+                  5.6528393,32.3509441,0
+                  5.366294,32.5889099,0
+                  5.2909051,32.4261719,0
+                </coordinates>
+              </LinearRing>
+            </outerBoundaryIs>
+            <innerBoundaryIs>
+              <LinearRing>
+                <tessellate>1</tessellate>
+                <coordinates>
+                  5.213446,32.258304,0
+                  5.3695248,32.394633,0
+                  5.2909051,32.4261719,0
+                  5.213446,32.258304,0
+                </coordinates>
+              </LinearRing>
+            </innerBoundaryIs>
+          </Polygon>
+        </MultiGeometry>
+      </Placemark>
+      <Placemark>
+        <name>Possible Location of Ferhat Abbas</name>
+        <styleUrl>#poly-673AB7-1200-77-nodesc</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                0.2387224,32.5412568,0
+                -2.3320784,32.1839816,0
+                -2.6616683,32.1095657,0
+                -2.8813948,31.8672951,0
+                -2.9692855,31.7832833,0
+                -3.6504378,31.6243861,0
+                -3.6943831,31.3620807,0
+                -3.5735335,30.9389824,0
+                -3.6614241,30.6464194,0
+                -4.2436995,30.6275139,0
+                -5.3862776,29.7920311,0
+                -5.4961409,29.4673405,0
+                -4.3975081,27.9157962,0
+                -2.3760237,29.4003627,0
+                0.0629411,31.4464734,0
+                0.2387224,32.5412568,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Protests</name>
+        <styleUrl>#poly-1A237E-1200-77-nodesc</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                2.279705,48.8641571,0
+                2.2963561,48.8467633,0
+                2.3313751,48.8565904,0
+                2.311119,48.8762388,0
+                2.279705,48.8641571,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>France DATA</name>
+      <Placemark>
+        <name>National Rebellion</name>
+        <description>The rebel movement united against all the problems facing the country, regardless of ideology or social class. Economic problems, heavy losses during the Algerian War, and the appointment of former Nazi officers to the army, in particular, sparked widespread outrage across the nation, creating national unrest and triggering this rebellion.</description>
+        <styleUrl>#poly-CE93D8-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                3.3788711,48.7969704,0
+                2.8034782,48.9234528,0
+                2.9216869,48.733346,0
+                3.5107134,48.4508701,0
+                4.2865115,48.1805367,0
+                4.524308,48.6132416,0
+                4.4845971,48.7807329,0
+                4.2372731,48.834512,0
+                4.1033679,48.8769868,0
+                3.9316725,48.8796915,0
+                3.7239297,48.8767617,0
+                3.5560168,48.8647916,0
+                3.4530194,48.8322483,0
+                3.3788711,48.7969704,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>National Rebellion</name>
+        <description>The rebel movement united against all the problems facing the country, regardless of ideology or social class. Economic problems, heavy losses during the Algerian War, and the appointment of former Nazi officers to the army, in particular, sparked widespread outrage across the nation, creating national unrest and triggering this rebellion.</description>
+        <styleUrl>#poly-CE93D8-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                -1.7809747,48.1581646,0
+                -1.6386494,48.0077292,0
+                -1.6469354,47.9906514,0
+                -1.5621535,47.9991609,0
+                -1.5556522,47.9699864,0
+                -1.4917396,47.9442586,0
+                -1.3742916,47.9819245,0
+                -0.8336819,47.9507451,0
+                -0.7018401,48.1527111,0
+                -1.1062805,48.1848588,0
+                -1.2492327,48.1904373,0
+                -1.2741921,48.1235208,0
+                -1.3774379,48.1106612,0
+                -1.7809747,48.1581646,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>National Rebellion</name>
+        <description>The rebel movement united against all the problems facing the country, regardless of ideology or social class. Economic problems, heavy losses during the Algerian War, and the appointment of former Nazi officers to the army, in particular, sparked widespread outrage across the nation, creating national unrest and triggering this rebellion.</description>
+        <styleUrl>#poly-CE93D8-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                -0.5847847,48.7760642,0
+                -0.6905281,48.1504728,0
+                -0.8223641,47.9485068,0
+                0.0812615,47.7475952,0
+                0.6003654,47.7328188,0
+                1.0343254,47.8066592,0
+                1.490258,48.9359944,0
+                1.8687421,48.8681205,0
+                1.9379509,49.1232822,0
+                0.268029,48.8375667,0
+                -0.1796638,48.8863533,0
+                -0.5847847,48.7760642,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>National Rebellion</name>
+        <description>The rebel movement united against all the problems facing the country, regardless of ideology or social class. Economic problems, heavy losses during the Algerian War, and the appointment of former Nazi officers to the army, in particular, sparked widespread outrage across the nation, creating national unrest and triggering this rebellion.</description>
+        <styleUrl>#poly-CE93D8-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                2.2834111,48.6780805,0
+                1.8687421,48.8681205,0
+                1.490258,48.9359944,0
+                1.0343254,47.8066592,0
+                0.6003654,47.7328188,0
+                2.2256671,47.3890718,0
+                3.0356513,47.5004904,0
+                4.0846857,47.3565147,0
+                4.1503948,47.4113234,0
+                4.175051,47.4769291,0
+                4.1695025,47.5406099,0
+                4.2053973,47.6189514,0
+                4.2865115,48.1805367,0
+                3.5107134,48.4508701,0
+                2.9216869,48.733346,0
+                2.6073707,48.6703468,0
+                2.2834111,48.6780805,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>National Rebellion</name>
+        <description>The rebel movement united against all the problems facing the country, regardless of ideology or social class. Economic problems, heavy losses during the Algerian War, and the appointment of former Nazi officers to the army, in particular, sparked widespread outrage across the nation, creating national unrest and triggering this rebellion.</description>
+        <styleUrl>#poly-CE93D8-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                3.0157396,36.8151789,0
+                2.914116,36.8176525,0
+                2.8468248,36.7940121,0
+                2.8097459,36.7516611,0
+                2.8015062,36.6993776,0
+                2.8495713,36.6619318,0
+                2.9635545,36.6586268,0
+                2.9937669,36.682309,0
+                3.0205461,36.7588129,0
+                3.0157396,36.8151789,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>National Rebellion</name>
+        <description>The rebel movement united against all the problems facing the country, regardless of ideology or social class. Economic problems, heavy losses during the Algerian War, and the appointment of former Nazi officers to the army, in particular, sparked widespread outrage across the nation, creating national unrest and triggering this rebellion.</description>
+        <styleUrl>#poly-CE93D8-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                -0.5952075,35.7242052,0
+                -0.5663738,35.6584121,0
+                -0.5100795,35.5970306,0
+                -0.3878796,35.614892,0
+                -0.2423381,35.5947978,0
+                -0.1366147,35.6483714,0
+                -0.0913049,35.7632098,0
+                -0.223116,35.8155565,0
+                -0.3109901,35.8689815,0
+                -0.3563001,35.9123629,0
+                -0.3865201,35.9073688,0
+                -0.4304551,35.8739966,0
+                -0.4700986,35.884565,0
+                -0.4863976,35.87788,0
+                -0.4926027,35.8158153,0
+                -0.5181696,35.7744742,0
+                -0.533004,35.7671682,0
+                -0.5601976,35.7726723,0
+                -0.5952075,35.7242052,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>National Rebellion</name>
+        <description>The rebel movement united against all the problems facing the country, regardless of ideology or social class. Economic problems, heavy losses during the Algerian War, and the appointment of former Nazi officers to the army, in particular, sparked widespread outrage across the nation, creating national unrest and triggering this rebellion.</description>
+        <styleUrl>#poly-CE93D8-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                4.6039642,44.7175139,0
+                4.1892814,43.5587989,0
+                4.6698234,43.3932985,0
+                5.0601546,43.3493029,0
+                5.2469274,43.3470884,0
+                5.4095575,43.2190792,0
+                5.6913045,43.2168948,0
+                5.8577419,43.0566428,0
+                6.1437278,43.0705844,0
+                6.398239,43.145846,0
+                6.7225594,43.4132337,0
+                7.4871219,43.7827609,0
+                7.6936161,44.1086723,0
+                6.8755083,44.3390693,0
+                7.0287364,44.7741717,0
+                4.6039642,44.7175139,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>National Rebellion</name>
+        <description>The rebel movement united against all the problems facing the country, regardless of ideology or social class. Economic problems, heavy losses during the Algerian War, and the appointment of former Nazi officers to the army, in particular, sparked widespread outrage across the nation, creating national unrest and triggering this rebellion.</description>
+        <styleUrl>#poly-CE93D8-1200-77</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                5.0212125,45.5533232,0
+                4.8234586,45.5052205,0
+                4.6148983,45.5681022,0
+                4.3510465,45.5456295,0
+                4.4444302,45.2254143,0
+                4.6039642,44.7175139,0
+                7.0287364,44.7741717,0
+                7.1580534,45.422388,0
+                6.9657926,45.9901207,0
+                5.8781461,45.764486,0
+                5.2616936,45.6502942,0
+                5.1237963,45.6518075,0
+                5.0212125,45.5533232,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>8. Protestor Group</name>
+        <description>60.000x French Protesters</description>
+        <styleUrl>#icon-1731-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            3.7218523,48.7309204,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>9. Protestor Group</name>
+        <description>10.000x French Protesters</description>
+        <styleUrl>#icon-1731-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -1.0896676,48.0337885,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>10. Protestor Group</name>
+        <description>20.000x French Protesters</description>
+        <styleUrl>#icon-1731-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            1.8692184,48.7630558,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>11. Protestor Group</name>
+        <description>35.000x French Protesters</description>
+        <styleUrl>#icon-1731-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            2.1888582,48.6153863,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>12. Protestor Group</name>
+        <description>35.000x French Protesters</description>
+        <styleUrl>#icon-1731-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            2.5206737,48.6175699,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>15. Protestor Group</name>
+        <description>20.000x French Protesters</description>
+        <styleUrl>#icon-1731-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            2.9838639,36.7502021,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>16. Protestor Group</name>
+        <description>20.000x French Protesters</description>
+        <styleUrl>#icon-1731-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -0.4556533,35.6866607,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>17. Protestor Group</name>
+        <description>20.000x French Protesters</description>
+        <styleUrl>#icon-1731-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            4.7384492,43.7355959,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>18. Protestor Group</name>
+        <description>15.000x French Protesters</description>
+        <styleUrl>#icon-1731-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            5.0375249,44.427856,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>19. Protestor Group</name>
+        <description>15.000x French Protesters</description>
+        <styleUrl>#icon-1731-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            5.7791965,45.2466847,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>20. Protestor Group</name>
+        <description>15.000x French Protesters</description>
+        <styleUrl>#icon-1731-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            5.0807405,45.233233,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

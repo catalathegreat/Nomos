@@ -1,0 +1,27 @@
+/* Zorby Map: kurgusal Model BM kriz haritasi. "Bildirimler ve ses" penceresi ve bildirimden acilan bultenin kisa
+   vurgusu (v19 bildirim kolu, public/js/notify.js); zararsiz arayuz stili. Renk anlam tasimaz: durum yaziyla soylenir,
+   vurgu cerceve ve golgedir. */
+
+/* ---------------------------------------------------------------- pencere */
+.modal.nt-dialog { width: min(460px, calc(100vw - 16px)); max-width: calc(100vw - 16px); }
+.nt-body { display: flex; flex-direction: column; gap: 14px; }
+.nt-intro, .nt-note { margin: 0; color: var(--text-2); font-size: var(--fs-small); line-height: 1.45; }
+.nt-group { display: flex; flex-direction: column; gap: 8px; }
+.nt-group-title { font-weight: var(--fw-semibold); color: var(--text); }
+.nt-sound-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.nt-row { min-height: var(--h-md); }
+.nt-status {
+  margin: 0; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius, 6px);
+  color: var(--text); font-size: var(--fs-small); line-height: 1.45; overflow-wrap: anywhere;
+}
+.nt-actions:empty, .nt-system-row:empty { display: none; }
+.nt-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (pointer: coarse) {
+  .nt-row { min-height: 44px; }
+  .nt-dialog .btn.sm { min-height: 44px; }
+}
+
+/* ---------------------------------------------------------------- bildirimden acilan bulten */
+.upd-bulletin.upd-flash { outline: 2px solid var(--text); outline-offset: 2px; box-shadow: 0 0 0 6px var(--hover-2); }
+.upd-bulletin:focus { outline: 2px solid var(--text); outline-offset: 2px; }
+.upd-bulletin:focus:not(:focus-visible):not(.upd-flash) { outline: none; }

@@ -1,0 +1,13 @@
+/* Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v17 C: kronoloji penceresi stilleri (onek .zm-chron-*). Renk anlam
+   tasimaz: arsiv uyarisi kalin metin ve cerceveyle ayrilir. Yalniz var olan belirtecler. */
+.zm-chron-dialog fieldset { border: 1px solid var(--border, #8884); border-radius: 6px; padding: 8px 12px 10px; margin: 0; min-width: 0; }
+.zm-chron-dialog legend { padding: 0 4px; font-weight: 600; }
+.zm-chron-option { display: flex; align-items: flex-start; gap: 8px; min-height: 44px; padding: 10px 0; cursor: pointer; }
+.zm-chron-option input { margin-top: 3px; flex: none; }
+.zm-chron-option span { overflow-wrap: anywhere; }
+.zm-chron-warn { margin: 4px 0 0; padding: 8px 10px; border: 2px solid currentColor; border-radius: 6px; }
+.zm-chron-warn[hidden] { display: none; }
+.zm-chron-note { margin-top: -4px; }
+.zm-chron-lang { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; }
+/* v17 duzeltme R3-9: dil secimi de 44 px dokunma hedefi (telefon ve dokunmatik) */
+.zm-chron-lang select { min-height: 44px; }

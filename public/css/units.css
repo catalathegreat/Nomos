@@ -1,0 +1,238 @@
+/* Birlik bolme, birlestirme, eylemler ve secim bekleyen kip cubugu (SPEC-v25 7, kol 2). Kurgusal Model BM kriz haritasi; zararsiz
+   arayuz stilleri. Onekler .zm-pickbar, .zm-split-*, .zm-merge-*, .zm-unit-*. Renk anlam tasimaz; yalniz var olan tema degiskenleri. */
+
+/* 7.4 durum cubugu: .zm-multi-addbar (multisel.css) ile ayni yer ve gorunum; pick acikken o cubuk gizlenir */
+.zm-pickbar {
+  position: absolute; top: 62px; left: 50%; transform: translateX(-50%); z-index: 1001;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px; max-width: calc(100% - 32px);
+  padding: 6px 6px 6px 14px; border: 1px solid var(--zm-border); border-radius: var(--zm-radius);
+  background: var(--zm-surface); color: var(--zm-text); font: var(--zm-fs-small)/1.35 var(--zm-font); box-shadow: var(--zm-shadow-2);
+}
+.zm-pickbar[hidden] { display: none; }
+.zm-pickbar-text, .zm-pickbar-note { min-width: 0; overflow-wrap: anywhere; }
+.zm-pickbar-note { font-weight: 600; }
+.zm-pickbar-note:empty, .zm-pickbar-extra:empty { display: none; }
+.zm-pickbar-extra { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.zm-pickbar .btn { flex: none; min-height: 44px; min-width: 44px; }
+body.zm-pick-on .zm-multi-addbar { display: none; }
+body.presenting .zm-pickbar { display: none !important; }
+/* zm-sf-* siniflari ve :not(#zm-pad) ozgulluk dolgusu: public/js/shell-flags.js, SPEC-v33 3.1 (aciklama base.css) */
+#workspace.zm-sf-right:not(#zm-pad) #map-wrap > .zm-pickbar { left: calc(50% - 186px); max-width: calc(100% - 404px); }
+#map-wrap > .zm-pickbar .zm-pickbar-extra .btn { white-space: normal; }
+@media (max-width: 720px) {
+  .zm-pickbar { top: 8px; left: 8px; right: 64px; transform: none; max-width: none; padding: 4px 4px 4px 10px; }
+  #workspace.zm-sf-right:not(#zm-pad) #map-wrap > .zm-pickbar { left: 8px; max-width: none; }
+  /* R3-3 kalibi: haritada dokunacak yer kalsin */
+  body.zm-pick-on #multisel > :not(.zm-msel-head) { display: none; }
+  /* 7.4, 10.3: tekli Ozellikler de basliga iner (pick ve coklu sec kipinde) */
+  :is(body.zm-pick-on, body.zm-multiadd-on) #inspector .insp > :not(.insp-head) { display: none; }
+}
+
+/* 7.4 halka: vurgulanan aday kesik ve kalin, isaretliler duz. Renk temanin metin rengi (notr), anlam tasimaz */
+.zm-pick-ring { stroke: var(--text); fill: none; }
+.zm-pick-cursor { stroke-dasharray: 8 5; }
+
+/* 7.4 "Listeden sec" */
+.modal.zm-pick-list-modal { max-width: 520px; }
+.zm-pick-list-wrap { display: flex; flex-direction: column; gap: 10px; }
+.zm-pick-list { display: flex; flex-direction: column; gap: 4px; max-height: min(56vh, 520px); overflow-y: auto; overscroll-behavior: contain; }
+.zm-pick-list-head { margin: 8px 0 2px; font: 600 var(--fs-small) var(--font-ui); color: var(--text-2); }
+.zm-pick-list-row { justify-content: space-between; width: 100%; min-height: 44px; height: auto; text-align: left; white-space: normal; }
+.zm-pick-list-name { min-width: 0; overflow-wrap: anywhere; }
+.zm-pick-list-km { flex: none; color: var(--text-2); font-weight: 400; }
+.zm-pick-list-row[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--text); }
+
+/* 7.2 coklu panel: ozet, birlik eylemleri, "Oteki toplu eylemler" */
+.zm-msel-head { flex-wrap: wrap; }
+.zm-msel-head-text { flex: 1 1 100%; }
+.zm-msel-head-btns { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.zm-msel-head-btns .zm-msel-clear { margin-left: auto; }
+.zm-msel-head-btn { min-width: 36px; justify-content: center; }
+.zm-msel-units { border: 1px solid var(--border); border-radius: var(--zm-radius); padding: 8px 10px; }
+.zm-msel-units[hidden], .zm-unit-actions[hidden] { display: none; }
+.zm-msel-units p { margin: 0; overflow-wrap: anywhere; }
+.zm-msel-units-total { font-weight: 600; }
+.zm-msel-units-types, .zm-msel-units-cost, .zm-msel-units-party, .zm-msel-units-command { color: var(--text-2); }
+.zm-unit-actions { display: flex; flex-direction: column; gap: 6px; }
+.zm-unit-main, .zm-unit-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.zm-unit-main > *, .zm-unit-side > * { min-width: 0; }
+.zm-unit-more { display: none; justify-content: center; }
+.zm-unit-btn { justify-content: space-between; gap: 8px; min-height: 36px; height: auto; padding: 6px 10px; text-align: left; white-space: normal; }
+.zm-unit-btn-label { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.zm-unit-btn-sub { color: var(--text-2); font-size: var(--fs-small); font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; }
+.zm-unit-btn:disabled { flex-direction: column; align-items: flex-start; gap: 0; }
+/* gecis 2: .btn.sm sabit yuksekligi (base.css) kapali dugmenin neden metnini alttaki dugmenin ustune tasiyordu */
+.zm-unit-btn.btn.sm { height: auto; }
+.zm-unit-btn .zm-msel-kbd { flex: none; white-space: nowrap; }
+.zm-msel-bulk > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.zm-msel-bulk[open] > summary { margin-bottom: 6px; }
+/* SPEC-v44 1.1 toplu bakim: secim paneli, komutanlik ve rapor */
+.zm-upkeep { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.zm-upkeep[hidden] { display: none; }
+.zm-upkeep-title { font-weight: 600; overflow-wrap: anywhere; }
+.zm-upkeep-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+/* 7.3 tekli birlik: dort sayinin altinda tek satir */
+#right-panel .insp > .zm-unit-head { display: flex; flex-direction: column; gap: 8px; margin: 0 10px; }
+#right-panel .zm-unit-head > .insp-stats { margin: 1px 0 0; }
+.zm-unit-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.zm-unit-row > .btn { flex: 1 1 auto; }
+.war-forces-for { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; }
+@media (max-width: 720px) {
+  .zm-unit-btn.btn.sm, .zm-unit-more.btn.sm, .zm-msel-head-btn.btn.sm, .zm-unit-row > .btn.sm { min-height: 44px; }
+  .zm-msel-bulk > summary { padding: 12px 0; }
+  .zm-unit-more { display: inline-flex; }
+  .zm-unit-side:not(.open) { display: none; }
+  .zm-msel-bulk .btn { min-height: 44px; }
+}
+
+/* 7.5 bolme, 7.6 birlestirme pencereleri. Govde kayar, alt dugmeler hep gorunur (base.css .modal).
+   SPEC-v28 1-2: iki kat (birinci kat sik is, ikinci kat adi yazili acilir bolumler); bolme penceresi saga yaslanir, arka plan
+   haritayi karartmaz (hafif perde), haritadaki hayalet onizleme gorunur. Renk anlam tasimaz: secili segment kalin cerceve ve
+   kalin yaziyla, kalan dilimi taramayla ayrilir. */
+.modal-backdrop.zm-side-backdrop {
+  justify-content: flex-end; align-items: stretch; padding: 12px;
+  background: color-mix(in srgb, var(--overlay) 28%, transparent); backdrop-filter: none;
+}
+.modal.zm-beside-map { width: 480px; max-width: 100%; max-height: 100%; align-self: flex-start; }
+.zm-beside-map .zm-tr-cols { grid-template-columns: minmax(0, 1fr); } /* dar pencerede veren ve alan alt alta (map.css telefon kurali gibi) */
+.zm-beside-map .zm-tr-col-giver .zm-tr-list { max-height: 132px; }
+.zm-beside-map .zm-tr-col-receiver .zm-tr-list { max-height: 220px; }
+.modal.zm-split-modal { width: 620px; max-width: 100%; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+.zm-split-modal .modal-head { padding-top: 12px; }
+.zm-split-modal .modal-body { padding-top: 4px; }
+.zm-split, .zm-merge, .zm-split-first, .zm-merge-first, .zm-split-more, .zm-merge-more { display: flex; flex-direction: column; gap: 10px; }
+.zm-split { gap: 14px; }
+.zm-split-more, .zm-merge-more { gap: 2px; padding-top: 10px; border-top: 1px solid var(--border-strong); }
+.zm-split fieldset, .zm-merge fieldset { margin: 0; padding: 6px 12px 10px; min-width: 0; border: 1px solid var(--border); border-radius: var(--zm-radius); }
+.zm-split fieldset[hidden], .zm-merge fieldset[hidden], .zm-split [hidden], .zm-merge [hidden] { display: none; }
+.zm-split legend, .zm-merge legend { padding: 0 4px; font-weight: 600; }
+.zm-split-q { margin: 0; font: 600 var(--fs-body)/1.3 var(--font-ui); }
+.zm-split-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.zm-split-name { font-size: var(--fs-title); overflow-wrap: anywhere; }
+.zm-split-chips { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; }
+.zm-split-chip { padding: 1px 8px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-2); font-size: var(--fs-small); overflow-wrap: anywhere; }
+.zm-split-note, .zm-split-tip { margin: 0; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--zm-radius); background: var(--hover); }
+.zm-split-tip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.zm-split-quick { display: flex; flex-direction: column; gap: 8px; }
+.zm-split-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.zm-split-pane { display: flex; flex-direction: column; gap: 8px; }
+.zm-split-qlabel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.zm-split-stepper { display: inline-flex; align-items: center; gap: 4px; }
+.zm-split .btn.sm.zm-split-step { min-width: 36px; justify-content: center; font-weight: 600; }
+.input.zm-split-num { width: 124px; }
+.zm-split .btn.sm { white-space: normal; height: auto; min-height: 34px; padding: 4px 10px; }
+.zm-split-preset[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--text); font-weight: 600; }
+.zm-split-why, .zm-split-ferr, .zm-split-presetwhy, .zm-split-rowhint { margin: 0; font-size: var(--fs-small); }
+.zm-split-ferr { font-weight: 600; color: var(--danger-text); }
+.zm-split-typelist { margin: 0; padding-left: 20px; }
+.zm-split-keepwhy, .zm-split-cmdsum, .zm-split-restsum, .zm-merge-vissum, .zm-merge-extrasum { margin: 6px 0 0; overflow-wrap: anywhere; }
+.zm-split-cmdsum, .zm-split-restsum, .zm-merge-vissum, .zm-merge-extrasum { color: var(--text-2); }
+.zm-split .btn.sm.zm-split-change, .zm-merge .btn.sm.zm-split-change { min-height: 28px; padding: 2px 8px; vertical-align: baseline; text-decoration: underline; }
+
+/* segmentli secim (1.2, 1.5): yerel radyolar; Tab gruba girer, oklar secer */
+.zm-seg { display: flex; flex-wrap: wrap; border: 1px solid var(--border-strong); border-radius: var(--zm-radius); overflow: hidden; }
+.zm-seg-opt {
+  position: relative; flex: 1 1 0; min-width: max-content; display: flex; align-items: center; justify-content: center;
+  min-height: 36px; padding: 6px 10px; text-align: center; cursor: pointer; border-left: 1px solid var(--border);
+}
+.zm-seg-opt:first-child { border-left: 0; }
+.zm-seg-opt > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.zm-seg-opt:has(> input:checked) { background: var(--hover-2); box-shadow: inset 0 0 0 2px var(--text); font-weight: 600; }
+.zm-seg-opt:has(> input:disabled) { opacity: 0.5; cursor: not-allowed; }
+.zm-seg-opt:has(> input:disabled) > input { cursor: not-allowed; }
+.zm-seg-opt:has(> input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -3px; }
+.zm-seg-opt:hover:not(:has(> input:disabled)) { background: var(--hover-2); }
+
+.zm-split-sec > summary { cursor: pointer; padding: 6px 0; font-weight: 600; color: var(--text-2); }
+.zm-split-sec[open] > summary { color: var(--text); }
+.zm-split-sec[open] { padding-bottom: 8px; }
+.zm-split-sizes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 14px; margin: 4px 0 8px; }
+.zm-split-names { display: flex; flex-direction: column; gap: 4px; }
+.zm-split-names .field { margin-top: 4px; }
+.zm-split-rows { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.zm-split-add { align-self: flex-start; }
+.zm-split-row {
+  display: grid; grid-template-columns: 70px minmax(120px, 1.6fr) 110px 110px 120px; gap: 6px 8px; align-items: end;
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--zm-radius);
+}
+.zm-split-f { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.zm-split-f-label { color: var(--text-2); font-size: var(--fs-small); }
+.zm-split-f .input { width: 100%; min-width: 0; }
+.zm-split-out { grid-column: 1 / 4; align-self: center; font-weight: 600; overflow-wrap: anywhere; }
+.zm-split-row-btns { grid-column: 4 / -1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.zm-split-sub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 4px 0 8px; }
+.zm-split-sub > .check, .zm-split-sub > div, .zm-split-sub > fieldset { grid-column: 1 / -1; }
+.zm-split-spread small { display: block; margin-top: 4px; }
+.zm-split-preview { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--zm-radius); }
+.zm-split-live { display: flex; flex-direction: column; gap: 2px; }
+.zm-split-live p, .zm-split-preview p, .zm-split-preview ul, .zm-merge p, .zm-merge ul { margin: 0; }
+.zm-split-mapline { font-weight: 600; }
+.zm-split-sentence { overflow-wrap: anywhere; }
+.zm-split-groups, .zm-split-warn, .zm-merge-rows { padding-left: 20px; overflow-wrap: anywhere; }
+.zm-split-groups { max-height: 7.5em; overflow-y: auto; color: var(--text-2); }
+.zm-split-total { font-weight: 600; }
+.zm-split-warn, .zm-split-warnhead { color: var(--text-2); overflow-wrap: anywhere; }
+.zm-split-warnbox:not(:has(> :not([hidden]))) { display: none; }
+.zm-split-error { font-weight: 600; color: var(--danger-text); }
+.zm-split-hqfix, .zm-split-restfix { align-self: flex-start; }
+/* 1.2.4 oranli serit: tek renk ailesi, ayrim yazi, sinir ve tarama */
+.zm-split-strip { display: flex; height: 26px; border: 1px solid var(--border-strong); border-radius: var(--zm-radius); overflow: hidden; }
+.zm-split-slice {
+  flex: 1 1 0; min-width: 3px; padding: 0 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-size: var(--fs-small); line-height: 24px; background: var(--hover-2); border-right: 1px solid var(--border-strong);
+}
+.zm-split-slice:last-child { border-right: 0; }
+.zm-split-slice.rest { background: repeating-linear-gradient(135deg, transparent 0 5px, var(--border) 5px 6px); color: var(--text-2); }
+.zm-split-table { overflow-x: auto; max-height: 320px; }
+.zm-split-table table { border-collapse: collapse; font-size: var(--fs-small); }
+.zm-split-table th, .zm-split-table td { padding: 2px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+.zm-split-table th[scope="row"], .zm-split-table th:first-child { text-align: left; }
+.zm-split-table td.sum { font-weight: 600; }
+/* 2 birlestirme: kalacak ikon kartlari */
+.zm-merge-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; max-height: 220px; overflow-y: auto; overscroll-behavior: contain; padding: 2px; }
+.zm-merge-list .check.zm-merge-card { align-items: flex-start; margin: 0; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--zm-radius); cursor: pointer; }
+.zm-merge-list .check.zm-merge-card:has(> input:checked) { box-shadow: inset 0 0 0 2px var(--text); background: var(--hover-2); }
+.zm-merge-list .check > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.zm-merge-name { overflow-wrap: anywhere; font-weight: 600; }
+.zm-merge-sum { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--zm-radius); }
+.zm-merge-confirm { display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--zm-radius); }
+.zm-merge-rows { columns: 2; }
+.zm-merge-state { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 14px; margin: 0; }
+.zm-merge-state dt { color: var(--text-2); }
+.zm-merge-state dd { margin: 0; }
+.zm-merge-who { overflow-wrap: anywhere; }
+.zm-unit-btn.zm-unit-btn-small .zm-unit-btn-label { font-weight: 500; }
+
+/* 1.4 haritada hayalet onizleme: yari saydam, kesik cizgili, numarali; tiklanmaz (pane pointer-events none) */
+.zm-ghost {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  border: 2px dashed var(--text); border-radius: 50%; background: color-mix(in srgb, var(--surface) 55%, transparent);
+  color: var(--text); font: 700 12px/1 var(--font-ui); opacity: 0.85; pointer-events: none;
+}
+.zm-ghost-ring { box-sizing: border-box; border: 2px dashed var(--text); border-radius: 50%; opacity: 0.7; pointer-events: none; }
+
+@media (max-width: 720px) {
+  .modal-backdrop.zm-side-backdrop { padding: 0; }
+  .modal.zm-beside-map { width: 100%; max-height: 70vh; max-height: 70dvh; align-self: flex-end; }
+  .modal.zm-split-modal { width: 100%; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; }
+  .zm-split-modal .modal-foot { border-radius: 0; }
+  .zm-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .zm-seg-opt { min-width: 0; min-height: 44px; border-top: 1px solid var(--border); }
+  .zm-seg-opt:nth-child(-n + 2) { border-top: 0; }
+  .zm-seg-opt:nth-child(odd) { border-left: 0; }
+  .zm-seg-opt:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .zm-split-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .zm-split-f.p, .zm-split-out, .zm-split-row-btns { grid-column: 1 / -1; }
+  .zm-split-f-empty { display: none; }
+  .zm-split-row-btns { justify-content: flex-start; }
+  .zm-split-sub { grid-template-columns: minmax(0, 1fr); }
+  .zm-split .btn.sm, .zm-merge .btn.sm, .zm-split .input, .zm-split select.input, .zm-merge .input { min-height: 44px; }
+  .zm-split .btn.sm.zm-split-step { min-width: 44px; }
+  /* gecis 2 (K3): masaustundeki 28 px kurali daha ozgul; telefonda "Degistir" ve pencere kapatma da 44 px */
+  .zm-split .btn.sm.zm-split-change, .zm-merge .btn.sm.zm-split-change { min-height: 44px; padding: 4px 10px; }
+  :is(.zm-split-modal, .zm-merge-modal) .modal-head .icon-btn { width: 44px; height: 44px; }
+  :is(.zm-split-modal, .zm-merge-modal, .zm-pick-list-modal) .modal-foot .btn { min-height: 44px; }
+  .zm-split .check, .zm-merge .check { min-height: 44px; }
+  .zm-split-sec > summary { padding: 12px 0; }
+  .zm-merge-rows { columns: 1; }
+}

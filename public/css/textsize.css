@@ -1,0 +1,88 @@
+/* Zorby Map: kurgusal Model BM kriz haritasi. Kisisel yazi boyutu tercihi (SPEC-v18 bolum 6, K4); zararsiz arayuz stili.
+   html[data-ui-scale] ve html[data-label-scale] yalniz carpan 1 degilken konur (theme.js ilk boyamada, textsize.js
+   pencereden). Varsayilanda bu dosyadaki hicbir kural eslesmez (K-5). zoom ve rem kullanilmaz (U-15): arayuz icin
+   base.css'teki alti --fs-* degiskeni --ui-scale ile carpilir; harita etiketleri sunum olceginin kalibiyla buyur. */
+
+/* ---------------------------------------------------------------- carpanlar */
+:root[data-ui-scale="1.15"] { --ui-scale: 1.15; }
+:root[data-ui-scale="1.3"] { --ui-scale: 1.3; }
+:root[data-label-scale="1.25"] { --zm-ls: 1.25; }
+:root[data-label-scale="1.5"] { --zm-ls: 1.5; }
+
+/* kagit herkes icin ayni: yazdirma hazirliginda (printmap.js body.zm-printing) ve @media print'te iki carpan 1 */
+/* zm-sf-* siniflari ve :not(#zm-pad) ozgulluk dolgusu: public/js/shell-flags.js, SPEC-v33 3.1 (aciklama base.css) */
+:root[data-ui-scale].zm-sf-print:not(zm-pad) { --ui-scale: 1 !important; }
+@media print {
+  :root[data-ui-scale] { --ui-scale: 1 !important; }
+  :root[data-label-scale] { --zm-ls: 1 !important; }
+}
+
+/* ---------------------------------------------------------------- arayuz: kutusu sabit kucuk yazilar
+   Okunurlugu etkileyen iki sabit kutu (Gelismeler sekmesindeki okunmamis sayisi, "?" ipucu) kutusuyla birlikte
+   buyur; yalniz yaziyi buyutmek kutudan tasirirdi. Simge niteligindeki karakterler (kapatma carpisi, harita
+   yakinlastirma +/-, ok) ve giris ekraninin zaten buyuk yazilari (15 px ve ustu) sabit kalir. */
+:root[data-ui-scale] #left-tabs .tab > .tab-badge {
+  min-width: calc(16px * var(--ui-scale)); height: calc(16px * var(--ui-scale));
+  font-size: calc(10px * var(--ui-scale)); line-height: calc(13px * var(--ui-scale));
+}
+/* telefonda ust cubukta bos yer yok: sunum yongasinin sayi rozeti buyuyunce komite adi dugmesi 360 px'te 33'ten 31 px'e
+   daraliyordu (olculdu; dokunma hedefi kuculmez). Rozet dar ekranda bugunku boyutta kalir. */
+@media (max-width: 719.98px) {
+  :root[data-ui-scale] #topbar .pr-chip .pr-badge { font-size: 11.5px; }
+}
+/* sol panel sekmeleri sabit 46 px yuksekligindeydi: 1,3'te yazi satiri 14 px'e sikisip s ve c harflerinin cengeli
+   kirpiliyordu (olculdu). Yukseklik icerige gore, en az bugunku kadar; dokunma alani kuculmez. */
+:root[data-ui-scale] #left-tabs .tab { height: auto; min-height: 46px; line-height: 1.3; }
+:root[data-ui-scale] #left-tabs.tabs-inline .tab { min-height: 32px; }
+/* ayni nedenle tek satirlik, tasmasi gizli iki etiket: telefondaki alt sekme cubugu ve arac cubugundaki "Sinirlar" */
+:root[data-ui-scale] .zm-bb-btn, :root[data-ui-scale] #toolbar .tool-menu-label { line-height: 1.3; }
+:root[data-ui-scale] .zm-help { width: calc(18px * var(--ui-scale)); height: calc(18px * var(--ui-scale)); font-size: calc(11px * var(--ui-scale)); }
+@media (pointer: coarse) {
+  :root[data-ui-scale] .zm-help { width: calc(26px * var(--ui-scale)); height: calc(26px * var(--ui-scale)); font-size: calc(12px * var(--ui-scale)); }
+}
+
+/* ---------------------------------------------------------------- harita etiketleri
+   Sunum olceginin kalibi (present.css SPEC-v14 3.3), sunum ve yazdirma disinda: sunumda sunum olcegi gecerli, kagitta
+   1. Ikon ve rozet buyumez; baslik ikonun altindaki sabit noktadan asagi buyur, "buyuyen ikonun altina it" kurali bu
+   yuzden yok (K-4). Etiket carpismasi render.js'te 'labelScale' olayiyla yeniden cozulur (K-20). */
+:root[data-label-scale] body:not(.presenting):not(.zm-printing) .zm-item-title > span { font-size: calc(11px * var(--zm-ls, 1)); }
+:root[data-label-scale] body:not(.presenting):not(.zm-printing) :is(.zm-state-label, .zm-country-label:not(.zm-cl)) > span { font-size: calc(12px * var(--zm-ls, 1)); }
+:root[data-label-scale] body:not(.presenting):not(.zm-printing) :is(.zm-status-badge, .zm-radius-label) > span { font-size: calc(11px * var(--zm-ls, 1)); }
+:root[data-label-scale] body:not(.presenting):not(.zm-printing) .leaflet-container .zm-cl > :is(.zm-cl-text, .zm-cl-old) { font-size: calc(var(--zm-cl-size, 11px) * var(--zm-ls, 1)); }
+/* yer adlari: yazi, satir yuksekligi ve ust bosluk birlikte (nokta ile yazi hizasi korunur; nokta boyu sabit) */
+:root[data-label-scale] body:not(.presenting):not(.zm-printing) .zm-place { font-size: calc(11px * var(--zm-ls, 1)); line-height: calc(16px * var(--zm-ls, 1)); margin-top: calc(-8px * var(--zm-ls, 1)); }
+:root[data-label-scale] body:not(.presenting):not(.zm-printing) .zm-place.big { font-size: calc(12px * var(--zm-ls, 1)); }
+:root[data-label-scale] body:not(.presenting):not(.zm-printing) .zm-place .pl-star { font-size: calc(12px * var(--zm-ls, 1)); line-height: calc(16px * var(--zm-ls, 1)); width: calc(12px * var(--zm-ls, 1)); }
+/* metin ogesi: yazi boyutu kullanici icerigidir (8-72 px, kayitli deger degismez); gorsel olarak buyutulur */
+:root[data-label-scale] body:not(.presenting):not(.zm-printing) .zm-label-icon .zm-text { transform: translate(-50%, -50%) scale(var(--zm-ls, 1)); }
+
+/* ---------------------------------------------------------------- pencere (textsize.js openTextSizeDialog) */
+.modal.ts-dialog { width: min(440px, calc(100vw - 16px)); max-width: calc(100vw - 16px); }
+.ts-body { display: flex; flex-direction: column; gap: 14px; }
+.ts-intro, .ts-note { margin: 0; color: var(--text-2); font-size: var(--fs-small); line-height: 1.45; }
+.ts-group { display: flex; flex-direction: column; gap: 6px; }
+.ts-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.ts-group-title { font-weight: var(--fw-semibold); color: var(--text); }
+.ts-group-hint { color: var(--text-2); font-size: var(--fs-label); }
+.ts-scale {
+  display: flex; flex-wrap: wrap; align-self: flex-start; max-width: 100%;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-pill, 999px); overflow: hidden;
+}
+.ts-opt {
+  flex: 1 1 auto; min-width: 72px; min-height: var(--h-md); padding: 0 14px;
+  border: 0; background: transparent; color: var(--text-2); font: inherit; font-weight: var(--fw-medium); font-size: var(--fs-small);
+  cursor: pointer; white-space: nowrap;
+}
+.ts-opt + .ts-opt { border-left: 1px solid var(--border-strong); }
+.ts-opt:hover { background: var(--hover-2); color: var(--text); }
+/* secili basamak: aria-checked + dolgu + kalin yazi (renk tek basina anlam tasimaz); present.css olcek dugmeleriyle ayni */
+.ts-opt[aria-checked="true"] { background: var(--text); color: var(--surface); font-weight: var(--fw-bold); }
+.ts-opt:focus-visible { outline: 2px solid var(--text); outline-offset: -4px; }
+.ts-opt[aria-checked="true"]:focus-visible { outline-color: var(--surface); }
+.ts-scale:has(.ts-opt:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (pointer: coarse) {
+  .ts-opt { min-height: 44px; min-width: 44px; }
+}
+@media (max-width: 560px) {
+  .ts-scale { align-self: stretch; }
+}

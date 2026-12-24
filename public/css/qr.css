@@ -1,0 +1,34 @@
+/* QR kodu kutulari (SPEC-v14 5): davet penceresi, giris kartlari, tam ekran. B kolu.
+   Kurgusal Model BM kriz haritasi; zararsiz arayuz stilleri. Renk anlam tasimaz.
+   QR her temada acik zemin + koyu modul: iki belirtec yalniz bu dosyada, iki temada ayni deger. */
+:root, :root[data-theme="light"] { --qr-light: #ffffff; --qr-dark: #000000; }
+
+.qr-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; min-width: 0; }
+.qr-holder { display: flex; justify-content: center; width: 100%; min-width: 0; }
+.qr-fig { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; max-width: 100%; min-width: 0; }
+.qr-box { background: var(--qr-light); line-height: 0; width: clamp(160px, 46vw, 220px); max-width: 100%;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.qr-box svg { display: block; width: 100%; height: auto; }
+.qr-svg rect { fill: var(--qr-light); }
+.qr-svg path { fill: var(--qr-dark); }
+.qr-cap { font-size: var(--fs-small); color: var(--text-2); word-break: break-all; max-width: 100%; text-align: center; }
+.qr-note { font-size: var(--fs-small); color: var(--text-2); margin: 0; max-width: 420px; text-align: center; }
+.qr-local { margin-bottom: 4px; }
+.qr-pick { margin-left: 6px; padding-top: 2px; padding-bottom: 2px; vertical-align: middle; }
+.join-addr-main .qr-pick { font-size: var(--fs-small); font-weight: 400; }
+.qr-pick[aria-pressed="true"] { outline: 2px solid var(--text); outline-offset: 1px; }
+
+.modal.qr-full { width: min(96vw, 820px); max-width: 96vw; }
+.modal.qr-full .modal-body { display: flex; justify-content: center; }
+/* v14 duzeltme R3-2: kutu kare kalir ve pencere yuksekligine sigar (baslik, adres, not ve dugmeler icin 300 px pay);
+   yoksa esnek kutu yuksekligi kisaltir, overflow: hidden SVG'nin altini (sessiz bolge, bulucu desen) keser. */
+.modal.qr-full .qr-box { width: min(80vmin, 720px, calc(100vh - 300px)); width: min(80vmin, 720px, calc(100dvh - 300px));
+  min-width: 160px; aspect-ratio: 1 / 1; flex: none; }
+.modal.qr-full .qr-cap { font-size: var(--fs-title); color: var(--text); }
+
+@media (forced-colors: active) {
+  .qr-box, .qr-svg { forced-color-adjust: none; }
+}
+@media print {
+  .qr-zoom, .qr-pick { display: none !important; }
+}

@@ -1,0 +1,693 @@
+{
+ "not": "Kurgusal Model BM oyunu; sayilar soyut oyun puani. Gecis 4 eslestirilmis tarama, tohum 2400 senaryo 2087 (FIRSTKEEP=command, ilk 4 islem 2a8b957). 2a8b957 ile uretilmis dosyanin v27 yuklemesinden sonraki aile ogeleri ve v27 islemleri.",
+ "original": {
+  "id": "i_3xxtfkdarhsb",
+  "type": "marker",
+  "layerId": "l_pgn2ebbo7ere",
+  "title": "Kiyi 2087",
+  "titleEn": "",
+  "status": "active",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    35.3781,
+    33.568847
+   ]
+  },
+  "style": {
+   "paletteId": "",
+   "color": "#dc2626",
+   "color2": "",
+   "pattern": "solid",
+   "fg": "",
+   "border": "",
+   "fillOpacity": 0.3,
+   "opacity": 1,
+   "weight": 2,
+   "dashArray": "",
+   "fontSize": 14
+  },
+  "visibility": {
+   "mode": "inherit",
+   "isPublic": false,
+   "allowedProfiles": [],
+   "allowedGroups": []
+  },
+  "editors": [],
+  "icon": {
+   "key": "zm:militia",
+   "shape": "circle",
+   "echelon": "brigade",
+   "size": 36,
+   "headquarters": false,
+   "paletteId": "",
+   "color": "#64748b",
+   "color2": "",
+   "pattern": "solid",
+   "fg": "",
+   "border": ""
+  },
+  "factionId": "f_rqunwv3g26bx",
+  "forces": [
+   {
+    "typeId": "u_di23kymczx7p",
+    "count": 2
+   },
+   {
+    "typeId": "u_u8atbrpq42uu",
+    "count": 2
+   },
+   {
+    "typeId": "u_a6nf2cjcnqo9",
+    "count": 4
+   },
+   {
+    "typeId": "u_dx8784ov9bxo",
+    "count": 4
+   },
+   {
+    "typeId": "u_qckybbq6mzdw",
+    "count": 0
+   },
+   {
+    "typeId": "u_7nwt92eybxo2",
+    "count": 3
+   },
+   {
+    "typeId": "u_3cydpfxymbyp",
+    "count": 1
+   }
+  ],
+  "repairs": [
+   {
+    "typeId": "u_di23kymczx7p",
+    "count": 7
+   },
+   {
+    "typeId": "u_7nwt92eybxo2",
+    "count": 21
+   },
+   {
+    "typeId": "u_qckybbq6mzdw",
+    "count": 9,
+    "readyOn": "2026-12-01"
+   }
+  ],
+  "command": {
+   "level": "division"
+  }
+ },
+ "unitTypes": [
+  {
+   "id": "u_a6nf2cjcnqo9",
+   "name": "Mekanize piyade",
+   "category": "infantry"
+  },
+  {
+   "id": "u_wkdahcipy6by",
+   "name": "MANPADS timi",
+   "category": "manpads"
+  },
+  {
+   "id": "u_3cydpfxymbyp",
+   "name": "Leopard 2A4",
+   "category": "tank"
+  },
+  {
+   "id": "u_7nwt92eybxo2",
+   "name": "155 mm obüs",
+   "category": "artillery"
+  },
+  {
+   "id": "u_qckybbq6mzdw",
+   "name": "120 mm havan",
+   "category": "mortar"
+  },
+  {
+   "id": "u_u8atbrpq42uu",
+   "name": "Karargah",
+   "category": "hq"
+  },
+  {
+   "id": "u_di23kymczx7p",
+   "name": "Helikopter",
+   "category": "helicopter"
+  },
+  {
+   "id": "u_dx8784ov9bxo",
+   "name": "IHA",
+   "category": "drone"
+  }
+ ],
+ "items": [
+  {
+   "id": "i_3xxtfkdarhsb",
+   "type": "marker",
+   "layerId": "l_pgn2ebbo7ere",
+   "title": "Kiyi 2087",
+   "titleEn": "",
+   "status": "active",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     35.3781,
+     33.568847
+    ]
+   },
+   "style": {
+    "paletteId": "",
+    "color": "#dc2626",
+    "color2": "",
+    "pattern": "solid",
+    "fg": "",
+    "border": "",
+    "fillOpacity": 0.3,
+    "opacity": 1,
+    "weight": 2,
+    "dashArray": "",
+    "fontSize": 14
+   },
+   "visibility": {
+    "mode": "inherit",
+    "isPublic": false,
+    "allowedProfiles": [],
+    "allowedGroups": []
+   },
+   "editors": [],
+   "icon": {
+    "key": "zm:militia",
+    "shape": "circle",
+    "echelon": "brigade",
+    "size": 36,
+    "headquarters": false,
+    "paletteId": "",
+    "color": "#64748b",
+    "color2": "",
+    "pattern": "solid",
+    "fg": "",
+    "border": ""
+   },
+   "factionId": "f_rqunwv3g26bx",
+   "forces": [
+    {
+     "typeId": "u_di23kymczx7p",
+     "count": 1
+    },
+    {
+     "typeId": "u_u8atbrpq42uu",
+     "count": 1
+    },
+    {
+     "typeId": "u_a6nf2cjcnqo9",
+     "count": 2
+    },
+    {
+     "typeId": "u_dx8784ov9bxo",
+     "count": 1
+    },
+    {
+     "typeId": "u_qckybbq6mzdw",
+     "count": 0
+    },
+    {
+     "typeId": "u_7nwt92eybxo2",
+     "count": 1
+    }
+   ],
+   "repairs": [
+    {
+     "typeId": "u_7nwt92eybxo2",
+     "count": 7
+    },
+    {
+     "typeId": "u_di23kymczx7p",
+     "count": 3
+    },
+    {
+     "typeId": "u_qckybbq6mzdw",
+     "count": 3,
+     "readyOn": "2026-12-01"
+    }
+   ],
+   "command": {
+    "level": "brigade",
+    "order": {
+     "forces": [
+      "u_di23kymczx7p",
+      "u_u8atbrpq42uu",
+      "u_a6nf2cjcnqo9",
+      "u_dx8784ov9bxo",
+      "u_qckybbq6mzdw",
+      "u_7nwt92eybxo2",
+      "u_3cydpfxymbyp"
+     ]
+    }
+   }
+  },
+  {
+   "id": "i_2z3cjip6nqev",
+   "type": "marker",
+   "layerId": "l_pgn2ebbo7ere",
+   "title": "Alt",
+   "titleEn": "",
+   "status": "active",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     35.34,
+     33.563
+    ]
+   },
+   "style": {
+    "paletteId": "",
+    "color": "#dc2626",
+    "color2": "",
+    "pattern": "solid",
+    "fg": "",
+    "border": "",
+    "fillOpacity": 0.3,
+    "opacity": 1,
+    "weight": 2,
+    "dashArray": "",
+    "fontSize": 14
+   },
+   "visibility": {
+    "mode": "inherit",
+    "isPublic": false,
+    "allowedProfiles": [],
+    "allowedGroups": []
+   },
+   "editors": [],
+   "icon": {
+    "key": "mm:1899",
+    "shape": "circle",
+    "echelon": "none",
+    "size": 36,
+    "headquarters": false,
+    "paletteId": "",
+    "color": "#64748b",
+    "color2": "",
+    "pattern": "solid",
+    "fg": "",
+    "border": ""
+   },
+   "factionId": "f_rqunwv3g26bx",
+   "forces": [
+    {
+     "typeId": "u_a6nf2cjcnqo9",
+     "count": 8
+    }
+   ],
+   "command": {
+    "level": "brigade"
+   },
+   "commandId": "i_3xxtfkdarhsb"
+  },
+  {
+   "id": "i_29ibqdmaybpp",
+   "type": "marker",
+   "layerId": "l_pgn2ebbo7ere",
+   "title": "Alt birlik",
+   "titleEn": "",
+   "status": "active",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     35.34,
+     33.573
+    ]
+   },
+   "style": {
+    "paletteId": "",
+    "color": "#dc2626",
+    "color2": "",
+    "pattern": "solid",
+    "fg": "",
+    "border": "",
+    "fillOpacity": 0.3,
+    "opacity": 1,
+    "weight": 2,
+    "dashArray": "",
+    "fontSize": 14
+   },
+   "visibility": {
+    "mode": "inherit",
+    "isPublic": false,
+    "allowedProfiles": [],
+    "allowedGroups": []
+   },
+   "editors": [],
+   "icon": {
+    "key": "mm:1899",
+    "shape": "circle",
+    "echelon": "none",
+    "size": 36,
+    "headquarters": false,
+    "paletteId": "",
+    "color": "#64748b",
+    "color2": "",
+    "pattern": "solid",
+    "fg": "",
+    "border": ""
+   },
+   "factionId": "f_rqunwv3g26bx",
+   "forces": [
+    {
+     "typeId": "u_wkdahcipy6by",
+     "count": 5
+    }
+   ],
+   "commandId": "i_2z3cjip6nqev"
+  },
+  {
+   "id": "i_hfgkafw5rj2s",
+   "type": "marker",
+   "layerId": "l_pgn2ebbo7ere",
+   "title": "Kiyi 2087 1",
+   "titleEn": "",
+   "status": "active",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     35.3781,
+     33.573339
+    ]
+   },
+   "style": {
+    "paletteId": "",
+    "color": "#dc2626",
+    "color2": "",
+    "pattern": "solid",
+    "fg": "",
+    "border": "",
+    "fillOpacity": 0.3,
+    "opacity": 1,
+    "weight": 2,
+    "dashArray": "",
+    "fontSize": 14
+   },
+   "visibility": {
+    "mode": "inherit",
+    "isPublic": false,
+    "allowedProfiles": [],
+    "allowedGroups": []
+   },
+   "editors": [],
+   "icon": {
+    "key": "zm:militia",
+    "shape": "circle",
+    "echelon": "brigade",
+    "size": 36,
+    "headquarters": false,
+    "paletteId": "",
+    "color": "#64748b",
+    "color2": "",
+    "pattern": "solid",
+    "fg": "",
+    "border": ""
+   },
+   "factionId": "f_rqunwv3g26bx",
+   "forces": [
+    {
+     "typeId": "u_di23kymczx7p",
+     "count": 1
+    },
+    {
+     "typeId": "u_a6nf2cjcnqo9",
+     "count": 1
+    },
+    {
+     "typeId": "u_7nwt92eybxo2",
+     "count": 1
+    }
+   ],
+   "repairs": [
+    {
+     "typeId": "u_di23kymczx7p",
+     "count": 4
+    },
+    {
+     "typeId": "u_7nwt92eybxo2",
+     "count": 7
+    },
+    {
+     "typeId": "u_qckybbq6mzdw",
+     "count": 2,
+     "readyOn": "2026-12-01"
+    }
+   ],
+   "commandId": "i_3xxtfkdarhsb"
+  },
+  {
+   "id": "i_mmuaptgpwn2p",
+   "type": "marker",
+   "layerId": "l_pgn2ebbo7ere",
+   "title": "Kiyi 2087 2 1",
+   "titleEn": "",
+   "status": "active",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     35.382768,
+     33.566601
+    ]
+   },
+   "style": {
+    "paletteId": "",
+    "color": "#dc2626",
+    "color2": "",
+    "pattern": "solid",
+    "fg": "",
+    "border": "",
+    "fillOpacity": 0.3,
+    "opacity": 1,
+    "weight": 2,
+    "dashArray": "",
+    "fontSize": 14
+   },
+   "visibility": {
+    "mode": "inherit",
+    "isPublic": false,
+    "allowedProfiles": [],
+    "allowedGroups": []
+   },
+   "editors": [],
+   "icon": {
+    "key": "zm:militia",
+    "shape": "circle",
+    "echelon": "brigade",
+    "size": 36,
+    "headquarters": false,
+    "paletteId": "",
+    "color": "#64748b",
+    "color2": "",
+    "pattern": "solid",
+    "fg": "",
+    "border": ""
+   },
+   "factionId": "f_rqunwv3g26bx",
+   "forces": [
+    {
+     "typeId": "u_u8atbrpq42uu",
+     "count": 1
+    },
+    {
+     "typeId": "u_a6nf2cjcnqo9",
+     "count": 1
+    },
+    {
+     "typeId": "u_dx8784ov9bxo",
+     "count": 1
+    },
+    {
+     "typeId": "u_7nwt92eybxo2",
+     "count": 1
+    }
+   ],
+   "repairs": [
+    {
+     "typeId": "u_7nwt92eybxo2",
+     "count": 7
+    },
+    {
+     "typeId": "u_qckybbq6mzdw",
+     "count": 2,
+     "readyOn": "2026-12-01"
+    }
+   ],
+   "command": {
+    "level": "brigade",
+    "order": {
+     "forces": [
+      "u_di23kymczx7p",
+      "u_u8atbrpq42uu",
+      "u_a6nf2cjcnqo9",
+      "u_dx8784ov9bxo",
+      "u_7nwt92eybxo2",
+      "u_3cydpfxymbyp"
+     ],
+     "repairs": [
+      "u_di23kymczx7p",
+      "u_7nwt92eybxo2",
+      "u_qckybbq6mzdw|2026-12-01"
+     ]
+    }
+   },
+   "commandId": "i_3xxtfkdarhsb"
+  },
+  {
+   "id": "i_qxivcx6dejpf",
+   "type": "marker",
+   "layerId": "l_pgn2ebbo7ere",
+   "title": "Kiyi 2087 2 2",
+   "titleEn": "",
+   "status": "active",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     35.494806,
+     33.512702
+    ]
+   },
+   "style": {
+    "paletteId": "",
+    "color": "#dc2626",
+    "color2": "",
+    "pattern": "solid",
+    "fg": "",
+    "border": "",
+    "fillOpacity": 0.3,
+    "opacity": 1,
+    "weight": 2,
+    "dashArray": "",
+    "fontSize": 14
+   },
+   "visibility": {
+    "mode": "inherit",
+    "isPublic": false,
+    "allowedProfiles": [],
+    "allowedGroups": []
+   },
+   "editors": [],
+   "icon": {
+    "key": "zm:militia",
+    "shape": "circle",
+    "echelon": "brigade",
+    "size": 36,
+    "headquarters": false,
+    "paletteId": "",
+    "color": "#64748b",
+    "color2": "",
+    "pattern": "solid",
+    "fg": "",
+    "border": ""
+   },
+   "factionId": "f_rqunwv3g26bx",
+   "forces": [
+    {
+     "typeId": "u_dx8784ov9bxo",
+     "count": 2
+    },
+    {
+     "typeId": "u_3cydpfxymbyp",
+     "count": 1
+    }
+   ],
+   "repairs": [
+    {
+     "typeId": "u_qckybbq6mzdw",
+     "count": 2,
+     "readyOn": "2026-12-01"
+    }
+   ],
+   "commandId": "i_3xxtfkdarhsb"
+  }
+ ],
+ "ops": [
+  {
+   "kind": "unit:split",
+   "id": "i_3xxtfkdarhsb",
+   "plan": {
+    "keep": "unit",
+    "spreadKm": 3,
+    "rows": [
+     {
+      "count": 3,
+      "mode": "number",
+      "value": 1,
+      "pattern": "{ad} {n}"
+     }
+    ],
+    "rest": "main"
+   },
+   "out": [
+    "i_q6mp34hg73ab",
+    "i_gxop5wsx6wyj",
+    "i_s8i856zjt8jk"
+   ]
+  },
+  {
+   "kind": "unit:split",
+   "id": "i_mmuaptgpwn2p",
+   "plan": {
+    "keep": "unit",
+    "spreadKm": 0.5,
+    "rows": [
+     {
+      "count": 3,
+      "mode": "equal",
+      "pattern": "{ad} {n}"
+     }
+    ],
+    "rest": "main",
+    "rowOrder": {
+     "forces": [
+      "sahte",
+      "u_7nwt92eybxo2",
+      "u_u8atbrpq42uu",
+      "u_a6nf2cjcnqo9",
+      "u_dx8784ov9bxo"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "unit:merge",
+   "ids": [
+    "i_gxop5wsx6wyj",
+    "i_q6mp34hg73ab",
+    "i_qxivcx6dejpf"
+   ],
+   "into": "i_gxop5wsx6wyj",
+   "dissolve": true
+  },
+  {
+   "kind": "unit:merge",
+   "ids": [
+    "i_3xxtfkdarhsb",
+    "i_gxop5wsx6wyj",
+    "i_hfgkafw5rj2s"
+   ],
+   "into": "i_3xxtfkdarhsb",
+   "dissolve": false
+  },
+  {
+   "kind": "unit:merge",
+   "ids": [
+    "i_3xxtfkdarhsb",
+    "i_s8i856zjt8jk"
+   ],
+   "into": "i_3xxtfkdarhsb",
+   "dissolve": false
+  },
+  {
+   "kind": "unit:merge",
+   "ids": [
+    "i_mmuaptgpwn2p",
+    "i_3xxtfkdarhsb"
+   ],
+   "into": "i_3xxtfkdarhsb",
+   "dissolve": false
+  }
+ ]
+}

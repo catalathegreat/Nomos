@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zorby Map</title>
+  <!-- Tema sayfa cizilmeden ayarlanir (yanip sonme olmasin); satir ici degil, CSP icin dosyada -->
+  <script src="/js/theme.js"></script>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/map.css">
+  <link rel="stylesheet" href="/css/icons-io.css">
+  <link rel="stylesheet" href="/css/war.css">
+  <link rel="stylesheet" href="/css/panels.css">
+  <link rel="stylesheet" href="/css/shell.css">
+  <link rel="stylesheet" href="/css/present.css">
+  <link rel="stylesheet" href="/css/qr.css">
+  <link rel="stylesheet" href="/css/roundend.css">
+  <link rel="stylesheet" href="/css/views.css">
+  <link rel="stylesheet" href="/css/bulletin-place.css">
+  <link rel="stylesheet" href="/css/bottombar.css">
+  <link rel="stylesheet" href="/css/multisel.css">
+  <link rel="stylesheet" href="/css/present-remote.css">
+  <link rel="stylesheet" href="/css/presence.css">
+  <link rel="stylesheet" href="/css/prepared.css">
+  <link rel="stylesheet" href="/css/template.css">
+  <link rel="stylesheet" href="/css/roundplay.css">
+  <link rel="stylesheet" href="/css/chronicle.css">
+  <link rel="stylesheet" href="/css/offline-base.css">
+  <link rel="stylesheet" href="/css/textsize.css">
+  <link rel="stylesheet" href="/css/notify.css">
+  <link rel="stylesheet" href="/css/sections.css">
+  <link rel="stylesheet" href="/css/units.css">
+  <link rel="stylesheet" href="/css/command.css">
+  <link rel="stylesheet" href="/css/party.css">
+  <link rel="stylesheet" href="/css/party-tools.css">
+  <link rel="stylesheet" href="/css/gov.css">
+  <link rel="stylesheet" href="/css/world.css">
+  <link rel="stylesheet" href="/css/war-economy.css">
+  <link rel="stylesheet" href="/css/share.css">
+  <link rel="stylesheet" href="/css/politics.css">
+  <link rel="stylesheet" href="/css/crisis.css">
+  <link rel="stylesheet" href="/css/pacts.css">
+  <link rel="stylesheet" href="/css/howto.css">
+  <link rel="stylesheet" href="/css/print.css">
+</head>
+<body>
+  <!-- Giris ekrani (main.js doldurur) -->
+  <section id="screen-landing" class="screen" data-tone="harita" hidden></section>
+
+  <!-- Uygulama kabugu (docs/SPEC-v3.md 3.3) -->
+  <section id="screen-app" class="screen" hidden>
+    <header id="topbar">
+      <div id="brand"></div>
+      <div id="session-info"></div>
+      <div id="topbar-right">
+        <div id="viewas-container"></div>
+        <div id="user-menu"></div>
+      </div>
+    </header>
+    <div id="viewas-banner" hidden></div>
+    <main id="workspace">
+      <aside id="left-panel" data-tone="harita">
+        <nav id="left-tabs" role="tablist"></nav>
+        <div id="panel-layers" class="left-pane" role="tabpanel"></div>
+        <div id="panel-updates" class="left-pane" role="tabpanel" hidden></div>
+        <div id="panel-profiles" class="left-pane" role="tabpanel" hidden></div>
+        <div id="panel-war" class="left-pane" role="tabpanel" hidden></div>
+        <div id="panel-log" class="left-pane" role="tabpanel" hidden></div>
+      </aside>
+      <div id="map-wrap">
+        <div id="map"></div>
+        <!-- yuzen arac cubugu (draw.js doldurur) -->
+        <div id="toolbar" role="toolbar"></div>
+        <!-- yuzen altlik secici (map.js doldurur) -->
+        <div id="basemap-container"></div>
+        <div id="map-hint" hidden></div>
+      </div>
+      <aside id="right-panel" hidden>
+        <div id="presence-note" class="insp-presence" role="status" aria-live="polite" hidden></div>
+        <div id="inspector"></div>
+        <div id="multisel" hidden></div>
+      </aside>
+    </main>
+    <footer id="statusbar">
+      <span id="status-connection"></span>
+      <span id="status-coords"></span>
+      <span id="status-zoom"></span>
+      <span id="status-measure"></span>
+    </footer>
+  </section>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/vendor/turf/turf.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

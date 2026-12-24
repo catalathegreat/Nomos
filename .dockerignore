@@ -1,0 +1,27 @@
+# Imaja yalniz package*.json, server/, shared/, public/ girer (Dockerfile COPY satirlari); gerisi derleme baglamina hic gitmesin
+node_modules
+data
+raw
+paket
+docs
+test
+ornekler
+deploy
+tools
+.git
+.gitignore
+.dockerignore
+Dockerfile
+*.bat
+*.command
+*.sh
+*.log
+*.md
+BENİ OKU.txt
+.env
+Zorby Map Yedekleri
+zorby-map-yedekler
+Zorby Map 20*.zip
+*-onceki-20*
+.geri-yukleniyor-*
+.tasiniyor-*
