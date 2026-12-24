@@ -48,7 +48,7 @@ export function ornekVeri(kok) {
   yaz(kok, `backups/${A}/20261108-101530-123.json`, '{"ic":"yedek"}');
   yaz(kok, 'icon-cache/1.png', 'IKONICERIGI');
   yaz(kok, 'terrain-cache/1.bin', 'ARAZIICERIGI');
-  yaz(kok, '.lock', '{"pid":1}');
+  yaz(kok, '.lock', '{"pid":999999999}');
   yaz(kok, 'kurulum-anahtari.txt', 'KURULUM-ANAHTARI-GIZLI');
   yaz(kok, '.tasindi-kaynak.json', '{"from":"C:/gizli/yol"}');
   yaz(kok, `sessions/${A}.json.123.abcd.tmp`, 'YARIMDOSYA');

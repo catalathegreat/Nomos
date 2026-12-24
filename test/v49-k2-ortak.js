@@ -42,7 +42,12 @@ export function world(b) {
   w.desks = [b.ids.admin, b.ids.two].map((id, i) => {
     const tab = `sekmeAnahtari_v49k2${i}`;
     const me = () => w.s.profiles.find((p) => p.id === id);
-    const go = (kind) => applyOp(w.s, me(), { kind }, { history: w.history.forTab(w.s, me(), tab) }).data.history;
+    // Geri al/ileri al damgasi w.now ile ilerler: arka arkaya ayni milisaniyede kosunca adim taniyinmaz olmasin.
+    const go = (kind) => {
+      const h = w.history.forTab(w.s, me(), tab);
+      const history = { ...h, run: (dir, r) => h.run(dir, r, (w.now += 5000)) };
+      return applyOp(w.s, me(), { kind }, { history }).data.history;
+    };
     return {
       act(kind, payload = {}) {
         const before = captureHistory(w.s, captureState(w.s));

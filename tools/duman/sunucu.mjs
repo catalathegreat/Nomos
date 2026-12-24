@@ -132,7 +132,7 @@ async function main() {
       // D-4: kilit klasoru bekcilerden gecen --veri ile ayni yolsa silinir (Windows tutamaklari icin birkac deneme)
       try {
         const kilitKoku = srv.lock && srv.lock.file ? path.dirname(srv.lock.file) : null;
-        if (kilitKoku && bicim(kilitKoku, process.platform) === bicim(gercekYol(veri), process.platform)) {
+        if (kilitKoku && bicim(gercekYol(kilitKoku), process.platform) === bicim(gercekYol(veri), process.platform)) {
           fs.rmSync(veri, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
           if (yedek) fs.rmSync(yedek, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
         }

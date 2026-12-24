@@ -361,17 +361,20 @@ test('3. saf: siralama etkiye gore, ay basi hedefi yonuyle; tekrar eden deger ya
 
 // ---------------------------------------------------------------- 4. Ingilizce adlar
 
-test('4. ayni eylemin Ingilizce adi her yerde ayni: "Currency shock" ve "New balance" (ekran, sunucu, README, BENİ OKU)', () => {
-  const files = ['public/js/fx-panel.js', 'public/js/gov-dialog.js', 'public/js/gov-why.js', 'public/js/eco-notify.js', 'public/js/world-panel.js', 'server/ops-fx.js', 'server/ops-gov.js', 'README.md', 'BENİ OKU.txt'];
+test('4. ayni eylemin Ingilizce adi her yerde ayni: "Currency shock" ve "New balance" (ekran, sunucu, kilavuz, BENİ OKU)', () => {
+  const beniPath = new URL('../BENİ OKU.txt', import.meta.url);
+  const hasBeni = fs.existsSync(beniPath);
+  const files = ['public/js/fx-panel.js', 'public/js/gov-dialog.js', 'public/js/gov-why.js', 'public/js/eco-notify.js', 'public/js/world-panel.js', 'server/ops-fx.js', 'server/ops-gov.js', 'docs/tr/KILAVUZ.md', 'docs/en/MANUAL.md', ...(hasBeni ? ['BENİ OKU.txt'] : [])];
   for (const f of files) {
     const src = read(f);
     assert.equal(/\b(rate|fx) shock/i.exec(src), null, `${f}: "rate shock"`);
     assert.equal(/new (normal|equilibrium)/i.exec(src), null, `${f}: "New normal"`);
   }
-  for (const [f, w] of [['public/js/fx-panel.js', "t('Kur şoku', 'Currency shock')"], ['public/js/fx-panel.js', "t('Yeni denge', 'New balance')"], ['README.md', '**Currency shock**'], ['BENİ OKU.txt', '"Currency shock"']]) {
+  const checks = [['public/js/fx-panel.js', "t('Kur şoku', 'Currency shock')"], ['public/js/fx-panel.js', "t('Yeni denge', 'New balance')"], ['docs/en/MANUAL.md', '**Currency shock**'], ...(hasBeni ? [['BENİ OKU.txt', '"Currency shock"']] : [])];
+  for (const [f, w] of checks) {
     assert.ok(read(f).includes(w), `${f}: ${w}`);
   }
-  assert.equal(/[^\r]\n/.test(read('BENİ OKU.txt')), false, 'BENİ OKU.txt CRLF');
+  if (hasBeni) assert.equal(/[^\r]\n/.test(read('BENİ OKU.txt')), false, 'BENİ OKU.txt CRLF');
 });
 
 // ---------------------------------------------------------------- 5. Neden? sayfasi

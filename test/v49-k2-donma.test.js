@@ -148,5 +148,6 @@ test('baslatici: iki platform ayni betigi calistirir; donma pencereye iki dilde 
   assert.match(read('tools/baslat-unix.sh'), /node tools\/baslat\.mjs/);
   const bas = read('tools/baslat.mjs');
   assert.match(bas, /onHang: [\s\S]{0,700}yanıt vermiyor \(donmuş\)[\s\S]{0,300}has not responded/);
-  for (const f of ['README.md']) assert.equal((read(f).match(/`ZORBY_HANG_SECONDS`/g) || []).length, 2, f);
+  const env = read('docs/tr/ORTAM-DEGISKENLERI.md') + '\n' + read('docs/en/ENVIRONMENT.md');
+  assert.equal((env.match(/`ZORBY_HANG_SECONDS`/g) || []).length, 2, 'TR ve EN ortam belgesi');
 });

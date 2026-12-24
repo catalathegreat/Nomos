@@ -94,9 +94,12 @@ test('A-1 (21 Kasim karari): IP basina yanlis sifre seli (farkli kullanici adlar
   await withServer(async (api) => {
     const s = await sessionWithDelegate(api);
     const total = 150; // eski IP siniri 120'nin ustunde
-    const res = await Promise.all(Array.from({ length: total }, (_, i) => api.http('POST', '/api/login', {
-      code: s.code, username: `kimse${i}`, password: `yanlis${i}`,
-    })));
+    const res = [];
+    for (let i = 0; i < total; i += 50) {
+      res.push(...await Promise.all(Array.from({ length: 50 }, (_, j) => api.http('POST', '/api/login', {
+        code: s.code, username: `kimse${i + j}`, password: `yanlis${i + j}`,
+      }))));
+    }
     assert.deepEqual(countBy(res), { 401: total });
     const ok = await api.http('POST', '/api/login', { code: s.code, username: 'dela', password: 'pw-dela' });
     assert.equal(ok.status, 200);

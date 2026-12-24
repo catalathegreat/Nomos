@@ -674,9 +674,8 @@ test('belge: README (TR/EN) ve yol haritasi sel altindaki girisi baglanti sayisi
     assert.ok(i >= 0 && j > i, `bolum bulunamadi: ${a}`);
     return s.slice(i, j).replace(/\s+/g, ' ');
   };
-  const readme = rd('README.md');
-  const tr = between(readme, 'Yanlış şifre, kullanıcı adı ya da kod denemeleri', '3. **Haritayı hazırla.**');
-  const en = between(readme, 'Wrong password, username or code attempts', '3. **Prepare the map.**');
+  const tr = between(rd('docs/tr/KILAVUZ.md'), 'Yanlış şifre, kullanıcı adı ya da kod denemeleri', '3. **Haritayı hazırla.**');
+  const en = between(rd('docs/en/MANUAL.md'), 'Wrong password, username or code attempts', '3. **Prepare the map.**');
   const yol = between(rd('docs/YOL-HARITASI.md'), '21 Kasım 2026 kararınızla', 'Bilinen bedel');
   for (const [ad, s] of [['README TR', tr], ['YOL-HARITASI', yol]]) {
     assert.doesNotMatch(s, /1-3 saniye|yaklaşık 9 saniye/, `${ad}: eski sayilar`);

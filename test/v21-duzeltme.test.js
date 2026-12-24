@@ -7,7 +7,7 @@
 // silah verisi yoktur.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import {
   simulateBattle, KAMIKAZE_INTERCEPT, KAMIKAZE_SHARED_FIRE, CARRIER_SENSOR_KM, CARRIER_CIWS_KM, CARRIER_FLAK, KAMIKAZE_JAM_ACC,
 } from '../shared/combat.js';
@@ -278,11 +278,12 @@ test('U-6: bulten taslagi kamikaze sayilarini tasimaz, ekrandaki ozet tasir', as
   assert.ok(news.tr.includes('kamikaze saldırısı yaptı'), 'saldiri cumlesi kalir');
 });
 
-test('U-4, U-7: README cephane ve ikon kurali; kart ve README MANPADS sirasi kodla ayni', () => {
-  const readme = src('README.md');
-  assert.ok(readme.includes('Hava grubu uçak gibi cephane harcar') && readme.includes('The air wing spends ammunition like aircraft'));
-  assert.ok(readme.includes('pencere\nikonu seçtirir, silah türünü değil') || readme.includes('ikonu seçtirir, silah türünü değil'));
-  assert.ok(readme.includes('the window picks the icon, not the'));
+test('U-4, U-7: kilavuz cephane ve ikon kurali; kart ve kilavuz MANPADS sirasi kodla ayni', () => {
+  const tr = src('docs/tr/KILAVUZ.md');
+  const en = src('docs/en/MANUAL.md');
+  assert.ok(tr.includes('Hava grubu uçak gibi cephane harcar') && en.includes('The air wing spends ammunition like aircraft'));
+  assert.ok(tr.includes('pencere\nikonu seçtirir, silah türünü değil') || tr.includes('ikonu seçtirir, silah türünü değil'));
+  assert.ok(en.includes('the window picks the icon, not the'));
   const war = src('public/js/panels/war.js');
   assert.ok(war.includes('Uçaksavar en çok, MANPADS ondan az, SAM daha az önler'));
   assert.ok(war.includes('Hava grubu uçak gibi cephane harcar; gemiyi ayrı bir deniz ikonunda tutun.'));
@@ -311,7 +312,10 @@ test('V: katalog duzeltmeleri hazir katalogda (kaynakli arastirma dosyasindan ur
   for (const id of ['carrier-izumo', 'carrier-hyuga']) assert.ok(/sensör ve savunma/.test(rec(id).desc), `V-3: ${id}`);
   const std = src('docs/katalog/STANDART.md');
   assert.ok(std.includes('Helikopter gemisi ilkesi') && std.includes('pasif radar arayıcısı 50-60') && std.includes('F/A-18 720-740'));
-  for (const f of ['drone', 'warship']) assert.ok(src(`docs/katalog/arastirma/${f}.notlar.md`).includes('> v21 öncesi durum'), `V-10: ${f}`);
+  for (const f of ['drone', 'warship']) {
+    const fp = new URL(`../docs/katalog/arastirma/${f}.notlar.md`, import.meta.url);
+    if (existsSync(fp)) assert.ok(src(`docs/katalog/arastirma/${f}.notlar.md`).includes('> v21 öncesi durum'), `V-10: ${f}`);
+  }
 });
 
 // 2. gecis (D-1): public/css/war.css depoya CRLF satir sonlariyla girmisti; v21 eklemesi dosyayi LF'ye cevirmis, butun

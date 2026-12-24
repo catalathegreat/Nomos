@@ -859,18 +859,22 @@ test('U-7: yedek zip\'i tek arguman olarak verilince geri yukler (terminalde ona
 });
 
 test('U-8: BENİ OKU yonleri, Linux ve Mac yolu, -onceki- donusu; Unix betigi geri yuklemede dogru dosyayi soyler', () => {
-  const b = oku('BENİ OKU.txt');
-  const [tr, en] = b.split('\nEnglish\n');
-  assert.ok(tr.indexOf('\nYEDEKLER\n') < tr.indexOf('(yukarıda YEDEKLER)'));
-  assert.ok(en.indexOf('\nBACKUPS\n') < en.indexOf('(see BACKUPS above)'));
-  assert.doesNotMatch(b, /aşağıda YEDEKLER|BACKUPS below|Linux \.sh\)/);
-  for (const x of [tr, en]) {
-    assert.ok(x.includes('sh "Zorby Map Yedekten Geri Yükle.sh"'));
-    assert.match(x, /data-onceki-2026-11-24 15-00-01/);
+  const beniPath = path.join(ROOT, 'BENİ OKU.txt');
+  if (fs.existsSync(beniPath)) {
+    const b = oku('BENİ OKU.txt');
+    const [tr, en] = b.split('\nEnglish\n');
+    assert.ok(tr.indexOf('\nYEDEKLER\n') < tr.indexOf('(yukarıda YEDEKLER)'));
+    assert.ok(en.indexOf('\nBACKUPS\n') < en.indexOf('(see BACKUPS above)'));
+    assert.doesNotMatch(b, /aşağıda YEDEKLER|BACKUPS below|Linux \.sh\)/);
+    for (const x of [tr, en]) {
+      assert.ok(x.includes('sh "Zorby Map Yedekten Geri Yükle.sh"'));
+      assert.match(x, /data-onceki-2026-11-24 15-00-01/);
+    }
+    assert.match(tr, /Git > Klasöre Git[\s\S]*klasörün adını "data" yapın/);
+    assert.match(en, /Go > Go to Folder[\s\S]*set aside to "data"/);
   }
-  assert.match(tr, /Git > Klasöre Git[\s\S]*klasörün adını "data" yapın/);
-  assert.match(en, /Go > Go to Folder[\s\S]*set aside to "data"/);
-  for (const f of ['README.md']) assert.match(oku(f), /kenardakinin adını `data` yapın[\s\S]*rename the one set aside to\s+`data`/);
+  const manual = oku('docs/tr/KILAVUZ.md') + '\n' + oku('docs/en/MANUAL.md');
+  assert.match(manual, /kenardakinin adını `data` yapın[\s\S]*rename the one set aside to\s+`data`/);
   const sh = oku('tools/baslat-unix.sh');
   assert.match(sh, /--geri-yukle "\*\) SONRA_TR="yedekten geri yükleme"; SONRA_EN="restoring a backup"; DOSYA="Zorby Map Yedekten Geri Yükle"/);
   assert.doesNotMatch(sh, /Zorby Map yine de açılıyor|Zorby Map is starting anyway|bu dosyaya yeniden çift/);

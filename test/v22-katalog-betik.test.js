@@ -20,12 +20,15 @@ const temiz = () => {
 };
 const hatalar = (all) => validate(all, { wingRefs: true }).errs.join('\n');
 
-test('arastirma betigi: bugunku veri hatasiz; kategoriler uygulamanin EMBARK_CATEGORIES listesi', () => {
+const ARASTIRMA = new URL('../docs/katalog/arastirma', import.meta.url);
+const VAR = fs.existsSync(ARASTIRMA);
+
+test('arastirma betigi: bugunku veri hatasiz; kategoriler uygulamanin EMBARK_CATEGORIES listesi', { skip: !VAR && 'arastirma verisi bu kopyada yok' }, () => {
   assert.deepEqual([...WING_CATS], [...EMBARK_CATEGORIES]);
   assert.equal(hatalar(temiz()), '');
 });
 
-test('arastirma betigi: uygulama kopyasinin reddettigi hava grubu onerisi burada da hata', () => {
+test('arastirma betigi: uygulama kopyasinin reddettigi hava grubu onerisi burada da hata', { skip: !VAR && 'arastirma verisi bu kopyada yok' }, () => {
   const ilk = (all) => all.carrier.find((r) => r.suggestedWing.length);
   let all = temiz();
   ilk(all).suggestedWing = [];

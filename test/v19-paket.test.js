@@ -379,8 +379,10 @@ function yalnizPath(p, env = process.env) {
 }
 // sh'e verilecek betik yolu: Windows'ta ters bolu yerine / (Git Bash ikisini de acar, $0 icinde / arar)
 const shYol = (p) => p.split(path.sep).join('/');
+// betik macOS'ta /opt/homebrew/bin ve /usr/local/bin klasorlerini PATH'e ekler; oralarda node varsa "Node yok" denemesi gercek sunucuyu baslatir
+const SISTEM_NODE_YOLU = ['/opt/homebrew/bin/node', '/usr/local/bin/node'].some((p) => fs.existsSync(p));
 
-test('unix baslatici: Node yoksa iki dilli kurulum yolunu yazar ve 1 ile cikar', { skip: !SH_YOLU && 'sh yok' }, () => {
+test('unix baslatici: Node yoksa iki dilli kurulum yolunu yazar ve 1 ile cikar', { skip: !SH_YOLU ? 'sh yok' : SISTEM_NODE_YOLU && 'makinede PATH e eklenen yolda node var' }, () => {
   const bin = shKlasoru();
   const r = spawnSync(SH_YOLU, [UNIX], { cwd: ROOT, encoding: 'utf8', env: yalnizPath(bin), input: '' });
   assert.equal(r.status, 1, r.stdout + r.stderr);

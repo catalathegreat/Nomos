@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -169,8 +169,8 @@ test('cephane: catisma icinde atesi azaltmaz; harcanan ammoAfter sonraki catisma
   assert.equal(next.sides[1].units[0].lines[0].lost, 0);
   assert.ok(next.notes.some((n) => n.tr.startsWith('Cephanesiz:')));
   // Belgeler ve arayuz bunu soyler
-  assert.match(src('docs/SPEC-v6.md'), /sonraki çatışmayı etkiler/);
-  assert.match(src('README.md'), /sonraki çatışmayı etkiler/);
+  assert.match(src('docs/tr/KILAVUZ.md'), /sonraki çatışmayı etkiler/);
+  assert.match(src('docs/en/MANUAL.md'), /affects the next battle/);
   assert.match(src('public/js/panels/forces.js'), /sonraki çatışmayı etkiler/);
   assert.match(src('public/js/battle.js'), /sonraki çatışmayı etkiler/);
 });
@@ -381,12 +381,15 @@ test('sabitler tek kaynaktan: tur sinirlari, deneyim adlari, denge tablosu, duny
 
 // --- 8. Belgeler ---
 
-test('README ve BENI OKU guncel: durus adi, sozlesme listesi, Node surumu', () => {
+test('README, kilavuz ve BENI OKU guncel: durus adi, sozlesme listesi, Node surumu', () => {
   const readme = src('README.md');
+  const manual = src('docs/tr/KILAVUZ.md') + '\n' + src('docs/en/MANUAL.md');
   assert.ok(!readme.includes('tahkimli)'), 'durus adi Mevzide');
-  assert.match(readme, /taarruz, savunma, mevzide/);
-  for (const v of ['SPEC-v4.md', 'SPEC-v5.md', 'SPEC-v6.md']) assert.ok(readme.includes(v), v);
+  assert.ok(!manual.includes('tahkimli)'), 'durus adi Mevzide');
+  assert.match(manual, /taarruz, savunma, mevzide/);
+  const dev = src('docs/tr/GELISTIRME.md');
+  for (const v of ['SPEC.md', 'SPEC-v36.md', 'SPEC-v47.md']) assert.ok(dev.includes(v), v);
   assert.match(readme, /Node\.js 22\.15/);
   assert.ok(!readme.includes('Node.js 20 ya da üstü'));
-  assert.match(src('BENİ OKU.txt'), /Node\.js/);
+  if (existsSync(path.join(ROOT, 'BENİ OKU.txt'))) assert.match(src('BENİ OKU.txt'), /Node\.js/);
 });

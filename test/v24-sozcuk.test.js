@@ -198,16 +198,17 @@ test('sayfa, bicem, veri dosyalari ve baslatma betikleri', () => {
   for (const rel of [...root, ...walk('deploy', /./)]) assert.doesNotMatch(read(rel), WORD, rel);
 });
 
-test('kullanici belgeleri: README, BENI OKU, YAYIN', () => {
-  const docs = ['README.md', 'BENİ OKU.txt', 'docs/YAYIN.md'];
+test('kullanici belgeleri: README, kilavuz, BENI OKU, YAYIN', () => {
+  const docs = ['README.md', 'docs/tr/KILAVUZ.md', 'docs/en/MANUAL.md', 'docs/tr/ORTAM-DEGISKENLERI.md', 'docs/en/ENVIRONMENT.md', 'docs/YAYIN.md'];
+  if (fs.existsSync(path.join(ROOT, 'BENİ OKU.txt'))) docs.push('BENİ OKU.txt');
   for (const rel of docs) {
     const src = read(rel);
-    assert.ok(src.length > 3000, rel);
+    assert.ok(src.length > (rel === 'README.md' ? 1500 : 3000), rel);
     const bad = docText(src).split('\n').filter((l) => WORD.test(l));
     assert.deepEqual(bad, [], rel);
   }
-  assert.match(read('README.md'), /Taraflar ve ilişkileri/);
-  assert.match(read('README.md'), /Parties and relations/);
+  assert.match(read('docs/tr/KILAVUZ.md'), /Taraflar ve ilişkileri/);
+  assert.match(read('docs/en/MANUAL.md'), /Parties and relations/);
 });
 
 // ---------- Tarama kendi basina sinanir (mutasyon) ----------
@@ -338,7 +339,9 @@ test('belirsiz cumle yok: hesap "giriş", taraf kendi adiyla; "tarafsız" yalniz
     const text = textOf(rel);
     for (const re of stale) assert.doesNotMatch(text, re, `${rel} ${re}`);
   }
-  for (const rel of ['README.md', 'BENİ OKU.txt']) {
+  const userDocs = ['README.md', 'docs/tr/KILAVUZ.md', 'docs/en/MANUAL.md'];
+  if (fs.existsSync(path.join(ROOT, 'BENİ OKU.txt'))) userDocs.push('BENİ OKU.txt');
+  for (const rel of userDocs) {
     for (const re of stale.slice(0, 2)) assert.doesNotMatch(read(rel), re, `${rel} ${re}`);
   }
   // "Faction yok" hicbir yerde "tarafsız" diye cevrilmedi: EN'i "no party" olan metnin TR'sinde tarafsiz yok
@@ -477,7 +480,9 @@ test('hesap sozcugu: taraflarin kaydi "giriş" (sign-in), Kriz Masasinin kaydi "
     }
   }
   assert.deepEqual(bad, []);
-  for (const rel of ['README.md', 'BENİ OKU.txt', 'docs/YAYIN.md']) assert.doesNotMatch(read(rel), /taraf hesab|party accounts?\b|party's account/i, rel);
+  const userDocs = ['README.md', 'docs/tr/KILAVUZ.md', 'docs/en/MANUAL.md', 'docs/YAYIN.md'];
+  if (fs.existsSync(path.join(ROOT, 'BENİ OKU.txt'))) userDocs.push('BENİ OKU.txt');
+  for (const rel of userDocs) assert.doesNotMatch(read(rel), /taraf hesab|party accounts?\b|party's account/i, rel);
   // bir girisi silmek tarafi silmek degildir: ordu kalir, metin bunu soyler (pencere panels/party-delete.js, v24 K3a)
   const text = textOf('public/js/panels/party-delete.js');
   assert.match(text, /girişi silinsin mi\?/);

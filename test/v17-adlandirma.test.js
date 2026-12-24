@@ -242,14 +242,17 @@ test('(f) hicbir dizgi sabitinde (tek dilli olanlar dahil) "tur" yok; tools/ ve 
   }
 });
 
-test('(g) README: "tur" yalniz eski kayit adi ornegi olarak, tirnak icinde gecer', () => {
-  const lines = read('README.md').split('\n');
+test('(g) README ve kılavuzlar: "tur" yalniz eski kayit adi ornegi olarak, tirnak icinde gecer', () => {
   const bad = [];
-  lines.forEach((ln, i) => {
-    // eski surumlerin verdigi adlar kullanici icerigidir; README bunlari tirnak icinde ornek verir
-    const rest = ln.replace(/"Tur \d+( sonu)?"/g, ' ');
-    if (TR_TUR.test(rest)) bad.push(`README.md:${i + 1}  ${ln.slice(0, 100)}`);
-  });
+  for (const f of ['README.md', 'docs/tr/KILAVUZ.md', 'docs/en/MANUAL.md', 'docs/tr/ORTAM-DEGISKENLERI.md', 'docs/en/ENVIRONMENT.md']) {
+    const src = read(f);
+    const lines = src.split('\n');
+    lines.forEach((ln, i) => {
+      // eski surumlerin verdigi adlar kullanici icerigidir; README bunlari tirnak icinde ornek verir
+      const rest = ln.replace(/"Tur \d+( sonu)?"/g, ' ');
+      if (TR_TUR.test(rest)) bad.push(`${f}:${i + 1}  ${ln.slice(0, 100)}`);
+    });
+    assert.doesNotMatch(src, EN_ROUND, f);
+  }
   assert.deepEqual(bad, []);
-  assert.doesNotMatch(read('README.md'), EN_ROUND);
 });

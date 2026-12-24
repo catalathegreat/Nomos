@@ -169,7 +169,7 @@ test('betik: tekrar kosulabilir (ayni bayt), girdi yoksa iki dilli hata ve 1 kod
 
 // SPEC-v20 7: katalog yeniden uretilir. Arastirma betikleri yollarini kendi konumlarindan cozer; depo nerede olursa
 // olsun (calisma agaci ya da birlesmis ana depo) kendi kopyasina yazar, baska bir agaca yazmaz
-test('arastirma betikleri: sabit yol yok; depo kopyasinda kosunca ayni katalogu ve SIRALAMA.md yi kendi kopyasina yazar', () => {
+test('arastirma betikleri: sabit yol yok; depo kopyasinda kosunca ayni katalogu ve SIRALAMA.md yi kendi kopyasina yazar', { skip: !fs.existsSync(path.join(ROOT, 'docs', 'katalog', 'arastirma')) && 'arastirma verisi bu kopyada yok' }, () => {
   const BET = path.join(ROOT, 'docs', 'katalog', 'betikler');
   for (const f of fs.readdirSync(BET).filter((x) => x.endsWith('.mjs'))) {
     const src = fs.readFileSync(path.join(BET, f), 'utf8');

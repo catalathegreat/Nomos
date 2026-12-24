@@ -141,8 +141,8 @@ test('dil degisimi: "sayfadan cik" sorusuna hayir denirse ekran tek dilde, depo 
 
 // ---------------------------------------------------------------- T-8
 
-test('README ortam degiskenleri: kodun okudugu her ZORBY_ ayari iki dilde tabloda', () => {
-  const md = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+test('ortam degiskenleri: kodun okudugu her ZORBY_ ayari iki dilde tabloda', () => {
+  const md = ['docs/tr/ORTAM-DEGISKENLERI.md', 'docs/en/ENVIRONMENT.md'].map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
   const ad = new Set();
   for (const d of ['server', 'tools', 'shared']) {
     for (const f of fs.readdirSync(path.join(ROOT, d)).filter((x) => /\.(js|mjs|cjs)$/.test(x))) {

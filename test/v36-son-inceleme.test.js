@@ -99,7 +99,7 @@ beforeEach(async () => {
 // ---------------------------------------------------------------- 1. README
 
 test('1: README iki dilde v36 davranisini anlatir; v35 iddialari (5. adim, Bugunden baslat zorunlulugu, eksi tutar, 12 sekme) yok', () => {
-  const src = read('README.md');
+  const src = read('docs/tr/KILAVUZ.md') + '\n' + read('docs/en/MANUAL.md');
   const part = (from, to) => { const i = src.indexOf(from); const j = src.indexOf(to, i); assert.ok(i > 0 && j > i, from); return flat(src.slice(i, j)); };
   const tr = part('### Ülke durumu ve ekonomik tesisler', '### Uzun oturumlar');
   const en = part('### Country status and economic facilities', '### Long sessions');
@@ -132,6 +132,7 @@ test('1: README iki dilde v36 davranisini anlatir; v35 iddialari (5. adim, Bugun
     'Haritaya koy', 'Tesisler ve etkiler', 'Gelir ve giderleri şimdi işle', 'Tesis hasarı', 'Make it a facility', 'Repair', 'War damage to facilities', 'Effect lens',
     'Treasuries update by themselves with the date', 'Take']) assert.ok(code.includes(`'${s}`), s);
   assert.equal(src.includes('\u2014'), false, 'em dash yok');
+  assert.equal(read('README.md').includes('\u2014'), false, 'README em dash yok');
 });
 
 // ---------------------------------------------------------------- 2. oneri cumlesi

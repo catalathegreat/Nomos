@@ -6,3 +6,10 @@ raw/
 .env.*
 .DS_Store
 BEN* OKU.txt
+__pycache__/
+Zorby Map Yedekleri/
+zorby-map-yedekler/
+Zorby Map 20*.zip
+*-onceki-20*
+.geri-yukleniyor-*
+.tasiniyor-*

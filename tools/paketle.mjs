@@ -83,11 +83,11 @@ export function paketDosyalari(root = ROOT, atlanan = []) {
       if (haricMi(rel) || e.isSymbolicLink()) continue;
       const tam = path.join(root, ...rel.split('/'));
       if (e.isDirectory()) {
-        if (veriKlasoruMu(tam)) atlanan.push(`${rel}/`);
+        if (veriKlasoruMu(tam)) atlanan.push(`${rel}/`.normalize('NFC'));
         else walk(rel);
       } else if (e.isFile()) {
-        if (yedekDosyasiMi(tam)) atlanan.push(rel);
-        else out.push(rel);
+        if (yedekDosyasiMi(tam)) atlanan.push(rel.normalize('NFC'));
+        else out.push(rel.normalize('NFC'));
       }
     }
   };

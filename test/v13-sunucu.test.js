@@ -767,14 +767,18 @@ test('G-1 istemci: socketLimit reddi oturumu kapatmaz, bekleme artar ve 2 dakika
 
 // ================================================================ I-5: belge
 
-test('I-5 ve G-1 belgesi: README ve BENİ OKU kurulum anahtarinin yalniz internet adresiyle soruldugunu soyler; yeni ortam degiskenleri tabloda', () => {
-  const readme = src('README.md');
-  const beni = src('BENİ OKU.txt');
+test('I-5 ve G-1 belgesi: kilavuz ve BENİ OKU kurulum anahtarinin yalniz internet adresiyle soruldugunu soyler; yeni ortam degiskenleri tabloda', () => {
+  const env = src('docs/tr/ORTAM-DEGISKENLERI.md') + '\n' + src('docs/en/ENVIRONMENT.md');
+  const manual = src('docs/tr/KILAVUZ.md') + '\n' + src('docs/en/MANUAL.md');
+  const beniPath = new URL('../BENİ OKU.txt', import.meta.url);
+  const beni = fs.existsSync(beniPath) ? fs.readFileSync(beniPath, 'utf8') : '';
   for (const v of ['ZORBY_SOCKETS_PER_TOKEN', 'ZORBY_SOCKETS_PER_PROFILE', 'ZORBY_SOCKETS_PER_IP']) {
-    assert.equal(readme.split(v).length - 1 >= 2, true, `${v} TR ve EN tabloda`);
+    assert.equal(env.split(v).length - 1 >= 2, true, `${v} TR ve EN tabloda`);
   }
-  assert.ok(readme.includes('İnternet adresi yoksa kurulum anahtarı da yoktur'));
-  assert.ok(readme.includes('Without an internet address there is no setup key'));
-  assert.ok(beni.includes('İnternet adresi yoksa kurulum anahtarı da yoktur'));
-  assert.ok(beni.includes('Without an internet address there is no setup key'));
+  assert.ok(manual.includes('İnternet adresi yoksa kurulum anahtarı da yoktur'));
+  assert.ok(manual.includes('Without an internet address there is no setup key'));
+  if (beni) {
+    assert.ok(beni.includes('İnternet adresi yoksa kurulum anahtarı da yoktur'));
+    assert.ok(beni.includes('Without an internet address there is no setup key'));
+  }
 });

@@ -1,7 +1,7 @@
 // Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v47 A5: ekranda "devlet" yerine "ülke" ("state" yerine "country").
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -26,9 +26,14 @@ test('ekranda ve hata metinlerinde "devlet" ülke anlamında geçmez', () => {
 });
 
 test('kılavuzlar hazır ülke tiplerini ekrandaki adıyla yazar', () => {
-  for (const f of ['README.md', 'BENİ OKU.txt']) {
-    const text = readFileSync(path.join(root, f), 'utf8').replace(/\s+/g, ' ');
-    assert.ok(text.includes('Fragile country') && text.includes('Kırılgan ülke'), f);
-    assert.ok(!/Fragile state|Kırılgan devlet/.test(text), f);
+  const guides = ['README.md', 'docs/tr/KILAVUZ.md', 'docs/en/MANUAL.md', 'docs/tr/ORTAM-DEGISKENLERI.md', 'docs/en/ENVIRONMENT.md'];
+  const combined = guides.map((f) => readFileSync(path.join(root, f), 'utf8')).join('\n').replace(/\s+/g, ' ');
+  assert.ok(combined.includes('Fragile country') && combined.includes('Kırılgan ülke'), 'kılavuzlar');
+  assert.ok(!/Fragile state|Kırılgan devlet/.test(combined), 'kılavuzlar');
+  const beni = path.join(root, 'BENİ OKU.txt');
+  if (existsSync(beni)) {
+    const text = readFileSync(beni, 'utf8').replace(/\s+/g, ' ');
+    assert.ok(text.includes('Fragile country') && text.includes('Kırılgan ülke'), 'BENİ OKU.txt');
+    assert.ok(!/Fragile state|Kırılgan devlet/.test(text), 'BENİ OKU.txt');
   }
 });
