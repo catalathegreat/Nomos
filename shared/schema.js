@@ -9,6 +9,7 @@ import { normalizeCommand, normalizeOrder } from './command-base.js';
 import { BATTLE_SIDE_MAX } from './battle-limits.js';
 import { normalizeEconomy } from './economy.js';
 import { normalizeShares } from './share-entry.js';
+import { eraOf, formatStoredGameDate, addStoredGameDays } from './era.js';
 
 export const APP_NAME = 'Zorby Map';
 
@@ -568,7 +569,9 @@ export function normalizeRepairs(v) {
 export const normalizeRecovering = normalizeRepairs;
 
 // SPEC-v8 8: oyun tarihine gun ekler ("YYYY-MM-DD" + n gun). Gecersiz tarih null; 9999 yilini asan sonuc 9999-12-31'de durur
-export function addGameDays(date, days) {
+export function addGameDays(date, days, opts = {}) {
+  const era = opts.settings ? eraOf(opts.settings) : eraOf({ era: opts.era });
+  if (era === 'ancient') return addStoredGameDays(normalizeGameDate(date), days);
   const d = normalizeGameDate(date);
   if (!d) return null;
   const n = Math.max(0, Math.trunc(Number(days) || 0));
@@ -778,11 +781,10 @@ export function normalizeGameDate(v) {
 }
 
 // "YYYY-MM-DD" -> "GG/AA/YYYY" (her dilde ayni gosterim). Gecersizse ''.
-export function formatGameDate(v) {
+export function formatGameDate(v, opts = {}) {
   const iso = normalizeGameDate(v);
   if (!iso) return '';
-  const [y, mo, d] = iso.split('-');
-  return `${d}/${mo}/${y}`;
+  return formatStoredGameDate(iso, opts);
 }
 
 // Gun saati ve hava (settings.conditions). Varsayilan gunduz / acik.

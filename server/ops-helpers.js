@@ -15,6 +15,7 @@ import { normalizeTies } from '../shared/ties.js';
 import { normalizeCrises } from '../shared/crises.js';
 import { normalizePacts } from '../shared/pacts.js';
 import { normalizeAgenda } from '../shared/agenda.js';
+import { normalizeEra } from '../shared/era.js';
 import { resolveColors } from '../shared/colors.js';
 import { COMMANDS_MAX, LINK_TEXT, isCommand, linkOk } from '../shared/command.js';
 import { SPLIT_TEXT } from '../shared/units-split.js';
@@ -132,6 +133,8 @@ export function normalizeSettings(raw = {}, base = {}) {
   const r = isObj(raw) ? raw : {};
   const src = { ...b, ...r };
   const out = {};
+  const era = normalizeEra(src.era);
+  if (era === 'ancient') out.era = 'ancient';
   const c = src.center;
   if (Array.isArray(c) && c.length === 2 && Number.isFinite(Number(c[0])) && Number.isFinite(Number(c[1]))) {
     out.center = [Math.max(-90, Math.min(90, Number(c[0]))), Math.max(-180, Math.min(180, Number(c[1])))];
@@ -181,7 +184,7 @@ export function normalizeSettings(raw = {}, base = {}) {
   // Istemci modullerinin ekleyebilecegi basit ek ayarlar (yalniz ilkel degerler, sinirli)
   let extra = 0;
   for (const [k, v] of Object.entries(src)) {
-    if (k in out || DROPPED_SETTINGS.has(k) || TYPED_SETTINGS.has(k) || extra >= 30 || !/^[a-zA-Z][a-zA-Z0-9_]{0,39}$/.test(k)) continue;
+    if (k === 'era' || k in out || DROPPED_SETTINGS.has(k) || TYPED_SETTINGS.has(k) || extra >= 30 || !/^[a-zA-Z][a-zA-Z0-9_]{0,39}$/.test(k)) continue;
     if (typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v))) { out[k] = v; extra++; }
     else if (typeof v === 'string') { out[k] = v.slice(0, 200); extra++; }
   }
