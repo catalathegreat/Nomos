@@ -4,6 +4,7 @@ import {
   normalizeFaction, normalizeUnitType, normalizeBattle, normalizeHex, LIMITS, normalizeBalance, normalizeGameDate,
   normalizeConditions, VETERANCY_MAX, BATTLES_MAX, PRISONERS_MAX, normalizeRepairs, addGameDays, normalizeRecovering, isCatalogId,
 } from '../shared/schema.js';
+import { eraOf } from '../shared/era.js';
 import { RELATIONS, POSTURES, DEFAULT_RELATION, relationKey, relationOf, unitCategory } from '../shared/units.js';
 import { categoryName, mapSame, withCatalogName, withTypeName } from '../shared/given-names.js';
 import { nameBook } from '../shared/paired-names.js';
@@ -1255,7 +1256,7 @@ function repairReadyOn(s, report) {
   const days = balanceOf(s).repairDays;
   if (!(days > 0)) return null;
   const date = normalizeGameDate(report && report.gameDate) || normalizeGameDate(s.settings && s.settings.gameDate);
-  return date ? addGameDays(date, days) : null;
+  return date ? addGameDays(date, days, { era: eraOf(s.settings) }) : null;
 }
 
 // SPEC-v44 1.2: { retreat: true } kirilan birlikler raporun yazdigi yere cekilir; false: kutu kapali (secim raporda kalir: done); alansiz istek bugunku gibi

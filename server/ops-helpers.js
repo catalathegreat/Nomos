@@ -155,7 +155,8 @@ export function normalizeSettings(raw = {}, base = {}) {
   // varsayilanda (gunduz, acik) yazilmaz; yamadaki kismi kosul eskisiyle birlestirilir. Ikisi de herkese gider.
   // Yamadaki gecersiz tarih atilir ve eski tarih kalir; null ya da '' tarihi kaldirir.
   const clearDate = hasOwn(r, 'gameDate') && (r.gameDate === null || r.gameDate === '');
-  const gameDate = clearDate ? null : (normalizeGameDate(r.gameDate) || normalizeGameDate(b.gameDate));
+  const eraOpts = { era };
+  const gameDate = clearDate ? null : (normalizeGameDate(r.gameDate, eraOpts) || normalizeGameDate(b.gameDate, eraOpts));
   if (gameDate) out.gameDate = gameDate;
   const cond = normalizeConditions(isObj(r.conditions)
     ? { ...(isObj(b.conditions) ? b.conditions : {}), ...r.conditions }

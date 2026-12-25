@@ -768,12 +768,13 @@ export function normalizeTimer(v, now = Date.now()) {
 }
 
 // Oyun tarihi (settings.gameDate): "YYYY-MM-DD", takvimde gecerli olmali (yil 1-9999). Gecersiz deger null.
-export function normalizeGameDate(v) {
+export function normalizeGameDate(v, opts = {}) {
   if (typeof v !== 'string') return null;
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v.trim());
   if (!m) return null;
   const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
-  if (y < 1 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const era = opts.settings ? eraOf(opts.settings) : eraOf({ era: opts.era });
+  if (y < 1 || (era === 'ancient' && y > 2400) || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
   const dt = new Date(Date.UTC(2000, mo - 1, d));
   dt.setUTCFullYear(y);
   if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;

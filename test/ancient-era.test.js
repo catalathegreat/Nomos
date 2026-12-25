@@ -61,6 +61,17 @@ test('stored game-date formatting and rollover', () => {
   assert.equal(formatStoredGameDate(addStoredGameDays('2201-12-31', 1), { era: 'ancient', lang: 'en' }), '01/01/199 BC');
 });
 
+test('ancient settings gameDate is bounded to stored years 1-2400', () => {
+  assert.equal(normalizeSettings({ era: 'ancient', gameDate: '2200-12-31' }).gameDate, '2200-12-31');
+  assert.equal(normalizeSettings({ era: 'ancient', gameDate: '2400-12-31' }).gameDate, '2400-12-31');
+  assert.equal(normalizeSettings({ era: 'ancient', gameDate: '0001-01-01' }).gameDate, '0001-01-01');
+  assert.equal(normalizeSettings({ era: 'ancient', gameDate: '2401-01-01' }).gameDate, undefined);
+
+  assert.equal(normalizeSettings({ era: 'modern', gameDate: '2401-01-01' }).gameDate, '2401-01-01');
+  assert.equal(normalizeSettings({ gameDate: '2401-01-01' }).gameDate, '2401-01-01');
+  assert.equal(normalizeSettings({ era: 'ancient', gameDate: '9999-12-31' }).gameDate, undefined);
+});
+
 test('era normalization preserves modern byte identity and ancient era explicitly', () => {
   const modern = normalizeSettings({});
   assert.equal(Object.hasOwn(modern, 'era'), false);
