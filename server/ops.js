@@ -72,6 +72,7 @@ import { unlinkedSignIns, takesPartyStyle, partyStyle, styleParty } from '../sha
 import { isAdmin, canEditEntity, canSeeEntity, viewOfItem, paletteIdsOf, effectiveVisibility, econContextFor } from '../shared/visibility.js';
 import { hashPasswordSync, revokeProfileTokens } from './auth.js';
 import { countryNameOf } from './country-names.js';
+import { normalizeEra, eraOf } from '../shared/era.js';
 
 // SPEC-v18 7: ops.js bolundu. Yardimcilar server/ops-helpers.js, savas simulasyonu server/ops-war.js, savas
 // derinlestirme server/ops-war-depth.js; tasinan disa aktarimlar burada yeniden disa aktarilir (ice aktarma yollari ayni).
@@ -1604,6 +1605,14 @@ H['session:update'] = { admin: true, fn(s, P, op, r) {
   if (hasOwn(op.patch, 'settings')) {
     const st = op.patch.settings;
     if (!isObj(st)) fail('Geçersiz ayarlar', 'Invalid settings');
+    if (hasOwn(st, 'era')) {
+      const era = normalizeEra(st.era);
+      if (!era) fail('Era geçersiz', 'The era is invalid');
+      if (era !== eraOf(oldSettings) && ((Array.isArray(s.layers) && s.layers.length)
+        || (Array.isArray(s.items) && s.items.length) || Object.keys(isObj(s.countries) ? s.countries : {}).length)) {
+        fail('Harita içeriği varsa era değiştirilemez', 'The era cannot be changed once map content exists');
+      }
+    }
     // SPEC-v39 2.3: kur tablosu yalniz fx:update ile (ve para secimi/borc isleminin tohumlamasiyla) degisir
     if (hasOwn(st, 'pacts') || hasOwn(st, 'agenda')) fail('Anlaşmalar ve hatırlatmalar buradan değiştirilemez; Gelişmeler panelini kullanın', 'Agreements and reminders cannot be changed here; use the Updates panel');
     if (hasOwn(st, 'crises')) fail('Olaylar buradan değiştirilemez; Gelişmeler panelini kullanın', 'Events cannot be changed here; use the Updates panel');

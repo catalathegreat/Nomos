@@ -46,6 +46,7 @@ import {
 } from './media-archive.js';
 import { normalizeGov } from '../shared/gov.js';
 import { monoNow } from './clock.js';
+import { normalizeEra } from '../shared/era.js';
 
 export const PROJECT_FORMAT = 'zorby-map-project';
 export const PROJECT_VERSION = 1;
@@ -63,6 +64,12 @@ export class HttpError extends Error {
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const str = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '');
 const ID_RE = /^[a-z]+_[a-z0-9]{6,24}$/;
+const eraSetting = (settings) => {
+  if (!isObj(settings) || !Object.hasOwn(settings, 'era')) return undefined;
+  const era = normalizeEra(settings.era);
+  if (!era) throw new HttpError(400, 'Era geçersiz', 'The era is invalid');
+  return era;
+};
 
 const USERNAME_ERR = ['Kullanıcı adı 2-64 karakter olmalı; harf, rakam, _ . - kullanılabilir',
   'Username must be 2-64 characters; letters, digits, _ . - are allowed'];
@@ -97,8 +104,10 @@ export function sessionFromProject(project, onSkip = null) {
   let name = str(project.name, LIMITS.name).trim();
   let nameEn = str(project.nameEn, LIMITS.name).trim();
   if (!name && !nameEn) { name = 'İçe Aktarılan Oturum'; nameEn = 'Imported Session'; }
-  const s = newSessionData({ name, nameEn });
-  s.settings = normalizeSettings(isObj(project.settings) ? project.settings : {});
+  const projectSettings = isObj(project.settings) ? project.settings : {};
+  const era = eraSetting(projectSettings);
+  const s = newSessionData({ name, nameEn, era });
+  s.settings = normalizeSettings(projectSettings, s.settings);
 
   // gruplar
   const groupIds = new Set();
@@ -811,6 +820,7 @@ export function createRoutes({
     const ip = guardCreate(req);
     const b = isObj(req.body) ? req.body : {};
     guardSetupKey(req, ip, b.setupKey);
+    const era = eraSetting(b);
     guardSessionCap();
     guardDisk();
     const name = str(b.name, LIMITS.name).trim();
@@ -833,7 +843,7 @@ export function createRoutes({
       canEdit: true,
       color: '#dc2626',
     });
-    const session = newSessionData({ name, nameEn, admin });
+    const session = newSessionData({ name, nameEn, admin, era });
     // SPEC-v29 2.2: yeni acilan bos komite il tabaninda baslar (ulke = illerinin birlesimi). Sablon ve proje dosyasi
     // kendi ayarini tasir (sessionFromTemplate, sessionFromProject): eski dosyadan acilan komite eski tabanda kalir.
     session.settings = normalizeSettings({ borderBase: BORDER_BASE_IL }, session.settings);

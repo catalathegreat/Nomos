@@ -15,7 +15,7 @@ import { normalizeTies } from '../shared/ties.js';
 import { normalizeCrises } from '../shared/crises.js';
 import { normalizePacts } from '../shared/pacts.js';
 import { normalizeAgenda } from '../shared/agenda.js';
-import { normalizeEra } from '../shared/era.js';
+import { normalizeEra, ANCIENT_START_ISO } from '../shared/era.js';
 import { resolveColors } from '../shared/colors.js';
 import { COMMANDS_MAX, LINK_TEXT, isCommand, linkOk } from '../shared/command.js';
 import { SPLIT_TEXT } from '../shared/units-split.js';
@@ -126,7 +126,7 @@ export const DROPPED_SETTINGS = new Set(['googleMapsKey']);
 // SPEC-v41 5.4: ties (ulkeler arasi yaptirim ve ticaret anlasmalari, shared/ties.js) da; bossa yazilmaz
 // SPEC-v42 1.1: crises (suren hazir olaylar, shared/crises.js) da; bossa yazilmaz, yalniz Kriz Masasina gider
 // SPEC-v44 2.1, 2.2: pacts (anlasmalar ve kararlar) ve agenda (yaklasan isler, yalniz Kriz Masasina) da; bossa yazilmaz
-export const TYPED_SETTINGS = new Set(['gameDate', 'conditions', 'admin1', 'borderBase', 'fx', 'ties', 'crises', 'pacts', 'agenda']);
+export const TYPED_SETTINGS = new Set(['era', 'gameDate', 'conditions', 'admin1', 'borderBase', 'fx', 'ties', 'crises', 'pacts', 'agenda']);
 
 export function normalizeSettings(raw = {}, base = {}) {
   const b = isObj(base) ? base : {};
@@ -134,7 +134,7 @@ export function normalizeSettings(raw = {}, base = {}) {
   const src = { ...b, ...r };
   const out = {};
   const era = normalizeEra(src.era);
-  if (era === 'ancient') out.era = 'ancient';
+  if (era) out.era = era;
   const c = src.center;
   if (Array.isArray(c) && c.length === 2 && Number.isFinite(Number(c[0])) && Number.isFinite(Number(c[1]))) {
     out.center = [Math.max(-90, Math.min(90, Number(c[0]))), Math.max(-180, Math.min(180, Number(c[1])))];
@@ -185,7 +185,7 @@ export function normalizeSettings(raw = {}, base = {}) {
   // Istemci modullerinin ekleyebilecegi basit ek ayarlar (yalniz ilkel degerler, sinirli)
   let extra = 0;
   for (const [k, v] of Object.entries(src)) {
-    if (k === 'era' || k in out || DROPPED_SETTINGS.has(k) || TYPED_SETTINGS.has(k) || extra >= 30 || !/^[a-zA-Z][a-zA-Z0-9_]{0,39}$/.test(k)) continue;
+    if (k in out || DROPPED_SETTINGS.has(k) || TYPED_SETTINGS.has(k) || extra >= 30 || !/^[a-zA-Z][a-zA-Z0-9_]{0,39}$/.test(k)) continue;
     if (typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v))) { out[k] = v; extra++; }
     else if (typeof v === 'string') { out[k] = v.slice(0, 200); extra++; }
   }
@@ -228,7 +228,11 @@ export function intelSaltOf(s) {
 }
 
 // Yeni bos oturum (kod ve id cakismasini db.add cozer). SPEC-v3 2: hazir katman YOK, her seyi kullanici kurar.
-export function newSessionData({ name, nameEn, admin }) {
+export function newSessionData({ name, nameEn, admin, era }) {
+  const normalizedEra = normalizeEra(era);
+  if (era !== undefined && !normalizedEra) throw new TypeError('Invalid era');
+  const settings = normalizedEra === 'ancient' ? { era: normalizedEra, gameDate: ANCIENT_START_ISO }
+    : normalizedEra ? { era: normalizedEra } : {};
   const now = Date.now();
   let tr = clampStr(name, LIMITS.name).trim();
   let en = clampStr(nameEn, LIMITS.name).trim();
@@ -241,7 +245,7 @@ export function newSessionData({ name, nameEn, admin }) {
     createdAt: now,
     updatedAt: now,
     rev: 0,
-    settings: normalizeSettings({}),
+    settings: normalizeSettings(settings),
     profiles: admin ? [admin] : [],
     groups: [],
     layers: [],

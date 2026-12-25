@@ -28,6 +28,7 @@ import { upkeepIndex, heldLeft, NO_UPKEEP } from '../shared/upkeep-cost.js';
 import { normalizeGov, isStateKey } from '../shared/gov.js';
 import { hashPassword, validAdminPassword, MIN_ADMIN_PASSWORD } from './auth.js';
 import { renumberListOrder } from '../shared/list-order.js';
+import { normalizeEra } from '../shared/era.js';
 
 export const PROJECT_FORMAT = 'zorby-map-project';
 // Sablon dosyasinin surumu. Tam proje dosyasi 1'de kalir; tam projenin bir sonraki surumu 3 olacaktir, 2 yalniz
@@ -46,7 +47,7 @@ const ID_RE = /^[a-z]+_[a-z0-9]{6,24}$/;
 // SPEC-v41 5.4: yaptirimlar ve ticaret anlasmalari (ties) senaryodur, gelir
 // SPEC-v42 1: suren olaylar (crises) tarihli sablonda gelir; tarihsizde kapanir (savas yorgunlugu ve kur soku gibi)
 // SPEC-v44: anlasmalar (pacts) gelir; hatirlatmalar (agenda) yalniz tarihli sablonda. Girisler gelmez: gorunurluk scrubVisibility ile
-export const TEMPLATE_SETTINGS = ['center', 'zoom', 'baseLayer', 'labels', 'places', 'admin1', 'borderBase', 'fx', 'ties', 'crises', 'pacts', 'agenda'];
+export const TEMPLATE_SETTINGS = ['era', 'center', 'zoom', 'baseLayer', 'labels', 'places', 'admin1', 'borderBase', 'fx', 'ties', 'crises', 'pacts', 'agenda'];
 export const TEMPLATE_DATE_SETTINGS = ['gameDate', 'conditions'];
 // Sablon dosyasinin ust anahtarlari, sirasiyla (test bu siraya bakar). govs, views ve prepared bossa yazilmaz.
 // SPEC-v35 1.7: hukumet kartlari senaryo kurulumudur, gelir (kasa hareketleri ve islenmis gun sifirlanir).
@@ -320,8 +321,8 @@ export function templateFromSession(s, { round = null, withDates = false, now = 
 // Kriz Masasi profili. Yeni oturum kimligi, yeni intelSalt (newSessionData); katilim kodu db.add'de uretilir.
 export function sessionFromTemplate(template, { name, nameEn, admin }) {
   const t = scrubTemplate(template, { keepDates: true });
-  const s = newSessionData({ name, nameEn, admin });
-  s.settings = normalizeSettings(t.settings);
+  const s = newSessionData({ name, nameEn, admin, era: t.settings.era });
+  s.settings = normalizeSettings(t.settings, s.settings);
   s.layers = t.layers;
   s.items = t.items;
   s.countries = t.countries;
@@ -419,6 +420,9 @@ export async function templateImport(req, res, deps) {
   if (!isTemplateProject(b.project)) return false;
   const { HttpError } = deps;
   const project = b.project;
+  if (isObj(project.settings) && hasOwn(project.settings, 'era') && !normalizeEra(project.settings.era)) {
+    throw new HttpError(400, 'Era geçersiz', 'The era is invalid');
+  }
   const form = isObj(b.template) ? b.template : null;
   if (!form) {
     throw new HttpError(400, 'Şablondan komite açmak için Kriz Masası hesabı gerekli',
