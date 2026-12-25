@@ -99,6 +99,13 @@ test('session:update blocks era changes after any map content exists but allows 
   assert.equal(empty.settings.era, 'ancient');
 });
 
+test('session:update rejects invalid era values', () => {
+  const session = newSessionData({ name: 'Invalid era', admin: admin() });
+  assert.throws(() => applyOp(session, session.profiles[0], {
+    kind: 'session:update', patch: { settings: { era: 'future' } },
+  }), (err) => err.name === 'OpError' && err.messageEn === 'The era is invalid');
+});
+
 test('ancient session survives upgrade without changing its era or date', () => {
   const ancient = newSessionData({ name: 'Ancient', era: 'ancient' });
   const serialized = JSON.stringify(ancient);
