@@ -19,13 +19,16 @@
 <div align="center">
 <br />
 
-[![Project license](https://badgen.net//github/license/catalathegreat/nomos.svg?style=flat-square)](LICENSE)
+[![Project License](https://badgen.net//github/license/catalathegreat/nomos.svg?style=flat-square)](LICENSE)
 
 ![](https://badgen.net/github/merged-prs/catalathegreat/nomos)
 ![](https://badgen.net/github/contributors/catalathegreat/nomos)
 
 > [!NOTE]
 > This project has been mostly vibe-coded
+
+> [!WARNING]
+> Original setup and simulation code is prepared by Arda Zorbozan
 
 </div>
 
