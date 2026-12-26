@@ -60,11 +60,10 @@ It is a shared map for simulations (eg. Model UN), as easy to use as Google My M
 <summary>Screenshots</summary>
 <br>
 
-|                               Home Page                               |                               Login Page                               |
-| :-------------------------------------------------------------------: | :--------------------------------------------------------------------: |
-| <img src="docs/images/00001Screenshot.png" title="Home Page" width="100%"> | <img src="docs/images/00002Screenshot.png" title="Login Page" width="100%"> |
-|                               Map View                                |                               Committee                                |
-| <img src="docs/images/00003Screenshot.png" title="Map View" width="100%"> | <img src="docs/images/00004Screenshot.png" title="Committee" width="100%"> |
+|                               |                               |
+| :---------------------------: | :---------------------------: |
+| <img src="docs/images/00001Screenshot.png" width="100%"> | <img src="docs/images/00002Screenshot.png" width="100%"> |
+| <img src="docs/images/00003Screenshot.png" width="100%"> | <img src="docs/images/00004Screenshot.png" width="100%"> |
 
 </details>
 
