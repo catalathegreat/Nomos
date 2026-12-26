@@ -1,4 +1,4 @@
-/* Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v17 A: sablon penceresi stilleri (onek .zm-tpl-*). Renk anlam tasimaz: "Gelir" ve "Gelmez" listeleri yalniz baslik metniyle ayrilir, ikisi ayni notr kenarlik; yalniz var olan --zm-* belirtecleri. */
+/* Nomos: kurgusal Model BM kriz haritasi. SPEC-v17 A: sablon penceresi stilleri (onek .zm-tpl-*). Renk anlam tasimaz: "Gelir" ve "Gelmez" listeleri yalniz baslik metniyle ayrilir, ikisi ayni notr kenarlik; yalniz var olan --zm-* belirtecleri. */
 .zm-tpl-lists {
   display: grid;
   grid-template-columns: 1fr 1fr;
