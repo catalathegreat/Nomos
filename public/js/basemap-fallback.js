@@ -1,9 +1,9 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz arayuz kodu.
+// Nomos: kurgusal Model BM kriz haritasi. Zararsiz arayuz kodu.
 // SPEC-v17 6 (kol D): dosemeler yuklenemezse cevrimdisi sade altliga gecici gecis.
 // - Denetleyici temel doseme katmanlarinin tileloadstart/tileload/tileerror/tileabort olaylarini tile-health'e verir.
 //   Katman 'load' olayi dinlenmez (U-18: hatali dosemelerde de gelir).
-// - Gecis gecicidir: apply(..., { persist: false }) ile; kayitli tercih (localStorage zorby.basemap) degismez,
-//   kendiliginden geri donus yoktur. Bildirim sekme basina bir kez (sessionStorage zorby.bmFallbackNoted).
+// - Gecis gecicidir: apply(..., { persist: false }) ile; kayitli tercih (localStorage nomos.basemap) degismez,
+//   kendiliginden geri donus yoktur. Bildirim sekme basina bir kez (sessionStorage nomos.bmFallbackNoted).
 // - "Yeniden dene" tercih edilen altligi yine persist olmadan dener; yine dusulurse yine gecilir (deneme basina bir
 //   gecis), bildirim yerine tek satir.
 // - Gecici durumda programli istekler (tema, oturum ayari, yazdirma donusu) yalniz cevrimdisi ciftin koyu ya da
@@ -12,7 +12,7 @@ import { createTileHealth } from './tile-health.js';
 import { el, toast } from './ui.js';
 import { t } from '/shared/i18n.js';
 
-export const NOTED_KEY = 'zorby.bmFallbackNoted';
+export const NOTED_KEY = 'nomos.bmFallbackNoted';
 export const NOTICE_MS = 12000;
 
 export function isOfflineKey(key) {

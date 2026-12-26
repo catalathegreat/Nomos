@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Saldiri yollari (docs/SPEC-v25.md 6.5-6.8, 7.4): secimden ve
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Saldiri yollari (docs/SPEC-v25.md 6.5-6.8, 7.4): secimden ve
 // komutanliktan saldiri, uzaktan vurus, sag tik satirlari, hedef secme kipleri. Catisma soyut oyun puanidir. Kapsam secimden degil
 // kimlik listesinden kurulur (kilitli katman saldiriyi eksiltmez, 5.9). Hicbir yol B yanini genisletmez (6.8).
 import { store } from './store.js';

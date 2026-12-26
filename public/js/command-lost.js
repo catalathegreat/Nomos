@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Silme pencerelerinin "{n} birligin bagi kalkacak" sayimi
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Silme pencerelerinin "{n} birligin bagi kalkacak" sayimi
 // (docs/SPEC-v25.md 5.15). Hafif modul: katman, taraf ve coklu silme pencereleri savas modullerini yuklemeden sayar. Saf; DOM yok.
 import { childrenOf, commandIndex } from '/shared/command.js';
 import { t } from '/shared/i18n.js';

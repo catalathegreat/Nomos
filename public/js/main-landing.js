@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Giris ekrani ve son oturumlar (v19 ile public/js/main.js'ten
+// Nomos: kurgusal Model BM kriz haritasi. Giris ekrani ve son oturumlar (v19 ile public/js/main.js'ten
 // tasindi): komite kur, katil, son oturumlar, proje ice aktar, arsiv, kod gosterimi. Zararsiz kod.
 import { store } from './store.js';
 import { api, saveAuth, loadAuth, loginWithRetry } from './api.js';
@@ -500,7 +500,7 @@ export function renderLanding({ prefill = null } = {}) {
   setDocTitle({ inApp: false, count: 0 });
   const hero = el('header.landing-hero', {},
     logo('big'),
-    el('h1.brand-title', {}, 'ZORBY MAP'),
+    el('h1.brand-title', {}, 'NOMOS'),
     el('p.brand-sub', {}, t('Model BM kriz komiteleri için ortak harita', 'A shared map for Model UN crisis committees')),
     el('ul.brand-tags', {},
       el('li', {}, t('Gerçek zamanlı ortak harita', 'Real-time shared map')),
@@ -511,7 +511,7 @@ export function renderLanding({ prefill = null } = {}) {
   const foot = el('footer.landing-foot', {},
     el('div.landing-foot-actions', {},
       el('button.btn.ghost', { type: 'button', onclick: openProjectImport }, svgIcon('upload'),
-        ` ${t('Proje dosyasından aç (.zorby / .json)', 'Open from project file (.zorby / .json)')}`),
+        ` ${t('Proje dosyasından aç (.nomos / .json)', 'Open from project file (.nomos / .json)')}`),
       el('button.btn.ghost', { type: 'button', onclick: openArchivedDialog }, svgIcon('restore'),
         ` ${t('Arşivdeki komiteyi aç', 'Open an archived committee')}`)),
     el('p.landing-note', {}, t('Model BM kriz komiteleri için eğitsel bir simülasyon aracı. Haritadaki tüm içerik kurgusaldır.',
@@ -561,7 +561,7 @@ export function joinAddressBlock(code, { onReady, withQr = true } = {}) {
 }
 
 export function joinCopyText(code, url) {
-  return t('Zorby Map oturum kodu: {code}\nAdres: {url}', 'Zorby Map session code: {code}\nAddress: {url}', { code, url });
+  return t('Nomos oturum kodu: {code}\nAdres: {url}', 'Nomos session code: {code}\nAddress: {url}', { code, url });
 }
 
 function showCodeReveal(res, fallbackName) {

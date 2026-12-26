@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Harita sekmesindeki "Komutanliklar" agaci
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Harita sekmesindeki "Komutanliklar" agaci
 // (docs/SPEC-v25.md 5.8, 5.13, 5.14). Kap #command-tree-host (main-app.js ensureMapPane; gizli gelir, katman listesinin ustune
 // layers.js koyar). Masada taraf > komutanlik > birlik, delegede komutanlik > birlik. Yalniz acik dal DOM'dadir, 150 satirdan
 // cogu "Daha fazla" ile acilir. Arama Harita sekmesinin kutusundan gelir (layers.js registerMapSearch).
@@ -33,9 +33,9 @@ const toggleItem = (id) => store.emit('multi:toggle', { id }); // multisel.js
 const keyHint = (id, fallback) => hintOf(id) || fallback;
 
 export const TREE_PAGE = 150;
-const LS_OPEN = 'zorby.commandTreeOpen';
+const LS_OPEN = 'nomos.commandTreeOpen';
 // SPEC-v36 6.6: bos agacin tanitim cumlesi ilk kapatistan sonra bu tarayicida gizli kalir (bolum yalniz "Komutanlik koy" ile acilir)
-export const LS_INTRO = 'zorby.commandIntroClosed';
+export const LS_INTRO = 'nomos.commandIntroClosed';
 const introClosed = () => { try { return localStorage.getItem(LS_INTRO) === '1'; } catch { return false; } };
 const closeIntro = () => { try { localStorage.setItem(LS_INTRO, '1'); } catch { /* yerel depo kapali */ } };
 

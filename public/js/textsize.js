@@ -1,6 +1,6 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Kisisel yazi boyutu tercihi (SPEC-v18 bolum 6, K4); zararsiz arayuz kodu.
-// Iki ayri, yerel tercih: arayuz yazisi 1 / 1,15 / 1,3 (zorby.uiScale) ve harita etiketleri 1 / 1,25 / 1,5
-// (zorby.labelScale). Tercih yalniz bu tarayicidadir: sunucuya hicbir sey gitmez, baska kullanicinin ekrani degismez.
+// Nomos: kurgusal Model BM kriz haritasi. Kisisel yazi boyutu tercihi (SPEC-v18 bolum 6, K4); zararsiz arayuz kodu.
+// Iki ayri, yerel tercih: arayuz yazisi 1 / 1,15 / 1,3 (nomos.uiScale) ve harita etiketleri 1 / 1,25 / 1,5
+// (nomos.labelScale). Tercih yalniz bu tarayicidadir: sunucuya hicbir sey gitmez, baska kullanicinin ekrani degismez.
 // Uygulama: html[data-ui-scale] ve html[data-label-scale]; oznitelik yalniz carpan 1 degilken konur (K-5), boylece
 // varsayilanda textsize.css'teki hicbir kural eslesmez. Ilk boyamada theme.js ayni oznitelikleri yazar (yazi sicramasi
 // yok); bu modul yalniz pencereden gelen secimi uygular.
@@ -16,8 +16,8 @@ import { t } from '/shared/i18n.js';
 
 export const UI_SCALES = Object.freeze(['1', '1.15', '1.3']);
 export const LABEL_SCALES = Object.freeze(['1', '1.25', '1.5']);
-export const UI_SCALE_KEY = 'zorby.uiScale';
-export const LABEL_SCALE_KEY = 'zorby.labelScale';
+export const UI_SCALE_KEY = 'nomos.uiScale';
+export const LABEL_SCALE_KEY = 'nomos.labelScale';
 const UI_ATTR = 'data-ui-scale';
 const LABEL_ATTR = 'data-label-scale';
 

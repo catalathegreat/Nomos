@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ulke degisikliginin taslagi, gorunurluk, bagli degisiklikler, yayinlama
+// Nomos: kurgusal Model BM kriz haritasi. Ulke degisikliginin taslagi, gorunurluk, bagli degisiklikler, yayinlama
 // ve toprak islemi plani (v19: public/js/countries.js'ten tasindi). Zararsiz arayuz kodu.
 import { t, pick } from '/shared/i18n.js';
 import { canSeeEntity, effectiveVisibility } from '/shared/visibility.js';

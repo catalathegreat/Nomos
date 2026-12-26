@@ -99,7 +99,7 @@ export function printQr(url) {
   const sname = s ? pick(s, 'name') : '';
   let joinCode = '';
   try { joinCode = new URL(url).searchParams.get('code') || ''; } catch { joinCode = ''; }
-  const docTitle = t('Katılım adresi · {name}', 'Join address · {name}', { name: sname || 'Zorby Map' });
+  const docTitle = t('Katılım adresi · {name}', 'Join address · {name}', { name: sname || 'Nomos' });
   const html = `<!doctype html><html lang="${getLang()}"><head><meta charset="utf-8"><title>${escapeHtml(docTitle)}</title>
 <style>
   body{font-family:system-ui,sans-serif;margin:15mm;color:#000;background:#fff;text-align:center}
@@ -111,7 +111,7 @@ export function printQr(url) {
   .code{font:700 26pt ui-monospace,Consolas,monospace;letter-spacing:.2em;margin:0 0 6mm}
   .note{font-size:10pt;color:#333;margin:0}
 </style></head><body>
-<div class="brand">ZORBY MAP</div>
+<div class="brand">NOMOS</div>
 <h1>${escapeHtml(sname)}</h1>
 <div class="qr">${svg}</div>
 <p class="url">${escapeHtml(url)}</p>

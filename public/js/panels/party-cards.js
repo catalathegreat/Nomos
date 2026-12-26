@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Taraflar sekmesinin kart listesi ve ayrintisi (v24,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Taraflar sekmesinin kart listesi ve ayrintisi (v24,
 // docs/tasarim-v24/taraf-tasarim.md 3.1 ve 3.2). Kart masadaki ulke plakasi gibidir: solda dolu kimlik rengi ve iki harf,
 // sagda ad ve tek alt satir. Kartin yapisi ve siniflari public/css/sections.css ile ayni (.party-card ...).
 // Satira basinca ayrinti acilir; renk on yuzde sorulmaz: katli "Gelişmiş: renk" satirindadir, plaka ve "Rengi değiştir" onu

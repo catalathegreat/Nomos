@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Gorunurluk ozetinde taraf sayimi (v24,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Gorunurluk ozetinde taraf sayimi (v24,
 // docs/tasarim-v24/taraf-tasarim.md 2.3): masanin gordugu "taraf" karttir; ayni tarafin uc girisi tek taraf sayilir.
 // Kart kurali (3.3): giris, dogrudan bagli oldugu taraflardan order'i kucuk olana aittir; grup bagi karta baglamaz;
 // hicbir orduya bagli degilse kendisi bir taraftir. Delegede factions bos gelir, sayim giris sayimiyla aynidir.

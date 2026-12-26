@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ulke katmaninin cekirdegi (v19: countries.js bolundu): durum, cizim,
+// Nomos: kurgusal Model BM kriz haritasi. Ulke katmaninin cekirdegi (v19: countries.js bolundu): durum, cizim,
 // il katmani baglantisi, secim parlamasi, tiklama, odaklama ve acilis. Zararsiz arayuz kodu.
 // Natural Earth ulke katmani + Kriz Masasi degisiklikleri (ad, stil, sinir, gizleme)
 // + sinir duzenleme, bolme ve birlestirme.

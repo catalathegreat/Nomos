@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Taraf ekle" ve "Giriş ekle" pencereleri (v24,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Taraf ekle" ve "Giriş ekle" pencereleri (v24,
 // docs/tasarim-v24/taraf-tasarim.md 4 ve 5). Ad yeterli: renk, kullanici adi, sifre ve ordu onerilmis gelir. Bir basis tek
 // party:create istegidir (sunucu once dogrular, sonra yazar). Enter ekler ve siradakine gecer; bos Enter, Esc, × ve Vazgec
 // birikenlerin giris kartlarini acar: sifre hicbir yoldan kaybolmaz. Pencere dis tikla kapanmaz.

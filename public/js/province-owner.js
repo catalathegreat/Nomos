@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ilin bugunku sahibi haritadan (docs/SPEC-v46.md 3.6): elle sahip yazilmamis
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ilin bugunku sahibi haritadan (docs/SPEC-v46.md 3.6): elle sahip yazilmamis
 // ilin sahibi, agirliginin yarisindan cogunu tutandir (bolme, toprak aktar, elle sinir, cizilen devlet); kayda yazilmaz. Agirlik sunucununkiyle
 // ayni kuraldir (server/land-points.js): %70'i ildeki yerlesimlere nufuslariyla, kalani esit aralikli noktalara. Saf modul: izleyicinin
 // gordugu sinirlar parametreyle gelir, gormedigi bir sinir sonucu degistirmez.

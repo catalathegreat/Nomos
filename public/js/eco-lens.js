@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. "Etki gozu" (docs/SPEC-v36.md 6.2): harita sag ustte, altlik dugmesinin yaninda tek
+// Nomos: kurgusal Model BM kriz haritasi. "Etki gozu" (docs/SPEC-v36.md 6.2): harita sag ustte, altlik dugmesinin yaninda tek
 // dugme. Acikken ulkeye etkisi olmayan her sey solar (gov.css .zm-eco-lens), etkili ikonlar ve rozetleri parlak kalir; altta kisa
 // serit "Etki gozu acik ... [Kapat]". Yalniz gorunum: hicbir sey yazmaz, baglanti yokken de calisir. Dugme yalniz izleyici en az bir
 // etki rozeti goruyorsa cikar (Kriz Masasi ve sahibin delegasyonu); rakip delege, sunum ve "Gozuyle bak" rozet gormedigi icin dugme

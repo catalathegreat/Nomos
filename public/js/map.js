@@ -16,10 +16,10 @@ import { installWorldJump } from './world-jump.js';
 import { calmScaleClass, rafThrottle, padPaneRenderers, labelScale } from './map-calm.js';
 import { mapSetOf, MAP_SET_MODERN } from '/shared/border-base.js';
 
-const LS_BASEMAP = 'zorby.basemap';
-const LS_LABELS = 'zorby.labels';
-const LS_PLACES = 'zorby.places';
-// SPEC-v15 5: son gezilen yer zorby.view.<oturum>.<profil> anahtarinda (shared/views.js viewStorageKey)
+const LS_BASEMAP = 'nomos.basemap';
+const LS_LABELS = 'nomos.labels';
+const LS_PLACES = 'nomos.places';
+// SPEC-v15 5: son gezilen yer nomos.view.<oturum>.<profil> anahtarinda (shared/views.js viewStorageKey)
 const NARROW_MAP_PX = 600; // harita kabi bundan darsa acilis gorunumu bir basamak uzak
 let viewKey = '';
 let appliedHomeSig = '';
@@ -807,7 +807,7 @@ function currentTheme() {
 
 // Kullanici altlik secmediyse temaya uyan altlik: sinirsiz ve etiketsiz "Siyasi" (SPEC-v4 4.1). Ulke adlarini
 // ve sinirlarini uygulama cizer, Turkce yerlesim yeri etiketleri ustte kalir. Eski varsayilanlar (koyuda
-// carto-dark, acikta esri-light) yalniz bilincli secimse korunur: yerel secim (zorby.basemap) ya da Kriz
+// carto-dark, acikta esri-light) yalniz bilincli secimse korunur: yerel secim (nomos.basemap) ya da Kriz
 // Masasinin "Oturum varsayilani yap"i. Sunucunun yazdigi carto-dark "kimse secmedi" sayilir (sessionChoice).
 export function themeBasemap(theme = currentTheme()) {
   return theme === 'light' ? 'political-light' : 'political-dark';
@@ -1521,7 +1521,7 @@ export function initMap(ctx) {
     updatePlacesSoon();
   });
 
-  window.addEventListener('zorby:theme', onThemeChange);
+  window.addEventListener('nomos:theme', onThemeChange);
 
   return map;
 }

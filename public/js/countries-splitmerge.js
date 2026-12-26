@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Geri getirme, bolme ve birlestirme
+// Nomos: kurgusal Model BM kriz haritasi. Geri getirme, bolme ve birlestirme
 // (v19: public/js/countries.js'ten tasindi). Zararsiz arayuz kodu.
 import { withBusy, yieldToBrowser } from './render.js';
 import { ensureItemLayerId } from './draw.js';
