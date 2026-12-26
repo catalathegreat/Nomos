@@ -1,4 +1,4 @@
-# Zorby Map ters vekili, Docker'siz kurulum (deploy/zorby-map.service, docs/YAYIN.md bolum 3.9).
+# Nomos ters vekili, Docker'siz kurulum (deploy/nomos-map.service, docs/YAYIN.md bolum 3.9).
 # Docker Compose kurulumu bunun yerine deploy/Caddyfile'i kullanir (orada uygulamanin adi "app").
 # Kullanim: "harita.ornek.com"u kendi alan adinizla degistirip /etc/caddy/Caddyfile olarak kopyalayin,
 # sonra: systemctl reload caddy
