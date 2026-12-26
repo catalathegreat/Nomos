@@ -3,6 +3,7 @@ import os from 'node:os';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { once } from 'node:events';
 import { pipeline, Readable } from 'node:stream';
@@ -32,7 +33,7 @@ import {
   normalizeMediaList, normalizeBulletin, pruneBulletinVisibility,
 } from '../shared/bulletins.js';
 import { viewOfBulletin } from '../shared/visibility.js';
-import { BORDER_BASE_IL } from '../shared/border-base.js';
+import { BORDER_BASE_IL, MAP_SET_FILES } from '../shared/border-base.js';
 import { normalizeHomeView, normalizeViews } from '../shared/views.js';
 import { normalizeLastSeen } from '../shared/lastseen.js';
 import { normalizePrepared, preparedMediaIds } from '../shared/prepared.js';
@@ -844,9 +845,25 @@ export function createRoutes({
       color: '#dc2626',
     });
     const session = newSessionData({ name, nameEn, admin, era });
-    // SPEC-v29 2.2: yeni acilan bos komite il tabaninda baslar (ulke = illerinin birlesimi). Sablon ve proje dosyasi
-    // kendi ayarini tasir (sessionFromTemplate, sessionFromProject): eski dosyadan acilan komite eski tabanda kalir.
-    session.settings = normalizeSettings({ borderBase: BORDER_BASE_IL }, session.settings);
+    // SPEC-v29 2.2: yeni acilan bos komite il tabaninda baslar (ulke = illerinin birlesimi). Harita seti secimi
+    // 'carthagerome' veya ithal edilen bir set (public/data/maps/<set>/) ise countries dosyasi o setten yuklenir;
+    // borderBase forzelenmez. Set klasoru veya eksikse komite acilmaz (modern summarya sessizce donulmez).
+    // Sablon ve proje dosyasi kendi ayarini tasir (sessionFromTemplate, sessionFromProject): eski dosyadan acilan
+    // komite eski tabanda kalir.
+    const mapSet = String(b.mapSet || '');
+    if (mapSet) {
+      const builtIn = MAP_SET_FILES[mapSet];
+      if (!builtIn) {
+        const setDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'data', 'maps', mapSet);
+        if (!fs.existsSync(path.join(setDir, 'manifest.json')) || !fs.existsSync(path.join(setDir, 'countries.geojson'))) {
+          throw new HttpError(400, 'Harita seti bulunamadı', 'Map set not found', { set: mapSet });
+        }
+      }
+    }
+    session.settings = normalizeSettings({
+      borderBase: mapSet ? '' : BORDER_BASE_IL,
+      mapSet: mapSet || undefined,
+    }, session.settings);
     session.log.push({
       t: Date.now(),
       by: admin.id,

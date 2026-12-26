@@ -12,7 +12,7 @@ import { el, modal } from './ui.js';
 import { registerAccountMenuRows } from './account-menu.js';
 import { undoToast } from './panels/party-ui.js';
 import { t, getLang } from '/shared/i18n.js';
-import { BORDER_BASE_IL, borderBaseOf, borderFitBlockers } from '/shared/border-base.js';
+import { BORDER_BASE_IL, borderBaseOf, borderFitBlockers, mapSetOf, MAP_SET_MODERN } from '/shared/border-base.js';
 
 const LIST_MAX = 8;
 let namesFn = null; // countries.js getCountryName (tembel; testte nameOf verilir)
@@ -41,7 +41,7 @@ export function borderFitReason(opts = {}) {
 
 function onOldBase() {
   const s = store.raw && store.raw.session;
-  return !!s && !borderBaseOf(s.settings);
+  return !!s && !borderBaseOf(s.settings) && mapSetOf(s.settings) === MAP_SET_MODERN;
 }
 
 // Hesap menusu satirlari. info = { admin, viewing, presenting, connected } (main-account.js)

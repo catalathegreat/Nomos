@@ -14,6 +14,14 @@ import { isProvinceCode } from './admin1.js';
 export const BORDER_BASE_IL = 'il';
 export const BORDER_BASE_FILES = Object.freeze({ '': '/data/countries-50m.geojson', il: '/data/countries-il.geojson' });
 
+// settings.mapSet = '': dunya/modern (borderBase dosyasi). Digersine (ornek 'carthagerome' ya da
+// ithal edilen bir set) MAP_SET_FILES'te belli bir dosya yoksa /data/maps/<set>/countries.geojson
+// dondurulur. Set klasoru yoksa istemci/sunucu acik bir hata verir, modern summarya asla sessizce donulmez.
+export const MAP_SET_MODERN = '';
+export const MAP_SET_CARTHAGEROME = 'carthagerome';
+export const MAP_SET_FILES = Object.freeze({ [MAP_SET_CARTHAGEROME]: '/data/countries-carthagerome.json' });
+export const KNOWN_MAP_SETS = Object.freeze([MAP_SET_MODERN, MAP_SET_CARTHAGEROME]);
+
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 
 // Ayar degeri: yalniz 'il' tanir; gerisi (yok, bos, bozuk) eski taban ''
@@ -28,6 +36,25 @@ export function borderBaseOf(settings) {
 // Komitenin yukleyecegi tek ulke dosyasi (iki dosya ayni anda yuklenmez)
 export function borderBaseUrl(settings) {
   return BORDER_BASE_FILES[borderBaseOf(settings)];
+}
+
+// Harita seti ayar degeri: bos ise modern; baska herhangi bir bos string gecerli bir set kimligidir (varligi
+// routes.js'te, komite olusturulunda klasorun varligi ile dogrulanir).
+export function normalizeMapSet(v) {
+  if (typeof v !== 'string') return MAP_SET_MODERN;
+  return v === '' ? MAP_SET_MODERN : v;
+}
+
+export function mapSetOf(settings) {
+  return isObj(settings) ? normalizeMapSet(settings.mapSet) : MAP_SET_MODERN;
+}
+
+// Komitenin yukleyecegi tek ulke taban dosyasi. mapSet belli bir dosya isterse onu (MAP_SET_FILES overrides
+// veya /data/maps/<set>/countries.geojson), degilse borderBase dosyasini dondurur. Set klasoru yoksa yukleme
+// hatasi verir; modern summarya asla sessizce donulmez.
+export function countryBaseFile(settings) {
+  const ms = mapSetOf(settings);
+  return ms ? (MAP_SET_FILES[ms] || `/data/maps/${ms}/countries.geojson`) : BORDER_BASE_FILES[borderBaseOf(settings)];
 }
 
 // Gecirmeyi durduran kayitlar: geometrisi (ana alanda ya da taslakta) degismis ulke kaydi ve devlet ogeleri (kind

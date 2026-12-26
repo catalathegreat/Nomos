@@ -14,6 +14,7 @@ import { offlineBaseLayers } from './offline-base.js';
 import { pageLeaving } from './leaving.js';
 import { installWorldJump } from './world-jump.js';
 import { calmScaleClass, rafThrottle, padPaneRenderers, labelScale } from './map-calm.js';
+import { mapSetOf, MAP_SET_MODERN } from '/shared/border-base.js';
 
 const LS_BASEMAP = 'zorby.basemap';
 const LS_LABELS = 'zorby.labels';
@@ -955,6 +956,12 @@ function maxRankFor(z) {
 }
 
 function loadPlaces() {
+  // Ozel harita seti (carthagerome vb.) icin modern dunya yerlesimleri yuklenmez:
+  // sete ozel places.json yoksa bos liste, modern sehirler haritada cikmaz.
+  if (mapSetOf(settings()) !== MAP_SET_MODERN) {
+    placesData = [];
+    return Promise.resolve([]);
+  }
   if (placesData) return Promise.resolve(placesData);
   if (placesLoading) return placesLoading;
   placesLoading = fetch(asset('/data/places.json'))

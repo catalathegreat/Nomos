@@ -47,7 +47,7 @@ const ID_RE = /^[a-z]+_[a-z0-9]{6,24}$/;
 // SPEC-v41 5.4: yaptirimlar ve ticaret anlasmalari (ties) senaryodur, gelir
 // SPEC-v42 1: suren olaylar (crises) tarihli sablonda gelir; tarihsizde kapanir (savas yorgunlugu ve kur soku gibi)
 // SPEC-v44: anlasmalar (pacts) gelir; hatirlatmalar (agenda) yalniz tarihli sablonda. Girisler gelmez: gorunurluk scrubVisibility ile
-export const TEMPLATE_SETTINGS = ['era', 'center', 'zoom', 'baseLayer', 'labels', 'places', 'admin1', 'borderBase', 'fx', 'ties', 'crises', 'pacts', 'agenda'];
+export const TEMPLATE_SETTINGS = ['era', 'center', 'zoom', 'baseLayer', 'labels', 'places', 'admin1', 'borderBase', 'mapSet', 'fx', 'ties', 'crises', 'pacts', 'agenda'];
 export const TEMPLATE_DATE_SETTINGS = ['gameDate', 'conditions'];
 // Sablon dosyasinin ust anahtarlari, sirasiyla (test bu siraya bakar). govs, views ve prepared bossa yazilmaz.
 // SPEC-v35 1.7: hukumet kartlari senaryo kurulumudur, gelir (kasa hareketleri ve islenmis gun sifirlanir).

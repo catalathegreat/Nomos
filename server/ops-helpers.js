@@ -9,7 +9,7 @@ import { isAdmin, canSeeEntity, viewOfLayer, filterPalette, paletteIdsOf, approx
 import { countryNameOf } from './country-names.js';
 import { normalizeAdmin1Setting, settingsForViewer, isProvinceCode, isItemOwner, ownerOf } from '../shared/admin1.js';
 import { normalizePartyCountry, NO_COUNTRY } from '../shared/party-country.js';
-import { normalizeBorderBase } from '../shared/border-base.js';
+import { normalizeBorderBase, normalizeMapSet, MAP_SET_CARTHAGEROME } from '../shared/border-base.js';
 import { normalizeFx } from '../shared/fx.js';
 import { normalizeTies } from '../shared/ties.js';
 import { normalizeCrises } from '../shared/crises.js';
@@ -126,7 +126,7 @@ export const DROPPED_SETTINGS = new Set(['googleMapsKey']);
 // SPEC-v41 5.4: ties (ulkeler arasi yaptirim ve ticaret anlasmalari, shared/ties.js) da; bossa yazilmaz
 // SPEC-v42 1.1: crises (suren hazir olaylar, shared/crises.js) da; bossa yazilmaz, yalniz Kriz Masasina gider
 // SPEC-v44 2.1, 2.2: pacts (anlasmalar ve kararlar) ve agenda (yaklasan isler, yalniz Kriz Masasina) da; bossa yazilmaz
-export const TYPED_SETTINGS = new Set(['era', 'gameDate', 'conditions', 'admin1', 'borderBase', 'fx', 'ties', 'crises', 'pacts', 'agenda']);
+export const TYPED_SETTINGS = new Set(['era', 'gameDate', 'conditions', 'admin1', 'borderBase', 'mapSet', 'fx', 'ties', 'crises', 'pacts', 'agenda']);
 
 export function normalizeSettings(raw = {}, base = {}) {
   const b = isObj(base) ? base : {};
@@ -169,6 +169,10 @@ export function normalizeSettings(raw = {}, base = {}) {
   // SPEC-v29 2.2: ulke sinir tabani (shared/border-base.js). Yalniz 'il' yazilir; yoksa eski taban (countries-50m) ve
   // alan hic yazilmaz (eski komite ac-kaydet bayt bayt ayni). Gecis kurali session:update'te (borderBasePatchError).
   if (normalizeBorderBase(src.borderBase)) out.borderBase = normalizeBorderBase(src.borderBase);
+  // Harita seti sadece olusturularda secilir (session:update reddeder). Yalniz otelek bir set kaydedilir; modern
+  // (bos) varsayilan alana yazilmaz, bu sayi mapSet'i olmayan eski komiteler bayt bayt ayni kalir.
+  const ms = normalizeMapSet(src.mapSet);
+  if (ms === MAP_SET_CARTHAGEROME) out.mapSet = ms;
   // SPEC-v39 2.3: kur tablosu (herkese acik). Bos tablo yazilmaz: eski komite ac-kaydet bayt bayt ayni. Yamadaki fx'i
   // session:update reddeder; kur yalniz fx:update ve secim/borc islemlerinin tohumlamasiyla degisir.
   const fx = normalizeFx(src.fx);

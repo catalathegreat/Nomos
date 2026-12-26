@@ -1624,6 +1624,8 @@ H['session:update'] = { admin: true, fn(s, P, op, r) {
       const err = borderBasePatchError(s, st.borderBase, oldSettings, (c) => { const n = countryNameOf(c); return n ? [n.nameTr || n.name, n.name || n.nameTr] : null; });
       if (err) fail(err[0], err[1]);
     }
+    // Harita seti olusturularda secilir; acik oturumda degistirilemez (yeni komite icin server/routes.js).
+    if (hasOwn(st, 'mapSet')) fail('Harita seti olusturulduktan sonra degistirilemez', 'The map set cannot be changed after the session is created');
     settings = normalizeSettings(st, oldSettings);
   }
   // Gunluk kaydina neyin degistigi yazilir (genel denetim D-4): ['name', 'gameDate', 'conditions', ...]

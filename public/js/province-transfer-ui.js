@@ -8,6 +8,7 @@
 // Yalniz Kriz Masasi ve yalniz yeni tabanda (settings.borderBase 'il'); eski tabanda girisler sonuk ve nedenli.
 import { t, getLang } from '/shared/i18n.js';
 import { isProvinceCode, provinceCountry, isIlBase, IL_BASE, baseOwnerOf, isItemOwner, baseExceptionsOf } from '/shared/admin1.js';
+import { borderBaseOf, mapSetOf } from '/shared/border-base.js';
 import {
   NEW_OVERRIDE_VISIBILITY, ctx, map, store, loaded, provinceOwner, loadedProvinces, ensureAdmin1, provinceFeature,
   allLoadedProvinces, countryAt, scrollInspectorTop, loadedBorderBase,
@@ -51,7 +52,9 @@ export function transferBlockReason({ fullAdmin, settings, loaded: isLoaded, loa
       'This committee uses the old border data; first use Account menu › Committee › Fit borders to provinces.');
   }
   if (!isLoaded) return t('Ülke sınırları henüz yüklenmedi', 'Country borders have not loaded yet');
-  if (loadedBase !== IL_BASE) {
+  // Yuklenmesi istenen taban: borderBase 'il' veya bir harita seti (carthagerome gibi). Yuklu taban onunla ayniysa izin ver.
+  const want = mapSetOf(settings) || borderBaseOf(settings);
+  if (loadedBase !== want) {
     return t('Ülke sınırları yeni sınır verisine geçiyor; birazdan yeniden deneyin.',
       'Country borders are switching to the new border data; try again in a moment.');
   }

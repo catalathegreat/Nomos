@@ -162,6 +162,10 @@ function createCard() {
     el('option', { value: 'modern' }, t('Modern', 'Modern')),
     el('option', { value: 'ancient' }, t('Antik', 'Ancient')));
   era.value = 'modern';
+  const mapSet = el('select.input', { name: 'mapSet', 'aria-label': t('Harita seti', 'Map set') },
+    el('option', { value: '' }, t('Dünya (modern)', 'World (modern)')),
+    el('option', { value: 'carthagerome' }, t('Antik Akdeniz (Kartaca–Roma)', 'Ancient Mediterranean (Carthage–Rome)')));
+  mapSet.value = '';
   const submit = el('button.btn.primary.block.lg', { type: 'submit' }, t('Oturumu oluştur', 'Create session'));
   const form = el('form.card-form', { novalidate: true },
     name.node,
@@ -169,6 +173,7 @@ function createCard() {
     field(t('Kullanıcı adı', 'Username'), user),
     el('div.field-row', {}, field(t('Şifre', 'Password'), pass), field(t('Şifre (tekrar)', 'Password (again)'), pass2)),
     field(t('Dönem', 'Era'), era, t('Antik dönemde başlangıç tarihi MÖ 200 olur.', 'Ancient mode starts at 200 BC.')),
+    field(t('Harita seti', 'Map set'), mapSet, t('Komite açılırken seçilen harita; oluşturulduktan sonra değiştirilemez.', 'The map used when the committee is created; cannot be changed afterward.')),
     setupRow,
     el('div.form-actions', {}, submit));
   form.addEventListener('submit', async (e) => {
@@ -182,6 +187,7 @@ function createCard() {
       adminUsername: username,
       adminPassword: pass.value,
       era: era.value === 'ancient' ? 'ancient' : 'modern',
+      mapSet: mapSet.value,
     };
     if (!body.name) return formError(form, t('Komite adını yazın.', 'Enter the committee name.'), name.input);
     if (!body.adminUsername) return formError(form, t('Bir kullanıcı adı yazın (ör. kriz_masasi).', 'Enter a username (e.g. crisis_staff).'), user);
