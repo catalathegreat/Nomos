@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi, zararsiz egitim yazilimi. SPEC-v46 savas kurallari, shared/combat.js'ten ayri dosya:
+// Nomos: kurgusal Model BM kriz haritasi, zararsiz egitim yazilimi. SPEC-v46 savas kurallari, shared/combat.js'ten ayri dosya:
 // simulateBattle'in bayt kodu V8 sinirina yaklasmasin (v22 duzeltme D-3). Saf hesap, sayilar oyun dengesidir.
 //   spotShare (Y10): ucak ve denizaltiya gorulme zari atilmaz. Her hedefin bu adimda gorulen payi vardir (zarin beklenen degeri); ates o
 //     pay kadar isler, gorulmeyene dusen ates yerdeki hedeflere kayar, baska hedef yoksa bosa gider. Kuvvet kac ikona, kac ture

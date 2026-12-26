@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Hazir olaylar (docs/SPEC-v42.md 1), komite geneli:
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Hazir olaylar (docs/SPEC-v42.md 1), komite geneli:
 //   settings.crises: [{ id, kind, size: 1|2|3, targets: [sahip...], at? }]   targets bos: butun ulkeler
 // Yalniz suresi olan turler listede durur; etkisi karta yazilmaz, motor (shared/econ-link.js B72-B79) olayin yasina gore sonen payi okur.
 // "Bir kez" islenen turler (once) karta, kasaya ya da kura yazilir (shared/crises-plan.js) ve listeye girmez. Afet ikisini de yapar.

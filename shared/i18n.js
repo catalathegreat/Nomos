@@ -1,9 +1,9 @@
-// Iki dil kurali: Zorby Map'te kullaniciya gorunen HER metin hem Turkce hem Ingilizce vardir.
+// Iki dil kurali: Nomos'te kullaniciya gorunen HER metin hem Turkce hem Ingilizce vardir.
 // Kod icinde metinler cift olarak yazilir: t('Katman ekle', 'Add layer').
 // Sunucu da ayni modulu kullanir: hatalar bilingualError(tr, en) ile iki dilli uretilir.
 
 export const LANGS = ['tr', 'en'];
-const LANG_KEY = 'zorby.lang';
+const LANG_KEY = 'nomos.lang';
 
 function detectLang() {
   try {
@@ -30,7 +30,7 @@ export function setLang(lang, { reload = true } = {}) {
     // hayir denirse sayfa yasar; ekran yari Turkce yari Ingilizce kalmasin
     keepIfCancelled(was);
     // 1. gecis U-5: yenileme basladi; inen dosyalarin iptali hata diye basilmasin (public/js/leaving.js)
-    try { globalThis.__zorbyLeaving = true; } catch { /* salt okunur global */ }
+    try { globalThis.__nomosLeaving = true; } catch { /* salt okunur global */ }
     // Firefox, bir kez hayir denen sayfada reload()'u bir daha calistirmaz (dugme olu kalirdi): ayni adrese gezinilir. Parcasiz adres her zaman yukler
     const at = globalThis.location;
     if (cancelled && typeof at.replace === 'function') at.replace(`${at.pathname}${at.search}`); else at.reload();
@@ -63,7 +63,7 @@ function keepIfCancelled(was) {
       done = true;
       cancelled = true;
       saveLang(was);
-      try { globalThis.__zorbyLeaving = false; } catch { /* salt okunur global */ }
+      try { globalThis.__nomosLeaving = false; } catch { /* salt okunur global */ }
     };
     on('pointerdown', undo);
     on('keydown', undo);

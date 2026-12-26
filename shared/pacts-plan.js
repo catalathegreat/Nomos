@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Anlasmanin etkisi (docs/SPEC-v44.md 2.1): imzalaninca ve sona
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Anlasmanin etkisi (docs/SPEC-v44.md 2.1): imzalaninca ve sona
 // erince hangi taraf iliskisi ve hangi ulkeler arasi bag degisir, ilgili girisler kimler. Sunucu (server/ops-pacts.js) ile Kriz Masasinin
 // penceresi ayni islevi okur. Saf modul; Savas ve Ulke durumu ekranlarinin kurallariyla ayni (shared/units.js, shared/ties.js).
 import { relationOf } from './units.js';

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Harita gorunumu cekirdegi (SPEC-v15 2).
+// Nomos: kurgusal Model BM kriz haritasi. Harita gorunumu cekirdegi (SPEC-v15 2).
 // Bir "gorunum" haritada bir nokta ve yakinliktir: { lat, lng, zoom }. Uc yerde kullanilir: tarafin acilis gorunumu
 // (profile.homeView), Kriz Masasinin kayitli gorunumleri (session.views) ve bultene ilistirilen konum (bulletin.place,
 // yakinlik istege bagli). Tek dogrulama kurali burada durur; kollar kendi kuralini yazmaz.
@@ -92,11 +92,11 @@ export function normalizeViews(list) {
 // Son gezilen yerin yerel depo anahtari: oturum ve profil basina (ortak cihazda bir taraf otekinin yerini devralmaz)
 export function viewStorageKey(sessionId, profileId) {
   if (!sessionId || !profileId) return '';
-  return `zorby.view.${sessionId}.${profileId}`;
+  return `nomos.view.${sessionId}.${profileId}`;
 }
 // v14 ve oncesinin anahtari: yalniz Kriz Masasi rolunde yedek olarak okunur, yazilmaz (K-14)
 export function legacyViewKey(sessionId) {
-  return sessionId ? `zorby.view.${sessionId}` : '';
+  return sessionId ? `nomos.view.${sessionId}` : '';
 }
 
 // Yerel kayit { c: [lat, lng], z, hv? } -> { lat, lng, zoom, hv } ya da null

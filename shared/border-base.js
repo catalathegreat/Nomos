@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. SPEC-v29 2.2 ve 2.3: komite basina ulke sinir
+// Nomos: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. SPEC-v29 2.2 ve 2.3: komite basina ulke sinir
 // tabani. Sunucu (ayar normallestirme, gecirme dogrulamasi) ve istemci (hangi dosya yuklenir, menu satiri) ayni
 // islevleri kullanir.
 //

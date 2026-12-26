@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlestirilen iki ulkenin durumunun katilmasi (docs/SPEC-v40.md
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlestirilen iki ulkenin durumunun katilmasi (docs/SPEC-v40.md
 // 4, B-01). Saf modul: sunucu (server/gov-join.js) hesabi, istemci (birlestirme penceresi) ayni kuralla "ne katilir" bilgisini kurar.
 // Butun tutarlar komitenin kurgusudur.
 import { conv, cardCurrencyCode } from './fx.js';

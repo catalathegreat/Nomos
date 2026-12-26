@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birakilan esirlerin donebilecegi birlikler (docs/SPEC-v46.md, O11).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birakilan esirlerin donebilecegi birlikler (docs/SPEC-v46.md, O11).
 // Esir defteri (faction.held) sayi tutar; esirin geldigi birlik uygulanmis raporlardan okunur. SPEC-v47 C1: teslim alinan birlik haritadan
 // kalkar ve defter satirinda (held[].units) oldugu gibi saklanir, esirleri birakilinca yerine doner. Saf modul, yalniz masada.
 import { relationOf, unitCategory } from './units.js';
