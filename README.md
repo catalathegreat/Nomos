@@ -1,50 +1,106 @@
-# Nomos Map
+<h1 align="center">
+  <a href="https://github.com/catalathegreat/nomos">
+    <img src="docs/nomosIcon.svg" alt="Logo" width="100" height="100">
+  </a>
+</h1>
 
-**Türkçe** · [English](#english)
+<div align="center">
+  <h1>Nomos Map</h1>
+  <a href="#about"><strong>Explore the screenshots »</strong></a>
+  <br />
+  <br />
+  <a href="https://github.com/catalathegreat/nomos/issues/new?assignees=&labels=bug&template=01_BUG_REPORT.md&title=bug%3A+">Report a Bug</a>
+  ·
+  <a href="https://github.com/catalathegreat/nomos/issues/new?assignees=&labels=enhancement&template=02_FEATURE_REQUEST.md&title=feat%3A+">Request a Feature</a>
+  .
+  <a href="https://github.com/catalathegreat/nomos/issues/new?assignees=&labels=question&template=04_SUPPORT_QUESTION.md&title=support%3A+">Ask a Question</a>
+</div>
 
-![Nomos Map arayüzü](docs/ekran-goruntusu.png)
+<div align="center">
+<br />
 
-## Türkçe
+[![Project license](https://badgen.net//github/license/catalathegreat/nomos.svg?style=flat-square)](LICENSE)
 
-Nomos Map, Zorby Map projesinin bir çatalıdır (fork). Model BM kriz komiteleri
-(Crisis / JCC) için ortak bir haritadır; Google My Maps kadar kolay kullanılır ve sunucuda süzülen bir "savaş sisi"
-katmanı ekler: Kriz Masası eklediği her şeyin kimlere görüneceğini seçer, her delege yalnız kendisine açılanı görür.
-Gizli bir öğe delegenin tarayıcısına hiç gönderilmez.
+![](https://badgen.net/github/merged-prs/catalathegreat/nomos)
+![](https://badgen.net/github/contributors/catalathegreat/nomos)
 
-### Başlatma
+</div>
 
-**En kolay yol:** proje klasöründeki `Zorby Map Başlat.bat` (Windows), `Zorby Map Başlat.command` (macOS) ya da
-`sh "Zorby Map Başlat.sh"` (Linux) başlatıcısını çalıştırın. Bir terminal penceresi açılır, site tarayıcıda açılır ve
-delegeler için `https://....trycloudflare.com` adresi yazılır. Node.js 22.15 ya da üstü gerekir.
+<details open="open">
+<summary>Table of Contents</summary>
 
-**Elle başlatmak için:**
+- [About](#about)
+  - [Built With](#built-with)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+- [Usage](#usage)
+- [Roadmap](#roadmap)
+- [Support](#support)
+- [Project assistance](#project-assistance)
+- [Contributing](#contributing)
+- [Authors & contributors](#authors--contributors)
+- [License](#license)
+
+</details>
+
+---
+
+## About
+
+It is a shared map for simulations (eg. Model UN), as easy to use as Google My Maps and with a server-side filtering. The Administrator chooses who sees what they put on the map, and each participant only sees what the Administrator allows them.
+
+<details>
+<summary>Screenshots</summary>
+<br>
+
+> **[?]**
+> Please provide your screenshots here.
+
+|                               Home Page                               |                               Login Page                               |
+| :-------------------------------------------------------------------: | :--------------------------------------------------------------------: |
+| <img src="docs/images/screenshot.png" title="Home Page" width="100%"> | <img src="docs/images/screenshot.png" title="Login Page" width="100%"> |
+
+</details>
+
+### Built With
+
+- [Node.js](https://nodejs.org/)
+- [Express](https://expressjs.com/)
+- [Socket.io](https://socket.io/)
+- [Leaflet](https://leafletjs.com/)
+- [Leaflet Geoman Free](https://geoman.io/leaflet-geoman-free)
+- [Turf.js](https://turfjs.org/)
+
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) 22.15 or later
+- [npm](https://www.npmjs.com/) (included with Node.js)
+
+### Installation
 
 ```bash
+git clone https://github.com/catalathegreat/nomos.git
+cd nomos
 npm install
-npm start
 ```
 
-Sunucu `http://localhost:3000` ve aynı Wi-Fi'daki delegeler için yerel ağ adresini yazar.
+Node.js 22.15 or later is required.
 
-Ayrıntılı kullanım: [Kılavuz](docs/tr/KILAVUZ.md) · [Ortam değişkenleri](docs/tr/ORTAM-DEGISKENLERI.md) ·
-[Geliştirme](docs/tr/GELISTIRME.md) · [Yayınlama](docs/YAYIN.md)
+## Usage
 
-### Lisans
+### With startup script
 
-Bu depoda henüz bir lisans dosyası yok; `package.json` lisansı `UNLICENSED` olarak duruyor.
+First, run the respective file for your operating system.
 
-## English
+- `Nomos Başlat.bat` (Windows)
+- `Nomos Başlat.command` (macOS)
+- `sh "Nomos Başlat.sh"` (Unix)
 
-Nomos Map is a fork of the Zorby Map project. It is a shared map for Model UN crisis committees (Crisis / JCC), as easy
-to use as Google My Maps and with a server-side "fog of war" layer on top: the Crisis Staff chooses who sees what they
-put on the map, and each delegate sees only what has been opened to them. A hidden item never reaches the delegate's
-browser, because filtering happens on the server.
-
-### Starting it
-
-**Easiest way:** run `Zorby Map Başlat.bat` (Windows), `Zorby Map Başlat.command` (macOS) or `sh "Zorby Map Başlat.sh"`
-(Linux) in the project folder. A terminal window opens, the site opens in your browser and prints a
-`https://....trycloudflare.com` address for delegates. Node.js 22.15 or later is required.
+A terminal window opens, the site opens in your browser and prints a
+`https://{}.trycloudflare.com` address for delegates.
 
 **To start it by hand:**
 
@@ -55,9 +111,48 @@ npm start
 
 The server prints `http://localhost:3000` and a local network address for delegates on the same Wi-Fi.
 
-More: [Manual](docs/en/MANUAL.md) · [Environment variables](docs/en/ENVIRONMENT.md) ·
-[Development](docs/en/DEVELOPMENT.md) · [Deployment (Turkish)](docs/YAYIN.md)
+## Roadmap
 
-### License
+See the [open issues](https://github.com/catalathegreat/nomos/issues) for a list of proposed features (and known issues).
 
-This repository has no license file yet; `package.json` is `UNLICENSED`.
+- [Top Feature Requests](https://github.com/catalathegreat/nomos/issues?q=label%3Aenhancement+is%3Aopen+sort%3Areactions-%2B1-desc) (Add your votes using the 👍 reaction)
+- [Top Bugs](https://github.com/catalathegreat/nomos/issues?q=is%3Aissue+is%3Aopen+label%3Abug+sort%3Areactions-%2B1-desc) (Add your votes using the 👍 reaction)
+- [Newest Bugs](https://github.com/catalathegreat/nomos/issues?q=is%3Aopen+is%3Aissue+label%3Abug)
+
+## Support
+Reach out to the maintainer at one of the following places:
+
+- [GitHub issues](https://github.com/catalathegreat/nomos/issues/new?assignees=&labels=question&template=04_SUPPORT_QUESTION.md&title=support%3A+)
+- Contact options listed on [this GitHub profile](https://github.com/catalathegreat)
+
+## Project assistance
+
+If you want to say **thank you** or/and support active development of Nomos Map:
+
+- Add a [GitHub Star](https://github.com/catalathegreat/nomos) to the project.
+- Tweet about the Nomos Map.
+- Write interesting articles about the project on [Dev.to](https://dev.to/), [Medium](https://medium.com/) or your personal blog.
+
+Together, we can make Nomos Map **better**!
+
+## Contributing
+
+First off, thanks for taking the time to contribute! Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make will benefit everybody else and are **greatly appreciated**.
+
+
+Please read [our contribution guidelines](docs/CONTRIBUTING.md), and thank you for being involved!
+
+## Authors & contributors
+
+The original setup of this project is by #####.
+
+Currently maintained by: [@catalathegreat](https://github.com/catalathegreat)
+
+For a full list of all authors and contributors, see [the contributors page](https://github.com/catalathegreat/nomos/contributors).
+
+
+## License
+
+This project is licensed under the **MIT license**.
+
+See [LICENSE](LICENSE) for more information.
