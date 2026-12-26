@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s57: ulkeden ulkeye para, bosalan kasanin borca donmesi ve
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s57: ulkeden ulkeye para, bosalan kasanin borca donmesi ve
 # dis destek (SPEC-v47 B1-B4). Turkiye (dolu), Polonya (kasasi bos, ic borcu bilinmiyor), Ukrayna (dis destekli), Lubnan (yari dolu eski kart). Olcut:
 #  - "Başka ülkeye para ver…": kime, tur, para, tutar; iki kasa once ve sonra; kasa yetmezse ne olacagi; gonderince iki kasa ve iki defter; tek geri al
 #  - borc turu: faiz ve vade; alanin Borc bolumunde alacakli Turkiye; kasasi bos verende "iç borca yazılır", kasasi bos alanda "açılır"
@@ -180,7 +180,7 @@ def gsyih_yok(o, masa):
 def gelir(masa, *ulkeler):
     return masa.evaluate("""async (ids) => {
       const [{ econView }, { conv }] = await Promise.all([import('/shared/econ-link.js'), import('/shared/fx.js')]);
-      const st = window.zorbyStore.raw; const { fx, gameDate } = st.session.settings;
+      const st = window.nomosStore.raw; const { fx, gameDate } = st.session.settings;
       return ids.reduce((n, id) => { const { inc, tar } = econView({ ...st.govs[id], id }, { fx, gameDate, state: st }).money.parts; return n + conv(inc + tar, st.govs[id].currency, 'TRY', fx); }, 0);
     }""", list(ulkeler))
 
@@ -189,9 +189,9 @@ def oyun_hesabi(o, masa):
     # SPEC-v49: GSYIH'si girilmemis Lubnan Turkiye'yle birlesir: pencere soyler, kadranda "oyun hesabı"; ust uste para krizinde onizleme siniri yazar
     o.hazirla('islemler', {'islemler': [{'kind': 'gov:update', 'id': 'LBN', 'set': {'econ.gdp': None, 'baseIncome': 2e11}}]})
     o.hazirla('islemler', {'islemler': [{'kind': 'gov:crisis', 'start': [{'kind': 'strike', 'size': 3, 'targets': ['TUR']}]}]})
-    ortak.bekle(masa, lambda: 'gdp' not in kart(masa, 'LBN')['econ'] and masa.evaluate("() => (window.zorbyStore.raw.session.settings.crises || []).length") == 1, ne='LBN GSYİH yok, grev sürüyor / no GDP, the strike is on')
+    ortak.bekle(masa, lambda: 'gdp' not in kart(masa, 'LBN')['econ'] and masa.evaluate("() => (window.nomosStore.raw.session.settings.crises || []).length") == 1, ne='LBN GSYİH yok, grev sürüyor / no GDP, the strike is on')
     once = gelir(masa, 'TUR', 'LBN')
-    masa.evaluate("() => { const s = window.zorbyStore; s.select({ kind: 'country', id: 'TUR' }); s.setTool('merge'); import('/js/countries-splitmerge.js').then((m) => { m.onPick({ kind: 'country', id: 'LBN' }); }); }")
+    masa.evaluate("() => { const s = window.nomosStore; s.select({ kind: 'country', id: 'TUR' }); s.setTool('merge'); import('/js/countries-splitmerge.js').then((m) => { m.onPick({ kind: 'country', id: 'LBN' }); }); }")
     p = masa.locator('#modal-root .modal:has(.merge-gov)')
     p.wait_for()
     iste('Lübnan için GSYİH girilmemiş' in metin(p) and '"oyun hesabı"' in metin(p), metin(p), 'the merge window says game estimate')
@@ -199,7 +199,7 @@ def oyun_hesabi(o, masa):
     o.ekran(masa, '40-birlestir')
     p.get_by_role('button', name='Birleştir').click()
     p.wait_for(state='detached')
-    ortak.bekle(masa, lambda: masa.evaluate("() => { const c = window.zorbyStore.raw.countries; return !!(c.LBN && (c.LBN.hidden || (c.LBN.pending || {}).hidden)); }"), ne='birleşme taslağı / the merge draft')
+    ortak.bekle(masa, lambda: masa.evaluate("() => { const c = window.nomosStore.raw.countries; return !!(c.LBN && (c.LBN.hidden || (c.LBN.pending || {}).hidden)); }"), ne='birleşme taslağı / the merge draft')
     if not kart(masa, 'TUR').get('est'):
         o.hazirla('islemler', {'islemler': [{'kind': 'publish:linked', 'entityKind': 'country', 'id': 'TUR', 'visibility': {'mode': 'public', 'allowedProfiles': [], 'allowedGroups': []}}]})
     ortak.bekle(masa, lambda: kart(masa, 'TUR').get('est') == ['econ.gdp'], ne='işaret / the mark')
@@ -227,7 +227,7 @@ def oyun_hesabi(o, masa):
 # SPEC-v49 E-1, E-2: bir yil sonra kutu ile Durum ekrani ayni geliri yazar
 def bugunku_gelir(o, masa):
     o.hazirla('islemler', {'islemler': [{'kind': 'session:update', 'patch': {'settings': {'gameDate': '2029-12-01'}}}]})
-    ortak.bekle(masa, lambda: masa.evaluate("() => window.zorbyStore.raw.session.settings.gameDate") == '2029-12-01', ne='tarih / the date')
+    ortak.bekle(masa, lambda: masa.evaluate("() => window.nomosStore.raw.session.settings.gameDate") == '2029-12-01', ne='tarih / the date')
     pen = ac(masa, 'POL')
     etiket = pen.locator('[data-stat="gdp"] .gov-src')
     etiket.wait_for()

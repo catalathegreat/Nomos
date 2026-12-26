@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman takiminin Python birim testleri.
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman takiminin Python birim testleri.
 # Tarayici ve sunucu gerektirmez (saf islevler). npm run duman -- --birim; her kosunun basinda da calisir.
 import json
 import os
@@ -42,20 +42,20 @@ class YolBekcisi(unittest.TestCase):
         return ortak.yol_guvenli_mi(yol, depo=r'C:\wt\depo', ortam=self.ORTAM, platform=platform, disk=False)[0]
 
     def test_windows_metin_kurallari(self):
-        self.assertTrue(self.ok(r'C:\Users\x\AppData\Local\Temp\zorby-duman-ab12'), 'Temp altindaki onekli klasor izinli')
-        self.assertFalse(self.ok(r'C:\Users\x\AppData\Local\ZorbyMap\data'), 'kullanicinin veri klasoru')
-        self.assertFalse(self.ok(r'C:\Users\x\AppData\Local\ZorbyMap\zorby-duman-x'), 'ZorbyMap altinda onekli ad da yasak')
-        self.assertFalse(self.ok(r'c:/users/X/appdata/local/zorbymap/zorby-duman-x'), 'buyuk/kucuk harf ve ayirac farki')
-        self.assertFalse(self.ok(r'C:\wt\depo\zorby-duman-x'), 'depo ici')
-        self.assertFalse(self.ok(r'C:\WT\DEPO\tmp\zorby-duman-x'), 'depo ici, buyuk harf')
+        self.assertTrue(self.ok(r'C:\Users\x\AppData\Local\Temp\nomos-duman-ab12'), 'Temp altindaki onekli klasor izinli')
+        self.assertFalse(self.ok(r'C:\Users\x\AppData\Local\NomosMap\data'), 'kullanicinin veri klasoru')
+        self.assertFalse(self.ok(r'C:\Users\x\AppData\Local\NomosMap\nomos-duman-x'), 'NomosMap altinda onekli ad da yasak')
+        self.assertFalse(self.ok(r'c:/users/X/appdata/local/nomosmap/nomos-duman-x'), 'buyuk/kucuk harf ve ayirac farki')
+        self.assertFalse(self.ok(r'C:\wt\depo\nomos-duman-x'), 'depo ici')
+        self.assertFalse(self.ok(r'C:\WT\DEPO\tmp\nomos-duman-x'), 'depo ici, buyuk harf')
         self.assertFalse(self.ok(r'C:\Users\x\AppData\Local\Temp\baska'), 'onek yok')
-        self.assertFalse(self.ok(r'C:\Users\x\AppData\Local\Temp\zorby-duman-x\..\..\ZorbyMap'), '.. ile kacis')
-        self.assertFalse(self.ok('zorby-duman-x'), 'goreli yol')
+        self.assertFalse(self.ok(r'C:\Users\x\AppData\Local\Temp\nomos-duman-x\..\..\NomosMap'), '.. ile kacis')
+        self.assertFalse(self.ok('nomos-duman-x'), 'goreli yol')
         self.assertFalse(self.ok(''), 'bos')
 
     def test_posix_metin_kurallari(self):
-        self.assertTrue(self.ok('/tmp/zorby-duman-ab', platform='linux'))
-        self.assertFalse(self.ok('/home/x/.local/share/zorby-map/zorby-duman-a', platform='linux'))
+        self.assertTrue(self.ok('/tmp/nomos-duman-ab', platform='linux'))
+        self.assertFalse(self.ok('/home/x/.local/share/zorby-map/nomos-duman-a', platform='linux'))
 
     def test_disk_bos_olmayan_ve_bos_klasor(self):
         d = ortak.gecici_klasor()
@@ -68,7 +68,7 @@ class YolBekcisi(unittest.TestCase):
         self.assertFalse(ortak.yol_guvenli_mi(d)[0], 'olmayan klasor')
 
     def test_temiz_ortam_ve_adres(self):
-        t = ortak.temiz_ortam({'ZORBY_DATA_DIR': 'x', 'zorby_event_limit_scale': '0', 'PORT': '4000', 'HOST': 'a', 'PATH': 'p'})
+        t = ortak.temiz_ortam({'NOMOS_DATA_DIR': 'x', 'nomos_event_limit_scale': '0', 'PORT': '4000', 'HOST': 'a', 'PATH': 'p'})
         self.assertEqual(t, {'PATH': 'p'})
         self.assertTrue(ortak.adres_guvenli_mi('http://127.0.0.1:5000', 5000))
         self.assertFalse(ortak.adres_guvenli_mi('http://127.0.0.1:5000', 5001), 'bildirilen port degil')
@@ -94,20 +94,20 @@ class ArtikKlasor(unittest.TestCase):
         return p
 
     def test_yalniz_kilitli_ve_sahipsiz_duman_klasoru(self):
-        olu = self.klasor('zorby-duman-olu', pid=111)
-        canli = self.klasor('zorby-duman-canli', pid=222)
-        kilitsiz = self.klasor('zorby-duman-kilitsiz')
-        kanit = self.klasor('zorby-kanit-x', pid=111)
+        olu = self.klasor('nomos-duman-olu', pid=111)
+        canli = self.klasor('nomos-duman-canli', pid=222)
+        kilitsiz = self.klasor('nomos-duman-kilitsiz')
+        kanit = self.klasor('nomos-kanit-x', pid=111)
         baska = self.klasor('baska', pid=111)
         silinen = ortak.artiklari_temizle(self.kok, yasiyor=lambda pid: pid == 222)
-        self.assertEqual(silinen, ['zorby-duman-olu'])
+        self.assertEqual(silinen, ['nomos-duman-olu'])
         self.assertFalse(olu.exists())
         for p in (canli, kilitsiz, kanit, baska):
             self.assertTrue(p.exists(), p.name)
 
     def test_node_bekcisinin_reddi_guvenlik_hatasi(self):
         """D-3: sunucu.mjs veri klasorunu reddedip 4 ile cikarsa Sunucu GuvenlikHatasi verir (kurulum hatasi degil).
-        Python bekcisi atlanir, Node bekcisine bos olmayan bir zorby-duman- klasoru verilir (gercek node sureci)."""
+        Python bekcisi atlanir, Node bekcisine bos olmayan bir nomos-duman- klasoru verilir (gercek node sureci)."""
         dolu = Path(tempfile.mkdtemp(prefix=ortak.ONEK))
         (dolu / 'baska-dosya.txt').write_text('x')
         eski_kl, eski_yol = ortak.gecici_klasor, ortak.yol_guvenli_mi

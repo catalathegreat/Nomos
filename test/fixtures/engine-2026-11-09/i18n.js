@@ -1,9 +1,9 @@
-// Iki dil kurali: Zorby Map'te kullaniciya gorunen HER metin hem Turkce hem Ingilizce vardir.
+// Iki dil kurali: Nomos'te kullaniciya gorunen HER metin hem Turkce hem Ingilizce vardir.
 // Kod icinde metinler cift olarak yazilir: t('Katman ekle', 'Add layer').
 // Sunucu da ayni modulu kullanir: hatalar bilingualError(tr, en) ile iki dilli uretilir.
 
 export const LANGS = ['tr', 'en'];
-const LANG_KEY = 'zorby.lang';
+const LANG_KEY = 'nomos.lang';
 
 function detectLang() {
   try {

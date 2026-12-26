@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Savas motorunun rapor parcalari (shared/combat.js'ten tasindi, v19):
+// Nomos: kurgusal Model BM kriz haritasi. Savas motorunun rapor parcalari (shared/combat.js'ten tasindi, v19):
 // sonuc kategorisi, saat ve hava notlari, canlandirma atislarinin kirpilmasi, rapordaki taraflar. Zararsiz kod.
 import { REPLAY_POWER_STEPS, NIGHT_EFFECTS, pct } from './combat-tables.js';
 import { normalizeConditions, weatherEffects } from './combat-factors.js';

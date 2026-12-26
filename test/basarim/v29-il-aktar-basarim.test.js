@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. SPEC-v29 kabul 12 (basarim): en buyuk ulkelerde
+// Nomos: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. SPEC-v29 kabul 12 (basarim): en buyuk ulkelerde
 // tek il aktarimi bos makinede 1,5 sn altinda. test/v29-il-aktar-geo.test.js'ten tasindi (v34): paralel takimin yuku duvar
 // saatini 3,7 sn'ye kadar sisiriyordu, ana is parcacigi CPU'su 1,3-1,44 sn kaliyordu. Bu dosya npm test'in ikinci, seri
 // asamasinda kosar (test/basarim/olcum.js). Karar duvar saatiyle; CPU ve doluluk yalniz hata metninde. Seri asamada da en

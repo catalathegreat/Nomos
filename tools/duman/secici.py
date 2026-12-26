@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman takiminin butun secicileri (SPEC-v18 3).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman takiminin butun secicileri (SPEC-v18 3).
 # Secici onceligi: id, form name, urunun kendi data-* oznitelikleri (data-tab, data-tool, data-bb, lang), role +
 # erisilebilir ad; metin yalniz son care. Erisilebilir adlar ve metinler TR ve EN cifti olarak burada durur;
 # senaryo dosyalari ciplak arayuz metni icermez. Urune deneme icin oznitelik eklenmez.
@@ -244,7 +244,7 @@ A = {
     'komiteyi_arsivle': ('Komiteyi arşivle…', 'Archive the committee…'),
     'arsivle_sil': ('Arşivle / sil', 'Archive / delete'),  # SPEC-v28 4: hesap menusunun Komite alt menusu (s16)
     'ice_disa_aktar': ('İçe / dışa aktar', 'Import / export'),
-    'proje_dosyasi': ('Proje dosyasını indir (.zorby)…', 'Download project file (.zorby)…'),
+    'proje_dosyasi': ('Proje dosyasını indir (.nomos)…', 'Download project file (.nomos)…'),
     'sunum_kipi': ('Sunum kipi (projeksiyon)', 'Presentation mode (projector)'),
     'oturuma_katil': ('Oturuma katıl', 'Join a session'),
     'harita_sekmesi': ('Harita', 'Map'),
@@ -254,9 +254,9 @@ A = {
     'gorunumu_gonder': ('Şu anki görünümümü gönder', 'Send my current view'),
     'sunumu_baslat': ('Sunumu başlat', 'Start presenting'),
     'yayinla': ('Yayınla', 'Publish'),
-    'sablon_indir': ('Şablon dosyası indir (.zorby)…', 'Download template file (.zorby)…'),
+    'sablon_indir': ('Şablon dosyası indir (.nomos)…', 'Download template file (.nomos)…'),
     'indir': ('İndir', 'Download'),
-    'proje_dosyasindan_ac': ('Proje dosyasından aç (.zorby / .json)', 'Open from project file (.zorby / .json)'),
+    'proje_dosyasindan_ac': ('Proje dosyasından aç (.nomos / .json)', 'Open from project file (.nomos / .json)'),
     'komiteyi_olustur': ('Komiteyi oluştur', 'Create committee'),
     'kronoloji_indir': ('Kronoloji indir (.html)…', 'Download chronicle (.html)…'),
     'secilenleri_ekle': ('Seçilenleri ekle ({n})', 'Add selected ({n})'),

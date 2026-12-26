@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server/index.js",
     "test": "node --import ./test/yardimcilar/ortam-temiz.mjs --test \"test/v03-v10/*.test.js\" --test \"test/v11-v20/*.test.js\" --test \"test/v21-v30/*.test.js\" --test \"test/v31-v40/*.test.js\" --test \"test/v41-v50/*.test.js\" --test \"test/diger/*.test.js\" && node --import ./test/yardimcilar/ortam-temiz.mjs --test --test-concurrency=1 \"test/basarim/*.test.js\"",
-    "paketle": "node tools/diger/paketle.mjs",
+    "paketle": "node tools/uretim/paketle.mjs",
     "duman": "node tools/duman/kos.mjs"
   },
   "engines": {

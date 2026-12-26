@@ -1,20 +1,20 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman takiminin sunucu baslaticisi (SPEC-v18 3).
-// Kullanim: node tools/duman/sunucu.mjs --veri <zorby-duman-... gecici klasor> [--yedek <zorby-duman-... gecici klasor>]
+// Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman takiminin sunucu baslaticisi (SPEC-v18 3).
+// Kullanim: node tools/duman/sunucu.mjs --veri <nomos-duman-... gecici klasor> [--yedek <nomos-duman-... gecici klasor>]
 // --yedek (SPEC-v23, yalniz s23): ikinci yedek o klasore; ayni bekcilerden gecer ve veri koku gibi silinir. Verilmezse yedek kapali.
 // startServer'i ayni surecte cagirir: port 0, yalniz 127.0.0.1, CSP acik, sunucunun dis istekleri kesik (fetchImpl),
 // kurulum anahtari acikca bos ve yerel muafiyet acik (K-11). Hazir olunca stdout'a tek JSON satiri yazar:
 //   {"ready":true,"port":N,"veri":"<sunucunun actigi veri koku>","pid":P}
 // Standart girdi kapaninca (ya da SIGINT / SIGBREAK / SIGTERM) temiz kapanir, bekcilerden gecmis kendi veri kokunu siler
 // (duzeltme D-4: Python sert kesilince klasor kalmasin; reddedilen klasore hic dokunulmaz) ve {"closed":true,...} yazar.
-// Guvenlik bekcileri (K-8, K-9): veri koku depo disinda, adi zorby-duman- ile baslayan, bos, var olan bir klasor
-// olmak zorundadir; kullanicinin yerel veri klasoru (%LOCALAPPDATA%\ZorbyMap) reddedilir ve hic okunmaz. Ret: cikis 4.
-// Ortamdaki ZORBY_ ile baslayan butun degiskenler sunucu yuklenmeden once silinir (K-11; Python da temiz ortamla baslatir).
+// Guvenlik bekcileri (K-8, K-9): veri koku depo disinda, adi nomos-duman- ile baslayan, bos, var olan bir klasor
+// olmak zorundadir; kullanicinin yerel veri klasoru (%LOCALAPPDATA%\NomosMap) reddedilir ve hic okunmaz. Ret: cikis 4.
+// Ortamdaki NOMOS_ ile baslayan butun degiskenler sunucu yuklenmeden once silinir (K-11; Python da temiz ortamla baslatir).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const DEPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const ONEK = 'zorby-duman-';
+export const ONEK = 'nomos-duman-';
 export const YASAK_PORTLAR = Object.freeze([3077, 3215, 3216, 3217]);
 export const CIKIS = Object.freeze({ tamam: 0, hata: 1, guvenlik: 4 });
 
@@ -35,10 +35,10 @@ function icindeMi(cocuk, ata, platform) {
 // Kullanicinin gercek veri klasorlerinin YOLLARI (yalniz metin olarak; bu klasorlere hic dokunulmaz)
 export function yasakKokler(env = process.env, platform = process.platform) {
   const out = [];
-  if (env.LOCALAPPDATA) out.push(path.join(env.LOCALAPPDATA, 'ZorbyMap'));
-  if (env.XDG_DATA_HOME) out.push(path.join(env.XDG_DATA_HOME, 'zorby-map'));
-  if (env.HOME) out.push(path.join(env.HOME, '.local', 'share', 'zorby-map'));
-  if (env.USERPROFILE) out.push(path.join(env.USERPROFILE, 'AppData', 'Local', 'ZorbyMap'));
+  if (env.LOCALAPPDATA) out.push(path.join(env.LOCALAPPDATA, 'NomosMap'));
+  if (env.XDG_DATA_HOME) out.push(path.join(env.XDG_DATA_HOME, 'nomos-map'));
+  if (env.HOME) out.push(path.join(env.HOME, '.local', 'share', 'nomos-map'));
+  if (env.USERPROFILE) out.push(path.join(env.USERPROFILE, 'AppData', 'Local', 'NomosMap'));
   return out.filter(Boolean).map((p) => (winMi(platform) ? p : p));
 }
 
@@ -54,7 +54,7 @@ export function veriKokuDenetle(aday, { depo = DEPO, env = process.env, platform
   if (!adBicim.startsWith(ONEK)) return red(`veri klasörünün adı ${ONEK} ile başlamıyor`, `the data folder name does not start with ${ONEK}`);
   if (icindeMi(aday, depo, platform)) return red('veri klasörü deponun içinde', 'the data folder is inside the repository');
   for (const k of yasakKokler(env, platform)) {
-    if (icindeMi(aday, k, platform)) return red('veri klasörü kullanıcının yerel Zorby Map klasörü', "the data folder is the user's local Zorby Map folder");
+    if (icindeMi(aday, k, platform)) return red('veri klasörü kullanıcının yerel Nomos klasörü', "the data folder is the user's local Nomos folder");
   }
   let st;
   try { st = fsImpl.statSync(aday); } catch { return red('veri klasörü yok', 'the data folder does not exist'); }
@@ -64,7 +64,7 @@ export function veriKokuDenetle(aday, { depo = DEPO, env = process.env, platform
   try { gercek = fsImpl.realpathSync.native ? fsImpl.realpathSync.native(aday) : fsImpl.realpathSync(aday); } catch { /* yol zaten var */ }
   if (icindeMi(gercek, depo, platform)) return red('veri klasörü deponun içine bağlanıyor', 'the data folder links into the repository');
   for (const k of yasakKokler(env, platform)) {
-    if (icindeMi(gercek, k, platform)) return red('veri klasörü kullanıcının yerel Zorby Map klasörüne bağlanıyor', "the data folder links to the user's local Zorby Map folder");
+    if (icindeMi(gercek, k, platform)) return red('veri klasörü kullanıcının yerel Nomos klasörüne bağlanıyor', "the data folder links to the user's local Nomos folder");
   }
   if (fsImpl.readdirSync(aday).length > 0) return red('veri klasörü boş değil', 'the data folder is not empty');
   return { ok: true, neden: null };
@@ -99,8 +99,8 @@ async function main() {
     console.error(`  Güvenlik: ${d.neden.tr}; sunucu açılmadı.\n  Safety: ${d.neden.en}; the server was not started.`);
     process.exit(CIKIS.guvenlik);
   }
-  // K-11: sunucu ZORBY_ ile baslayan hicbir ortam degiskenini gormez
-  for (const k of Object.keys(process.env)) if (/^ZORBY_/i.test(k)) delete process.env[k];
+  // K-11: sunucu NOMOS_ ile baslayan hicbir ortam degiskenini gormez
+  for (const k of Object.keys(process.env)) if (/^NOMOS_/i.test(k)) delete process.env[k];
   delete process.env.PORT;
   delete process.env.HOST;
   let engellenen = 0;
