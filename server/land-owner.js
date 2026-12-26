@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Yayindaki haritada noktanin sahibi ve bir islemin el degistirdigi
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Yayindaki haritada noktanin sahibi ve bir islemin el degistirdigi
 // noktalar (docs/SPEC-v46.md 2, 3.8). Sira server/country-at.js ile ayni: ulkeler, ustlerinde en son eklenen devlet. Fark: yalniz herkese acik
 // sinir ve devlet sayilir (yayin bekleyen ya da yalniz masanin gordugu toprak ekonomiyi oynatmaz; delege yayini sayilardan okurdu). Yazmaz.
 import { borderBaseOf, countryBaseFile } from '../shared/border-base.js';

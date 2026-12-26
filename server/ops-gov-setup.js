@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulke kurulumu ve ulkeyi kim oynuyor (docs/SPEC-v42.md 2):
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulke kurulumu ve ulkeyi kim oynuyor (docs/SPEC-v42.md 2):
 //   gov:setup   secilen ulkelerin kartlari tek islemde dogar (tek ulkenin kurulum ekrani da buradan gecer)
 //   gov:player  kurulmus ulkeyi oynayan taraf
 //   followPlayers  taraflarin girisleri degisince (hangi islemle olursa olsun) ulkelerin delegasyonu; applyOp cagirir

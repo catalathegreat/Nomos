@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Kriz turu iceriginin tek okuyucusu (SPEC-v17 2.1, K-8, U-1).
+// Nomos: kurgusal Model BM kriz haritasi. Kriz turu iceriginin tek okuyucusu (SPEC-v17 2.1, K-8, U-1).
 // Proje dosyasi (routes.js exportRound), sablon (A, deps.loadRound) ve tur oynaticisi (B) ayni kurali kullanir:
 // - Tur basligi oturumun snapshots listesinde kimlikle bulunur. Yoksa { missing: true }.
 // - Eski bicimdeki tur icerigi baslikta (data) tasir; yeni bicimde icerik tur dosyasindadir (server/snapshots.js).

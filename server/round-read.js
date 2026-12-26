@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v17 B: tur oynaticisinin salt okunur tur okuma ucu.
+// Nomos: kurgusal Model BM kriz haritasi. SPEC-v17 B: tur oynaticisinin salt okunur tur okuma ucu.
 // GET /sessions/:sid/rounds/:rid -> 200 { round: { id, name, nameEn, createdAt, auto?, itemCount, data } }; by yok.
 // - Rol denetimi tur kimligine, hiz ve eszamanlilik sinirina bakmadan once: jetonsuz 401, delege, gozlemci ve baska
 //   komitenin Kriz Masasi her kimlikte ayni 403 govdesini alir (var olan ya da olmayan tur ayirt edilemez).

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kim hangi topragi tutuyor (docs/SPEC-v46.md 2, 3.2, 3.3). Yalniz
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kim hangi topragi tutuyor (docs/SPEC-v46.md 2, 3.2, 3.3). Yalniz
 // okur: server/land.js (pay), server/ops-gov-setup.js (gercek veri), GET gov-land (pencerelerin onizlemesi). Butun sayilar oyun verisidir.
 import { isGovKey, isStateKey, offMap } from '../shared/gov.js';
 import { countryBaseFile } from '../shared/border-base.js';

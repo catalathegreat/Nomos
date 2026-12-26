@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Noktanin BUGUNKU haritadaki ulkesi (docs/SPEC-v41.md 2.1: sivil
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Noktanin BUGUNKU haritadaki ulkesi (docs/SPEC-v41.md 2.1: sivil
 // kayip yerlesimin bulundugu ulkeden duser; el degistiren il, aktarilan toprak ve bolunen devlet dahil).
 //   countryAt(state, [boylam, enlem]) -> 'TUR', devlet ogesinin kimligi ya da ''
 // Yayinlanan harita esastir: yayin bekleyen (pending) sinir sayilmaz, o bolge yayina kadar eski ulkenindir. Geometri: ulke degisikligindeki

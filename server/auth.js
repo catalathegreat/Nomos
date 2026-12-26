@@ -1,4 +1,4 @@
-// Zorby Map kimlik dogrulama: scrypt sifre ozeti, jeton uretimi/dogrulamasi (profil basina sinir, 30 gun omur),
+// Nomos kimlik dogrulama: scrypt sifre ozeti, jeton uretimi/dogrulamasi (profil basina sinir, 30 gun omur),
 // sifre dogrulama kuyrugu ve rezervasyonlu deneme sinirlayici (yalniz komite acma kullanir).
 import crypto from 'node:crypto';
 import { LIMITS } from '../shared/schema.js';

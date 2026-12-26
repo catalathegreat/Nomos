@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz masa oyunu). Hazir katalogun iki dilli adlari (SPEC-v48 A2): eski komitenin tek dilli
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz masa oyunu). Hazir katalogun iki dilli adlari (SPEC-v48 A2): eski komitenin tek dilli
 // katalog turu istemciye ve rapora iki dilde gider, kayit degismez (shared/given-names.js withCatalogName). Dosya ilk gerektiginde bir kez okunur.
 import fs from 'node:fs';
 import { setCatalogNamer } from '../shared/given-names.js';

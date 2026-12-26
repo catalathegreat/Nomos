@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v17 A: komiteyi sablon olarak kopyalama (sunucu tarafi).
+// Nomos: kurgusal Model BM kriz haritasi. SPEC-v17 A: komiteyi sablon olarak kopyalama (sunucu tarafi).
 // Zararsiz bir egitim ve oyun yazilimi; "birlik", "kayip" sozcukleri masa oyununun kurgusal sayilaridir.
 // - registerTemplateRoutes: GET /sessions/:id/template?round=&dates=1 (yalniz o komitenin Kriz Masasi; rol denetimi
 //   tur kimligine ve yuvaya bakmadan once; yuva deps.exportSlot ile /export'la ortak; tur icerigi deps.loadRound).
@@ -30,7 +30,7 @@ import { hashPassword, validAdminPassword, MIN_ADMIN_PASSWORD } from './auth.js'
 import { renumberListOrder } from '../shared/list-order.js';
 import { normalizeEra } from '../shared/era.js';
 
-export const PROJECT_FORMAT = 'zorby-map-project';
+export const PROJECT_FORMAT = 'nomos-map-project';
 // Sablon dosyasinin surumu. Tam proje dosyasi 1'de kalir; tam projenin bir sonraki surumu 3 olacaktir, 2 yalniz
 // sablondur (K-12). Eski yazilim surum 2'yi "daha yeni surum" diye reddeder.
 export const TEMPLATE_VERSION = 2;
@@ -402,7 +402,7 @@ export function registerTemplateRoutes(router, deps) {
       const { doc } = templateFromSession(s, { round, withDates });
       const json = templateJson(doc, deps.lim.importBytes);
       res.set('Cache-Control', 'no-store');
-      res.set('Content-Disposition', 'attachment; filename="zorby-map-sablon.zorby"');
+      res.set('Content-Disposition', 'attachment; filename="nomos-map-sablon.nomos"');
       res.type('application/json');
       res.end(json); // res.send ETag ekler; bu yanit onbellege girmez (R1-4)
     } finally {

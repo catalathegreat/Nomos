@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Son bilinen konum isaretlerinin sunucu tarafi (v19,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Son bilinen konum isaretlerinin sunucu tarafi (v19,
 // 22 Kasim 2026 karari; veri modeli ve suzme shared/lastseen.js). intel:conceal (lastSeen: true) isaret birakir, intel:reveal
 // o tarafin isaretini kaldirir (server/ops-war-depth.js); Kriz Masasi lastSeen:delete ile tek tek ya da toplu kaldirir.
 // Hepsi yalniz Kriz Masasi. Geri al / ileri al server/undo.js'te (LISTS 'lastSeen').
