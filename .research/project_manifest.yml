@@ -1,0 +1,115 @@
+project_name: ZorbyMapFork (Nomos fork)
+research_area: |
+  Software feature development. Shared map for Model UN crisis committees; a fork of
+  github.com/catalathegreat/nomos. Plain JavaScript app: Node, Express, Socket.io,
+  Leaflet, Turf, Leaflet Geoman Free; no build step. Bilingual Turkish/English.
+research_question: ""
+current_stage: experiments
+last_updated: "2026-12-27"
+
+app_root: zorby-map
+runtime:
+  node: "^22.15.0 || >=23.5.0"
+  package_manager: npm
+  type: module
+  main: zorby-map/server/index.js
+
+scripts:
+  start: node server/index.js
+  test: "node --import ./test/ortam-temiz.mjs --test \"test/*.test.js\" && node --import ./test/ortam-temiz.mjs --test --test-concurrency=1 \"test/basarim/*.test.js\""
+  paketle: node tools/paketle.mjs
+  duman: node tools/duman/kos.mjs
+
+dependencies:
+  - express
+  - socket.io
+  - leaflet
+  - "@geoman-io/leaflet-geoman-free"
+  - "@turf/turf"
+dev_dependencies:
+  - socket.io-client
+
+entrypoints:
+  - zorby-map/server/index.js        # server entry (http + socket.io)
+  - zorby-map/shared/schema.js       # shared data schema + normalization (server + browser)
+  - zorby-map/shared/era.js          # era switch + BC date conversion
+  - zorby-map/tools/import-mapset.mjs # custom map set importer
+  - zorby-map/tools/katalog_uret.mjs  # unit catalogue generator
+  - zorby-map/tools/komsular.mjs      # land neighbours generator
+  - zorby-map/tools/il-payi.mjs       # province share generator
+
+key_modules:
+  shared/era.js: Era switch (modern/ancient). Stored-year offset for BC dates: stored = 2401 - BC year (200 BC = 2201). Never apply offset to real clock timestamps.
+  shared/schema.js: Item/faction/economy normalization, LIMITS, join codes, visibility model.
+  shared/visibility.js: Server-side delegate visibility filtering — security boundary; hidden items never reach a delegate browser.
+  shared/units.js: Unit categories (modern order must stay untouched).
+  shared/admin1.js: Provinces, owners, PROVINCE_CODE_RE.
+  shared/economy.js: Economy normalization.
+  server/routes.js: Routes incl. create-committee.
+  server/index.js: Server entry.
+  shared/i18n.js: Turkish/English helper.
+
+conventions:
+  era: settings.era is "modern" or "ancient"; missing means modern; never switch once the map has content; set at committee creation and carried through templates, project files, save points and backups.
+  ancient codes: polities use X-prefixed 3-letter codes (XRO Rome, XCA Carthage) to avoid colliding with real ISO codes (e.g. MAC = Macau).
+  ancient geometry: owner supplies polity/city/coast GeoJSON; never search, download or generate it; missing/off-schema -> stop and ask.
+  land/water: server/terrain.js decides water from country polygons; keep land and sea separate from political borders.
+  tests: one commit per task; run npm test after each; never edit existing tests to fit; committees without era must save byte-for-byte as before.
+  GeoJSON feature shape (ancient): id + properties code, iso, name, nameTr, nameLong, continent, mapcolor; Polygon or MultiPolygon.
+  ancient cities: places-ancient.json with fields name, lat, lng, scalerank, pop, capital, country, nameTr.
+  BC date display: "15/03/200 BC" (en) / "15/03/MÖ 200" (tr); years count down as time advances.
+
+root_planning_docs:
+  - "Nomos ancient Mediterranean mode (200-100 BC) task list.md"
+  - "Nomos ancient mode - branch plan.md"
+  - "Nomos custom map sets task list.md"
+
+git:
+  repo: zorby-map/.git
+  branch: qol/file-cleanup
+  note: |
+    Working tree has uncommitted cleanup: renames "Zorby Map ..." -> "Nomos ...",
+    deploy config changes, deleted SPEC docs (GELISTIRME-PLANI, ISTEKLER, MAP-SETS, SPEC-v36..v46).
+    Ancient mode tasks 01-08 and "custom map sets dropdown" commits exist in history
+    (merged into ancient-mode-integration).
+
+commits:
+  standard: conventional commits
+  reference: https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13
+  format: |
+    <type>(<optional scope>): <description>
+    <blank line>
+    <optional body>
+    <blank line>
+    <optional footer>
+  types:
+    feat: new or changed feature in API/UI
+    fix: bug fix in API/UI of a preceded feat
+    refactor: restructure code without altering API/UI behavior
+    perf: refactor that specifically improves performance
+    style: code style only (formatting, white-space)
+    test: add or correct tests
+    docs: documentation only
+    build: build tools, dependencies, project version
+    ops: devops/infrastructure/backups/deployment/CI/CD
+    chore: maintenance or non-code task (fallback)
+  rules:
+    scope: optional logical section; do not use issue identifiers as scopes
+    description: imperative present tense; no leading capital; no trailing period
+    breaking: `feat(api)!: ...` plus `BREAKING CHANGE:` in footer
+    footer: issue references (Closes #123); BREAKING CHANGE: required for breaking changes
+  suggested_scopes: [era, ancient, bc-date, mapset, combat, catalogue, visibility, schema, deploy]
+  versioning:
+    breaking_api_ui: major
+    feat: minor
+    else: patch
+
+# UPDATE RULE (read before working)
+# When you make a change and the user confirms it works:
+#   1. Commit with a conventional-commits message (see commits section above), e.g.
+#      feat(ancient): add BC date parse/display helpers
+#   2. Bump last_updated to today (ISO date) in this file.
+#   3. Append a run_log entry in .research/run_log.md (what changed, gate passed, confirmed by user).
+#   4. Refresh affected sections here (entrypoints, key_modules, current_stage).
+# Do NOT re-fetch the whole project. Load .research/ first; inspect code only when the manifest
+# does not already cover what you need. Update only after user confirmation of the change.
