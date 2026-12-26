@@ -147,7 +147,7 @@ Please read [our contribution guidelines](docs/CONTRIBUTING.md), and thank you f
 
 ## Authors & contributors
 
-The original setup of this project is by #####.
+The original setup of this project, including the simulation code, is by Arda Zorbozan.
 
 Currently maintained by: [@catalathegreat](https://github.com/catalathegreat)
 
