@@ -24,6 +24,9 @@
 ![](https://badgen.net/github/merged-prs/catalathegreat/nomos)
 ![](https://badgen.net/github/contributors/catalathegreat/nomos)
 
+> [!NOTE]
+> This project has been mostly vibe-coded
+
 </div>
 
 <details open="open">
