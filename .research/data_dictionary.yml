@@ -1,4 +1,4 @@
-# Datasets under zorby-map/public/data/. Owner-supplied geometry is never fetched or generated.
+# Datasets under nomos-map/public/data/. Owner-supplied geometry is never fetched or generated.
 
 datasets:
   - id: countries-50m.geojson
