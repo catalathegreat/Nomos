@@ -411,6 +411,7 @@ export function roundContent(s) {
     battles: s.battles.map(({ roundsLog, replay, ...rest }) => rest),
     balance: s.balance, // SPEC-v6: denge ayarlari da kriz turuyla geri gelir
     // SPEC-v13 M-3: oyun tarihi (yoksa null: tura donunce tarih de kalkar) ve gun saati/hava. Kamera ve altlik alinmaz
+    era: normalizeEra(isObj(s.settings) ? s.settings.era : null) || undefined,
     gameDate: normalizeGameDate(s.settings && s.settings.gameDate) || null,
     conditions: normalizeConditions(s.settings && s.settings.conditions),
     // v19: son bilinen konum isaretleri (bos liste de yazilir: bu kayda donmek o anki "isaret yok" halini getirir)

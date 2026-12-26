@@ -185,7 +185,8 @@ export function sanitizeContent(src, { checkLayers = true, keepTimes = true, war
   const balance = storedBalance(src.balance); // SPEC-v8 anahtarlari varsayilanda yazilmaz
   // SPEC-v13 M-3: kriz turunun oyun tarihi ve kosullari yalniz kayit tasiyorsa yazilir (eski tur ve proje kokunde yok)
   const dated = {};
-  if (hasOwn(src, 'gameDate')) dated.gameDate = normalizeGameDate(src.gameDate) || null;
+  if (hasOwn(src, 'era')) dated.era = normalizeEra(src.era) || undefined;
+  if (hasOwn(src, 'gameDate')) dated.gameDate = normalizeGameDate(src.gameDate, { era: dated.era }) || null;
   if (isObj(src.conditions)) dated.conditions = normalizeConditions(src.conditions);
   // SPEC-v39 Asama 3: kur tablosu yalniz kayit tasiyorsa (kayit noktasi, yedek); bozuk ya da bos tablo alan birakmaz
   // SPEC-v40 BR-05: bos tablo ({}) "o gun kur yoktu" demektir ve null olarak tasinir: donunce tablo bosalir
@@ -1955,6 +1956,7 @@ function restoreContent(s, P, raw, r, ctx = {}) {
   // SPEC-v13 M-3: oyun tarihini ve kosullari tasiyan (yeni) kayitta onlar da doner; tasimayan eski kayitta bugunku kalir.
   // Kamera, altlik ve diger ayarlar degismez
   const dated = {};
+  if (hasOwn(data, 'era')) dated.era = data.era;
   if (hasOwn(data, 'gameDate')) dated.gameDate = data.gameDate;
   if (hasOwn(data, 'conditions')) dated.conditions = data.conditions;
   // SPEC-v39 Asama 3: kur tablosunu tasiyan kayitta kur da doner (kartlar, borc kalemleri ve kur birlikte; tek geri al adimi);

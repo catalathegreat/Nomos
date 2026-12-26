@@ -158,12 +158,17 @@ function createCard() {
   setupRow.hidden = true;
   const showSetupKey = () => { setupRow.hidden = false; };
   fetchServerInfo().then((info) => { if (info && info.setupKeyRequired === true) showSetupKey(); });
+  const era = el('select.input', { name: 'era', 'aria-label': t('Dönem', 'Era') },
+    el('option', { value: 'modern' }, t('Modern', 'Modern')),
+    el('option', { value: 'ancient' }, t('Antik', 'Ancient')));
+  era.value = 'modern';
   const submit = el('button.btn.primary.block.lg', { type: 'submit' }, t('Oturumu oluştur', 'Create session'));
   const form = el('form.card-form', { novalidate: true },
     name.node,
     display.node,
     field(t('Kullanıcı adı', 'Username'), user),
     el('div.field-row', {}, field(t('Şifre', 'Password'), pass), field(t('Şifre (tekrar)', 'Password (again)'), pass2)),
+    field(t('Dönem', 'Era'), era, t('Antik dönemde başlangıç tarihi MÖ 200 olur.', 'Ancient mode starts at 200 BC.')),
     setupRow,
     el('div.form-actions', {}, submit));
   form.addEventListener('submit', async (e) => {
@@ -176,6 +181,7 @@ function createCard() {
       adminDisplayNameEn: '',
       adminUsername: username,
       adminPassword: pass.value,
+      era: era.value === 'ancient' ? 'ancient' : 'modern',
     };
     if (!body.name) return formError(form, t('Komite adını yazın.', 'Enter the committee name.'), name.input);
     if (!body.adminUsername) return formError(form, t('Bir kullanıcı adı yazın (ör. kriz_masasi).', 'Enter a username (e.g. crisis_staff).'), user);

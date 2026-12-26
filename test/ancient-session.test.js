@@ -106,6 +106,32 @@ test('session:update rejects invalid era values', () => {
   }), (err) => err.name === 'OpError' && err.messageEn === 'The era is invalid');
 });
 
+test('snapshot and backup restore preserve era data', () => {
+  const session = newSessionData({ name: 'Ancient restore', era: 'ancient', admin: admin() });
+  applyOp(session, session.profiles[0], { kind: 'snapshot:create', name: 'Ancient', nameEn: 'Ancient' });
+  const snapshot = session.snapshots.at(-1);
+  assert.equal(snapshot.data.era, 'ancient');
+
+  applyOp(session, session.profiles[0], { kind: 'session:update', patch: { settings: { era: 'modern' } } });
+  applyOp(session, session.profiles[0], { kind: 'snapshot:restore', id: snapshot.id });
+  assert.equal(session.settings.era, 'ancient');
+
+  const empty = newSessionData({ name: 'Ancient empty', era: 'ancient', admin: admin() });
+  applyOp(empty, empty.profiles[0], { kind: 'snapshot:create', name: 'Ancient', nameEn: 'Ancient' });
+  const saved = empty.snapshots.at(-1);
+  applyOp(empty, empty.profiles[0], { kind: 'session:update', patch: { settings: { era: 'modern' } } });
+  applyOp(empty, empty.profiles[0], { kind: 'snapshot:restore', id: saved.id });
+  assert.equal(empty.settings.era, 'ancient');
+
+  const backupData = { ...saved.data, era: 'ancient', gameDate: '2201-01-01' };
+  applyOp(empty, empty.profiles[0], { kind: 'session:update', patch: { settings: { era: 'modern' } } });
+  applyOp(empty, empty.profiles[0], { kind: 'backup:restore', id: '20261225-120000-000' }, {
+    backup: { id: '20261225-120000-000', createdAt: 1, data: backupData },
+  });
+  assert.equal(empty.settings.era, 'ancient');
+  assert.equal(empty.settings.gameDate, '2201-01-01');
+});
+
 test('ancient session survives upgrade without changing its era or date', () => {
   const ancient = newSessionData({ name: 'Ancient', era: 'ancient' });
   const serialized = JSON.stringify(ancient);

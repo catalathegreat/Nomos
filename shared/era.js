@@ -82,12 +82,14 @@ export function formatStoredGameDate(iso, opts = {}) {
 export function addStoredGameDays(iso, days) {
   const parsed = parseIso(iso);
   if (!parsed) return null;
-  const n = Math.max(0, Math.trunc(Number(days) || 0));
+  const raw = Math.trunc(Number(days) || 0);
+  if (raw < 0) return '';
+  const n = raw;
   const dt = new Date(0);
   dt.setUTCHours(0, 0, 0, 0);
   dt.setUTCFullYear(parsed.y, parsed.mo - 1, parsed.d);
   dt.setUTCDate(dt.getUTCDate() + n);
   const y = dt.getUTCFullYear();
-  if (y > 9999) return '9999-12-31';
+  if (y < 1 || y > 2400) return '';
   return `${pad4(y)}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
 }

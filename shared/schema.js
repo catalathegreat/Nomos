@@ -9,7 +9,6 @@ import { normalizeCommand, normalizeOrder } from './command-base.js';
 import { BATTLE_SIDE_MAX } from './battle-limits.js';
 import { normalizeEconomy } from './economy.js';
 import { normalizeShares } from './share-entry.js';
-import { eraOf, formatStoredGameDate, addStoredGameDays } from './era.js';
 
 export const APP_NAME = 'Zorby Map';
 
@@ -570,8 +569,22 @@ export const normalizeRecovering = normalizeRepairs;
 
 // SPEC-v8 8: oyun tarihine gun ekler ("YYYY-MM-DD" + n gun). Gecersiz tarih null; 9999 yilini asan sonuc 9999-12-31'de durur
 export function addGameDays(date, days, opts = {}) {
-  const era = opts.settings ? eraOf(opts.settings) : eraOf({ era: opts.era });
-  if (era === 'ancient') return addStoredGameDays(normalizeGameDate(date), days);
+  const era = opts.settings && opts.settings.era === 'ancient' ? 'ancient'
+    : opts.era === 'ancient' ? 'ancient' : 'modern';
+  if (era === 'ancient') {
+    const normalized = normalizeGameDate(date, { era });
+    if (!normalized) return null;
+    const raw = Math.trunc(Number(days) || 0);
+    if (raw < 0) return '';
+    const [y, mo, day] = normalized.split('-').map(Number);
+    const dt = new Date(Date.UTC(2000, mo - 1, day));
+    dt.setUTCFullYear(y);
+    dt.setUTCDate(dt.getUTCDate() + raw);
+    const yy = dt.getUTCFullYear();
+    if (yy < 1 || yy > 2400) return '';
+    const pad = (x, w = 2) => String(x).padStart(w, '0');
+    return `${pad(yy, 4)}-${pad(dt.getUTCMonth() + 1)}-${pad(dt.getUTCDate())}`;
+  }
   const d = normalizeGameDate(date);
   if (!d) return null;
   const n = Math.max(0, Math.trunc(Number(days) || 0));
@@ -773,7 +786,8 @@ export function normalizeGameDate(v, opts = {}) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v.trim());
   if (!m) return null;
   const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
-  const era = opts.settings ? eraOf(opts.settings) : eraOf({ era: opts.era });
+  const era = opts.settings && opts.settings.era === 'ancient' ? 'ancient'
+    : opts.era === 'ancient' ? 'ancient' : 'modern';
   if (y < 1 || (era === 'ancient' && y > 2400) || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
   const dt = new Date(Date.UTC(2000, mo - 1, d));
   dt.setUTCFullYear(y);
@@ -785,7 +799,16 @@ export function normalizeGameDate(v, opts = {}) {
 export function formatGameDate(v, opts = {}) {
   const iso = normalizeGameDate(v);
   if (!iso) return '';
-  return formatStoredGameDate(iso, opts);
+  const era = opts.settings && opts.settings.era === 'ancient' ? 'ancient'
+    : opts.era === 'ancient' ? 'ancient' : 'modern';
+  const [y, mo, d] = iso.split('-');
+  if (era === 'ancient') {
+    const stored = Number(y);
+    if (stored < 1 || stored > 2400) return '';
+    const bc = 2401 - stored;
+    return opts.lang === 'en' ? `${d}/${mo}/${bc} BC` : `${d}/${mo}/MÖ ${bc}`;
+  }
+  return `${d}/${mo}/${y}`;
 }
 
 // Gun saati ve hava (settings.conditions). Varsayilan gunduz / acik.

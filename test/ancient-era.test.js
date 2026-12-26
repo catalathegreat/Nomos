@@ -98,4 +98,6 @@ test('schema modern output stays byte-compatible and ancient opts are era-aware'
   assert.equal(addGameDays('2026-12-30', 5), '2027-01-04');
   assert.equal(addGameDays('9999-12-30', 10), '9999-12-31');
   assert.equal(addGameDays('2201-12-31', 1, { era: 'ancient' }), '2202-01-01');
+  assert.equal(addGameDays('2400-12-31', 1, { era: 'ancient' }), '');
+  assert.equal(addGameDays('0001-01-01', -1, { era: 'ancient' }), '');
 });
