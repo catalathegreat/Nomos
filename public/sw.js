@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Bildirim iscisi (v19 bildirim kolu); zararsiz arayuz kodu.
+// Nomos: kurgusal Model BM kriz haritasi. Bildirim iscisi (v19 bildirim kolu); zararsiz arayuz kodu.
 // Tek isi: yeni bulten icin sistem bildirimi gostermek ve bildirime tiklaninca uygulama sekmesini one getirmek.
 // Android Chrome sayfadan `new Notification` acmaz; bildirim bir service worker kaydindan gosterilmelidir.
 // Bilerek YOK: fetch dinleyicisi (istekler yakalanmaz, sayfa her zaman sunucudan gelir), onbellek, push aboneligi, depo.
@@ -43,13 +43,13 @@ self.addEventListener('activate', (event) => { event.waitUntil(self.clients.clai
 
 self.addEventListener('message', (event) => {
   const msg = event.data;
-  if (!msg || typeof msg !== 'object' || msg.type !== 'zorby:notify') return;
+  if (!msg || typeof msg !== 'object' || msg.type !== 'nomos:notify') return;
   const from = event.source && typeof event.source.id === 'string' ? event.source.id : '';
   event.waitUntil((async () => {
     // Kullanici uygulamanin bir sekmesine bakiyorsa sistem bildirimi gereksiz (ses ve sayfa ici bildirim yeter)
     const list = (await windows()).filter(sameOrigin);
     if (list.some((c) => c.focused === true && c.visibilityState === 'visible')) return;
-    await self.registration.showNotification(str(msg.title, TITLE_MAX) || 'Zorby Map', cleanOptions(msg.options, from));
+    await self.registration.showNotification(str(msg.title, TITLE_MAX) || 'Nomos', cleanOptions(msg.options, from));
   })());
 });
 
@@ -67,6 +67,6 @@ self.addEventListener('notificationclick', (event) => {
       return;
     }
     try { await target.focus(); } catch { /* odak izni yok: mesaj yine gider */ }
-    target.postMessage({ type: 'zorby:open-bulletin', bulletinId: str(data.bulletinId, ID_MAX), sessionId: str(data.sessionId, ID_MAX) });
+    target.postMessage({ type: 'nomos:open-bulletin', bulletinId: str(data.bulletinId, ID_MAX), sessionId: str(data.sessionId, ID_MAX) });
   })());
 });
