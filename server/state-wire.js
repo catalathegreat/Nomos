@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Buyuk iletilerin tele hizli yazimi (docs/SPEC-v47.md D4). 110 delege
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Buyuk iletilerin tele hizli yazimi (docs/SPEC-v47.md D4). 110 delege
 // ayni anda girince her birine yaklasik 2 MB tam durum bastan yaziliyordu. Izleyicilere giden ikonlarin cogu ve kartlarin hemen hepsi ayni
 // iceriktedir: metinleri bir kez yazilir, izleyicinin durumu bu parcalardan birlesir. Teldeki bicim Socket.IO'nun kendi bicimidir (istemci
 // degismez); kimin neyi gordugune karismaz, yalniz suzulmus kopyayi yazar.

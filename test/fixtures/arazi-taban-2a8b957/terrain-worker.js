@@ -1,5 +1,5 @@
 // SPEC-v27 2 bekcisi: 2a8b957'deki server/terrain-worker.js dosyasinin donmus kopyasi (degismedi; ./terrain.js bu klasordeki kopya).
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Cephe arazi iscisi (SPEC-v26 4.3). Buyuk catismanin
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Cephe arazi iscisi (SPEC-v26 4.3). Buyuk catismanin
 // yakin ciftlerinin gorus hatti hesabi ana is parcacigini tutmasin ve cekirdekler arasinda bolunsun diye burada kosar.
 // workerData { zoom, cities: [{ lat, lng }], tiles: [[anahtar, width, height, SharedArrayBuffer]], missing: [anahtar] }.
 // Disk, ag ve oturum verisi yok; dosemeler ana is parcaciginin bellegindeki dosemelerin paylasilan kopyasidir.

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kasanin geri / ileri alinmasi (docs/denetim/v50-2026-12-20/kol-d.md).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kasanin geri / ileri alinmasi (docs/denetim/v50-2026-12-20/kol-d.md).
 // Tek kural, butun ulkelerde: kasaya yazan ve DURAN islemlerin listesi tutulur, kasa her zaman o listeden cikar. Listenin basi (sira 0) ilk yazimdan
 // onceki kasadir; girilmemisse bas yoktur. Geri alinan yazim listeden duser, ileri alinan kendi yerine doner; hepsi donunce kasa bastaki halindedir.
 // Elle yazilan tutar kendinden oncekilerin yerine gecer.

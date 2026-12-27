@@ -1,4 +1,4 @@
-// Proje dosyasi (.zorby) disa/ice aktarma. Istege bagli AES-GCM 256 sifreleme (WebCrypto).
+// Proje dosyasi (.nomos) disa/ice aktarma. Istege bagli AES-GCM 256 sifreleme (WebCrypto).
 // SPEC-v7 1.3: sunucu kriz turlarini ayri dosyalarda tutar ama proje dosyasina eskisi gibi icerikleriyle (snapshots[].data)
 // koyar; bu bicim eski surumle de acilir. Ice aktarmada sunucu icerikleri yine ayri dosyalara yazar.
 // Anahtar: PBKDF2-SHA256, 310000 tur, rastgele 16 baytlik salt; 12 baytlik rastgele IV.
@@ -7,7 +7,7 @@ import * as ui from '../ui.js';
 import { t, pick, errorText } from '/shared/i18n.js';
 import { fetchServerInfo } from '../shell.js';
 
-export const PROJECT_FORMAT = 'zorby-map-project';
+export const PROJECT_FORMAT = 'nomos-map-project';
 export const PROJECT_VERSION = 1;
 const KDF_ITERATIONS = 310000;
 const MAX_FILE_BYTES = 60 * 1024 * 1024;
@@ -108,7 +108,7 @@ export function isEncrypted(obj) {
 export async function decryptProject(file, pass) {
   const obj = await readProjectFile(file);
   if (!isEncrypted(obj)) return obj;
-  if (obj.format && obj.format !== PROJECT_FORMAT) throw codedError('Bu dosya bir Zorby Map proje dosyası değil', 'This file is not a Zorby Map project file', 'NOT_PROJECT');
+  if (obj.format && obj.format !== PROJECT_FORMAT) throw codedError('Bu dosya bir Nomos proje dosyası değil', 'This file is not a Nomos project file', 'NOT_PROJECT');
   const iterations = obj.kdf && Number.isFinite(obj.kdf.iterations) ? obj.kdf.iterations : KDF_ITERATIONS;
   if (iterations < 1000 || iterations > 10000000) throw codedError('Proje dosyası bozuk (anahtar türetme ayarı)', 'The project file is corrupt (key derivation setting)', 'CORRUPT');
   let salt; let iv; let data;
@@ -143,18 +143,18 @@ export function isTemplateFile(p) {
 // Ice aktarmadan once kaba dogrulama (asil denetim sunucuda)
 export function validateProject(p) {
   if (!p || typeof p !== 'object') throw codedError('Proje dosyası boş ya da bozuk', 'The project file is empty or corrupt', 'CORRUPT');
-  if (p.format && p.format !== PROJECT_FORMAT) throw codedError('Bu dosya bir Zorby Map proje dosyası değil', 'This file is not a Zorby Map project file', 'NOT_PROJECT');
+  if (p.format && p.format !== PROJECT_FORMAT) throw codedError('Bu dosya bir Nomos proje dosyası değil', 'This file is not a Nomos project file', 'NOT_PROJECT');
   if (!p.format && !(Array.isArray(p.profiles) && Array.isArray(p.items))) {
     if (p.type === 'FeatureCollection' || p.type === 'Feature') {
       throw codedError('Bu bir GeoJSON dosyası. Oturuma girdikten sonra sağ üstteki hesap menüsünden "İçe aktar (KML/GeoJSON)" ile ekleyin.',
         'This is a GeoJSON file. After signing in, add it with "Import (KML/GeoJSON)" in the account menu at the top right.', 'IS_GEOJSON');
     }
-    throw codedError('Bu dosya bir Zorby Map proje dosyası değil', 'This file is not a Zorby Map project file', 'NOT_PROJECT');
+    throw codedError('Bu dosya bir Nomos proje dosyası değil', 'This file is not a Nomos project file', 'NOT_PROJECT');
   }
   // SPEC-v17 A: sablon dosyasi (surum 2 + template true) profil tasimaz; Kriz Masasi hesabi acarken sorulur (K-12)
   if (isTemplateFile(p)) return p;
   if (Number.isFinite(p.version) && p.version > PROJECT_VERSION) {
-    throw codedError('Bu proje dosyası daha yeni bir Zorby Map sürümüyle oluşturulmuş', 'This project file was created by a newer version of Zorby Map', 'TOO_NEW');
+    throw codedError('Bu proje dosyası daha yeni bir Nomos sürümüyle oluşturulmuş', 'This project file was created by a newer version of Nomos', 'TOO_NEW');
   }
   if (!Array.isArray(p.profiles) || !p.profiles.some((x) => x && x.role === 'admin')) {
     throw codedError('Proje dosyasında Kriz Masası (admin) hesabı yok', 'The project file has no Crisis Staff (admin) account', 'NO_ADMIN');
@@ -187,7 +187,7 @@ function stamp(d = new Date()) {
 
 function safeName(s) {
   const map = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', Ç: 'C', Ğ: 'G', İ: 'I', Ö: 'O', Ş: 'S', Ü: 'U' };
-  return String(s || 'zorby-map').replace(/[çğıöşüÇĞİÖŞÜ]/g, (c) => map[c]).replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'zorby-map';
+  return String(s || 'nomos-map').replace(/[çğıöşüÇĞİÖŞÜ]/g, (c) => map[c]).replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'nomos-map';
 }
 
 function statsGrid(st) {
@@ -284,8 +284,8 @@ export async function exportProjectDialog(ctx) {
     ui.el('label.field', {}, ui.el('span', {}, t('Dosya şifresi', 'File password')), pass1),
     ui.el('label.field', {}, ui.el('span', {}, t('Şifre (tekrar)', 'Password (again)')), pass2),
     ui.el('p.zm-note', {}, t(
-      'Şifreli dosyada oturum adı da şifrelenir; dosya adı genel olur (zorby-map-tarih.zorby).',
-      'In an encrypted file the session name is encrypted too; the file gets a generic name (zorby-map-date.zorby).',
+      'Şifreli dosyada oturum adı da şifrelenir; dosya adı genel olur (nomos-map-tarih.nomos).',
+      'In an encrypted file the session name is encrypted too; the file gets a generic name (nomos-map-date.nomos).',
     )),
     ui.el('p.zm-note', {}, t('Görsel yedeği (.zip) şifrelenmez.', 'The image backup (.zip) is not encrypted.')));
   useEnc.addEventListener('change', () => {
@@ -360,15 +360,15 @@ export async function exportProjectDialog(ctx) {
             }
             const out = encrypt ? await encryptProject(project, pass1.value) : project;
             // Sifreli dosyanin adi da oturum adini tasimaz (dosya adi her yerde acik metindir).
-            const base = encrypt ? 'zorby-map' : safeName(project.name || project.nameEn || sessionName);
-            ui.download(`${base}-${stamp()}.zorby`, JSON.stringify(out), 'application/json');
+            const base = encrypt ? 'nomos-map' : safeName(project.name || project.nameEn || sessionName);
+            ui.download(`${base}-${stamp()}.nomos`, JSON.stringify(out), 'application/json');
             // gorsel yedegi: proje dosyasi indikten sonra; gorseller sifrelenmez (pencerede yazar)
             let media = null;
             if (hasBulletinMedia && withMedia.checked && store && store.raw.session) {
               if (btn) btn.textContent = t('Görseller hazırlanıyor...', 'Preparing the images...');
               try {
                 const zip = await fetchMediaArchive(store.raw.session.id);
-                ui.download(`${encrypt ? 'zorby-map' : base}-gorseller-${stamp()}.zip`, zip, 'application/zip');
+                ui.download(`${encrypt ? 'nomos-map' : base}-gorseller-${stamp()}.zip`, zip, 'application/zip');
                 media = { ok: true };
               } catch (e) {
                 media = { ok: false, error: ui.errorMessage(e) };
@@ -417,7 +417,7 @@ async function askPassword(fileName, attempt) {
 
 // Doner: { sessionId, code, name } ya da null
 export async function importProjectDialog() {
-  const file = await ui.pickFile('.zorby,.json,application/json');
+  const file = await ui.pickFile('.nomos,.json,application/json');
   if (!file) return null;
   if (file.size > MAX_FILE_BYTES) { ui.toast(t('Dosya çok büyük', 'The file is too large'), 'error'); return null; }
 

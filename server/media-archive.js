@@ -6,7 +6,7 @@
 //   gorseller/<gorselId>.<uzanti> orijinal baytlar (uzanti turden: png, jpg, webp, gif)
 //   kucuk/<gorselId>.<uzanti>     kucuk gorunum (varsa)
 // manifest.json:
-//   { format: 'zorby-map-media', version: 1, exportedAt, app,
+//   { format: 'nomos-map-media', version: 1, exportedAt, app,
 //     media: [{ id, mime, name, bytes, sha256, w, h, clean?, preview?: { mime, bytes, sha256 } }],
 //     bulletins: [{ id, media: [gorselId...], text: true|false, createdAt, updatedAt, visibility }] }
 //   bulletins: hangi gorsel hangi bultene bagliydi. text false: bulten yalniz gorselden olusuyordu (proje ice aktarma
@@ -28,7 +28,7 @@ import {
   MEDIA_ID_RE, MEDIA_MIMES, MEDIA_EXT, MEDIA_DIM_MAX, BULLETINS_MAX, BULLETIN_MEDIA_MAX, bulletinVisibility,
 } from '../shared/bulletins.js';
 
-export const ARCHIVE_FORMAT = 'zorby-map-media';
+export const ARCHIVE_FORMAT = 'nomos-map-media';
 export const ARCHIVE_VERSION = 1;
 export const MANIFEST_NAME = 'manifest.json';
 export const MANIFEST_MAX_BYTES = 2 * 1024 * 1024;
@@ -60,8 +60,8 @@ export class ArchiveError extends Error {
 }
 
 const damaged = () => new ArchiveError(
-  'Görsel yedeği bozuk ya da Zorby Map\'in indirdiği dosya değil. Dosyayı açıp yeniden paketlemeyin; indirildiği haliyle yükleyin.',
-  'The image backup is damaged or is not the file Zorby Map downloaded. Do not unpack and repack it; upload it exactly as it was downloaded.');
+  'Görsel yedeği bozuk ya da Nomos\'in indirdiği dosya değil. Dosyayı açıp yeniden paketlemeyin; indirildiği haliyle yükleyin.',
+  'The image backup is damaged or is not the file Nomos downloaded. Do not unpack and repack it; upload it exactly as it was downloaded.');
 const badList = () => new ArchiveError('Görsel yedeğinin listesi geçersiz.', 'The list inside the image backup is invalid.');
 const offList = () => new ArchiveError('Görsel yedeğinde listede olmayan bir dosya var.', 'The image backup contains a file that is not on its list.');
 const checksum = () => new ArchiveError('Görsel yedeği bozulmuş: bir dosyanın içerik özeti tutmuyor.', 'The image backup is corrupted: the checksum of a file does not match.');

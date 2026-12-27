@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. SPEC-v31: katman icinde oge sirasi (listOrder).
+// Nomos: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. SPEC-v31: katman icinde oge sirasi (listOrder).
 // Istege bagli ust duzey oge alani; yalniz sol paneldeki sirayi belirler, haritadaki cizim sirasi (dizi sirasi) degismez.
 // Kural (sunucu, istemci ve delege suzmesi ayni islevi kullanir): ayni katmanda listOrder'i olanlar artan listOrder'la,
 // esitlikte dizi sirasiyla; listOrder'i olmayanlar sonra, dizi sirasiyla. Katmanda hic alan yoksa dizi sirasi aynen.

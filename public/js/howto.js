@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v44 2.5 (D-21): hesap menusu > Yardım > "Nasıl yapılır?".
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v44 2.5 (D-21): hesap menusu > Yardım > "Nasıl yapılır?".
 // Her kart bir is: uc kisa adim ve "Göster". "Göster" yalniz ilgili yeri acar ya da isaretler; hicbir sey yazmaz. Masada 10, delegede 4 kart
 // (gozlemcide ulkesi olmadigi icin 3). Telefonda kartlar kapali baslar. Pencere hesap menusunden gec yuklenir (main-account.js).
 import { store } from './store.js';

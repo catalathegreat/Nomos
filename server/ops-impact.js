@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Savasin ulkelere etkisi (docs/SPEC-v41.md 2): battle:apply'in ulke
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Savasin ulkelere etkisi (docs/SPEC-v41.md 2): battle:apply'in ulke
 // adimi ve raporun onizlemesi (battle:impact). Catisma, cephe savasi ve uzaktan vurus ayni yoldan gecer. Onizleme ayri bir hesap
 // degildir: ayni battle:apply oturumun sig kopyasinda calisir, ekrana onun yazdigi satirlar gider. Yalniz Kriz Masasi; rapor ve bu
 // satirlar delegeye hic gitmez.

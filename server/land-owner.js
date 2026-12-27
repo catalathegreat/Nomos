@@ -1,7 +1,7 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Yayindaki haritada noktanin sahibi ve bir islemin el degistirdigi
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Yayindaki haritada noktanin sahibi ve bir islemin el degistirdigi
 // noktalar (docs/SPEC-v46.md 2, 3.8). Sira server/country-at.js ile ayni: ulkeler, ustlerinde en son eklenen devlet. Fark: yalniz herkese acik
 // sinir ve devlet sayilir (yayin bekleyen ya da yalniz masanin gordugu toprak ekonomiyi oynatmaz; delege yayini sayilardan okurdu). Yazmaz.
-import { borderBaseOf } from '../shared/border-base.js';
+import { borderBaseOf, countryBaseFile } from '../shared/border-base.js';
 import { isProvinceCode } from '../shared/admin1.js';
 import { effectiveVisibility } from '../shared/visibility.js';
 import { baseOf, byLat, geomHasPoint, latRow, partsOf } from './country-at.js';
@@ -13,7 +13,7 @@ const isState = (it) => isObj(it) && it.type === 'polygon' && it.kind === 'state
 // Bir kaydin yayindaki bicimi: { geom, next } ya da null (haritada yok). next: yayin bekleyen sinir (GONE: haritadan kalkacak). links: bagli oteki kayitlar
 function countryShape(view, code) {
   const ov = isObj(view.countries) ? view.countries[code] : null;
-  const base = baseOf(borderBaseOf(view.settings)).get(code) || null;
+  const base = baseOf(countryBaseFile(view.settings)).get(code) || null;
   if (!isObj(ov) || !view.open(ov)) return base && { geom: base };
   if (ov.hidden) return null;
   const p = isObj(ov.pending) ? ov.pending : {};
@@ -28,7 +28,7 @@ export function publishedMap(state, show = '', under = null) {
   const layers = new Map((state.layers || []).map((l) => [l.id, l]));
   const view = { ...state, open: (e) => (!!show && e.id === show) || effectiveVisibility(e, layers.get(e.layerId)).mode === 'public' };
   const own = Object.keys(isObj(state.countries) ? state.countries : {}).filter((c) => !isProvinceCode(c));
-  const codes = new Set([...own, ...baseOf(borderBaseOf(state.settings)).keys()]);
+  const codes = new Set([...own, ...baseOf(countryBaseFile(state.settings)).keys()]);
   const countries = [...codes].map((c) => [c, countryShape(view, c)]).filter(([, x]) => x);
   if (under) countries.sort(([a], [b]) => Number(under.has(a)) - Number(under.has(b)));
   const states = (state.items || []).filter(isState).map((it) => [it.id, stateShape(view, it)]).filter(([, x]) => x).reverse();

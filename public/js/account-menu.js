@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Hesap menusunun kayit noktalari (SPEC-v17 2.2, K-9).
+// Nomos: kurgusal Model BM kriz haritasi. Hesap menusunun kayit noktalari (SPEC-v17 2.2, K-9).
 // Kollar main.js'e yazmadan hesap menusune satir ekler: sablon (A) ve kronoloji (C) 'file' grubuna. main.js iki yerde
 // yayar: Dosya grubunda "Proje dosyasini indir" satirindan sonra 'file', "Geri sayim" satirindan sonra 'committee'.
 // SPEC-v18 K4: 'view' Gorunum grubunda "Altlik ayarlari" satirindan once (yazi boyutu; herkes gorur).

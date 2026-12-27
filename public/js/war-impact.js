@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catisma raporunun "Ülkelere etkisi" bolumu (docs/SPEC-v41.md
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catisma raporunun "Ülkelere etkisi" bolumu (docs/SPEC-v41.md
 // 2.2): her ulke bir iki kisa satir. Rakamlar sunucunun battle:impact onizlemesindendir (battle:apply ile ayni hesap); uygulanmis
 // raporda raporun tasidigi satirlar yazilir. Rapor yalniz Kriz Masasinda acilir. Butun sayilar oyun verisidir.
 import { store } from './store.js';

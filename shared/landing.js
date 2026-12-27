@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Denizden cikarma (docs/SPEC-v44.md 1.4): catisma istegi
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Denizden cikarma (docs/SPEC-v44.md 1.4): catisma istegi
 // landing: true tasirken yolu denizle kesilen taarruz ikonu karsi kiyiya cikar. Saf kod; butun sayilar oyun dengesidir.
 import { kmToRoute } from './strike.js';
 import { relationOf, unitCategory } from './units.js';

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ulke katmaninin saf geometri islemleri (bol, birlestir, denetim) ve
+// Nomos: kurgusal Model BM kriz haritasi. Ulke katmaninin saf geometri islemleri (bol, birlestir, denetim) ve
 // geometri iscisi (v19: public/js/countries.js'ten tasindi). Zararsiz arayuz kodu.
 import { yieldToBrowser } from './render.js';
 import { asset } from './asset.js';

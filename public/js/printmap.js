@@ -15,7 +15,7 @@ import { legendEntries } from './legend.js';
 import { isFxPlaying } from './battlefx.js';
 import { t, pick } from '/shared/i18n.js';
 
-const LS_LIGHT_BASE = 'zorby.print.lightBase';
+const LS_LIGHT_BASE = 'nomos.print.lightBase';
 // doseme bekleme ust siniri: salonda beklemek bos kareden daha kotu
 export const PRINT_WAIT_MS = 6000;
 // kagit lejantinda en fazla satir; fazlasi "+n taraf daha" (SPEC-v38: lejant yalniz taraflar)
@@ -364,7 +364,7 @@ function realEnv() {
 }
 
 // Menuden ve Ctrl+P'den acilan pencere. Kriz Masasinda gorunum secimi (varsayilan "Herkese acik gorunum", hatirlanmaz);
-// koyu altlikta "Acik altlikla yazdir" kutusu (varsayilan isaretli, tercih zorby.print.lightBase).
+// koyu altlikta "Acik altlikla yazdir" kutusu (varsayilan isaretli, tercih nomos.print.lightBase).
 export async function openPrintDialog() {
   if (dialogOpen || isPrinting()) return;
   if (!getMap()) return;

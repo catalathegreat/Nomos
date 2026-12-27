@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Klavye kisayollarinin tek kaydi (docs/SPEC-v25.md 8).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Klavye kisayollarinin tek kaydi (docs/SPEC-v25.md 8).
 // Ipuclari, menuler, panel dugmeleri ve "?" penceresi bu tablodan okur. Hafif modul: agir baglari olan dagitici (match, when, run)
 // shortcut-keys.js'tedir ve initShortcuts ile yuklenir; tabloya kendi islevlerini yazar.
 // Satir: { id, keys: [[tus, ...], ...], group, level: 'all'|'author'|'admin', label, hintOnly?, mouse?, also?, scope?, match?, when?,

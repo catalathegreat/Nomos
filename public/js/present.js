@@ -18,7 +18,7 @@ import { presentSlot, onPresentSlots } from './present-slots.js';
 import { inviteQrText, qrKindPolicy, qrMarkup } from './invite-qr-core.js';
 
 export const PRESENT_SCALES = Object.freeze(['1', '1.5', '2']);
-export const SCALE_KEY = 'zorby.presentScale';
+export const SCALE_KEY = 'nomos.presentScale';
 export const CARD_RECENT_MS = 10 * 60 * 1000; // sunum acilinca son 10 dakikanin karti
 export const QUEUE_MAX = 3;
 const CARD_MIN_MS = 8000;

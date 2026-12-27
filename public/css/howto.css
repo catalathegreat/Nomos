@@ -1,4 +1,4 @@
-/* Zorby Map: kurgusal Model BM kriz haritasi. "Nasıl yapılır?" kartlari (docs/SPEC-v44.md 2.5; public/js/howto.js) ve delegenin karsilama penceresi. Yalniz tema belirtecleri; telefonda dokunma alani en az 44 px. */
+/* Nomos: kurgusal Model BM kriz haritasi. "Nasıl yapılır?" kartlari (docs/SPEC-v44.md 2.5; public/js/howto.js) ve delegenin karsilama penceresi. Yalniz tema belirtecleri; telefonda dokunma alani en az 44 px. */
 .modal.wide.hw-modal { width: min(1060px, calc(100vw - 32px)); max-width: none; }
 .hw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; align-items: start; }
 .hw-card { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }

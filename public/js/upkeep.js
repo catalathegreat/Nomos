@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Toplu bakim (docs/SPEC-v44.md 1.1): coklu secimde, komutanlikta ve
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Toplu bakim (docs/SPEC-v44.md 1.1): coklu secimde, komutanlikta ve
 // uygulanmis raporda "Hepsini ikmal et", "Hazir olanlari onar", "Yaralilar donsun". Her dugme tek islem ({ ids }), tek Geri al; bildirim kac
 // birligin etkilendigini ve kacinin neden atlandigini soyler. Yalniz Kriz Masasinin kendi gorunumunde.
 import { t } from '/shared/i18n.js';

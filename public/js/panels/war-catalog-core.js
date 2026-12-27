@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; hazir birlik katalogu penceresinin saf islevleri
+// Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; hazir birlik katalogu penceresinin saf islevleri
 // (SPEC-v20 3). DOM istemez, Node testinde sinanir (test/v20-katalog-cekirdek.test.js). Puanlar soyut 0-100 oyun
 // degeridir, katalogda gercek teknik veri yoktur. Kayit bicimi tools/katalog_uret.mjs ciktisidir (public/data/katalog.json).
 import { t, pick, getLang } from '/shared/i18n.js';

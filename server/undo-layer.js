@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Katman gorunurlugunu geri / ileri alirken gizlilik (v49 X-5).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Katman gorunurlugunu geri / ileri alirken gizlilik (v49 X-5).
 // Katman gizlenirken icindekilerin delegeye giden hali kisa ozetlerle adima yazilir (adimin katman kaydi: hid { who, marks }). Katman geri
 // almayla yeniden aciliyorsa icinde yalniz o gun gorulmus ogeler olabilir: gizliyken eklenen ya da degisen tek oge bile varsa katman
 // kaydi 'unseen' ile atlanir (server/undo.js). Ozet gorunurlugu katmandan gelen kayitlar icindir; kendi gorunurlugu olan oge katmanla acilmaz.

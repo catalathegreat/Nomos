@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ulke sinirlarinin kisa tasinmasi (SPEC-v44 3.4); saf, zararsiz kod.
+// Nomos: kurgusal Model BM kriz haritasi. Ulke sinirlarinin kisa tasinmasi (SPEC-v44 3.4); saf, zararsiz kod.
 // Halka noktalari bir oncekine fark olarak, tam sayiyla yazilir: [x0,y0,dx,dy,...] / scale. Ayni dosya yari boyutta iner ve KAYIPSIZ acilir:
 // olcege tam oturmayan sayi oldugu gibi, dize olarak durur. Sunucu paketler (static-gzip.js), istemci acar (countries-core.js).
 const SCALES = [1000, 10000, 100000];

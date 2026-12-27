@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v17 B: tur oynaticisi (serit, klavye, yukleme, hata). Yalniz Kriz
+// Nomos: kurgusal Model BM kriz haritasi. SPEC-v17 B: tur oynaticisi (serit, klavye, yukleme, hata). Yalniz Kriz
 // Masasi; roundplay-entry.js bir dugmeye basilinca import() ile yukler. Zararsiz arayuz kodu.
 // - Tur icerigi GET /api/sessions/:sid/rounds/:rid ile gelir (Authorization basligi; jeton adrese yazilmaz). Tur listesi
 //   var olan snapshot:list ile (salt okunur op). Oynatici hicbir sey yazmaz, delegeye hicbir sey gitmez, yalniz acildigi

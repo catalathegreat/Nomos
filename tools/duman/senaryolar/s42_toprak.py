@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s42: toprakla birlikte ulke durumu, isgal (SPEC-v41 4).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s42: toprakla birlikte ulke durumu, isgal (SPEC-v41 4).
 #  - Il aktar: Hatay Suriye'ye verilirken "Ülke durumu da paylaşılsın" bolumu payi ve tesisi soyler; kaydirici payi degistirir; Ver'den sonra
 #    durum degismez (taslak), delege hicbir sey okumaz; yayinda iki kartin nufusu birlikte degisir, toplam ayni, liman Suriye'nin olur; tek Geri al
 #  - isgal: dusman birligi petrol sahasinin yaninda: haritada isaret, panelde "İşgal altında", ulke penceresinde ozet; "Çevredeki birlikler
@@ -17,13 +17,13 @@ SIFRE = 'Duman-42-Deneme'
 HATAY = 'TUR-2289'
 KUVEYT = [f'KWT-{n}' for n in (1663, 1664, 1665, 1666, 1667, 3506)]
 LUBNAN = [f'LBN-{n}' for n in (3022, 3023, 3024, 3025, 3059, 3060)]
-BAGLAR_JS = "() => (window.zorbyStore.raw.session.settings.ties || []).map((t) => t.kind + ':' + t.a + ':' + t.b).sort().join()"
+BAGLAR_JS = "() => (window.nomosStore.raw.session.settings.ties || []).map((t) => t.kind + ':' + t.a + ':' + t.b).sort().join()"
 ISARETLE_JS = """(iller) => { const pen = document.querySelector('#modal-root .modal.zm-pt-modal');
   for (const c of iller) { const n = pen.querySelector(`input[data-code="${c}"]`); if (n && !n.checked) n.click(); } }"""
 KILIS = 'TUR-4841'
 ALAN = '[data-field="{}"]'
-GOV_JS = """(id) => { const g = (window.zorbyStore.raw.govs || {})[id]; return g ? { pop: g.econ && g.econ.population, taslak: !!((window.zorbyStore.raw.countries[id] || {}).pending || {}).geometry } : null; }"""
-SAHIP_JS = "(id) => { const it = window.zorbyStore.raw.items.find((i) => i.id === id); return it && it.economy ? it.economy.owner : null; }"
+GOV_JS = """(id) => { const g = (window.nomosStore.raw.govs || {})[id]; return g ? { pop: g.econ && g.econ.population, taslak: !!((window.nomosStore.raw.countries[id] || {}).pending || {}).geometry } : null; }"""
+SAHIP_JS = "(id) => { const it = window.nomosStore.raw.items.find((i) => i.id === id); return it && it.economy ? it.economy.owner : null; }"
 ROZET_JS = "() => document.querySelectorAll('.leaflet-marker-icon .zm-eco-p[data-eco=\"siege\"]').length"
 GORUNUM_JS = "([lat, lng, z]) => import('/js/map.js').then((m) => { m.getMap().setView([lat, lng], z, { animate: false }); })"
 TABAN_JS = "() => import('/js/countries-core.js').then((m) => m.loadedBorderBase())"
@@ -31,12 +31,12 @@ TABAN_JS = "() => import('/js/countries-core.js').then((m) => m.loadedBorderBase
 HIZLI_JS = """(iller) => { const W = Worker.prototype; const eski = W.postMessage; W.postMessage = function (...a) { setTimeout(() => eski.apply(this, a), 300); };
   const pen = document.querySelector('#modal-root .modal.zm-pt-modal'); pen.querySelector('input[value="country:IRQ"]').click();
   setTimeout(() => { for (const c of iller) pen.querySelector(`input[data-code="${c}"]`).click(); }, 390); setTimeout(() => { W.postMessage = eski; }, 2000); }"""
-SEC_OGE = "(id) => window.zorbyStore.select({ kind: 'item', id })"
+SEC_OGE = "(id) => window.nomosStore.select({ kind: 'item', id })"
 DURUM_AC = "(id) => import('/js/gov-dialog.js').then((m) => { m.openGovDialog(id); })"
 
 
 def resim(sayfa, ad):
-    klasor = os.environ.get('ZORBY_T_RESIM')
+    klasor = os.environ.get('NOMOS_T_RESIM')
     if klasor:
         sayfa.screenshot(path=os.path.join(klasor, f'{ad}.png'))
 
@@ -125,7 +125,7 @@ def kos(o):
     p.locator('.modal-foot .btn').first.click()
     p.wait_for(state='detached')
     # 2. yayin
-    masa.evaluate(f"() => window.zorbyStore.select({{ kind: 'country', id: '{HATAY}' }})")
+    masa.evaluate(f"() => window.nomosStore.select({{ kind: 'country', id: '{HATAY}' }})")
     masa.locator(S['yayinla_seridi']).click()
     onay = masa.locator(S['pencere']).last
     onay.wait_for()
@@ -189,7 +189,7 @@ def kos(o):
     o.giris(en, 'kriz_masasi')
     ortak.bekle(en, lambda: en.evaluate(TABAN_JS) == 'il', ms=15000, ne='EN: il tabanı / il base')
     en.evaluate(GORUNUM_JS, [35, 38, 6])
-    en.evaluate("() => { window.zorbyStore.select({ kind: 'country', id: 'SYR' }); import('/js/countries-splitmerge.js').then((m) => { m.splitWithLine({ type: 'LineString', coordinates: [[38.6, 31], [38.6, 38.5]] }); }); }")
+    en.evaluate("() => { window.nomosStore.select({ kind: 'country', id: 'SYR' }); import('/js/countries-splitmerge.js').then((m) => { m.splitWithLine({ type: 'LineString', coordinates: [[38.6, 31], [38.6, 38.5]] }); }); }")
     bol = en.locator(S['pencere']).last
     bol.locator(ALAN.format('split.name')).fill('Jazira 42')
     ortak.bekle(en, lambda: 'Jazira 42' in bol.locator('.shr-line').inner_text() and not bol.locator(S['pencere_birincil']).is_disabled(), ms=20000, ne='bölme payı / split share')
@@ -198,15 +198,15 @@ def kos(o):
         raise SenaryoHatasi('bölme penceresi yana taşıyor / the split window overflows')
     bol.locator(ALAN.format('split.name')).press('Enter')
     bol.wait_for(state='detached')
-    yeni = ortak.bekle(en, lambda: en.evaluate("() => (window.zorbyStore.raw.items.find((i) => i.title === 'Jazira 42') || {}).id || null"), ms=15000, ne='yeni devlet / new state')
-    if en.evaluate(GOV_JS, yeni) is not None or sur.evaluate("(t) => window.zorbyStore.raw.items.some((i) => i.title === t)", 'Jazira 42'):
+    yeni = ortak.bekle(en, lambda: en.evaluate("() => (window.nomosStore.raw.items.find((i) => i.title === 'Jazira 42') || {}).id || null"), ms=15000, ne='yeni devlet / new state')
+    if en.evaluate(GOV_JS, yeni) is not None or sur.evaluate("(t) => window.nomosStore.raw.items.some((i) => i.title === t)", 'Jazira 42'):
         raise SenaryoHatasi('yeni devlet yayından önce göründü / the new state showed before publishing')
     en.evaluate("() => import('/js/countries-draft.js').then((m) => m.publishCountry('SYR'))")
     d = ortak.bekle(en, lambda: en.evaluate(GOV_JS, yeni), ms=15000, ne='yeni devletin kartı / card of the new state')
     if d['pop'] + en.evaluate(GOV_JS, 'SYR')['pop'] + en.evaluate(GOV_JS, 'TUR')['pop'] != 107000000:
         raise SenaryoHatasi(f'bölmede nüfus toplamı / population total after the split: {d}')
     # 5c. toprak aktar penceresi: cizilen alanin payi
-    en.evaluate("() => { window.zorbyStore.select({ kind: 'country', id: 'TUR' }); import('/js/countries-transfer.js').then((m) => { m.transferWithPolygon({ type: 'Polygon', coordinates: [[[40.5, 37.3], [42.2, 37.3], [42.2, 38.4], [40.5, 38.4], [40.5, 37.3]]] }); }); }")
+    en.evaluate("() => { window.nomosStore.select({ kind: 'country', id: 'TUR' }); import('/js/countries-transfer.js').then((m) => { m.transferWithPolygon({ type: 'Polygon', coordinates: [[[40.5, 37.3], [42.2, 37.3], [42.2, 38.4], [40.5, 38.4], [40.5, 37.3]]] }); }); }")
     tp = en.locator(S['pencere']).last
     ortak.bekle(en, lambda: tp.locator('.shr-line').count() == 1 and '1 facility' in tp.locator('.shr-line').inner_text(), ms=20000, ne='toprak aktar payı / transfer share')
     tp.locator('.shr').scroll_into_view_if_needed()
@@ -258,7 +258,7 @@ def kos(o):
     ortak.bekle(masa, lambda: not p.locator(S['pencere_birincil']).is_disabled(), ne='Ver açık / Give enabled')
     p.locator(S['pencere_birincil']).click()
     p.wait_for(state='detached', timeout=20000)
-    ortak.bekle(masa, lambda: masa.evaluate("() => ((window.zorbyStore.raw.countries.LBN || {}).pending || {}).govInto") == 'SYR', ms=15000, ne='birleşme taslakta / the join is in the draft')
+    ortak.bekle(masa, lambda: masa.evaluate("() => ((window.nomosStore.raw.countries.LBN || {}).pending || {}).govInto") == 'SYR', ms=15000, ne='birleşme taslakta / the join is in the draft')
     if masa.evaluate(BAGLAR_JS) != 'sanction:LBN:IRN' or [c for c in ks.cerceve if 'govInto' in c]:
         raise SenaryoHatasi('yaptırım yayından önce oynadı ya da taslak delegeye gitti / moved before publishing')
     masa.evaluate("() => import('/js/countries-draft.js').then((m) => m.publishCountry('SYR'))")
@@ -268,7 +268,7 @@ def kos(o):
     masa.keyboard.press('Control+z')
     ortak.bekle(masa, lambda: masa.evaluate(BAGLAR_JS) == 'sanction:LBN:IRN', ms=15000, ne='tek Geri al / one undo')
     masa.keyboard.press('Control+z')
-    ortak.bekle(masa, lambda: not masa.evaluate("() => (window.zorbyStore.raw.countries.LBN || {}).pending"), ms=15000, ne='taslak da geri alındı / the draft is undone too')
+    ortak.bekle(masa, lambda: not masa.evaluate("() => (window.nomosStore.raw.countries.LBN || {}).pending"), ms=15000, ne='taslak da geri alındı / the draft is undone too')
 
     # 6. 375 px
     _, tel, _ = o.baglam('telefon', kip='telefon', boyut=(375, 812))

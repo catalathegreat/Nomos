@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkeden ulkeye para (docs/SPEC-v47.md B1): iki kasada ne olacaginin hesabi.
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkeden ulkeye para (docs/SPEC-v47.md B1): iki kasada ne olacaginin hesabi.
 // Saf modul: pencere (public/js/gov-pay.js) onizler, sunucu (server/ops-gov-pay.js) ayni hesabi yazar. Butun tutarlar oyun verisidir.
 //
 // Kural: verenin kasasindan dusen tutar, alanin kasasina o gunku kurla girer. Kasasi bos (bilinmeyen) veren, parayi ic borca yazarak verir (yeni

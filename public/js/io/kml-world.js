@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v49 H-4, H-8: KML ve GeoJSON'da 180. meridyen.
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v49 H-4, H-8: KML ve GeoJSON'da 180. meridyen.
 // Saf islevler (DOM yok; test/v49-a-dikis.test.js).
 //
 // Uygulamada 180'i asan sekil kesintisiz boylamla saklanir (178, 188). KML 2.2 boylami -180..180 ister; Google Haritalar ve

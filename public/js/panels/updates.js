@@ -103,7 +103,7 @@ let exifNote = null;
 let stripBox = null; // "Konum ve cihaz bilgisini sil" kutusu (SPEC-v12 madde 8)
 let attachSeq = 0;
 // SPEC-v12 madde 8: tercih bu tarayicida kalir (varsayilan acik). Depolama kapaliysa (gizli pencere) varsayilan.
-const STRIP_KEY = 'zorby.mediaStrip';
+const STRIP_KEY = 'nomos.mediaStrip';
 function stripPref() {
   try { return localStorage.getItem(STRIP_KEY) !== '0'; } catch { return true; }
 }
@@ -800,7 +800,7 @@ export function markOwnBulletin(b) {
 
 // ---------------------------------------------------------------- yazma kutusu: gorseller (SPEC-v11 karar 11)
 
-// Sunucunun tek gorsel siniri (ZORBY_MEDIA_MAX_MB ile degisebilir); sorulamazsa varsayilan 15 MB
+// Sunucunun tek gorsel siniri (NOMOS_MEDIA_MAX_MB ile degisebilir); sorulamazsa varsayilan 15 MB
 async function mediaMaxBytes() {
   if (!mediaLimits) {
     try { mediaLimits = await api.mediaInfo(); } catch { mediaLimits = null; }

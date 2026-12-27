@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlik kartinda her puanin altindaki tek cumle (SPEC-v47 C2): puan
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlik kartinda her puanin altindaki tek cumle (SPEC-v47 C2): puan
 // neyi degistirir, nereden sonra degistirmez. Sayilar elle yazilmaz: ayni kartin 50 ve 100 puanlik hali motorun kendi satir hesabindan
 // (shared/combat-factors.js buildLine) gecer, sinirlar motorun sabitleridir. Yalniz Kriz Masasinda, kart acilinca iner (war.js).
 import { t } from '/shared/i18n.js';

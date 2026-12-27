@@ -1,7 +1,7 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kim hangi topragi tutuyor (docs/SPEC-v46.md 2, 3.2, 3.3). Yalniz
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kim hangi topragi tutuyor (docs/SPEC-v46.md 2, 3.2, 3.3). Yalniz
 // okur: server/land.js (pay), server/ops-gov-setup.js (gercek veri), GET gov-land (pencerelerin onizlemesi). Butun sayilar oyun verisidir.
 import { isGovKey, isStateKey, offMap } from '../shared/gov.js';
-import { borderBaseOf } from '../shared/border-base.js';
+import { countryBaseFile } from '../shared/border-base.js';
 import { landRow } from '../shared/land-row.js';
 import { hasOwn, isObj } from './ops-helpers.js';
 import { baseOf, geomHasPoint, partsOf } from './country-at.js';
@@ -61,7 +61,7 @@ export function holdings(map, settings) {
 // Bugunku haritanin okunmasi. show: herkese acik olmasa da sayilan devlet (masanin yayinlamadan kurdugu). Islem basina bir kez kurulur
 export function landReader(s, show = '') {
   const map = publishedMap(s, show);
-  const base = baseOf(borderBaseOf(s.settings));
+  const base = baseOf(countryBaseFile(s.settings));
   const book = holdings(map, s.settings);
   let moved = null;
   // Topragi tabandakinden farkli olabilecek ulkeler: siniri degisen, kalkan, ustunde devlet duran ve onlara degenler

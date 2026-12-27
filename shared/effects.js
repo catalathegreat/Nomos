@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ikonlarin ulkeye etkisi (docs/SPEC-v36.md 1, 2.1-2.3).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ikonlarin ulkeye etkisi (docs/SPEC-v36.md 1, 2.1-2.3).
 // Etki karta yazilmaz, her gosterimde hesaplanir: etkin = taban + toplam (etki x durum carpani). Kartta Kriz Masasinin yazdigi deger
 // taban olarak kalir. Saf modul: DOM, ag ve disk bilmez; sunucu (shared/visibility.js viewOfGov), istemci ve "gozuyle bak" ayni kodu
 // kullanir. Bu modul hicbir modulu ice aktarmaz (shared/schema.js -> economy.js -> effects.js zinciri dongu kurmasin); derece ve alan

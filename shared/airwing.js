@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi. SPEC-v22: ucak gemisinin hava grubu (gemideki hava
+// Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi. SPEC-v22: ucak gemisinin hava grubu (gemideki hava
 // araclari). Sunucu, motor ve istemci ayni kurallari bu dosyadan alir: hangi tur gemiye binebilir, kapasite, sorti secimi ve
 // ozetler. Saf fonksiyonlar: ag, disk, saat yok. Sayilar ve kapasiteler oyun degeridir, gercek teknik veri degildir.
 //

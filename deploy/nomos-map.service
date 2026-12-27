@@ -1,0 +1,55 @@
+# Nomos, Docker'siz sunucu kurulumu: systemd hizmeti (docs/YAYIN.md bolum 3.9). Docker imajiyla (Dockerfile) ayni
+# ayarlar: NODE_ENV=production (kurulum anahtari her istekte sorulur, yerel muafiyet yok), yerel ag adresi yazilmaz,
+# icerik guvenlik politikasi acik. Uygulama yalniz 127.0.0.1:3000'i dinler; disariya Caddy acar (deploy/Caddyfile.node),
+# TRUST_PROXY=1 bu yuzden dogru. Kurulum anahtari ve alan adi /etc/nomos-map/nomos-map.env dosyasinda
+# (ornek: deploy/nomos-map.env.ornek).
+#
+# Kurulum (root olarak, proje /opt/nomos-map altinda):
+#   useradd --system --home /var/lib/nomos-map --shell /usr/sbin/nologin nomos
+#   cd /opt/nomos-map && npm ci --omit=dev --no-audit --no-fund
+#   install -d -m 700 /etc/nomos-map && install -m 600 deploy/nomos-map.env.ornek /etc/nomos-map/nomos-map.env
+#   nano /etc/nomos-map/nomos-map.env        (anahtar: openssl rand -base64 24)
+#   cp deploy/nomos-map.service /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now nomos-map
+# Node baska bir yerdeyse (command -v node) ExecStart satirindaki /usr/bin/node'u degistirin.
+# Gunluk: journalctl -u nomos-map -f    Durdurma: systemctl stop nomos-map (son kayit ve yedek yazilir)
+
+[Unit]
+Description=Nomos
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nomos
+Group=nomos
+WorkingDirectory=/opt/nomos-map
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3000
+Environment=NOMOS_DATA_DIR=/var/lib/nomos-map
+Environment=NOMOS_NO_LAN=1
+Environment=NOMOS_CSP=1
+Environment=TRUST_PROXY=1
+# 2 GB'lik makinede ana is parcacigi 768 MB, savas iscisi 512 MB (compose.yaml ile ayni)
+Environment=NODE_OPTIONS=--max-old-space-size=768
+Environment=NOMOS_WAR_HEAP_MB=512
+# Bostaki komite 30 dk sonra bellekten cikar, ilk erisimde diskten yuklenir (0 = kapali; docs/YAYIN.md 8)
+Environment=NOMOS_IDLE_UNLOAD_MIN=30
+# NOMOS_SETUP_KEY ve NOMOS_PUBLIC_URL burada; buradaki satirlar yukaridakileri ezer
+EnvironmentFile=/etc/nomos-map/nomos-map.env
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+RestartSec=5
+# Kapanista son kayit ve yedek yazilir, kilit kaldirilir
+KillSignal=SIGTERM
+TimeoutStopSec=30
+# /var/lib/nomos-map'i systemd olusturur ve nomos kullanicisina verir
+StateDirectory=nomos-map
+StateDirectoryMode=0750
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

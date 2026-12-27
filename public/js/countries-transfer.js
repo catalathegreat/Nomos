@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Toprak aktarma: veren ve alan secimi, aktarma penceresi ve kaydi
+// Nomos: kurgusal Model BM kriz haritasi. Toprak aktarma: veren ve alan secimi, aktarma penceresi ve kaydi
 // (v19: public/js/countries.js'ten tasindi). Zararsiz arayuz kodu.
 import { withBusy, yieldToBrowser } from './render.js';
 import { ensureItemLayerId } from './draw.js';

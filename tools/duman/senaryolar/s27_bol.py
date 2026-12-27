@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s27: birligi bol, geri birlestir, toplu sec
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s27: birligi bol, geri birlestir, toplu sec
 # (docs/SPEC-v25.md 3, 4, 7.1, 7.2, 7.5, 7.6). Sayilar soyut oyun puanidir.
 #  - 10.000 piyadelik birlik Ozellikler'den bolunur: 10 esit, "Birini ayır" ile biri 2.500; onizleme toplami tutar; Böl tek islem:
 #    ana ikon komutanlik olur ve secilir, 10 parca ona bagli, toplam 10.000
@@ -19,14 +19,14 @@ from ortak import SenaryoHatasi
 from secici import S, ad, sec
 
 BIRLIK = '7. Duman Tümeni'
-TUR_JS = "() => (window.zorbyStore.raw.unitTypes || []).find((u) => u.category === 'infantry').id"
-TARAF_JS = "() => window.zorbyStore.raw.factions.map((f) => ({ id: f.id, name: f.name }))"
-DURUM_JS = """(b) => { const r = window.zorbyStore.raw; const n = (it) => (it.forces || []).reduce((a, x) => a + x.count, 0);
+TUR_JS = "() => (window.nomosStore.raw.unitTypes || []).find((u) => u.category === 'infantry').id"
+TARAF_JS = "() => window.nomosStore.raw.factions.map((f) => ({ id: f.id, name: f.name }))"
+DURUM_JS = """(b) => { const r = window.nomosStore.raw; const n = (it) => (it.forces || []).reduce((a, x) => a + x.count, 0);
   const main = r.items.find((i) => i.title === b);
   if (!main) return null;
   const parca = r.items.filter((i) => i.commandId === main.id);
   return { id: main.id, komutanlik: main.command ? main.command.level : null, ana: n(main), parca: parca.map((i) => i.id),
-    boylar: parca.map(n).sort((x, y) => y - x), toplam: n(main) + parca.reduce((a, i) => a + n(i), 0), secim: window.zorbyStore.selectedItemIds() }; }"""
+    boylar: parca.map(n).sort((x, y) => y - x), toplam: n(main) + parca.reduce((a, i) => a + n(i), 0), secim: window.nomosStore.selectedItemIds() }; }"""
 TASMA_JS = """() => { const m = document.querySelector('#modal-root .modal'); const b = m.querySelector('.modal-body');
   const alt = m.querySelector('.modal-foot').getBoundingClientRect();
   const kucuk = [...m.querySelectorAll('.btn, .icon-btn, .zm-seg-opt')].filter((x) => x.getClientRects().length && x.getBoundingClientRect().height < 43.5)
@@ -48,8 +48,8 @@ HAYALET_YER_JS = """() => { const m = document.querySelector('#modal-root .modal
 
 
 def foto(sayfa, ad_):
-    """ZORBY_DUMAN_FOTO verilmisse pencerenin ekran goruntusu (rapor icin); verilmemisse bir sey yapmaz."""
-    klasor = os.environ.get('ZORBY_DUMAN_FOTO', '').strip()
+    """NOMOS_DUMAN_FOTO verilmisse pencerenin ekran goruntusu (rapor icin); verilmemisse bir sey yapmaz."""
+    klasor = os.environ.get('NOMOS_DUMAN_FOTO', '').strip()
     if klasor:
         sayfa.screenshot(path=os.path.join(klasor, f'kol-a-{ad_}.png'))
 
@@ -150,10 +150,10 @@ def kos(o):
     cubuk.get_by_role('button', name=ad('gorunen_birlikler'), exact=True).click()
     ortak.bekle(masa, lambda: len(masa.evaluate(DURUM_JS, BIRLIK)['secim']) >= 2, ne='görünen birlikler seçildi / visible units selected')
     cubuk.get_by_role('button', name=ad('temizle'), exact=True).click()
-    ortak.bekle(masa, lambda: masa.evaluate('() => !window.zorbyStore.hasMulti() && window.zorbyStore.multiAdd === true'), ne='seçim boş, kip açık / cleared, mode stays on')
+    ortak.bekle(masa, lambda: masa.evaluate('() => !window.nomosStore.hasMulti() && window.nomosStore.multiAdd === true'), ne='seçim boş, kip açık / cleared, mode stays on')
     cubuk.get_by_role('button', name=ad('tarafin_hepsi')).click()
     masa.locator(S['menu']).get_by_role('menuitem').filter(has_text=taraf['name']).click()
-    ortak.bekle(masa, lambda: masa.evaluate('(t) => { const s = window.zorbyStore; const ids = s.selectedItemIds(); return ids.length >= 2 && ids.every((i) => s.rawItem(i).factionId === t); }', taraf['id']),
+    ortak.bekle(masa, lambda: masa.evaluate('(t) => { const s = window.nomosStore; const ids = s.selectedItemIds(); return ids.length >= 2 && ids.every((i) => s.rawItem(i).factionId === t); }', taraf['id']),
                 ne='tarafın bütün birlikleri / all units of the party')
     o.olc('taraf_secimi', len(masa.evaluate(DURUM_JS, BIRLIK)['secim']), birim='')
     cubuk.get_by_role('button', name=ad('cubugu_kapat'), exact=True).click()
@@ -168,8 +168,8 @@ def kos(o):
     satir(masa, d['id']).click()
     masa.locator(S['harita']).focus()
     masa.keyboard.press('Shift+D')
-    IKI_JS = """(b) => { const r = window.zorbyStore.raw; const n = (it) => (it.forces || []).reduce((a, x) => a + x.count, 0);
-      const l = r.items.filter((i) => i.title && i.title.startsWith(b)); return { n: l.length, boy: l.map(n).sort(), secim: window.zorbyStore.selectedItemIds().length }; }"""
+    IKI_JS = """(b) => { const r = window.nomosStore.raw; const n = (it) => (it.forces || []).reduce((a, x) => a + x.count, 0);
+      const l = r.items.filter((i) => i.title && i.title.startsWith(b)); return { n: l.length, boy: l.map(n).sort(), secim: window.nomosStore.selectedItemIds().length }; }"""
     ortak.bekle(masa, lambda: masa.evaluate(IKI_JS, BIRLIK) == {'n': 2, 'boy': [5000, 5000], 'secim': 2}, ne='ikiye bölündü / split in half')
     masa.locator(S['bildirim_geri_al']).first.click()
     durum(masa, lambda x: x['ana'] == 10000 and not x['parca'], 'Geri al / undo')
@@ -178,8 +178,8 @@ def kos(o):
     _, gen, _ = o.baglam('masa-1366', boyut=(1366, 768))
     o.giris(gen, 'kriz_masasi')
     bildirimleri_kapat(gen)
-    b_id = gen.evaluate("() => window.zorbyStore.raw.items.find((i) => i.title === 'B Ordusu').id")
-    gen.evaluate("(id) => window.zorbyStore.select({ kind: 'item', id })", b_id)
+    b_id = gen.evaluate("() => window.nomosStore.raw.items.find((i) => i.title === 'B Ordusu').id")
+    gen.evaluate("(id) => window.nomosStore.select({ kind: 'item', id })", b_id)
     gen.locator(S['birlik_bol']).click()
     p = gen.locator(S['bolme_penceresi'])
     p.wait_for()
@@ -201,7 +201,7 @@ def kos(o):
     _, tel, _ = o.baglam('telefon-masa', kip='telefon', boyut=(375, 812))
     o.giris(tel, 'kriz_masasi')
     bildirimleri_kapat(tel)
-    tel.evaluate("(id) => window.zorbyStore.select({ kind: 'item', id })", d['id'])
+    tel.evaluate("(id) => window.nomosStore.select({ kind: 'item', id })", d['id'])
     b = tel.locator(S['birlik_bol'])
     b.scroll_into_view_if_needed()
     b.tap()

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Iki an arasinda ulke durumlarinda ne degisti (docs/SPEC-v44.md 3.2):
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Iki an arasinda ulke durumlarinda ne degisti (docs/SPEC-v44.md 3.2):
 // kayit karsilastirmasinin ulke satirlari (server/bulletins.js) ve "Bültene yaz" taslagi (public/js/eco-notify.js) ayni hesaptan.
 // Bultene giren metin yalniz newsCards'in varsayilan gozunden kurulur: sunum ekraninin gordugu kartlar (PUBLIC_VIEWER). Gizli bolum, gizli
 // devlet, ordunun ekonomiye etkisi ve masanin olay listesi oraya hic gelmez. Saf modul.

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Kur tahtasi (docs/SPEC-v39.md 7.6, 2.3, 4.7, 6.4; ana oturum karari K-B): Gelismeler
+// Nomos: kurgusal Model BM kriz haritasi. Kur tahtasi (docs/SPEC-v39.md 7.6, 2.3, 4.7, 6.4; ana oturum karari K-B): Gelismeler
 // sekmesinin Dunya bolumunde "Kurlar" sekmesi. Komitede kullanilan paralar ustte (kullanan ulke ve borc kalemi sayisi), her para icin
 // "1 $ = x" ve ters yon, son degisim ve sonen sok payi. Kriz Masasinin iki ayri eylemi vardir: "Kuru belirle" (fx:update rates; yeni
 // deger denge sayilir, ekonomi sarsilmaz) ve "Kur soku" (fx:update shock; enflasyon, ihracat ve ithalat etkilenir, etki 6 ayda yariya

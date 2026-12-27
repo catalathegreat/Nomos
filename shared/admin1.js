@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. Il / vilayet (admin-1) ortak kurallari.
+// Nomos: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. Il / vilayet (admin-1) ortak kurallari.
 // Sunucu (ayar normallestirme, delege suzgeci, gunluk basligi) ve istemci (il katmani) ayni islevleri kullanir.
 //
 // Il degisikligi ulke degisikligiyle AYNI kayittir (s.countries[kod]); kodu il kodudur: 'TUR-4839' bicimi
@@ -8,6 +8,8 @@
 //
 // settings.admin1 = { ULKE: 'public' | 'admin' }: il sinirlari acik ulkeler. 'public' herkesin haritasinda, 'admin'
 // yalniz Kriz Masasinda gorunur; delegenin oturum bilgisine yalniz 'public' olanlar gider (admin1ForViewer).
+
+import { mapSetOf, MAP_SET_MODERN } from './border-base.js';
 
 export const PROVINCE_CODE_RE = /^[A-Z]{3}-[A-Z0-9]{1,4}$/;
 export const ADMIN1_MODES = ['public', 'admin'];
@@ -111,9 +113,12 @@ export function isItemOwner(v) {
   return isOwnerValue(v) && !/^[A-Z]{3}$/.test(v);
 }
 
-// Komite yeni tabanda mi (ulke = illerinin birlesimi). Alan yoksa eski taban.
+// Komite yeni tabanda mi (ulke = illerinin birlesimi). borderBase 'il' veya bir harita seti
+// (carthagerome gibi) seciliyse yeni tabandir: il kaydi ve sahiplik gecerlidir.
 export function isIlBase(settings) {
-  return !!settings && typeof settings === 'object' && settings.borderBase === IL_BASE;
+  if (!settings || typeof settings !== 'object') return false;
+  if (settings.borderBase === IL_BASE) return true;
+  return mapSetOf(settings) !== MAP_SET_MODERN;
 }
 
 // Ilin taban sahibi ('' : hicbir ulke ya da il kodu degil)

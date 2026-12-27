@@ -19,9 +19,9 @@ Dockerfile
 *.md
 BENİ OKU.txt
 .env
-Zorby Map Yedekleri
-zorby-map-yedekler
-Zorby Map 20*.zip
+Nomos Yedekleri
+nomos-map-yedekler
+Nomos 20*.zip
 *-onceki-20*
 .geri-yukleniyor-*
 .tasiniyor-*

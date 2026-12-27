@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ikon panelindeki "Ulkeye etkisi" bolumu (docs/SPEC-v35.md 4.3, SPEC-v36 6.1): bir ikonu
+// Nomos: kurgusal Model BM kriz haritasi. Ikon panelindeki "Ulkeye etkisi" bolumu (docs/SPEC-v35.md 4.3, SPEC-v36 6.1): bir ikonu
 // bir ulkeye baglar (tesis yapar), turunu, bagli oldugu ulkeyi, etkilerini (istikrar gibi kart dereceleri ve sayilari), aylik gelir
 // ve giderini, notunu duzenler. Glifi taninan ikonda tek tikla oneri (tur, ulke ve hazir etki). Tek durum: ikonun ustteki durum
 // yongalari etkiyi surer (hasarli yarim, yok edilmis ve planlanan sifir); bu bolumde yalniz "Kapali" anahtari kalir. Rakamlar
