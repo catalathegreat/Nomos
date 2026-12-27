@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Il agirliklari ve koken agirligi (docs/SPEC-v46.md 2). Saf modul:
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Il agirliklari ve koken agirligi (docs/SPEC-v46.md 2). Saf modul:
 // tabloyu (public/data/il-payi.json) server/land-points.js okur ve linkLandWeights ile verir; tablo yoksa agirlik bilinmez (null) ve hicbir
 // sey toprakla olceklenmez. Butun sayilar oyun verisidir.
 let table = null;

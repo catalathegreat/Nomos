@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Cok ikona dokunan geri al adiminin diskteki hali (docs/SPEC-v47.md D5).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Cok ikona dokunan geri al adiminin diskteki hali (docs/SPEC-v47.md D5).
 // Tarih ilerleyince ya da iki bin birlik birden tasininca her ikon butun haliyle yaziliyordu (2-3 MB); gecmis dosyasi 4 MB'ta doluyordu. Artik
 // yalniz degisen alanlar yazilir, ayni alanlari degisen ikonlar tek tabloda durur (sutunda herkes ayniysa deger bir kez). Tamamlama kurali
 // ulke kartininkiyle aynidir (server/undo-cut.js): geri kalan, adim uygulanacagi an o gunku ikondan alinir; ozeti tutmuyorsa ikon arada

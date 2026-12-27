@@ -17,7 +17,7 @@
 export const SEEN_MAX = 5000;
 const NOTED = -1;
 export const GROUP_MIN = 4; // tek islemde bu kadar ya da daha cok ulke degistiyse listede tek satir
-export const SEEN_PREFIX = 'zorby.updatesSeen.';
+export const SEEN_PREFIX = 'nomos.updatesSeen.';
 const NAME_MAX = 80;
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 
@@ -333,7 +333,7 @@ export function resetSeenMemory() {
 // Harita bir kayda dondu ya da oyun tarihi geri alindi (server/map-notice.js). Bagli olan o an okur; bagli olmayan sonraki girisinde ayni
 // satiri bir kez okur (sunucu her giriste "late" isaretiyle yollar). Okundu bilgisi giris basina bu tarayicidadir: ayni girisi cok kisi
 // kullanir, sunucuda sayac yok. Ilk kez giren okumaz: onun icin harita hep boyleydi.
-export const backKey = (sid, pid) => (sid && pid ? `zorby.back.${sid}.${pid}` : '');
+export const backKey = (sid, pid) => (sid && pid ? `nomos.back.${sid}.${pid}` : '');
 
 // Gorulen gun de oradadir: son kayda donusten ya da soylenen tarih haberinden beri ekranda duran en ileri tarih (sunumda ve arka sekmede de
 // sayilir). "Tarih geri alindi" yalniz bugunku tarih ondan gerideyse, bugunku tarihle soylenir. Hic tarih gormeyene soylenmez.

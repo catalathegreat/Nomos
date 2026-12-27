@@ -341,17 +341,17 @@ function jsonOr(v, fallback) {
   try { return JSON.parse(v); } catch { return fallback; }
 }
 
-const ZORBY_FIELDS = new Set(['zorby_type', 'zorby_icon', 'zorby_status', 'zorby_style', 'zorby_radiusKm', 'zorby_center', 'zorby_arrowHead',
-  'zorby_kind', 'zorby_country', 'zorby_lang', 'zorby_title_tr', 'zorby_title_en', 'zorby_description_tr', 'zorby_description_en',
-  'zorby_name_tr', 'zorby_name_en']);
+const NOMOS_FIELDS = new Set(['nomos_type', 'nomos_icon', 'nomos_status', 'nomos_style', 'nomos_radiusKm', 'nomos_center', 'nomos_arrowHead',
+  'nomos_kind', 'nomos_country', 'nomos_lang', 'nomos_title_tr', 'nomos_title_en', 'nomos_description_tr', 'nomos_description_en',
+  'nomos_name_tr', 'nomos_name_en']);
 
 // Ham ogenin dil bilgisi: _lang (dosyada belirtilen dil, yoksa ''), _alt (diger dildeki metin)
 function langMeta(ext) {
   const z = (k) => (ext[k] ? ext[k].value : '');
-  const lang = LANGS.includes(z('zorby_lang')) ? z('zorby_lang') : '';
+  const lang = LANGS.includes(z('nomos_lang')) ? z('nomos_lang') : '';
   if (!lang) return { _lang: '', _alt: null };
   const o = otherLang(lang);
-  return { _lang: lang, _alt: { title: z(`zorby_title_${o}`).slice(0, LIMITS.title), description: z(`zorby_description_${o}`).slice(0, LIMITS.description) } };
+  return { _lang: lang, _alt: { title: z(`nomos_title_${o}`).slice(0, LIMITS.title), description: z(`nomos_description_${o}`).slice(0, LIMITS.description) } };
 }
 
 function polygonStyleFromKml(style) {
@@ -375,7 +375,7 @@ export function placemarkToItems(pm, ctx) {
   let imageUrl = firstImageUrl(rawDesc);
   const extraLines = [];
   for (const [name, { value, label: lab }] of Object.entries(ext)) {
-    if (ZORBY_FIELDS.has(name)) continue;
+    if (NOMOS_FIELDS.has(name)) continue;
     if (name === 'gx_media_links') {
       const url = value.split(/\s+/).find((u) => /^https?:\/\//i.test(u));
       if (url && !imageUrl) imageUrl = url;
@@ -387,7 +387,7 @@ export function placemarkToItems(pm, ctx) {
 
   const st = extractStatus(cleanTitle(rawTitle), description);
   const z = (k) => (ext[k] ? ext[k].value : '');
-  const status = STATUSES.some((s) => s.key === z('zorby_status')) ? z('zorby_status') : st.status;
+  const status = STATUSES.some((s) => s.key === z('nomos_status')) ? z('nomos_status') : st.status;
   const title = st.title.slice(0, LIMITS.title);
   description = st.description.slice(0, LIMITS.description);
   if (imageUrl.length > LIMITS.url) imageUrl = '';
@@ -396,8 +396,8 @@ export function placemarkToItems(pm, ctx) {
   let style = resolveStyleUrl(styleUrl, styles, maps);
   const inline = child(pm, 'Style');
   if (inline) style = { ...style, ...readStyle(inline) };
-  const zStyle = jsonOr(z('zorby_style'), null);
-  const zType = z('zorby_type');
+  const zStyle = jsonOr(z('nomos_style'), null);
+  const zType = z('nomos_type');
 
   const base = { title, description, imageUrl, status, ...langMeta(ext) };
   const geo = geometriesOf(pm);
@@ -408,9 +408,9 @@ export function placemarkToItems(pm, ctx) {
       items.push({ ...base, type: 'label', geometry: { type: 'Point', coordinates: pt }, style: zStyle || { color: style.labelColor ? style.labelColor.color : undefined } });
       continue;
     }
-    let icon = jsonOr(z('zorby_icon'), null);
+    let icon = jsonOr(z('nomos_icon'), null);
     if (icon && typeof icon === 'object') {
-      stats.icons.zorby = (stats.icons.zorby || 0) + 1;
+      stats.icons.nomos = (stats.icons.nomos || 0) + 1;
     } else {
       const r = myMapsIconFromStyle(styleUrl, style);
       icon = r.icon;
@@ -431,7 +431,7 @@ export function placemarkToItems(pm, ctx) {
       weight: Number.isFinite(style.lineWidth) ? Math.min(20, style.lineWidth) : undefined,
     };
     if (zType === 'arrow' && geo.lines.length === 1) {
-      items.push({ ...base, type: 'arrow', geometry: { type: 'LineString', coordinates: geo.lines[0] }, style: lineStyle, arrowHead: z('zorby_arrowHead') === 'both' ? 'both' : 'end' });
+      items.push({ ...base, type: 'arrow', geometry: { type: 'LineString', coordinates: geo.lines[0] }, style: lineStyle, arrowHead: z('nomos_arrowHead') === 'both' ? 'both' : 'end' });
     } else {
       const geometry = geo.lines.length === 1 ? { type: 'LineString', coordinates: geo.lines[0] } : { type: 'MultiLineString', coordinates: geo.lines };
       items.push({ ...base, type: 'line', geometry, style: lineStyle });
@@ -439,13 +439,13 @@ export function placemarkToItems(pm, ctx) {
   }
 
   if (geo.polys.length) {
-    const center = jsonOr(z('zorby_center'), null);
-    const radius = Number(z('zorby_radiusKm'));
+    const center = jsonOr(z('nomos_center'), null);
+    const radius = Number(z('nomos_radiusKm'));
     if (zType === 'circle' && Array.isArray(center) && center.length === 2 && Number.isFinite(radius) && radius > 0) {
       items.push({ ...base, type: 'circle', geometry: { type: 'Point', coordinates: center }, radiusKm: radius, style: zStyle || {} });
     } else {
       const geometry = geo.polys.length === 1 ? { type: 'Polygon', coordinates: geo.polys[0] } : { type: 'MultiPolygon', coordinates: geo.polys };
-      const kind = ['region', 'state', 'zone'].includes(z('zorby_kind')) ? z('zorby_kind') : 'region';
+      const kind = ['region', 'state', 'zone'].includes(z('nomos_kind')) ? z('nomos_kind') : 'region';
       items.push({ ...base, type: 'polygon', geometry, style: zStyle || polygonStyleFromKml(style), kind });
     }
   }
@@ -498,8 +498,8 @@ export function parseKML(text, opts = {}) {
       } else if (n === 'Folder') {
         const fname = cleanTitle(childText(c, 'name')) || t('Klasör', 'Folder');
         const ext = readExtended(c);
-        const fl = ext.zorby_lang && LANGS.includes(ext.zorby_lang.value) ? ext.zorby_lang.value : '';
-        const alt = fl && ext[`zorby_name_${otherLang(fl)}`] ? ext[`zorby_name_${otherLang(fl)}`].value : '';
+        const fl = ext.nomos_lang && LANGS.includes(ext.nomos_lang.value) ? ext.nomos_lang.value : '';
+        const alt = fl && ext[`nomos_name_${otherLang(fl)}`] ? ext[`nomos_name_${otherLang(fl)}`].value : '';
         visit(c, [...path, fname], { _lang: fl, _alt: fl ? { name: alt.slice(0, LIMITS.name) } : null });
       } else if (n === 'Document') {
         visit(c, path, meta);
@@ -514,7 +514,7 @@ export function parseKML(text, opts = {}) {
 // ---------------------------------------------------------------- tek alan (SPEC-v3 madde 2)
 
 // Kullanici metni tek alandir: dosyadaki metin title/description/name'e gider, *En alanlari bos kalir.
-// Eski Zorby dosyalari (zorby_lang + diger dildeki metin) icin: ana metin bossa diger dildeki metin kullanilir.
+// Eski Nomos dosyalari (nomos_lang + diger dildeki metin) icin: ana metin bossa diger dildeki metin kullanilir.
 export function toSingleField(parsed) {
   const one = (obj, field) => {
     const text = String(obj[field] || '').trim();
@@ -557,7 +557,7 @@ function firstProp(p, keys) {
   return '';
 }
 
-// Zorby'nin yazdigi iki dilli alanlar (title_tr/title_en) varsa dil meta bilgisine cevir
+// Nomos'nin yazdigi iki dilli alanlar (title_tr/title_en) varsa dil meta bilgisine cevir
 function geoLangMeta(p) {
   const has = ['title_tr', 'title_en', 'description_tr', 'description_en'].some((k) => typeof p[k] === 'string');
   if (!has) return { _lang: '', _alt: null };
@@ -654,8 +654,8 @@ export function parseGeoJSON(obj) {
     try { o = JSON.parse(o); } catch { throw new Error(t('GeoJSON okunamadı: geçerli bir JSON değil', 'GeoJSON could not be read: it is not valid JSON')); }
   }
   if (!o || typeof o !== 'object') throw new Error(t('GeoJSON okunamadı', 'GeoJSON could not be read'));
-  if (o.format === 'zorby-map-project') {
-    throw new Error(t('Bu bir Zorby Map proje dosyası. Giriş ekranındaki "Proje dosyasından aç" ile açın.', 'This is a Zorby Map project file. Open it with "Open from project file" on the start screen.'));
+  if (o.format === 'nomos-map-project') {
+    throw new Error(t('Bu bir Nomos proje dosyası. Giriş ekranındaki "Proje dosyasından aç" ile açın.', 'This is a Nomos project file. Open it with "Open from project file" on the start screen.'));
   }
   let features;
   if (o.type === 'FeatureCollection') features = Array.isArray(o.features) ? o.features : [];
@@ -798,7 +798,7 @@ function layerOf(view, id) {
 }
 
 // Katmani olmayan ulke degisiklikleri (layerId: '') sol paneldeki gibi "Ulkeler" klasorune yazilir.
-const COUNTRIES_GROUP = 'zorby:countries';
+const COUNTRIES_GROUP = 'nomos:countries';
 
 function layerName(view, id) {
   if (id === COUNTRIES_GROUP) return t('Ülkeler', 'Countries');
@@ -827,7 +827,7 @@ export function toKML(view, opts = {}) {
   const palette = view.palette || [];
   const styles = new Map();
   const folders = [];
-  const docName = pick(view.session, 'name') || 'Zorby Map';
+  const docName = pick(view.session, 'name') || 'Nomos';
   for (const [layerId, entries] of groupByLayer(view)) {
     if (!entries.length) continue;
     const pms = [];
@@ -845,7 +845,7 @@ export function toKML(view, opts = {}) {
         pms.push(`<Placemark><name>${xmlEscape(nm || e.code)}</name>`
           + (ds ? `<description>${xmlEscape(ds)}</description>` : '')
           + `<styleUrl>#${sd.id}</styleUrl>${extData({
-            zorby_type: 'polygon', zorby_kind: 'state', zorby_country: e.code, zorby_style: ov.style,
+            nomos_type: 'polygon', nomos_kind: 'state', nomos_country: e.code, nomos_style: ov.style,
           })}`
           + `${itemGeometryKml(pseudo)}</Placemark>`);
         continue;
@@ -858,14 +858,14 @@ export function toKML(view, opts = {}) {
       let desc = pick(it, 'description');
       if (it.status === 'unverified' && !desc) desc = '???';
       const ext = {
-        zorby_type: it.type,
-        zorby_status: it.status && it.status !== 'active' ? it.status : '',
-        zorby_icon: it.type === 'marker' ? it.icon : '',
-        zorby_style: it.type !== 'marker' ? it.style : '',
-        zorby_radiusKm: it.type === 'circle' ? String(it.radiusKm) : '',
-        zorby_center: it.type === 'circle' ? homeGeometry(it.geometry).coordinates : '',
-        zorby_arrowHead: it.type === 'arrow' ? it.arrowHead : '',
-        zorby_kind: it.type === 'polygon' ? it.kind : '',
+        nomos_type: it.type,
+        nomos_status: it.status && it.status !== 'active' ? it.status : '',
+        nomos_icon: it.type === 'marker' ? it.icon : '',
+        nomos_style: it.type !== 'marker' ? it.style : '',
+        nomos_radiusKm: it.type === 'circle' ? String(it.radiusKm) : '',
+        nomos_center: it.type === 'circle' ? homeGeometry(it.geometry).coordinates : '',
+        nomos_arrowHead: it.type === 'arrow' ? it.arrowHead : '',
+        nomos_kind: it.type === 'polygon' ? it.kind : '',
         gx_media_links: it.imageUrl || '',
       };
       pms.push(`<Placemark><name>${xmlEscape(itemTitleOut(it))}</name>`
@@ -877,7 +877,7 @@ export function toKML(view, opts = {}) {
     }
   }
   return '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n<Document>\n'
-    + `<name>${xmlEscape(docName)}</name>\n<description>${xmlEscape(t('Zorby Map dışa aktarımı', 'Zorby Map export'))}</description>\n`
+    + `<name>${xmlEscape(docName)}</name>\n<description>${xmlEscape(t('Nomos dışa aktarımı', 'Nomos export'))}</description>\n`
     + `${[...styles.values()].join('\n')}\n${folders.join('\n')}\n</Document>\n</kml>\n`;
 }
 
@@ -940,7 +940,7 @@ export function toGeoJSON(view, opts = {}) {
   }
   return {
     type: 'FeatureCollection',
-    name: pick(view.session, 'name') || 'Zorby Map',
+    name: pick(view.session, 'name') || 'Nomos',
     features,
   };
 }
@@ -1080,7 +1080,7 @@ export async function importFileDialog(ctx) {
   const iconSummary = [
     ist.mm ? t('{n} My Maps ikonu (renkleriyle)', '{n} My Maps icons (with their colors)', { n: ist.mm }) : '',
     ist.mmo ? t('{n} eski My Maps ikonu', '{n} classic My Maps icons', { n: ist.mmo }) : '',
-    ist.zorby ? t('{n} Zorby ikonu', '{n} Zorby icons', { n: ist.zorby }) : '',
+    ist.nomos ? t('{n} Nomos ikonu', '{n} Nomos icons', { n: ist.nomos }) : '',
     ist.fallback ? t('{n} işaretçide ikon tanımı yok (My Maps iğnesi çizilir)', '{n} markers have no icon (the My Maps pin is drawn)', { n: ist.fallback }) : '',
   ].filter(Boolean).join(', ');
   const body = el('div.zm-import', {},

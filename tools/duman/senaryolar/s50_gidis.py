@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s50: ulkenin gidisi, ayin haberleri ve kucuk isler (SPEC-v44 3).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s50: ulkenin gidisi, ayin haberleri ve kucuk isler (SPEC-v44 3).
 # Yari dolu eski komite: Lubnan'in elle girilmis uc alani var, bagli ekonomisi kapali; Misir'in ekonomisi gizli; Turkiye gercek veriyle kurulu.
 # Masa, Turkiye'nin ve Misir'in girisi, 375 px telefonda masa ve Ingilizce masa. Butun rakamlar oyun verisidir. Olcut:
 #  - tarih ilerlemeden cizgi yok; +1 ayla dort kadranin altinda cizgi ve baslangic degeri; gecmis yamayla gelmez, pencere acilinca bir kez istenir
@@ -90,7 +90,7 @@ def masa_akisi(o):
     t = masa.evaluate(KUTU_JS)
     iste('Lübnan: kasa eksiye düştü.' in t and 'Lebanon: the treasury went into the red.' in t, f'Lübnan haberi: {t}', 'the news of Lebanon')
     iste('Mısır' not in t, f'gizli ekonominin haberi: {t}', 'news of a secret economy')
-    iste(not masa.evaluate("() => (window.zorbyStore.raw.bulletins || []).length"), 'bülten kendiliğinden gitti', 'the bulletin was sent by itself')
+    iste(not masa.evaluate("() => (window.nomosStore.raw.bulletins || []).length"), 'bülten kendiliğinden gitti', 'the bulletin was sent by itself')
     o.ekran(masa, '02-taslak')
 
     pen = ac(masa)
@@ -214,7 +214,7 @@ def kopuk_dokunus(o):
     o.giris_ham(d, 'turkiye50', SIFRE)
     d.locator('.wld-card').first.wait_for(state='attached')
     ctx.set_offline(True)
-    d.evaluate("() => { window.zorbyStore.select({ kind: 'country', id: 'TUR' }); document.querySelector('.wld-card[data-owner=\"TUR\"]').click(); }")
+    d.evaluate("() => { window.nomosStore.select({ kind: 'country', id: 'TUR' }); document.querySelector('.wld-card[data-owner=\"TUR\"]').click(); }")
     d.locator('.toast', has_text='bağlantı gelince açılacak').first.wait_for()
     o.ekran(d, '22-kopuk')
     ctx.set_offline(False)
@@ -274,10 +274,10 @@ def sunum_akisi(o):
     o.ekran(s, '50-kaynak')
     s.evaluate("() => import('/js/ui.js').then((u) => u.toast('Mısır kasa +1 Mr', 'info', 60000))")
     s.locator('.toast', has_text='Mısır kasa').wait_for()
-    s.evaluate('() => window.zorbyStore.setPresenting(true)')
+    s.evaluate('() => window.nomosStore.setPresenting(true)')
     ortak.bekle(s, lambda: not s.locator('.toast', has_text='Mısır kasa').count(), ne='masanın bildirimi sunumdan kalktı / the desk notification left the presentation')
     kart_yeri = s.locator('#present-gov')
-    sec = lambda u: s.evaluate("(u) => window.zorbyStore.select({ kind: 'country', id: u })", u)
+    sec = lambda u: s.evaluate("(u) => window.nomosStore.select({ kind: 'country', id: u })", u)
     sec('TUR')
     kart_yeri.wait_for()
     t = metin(kart_yeri)
@@ -289,8 +289,8 @@ def sunum_akisi(o):
     iste('İstikrar' in t and 'Kasa' not in t and 'GSYİH' not in t, f'gizli ekonomi sunumda: {t}', 'a secret economy on the presentation')
     s.keyboard.press('Escape')
     kart_yeri.wait_for(state='detached')
-    iste(s.evaluate('() => window.zorbyStore.isPresenting()'), 'Esc kartla birlikte sunumu da kapattı', 'Esc closed the presentation too')
-    s.evaluate('() => window.zorbyStore.setPresenting(false)')
+    iste(s.evaluate('() => window.nomosStore.isPresenting()'), 'Esc kartla birlikte sunumu da kapattı', 'Esc closed the presentation too')
+    s.evaluate('() => window.nomosStore.setPresenting(false)')
 
 
 def gec_sunum(o):
@@ -301,7 +301,7 @@ def gec_sunum(o):
     o.giris(g, 'kriz_masasi')
     ortak.bekle(g, lambda: bekleyen, ne='sunum parçası istendi / the presentation part was requested')
     g.evaluate("() => import('/js/ui.js').then((u) => u.toast('Mısır kasa +1 Mr', 'info', 60000))")
-    g.evaluate('() => window.zorbyStore.setPresenting(true)')
+    g.evaluate('() => window.nomosStore.setPresenting(true)')
     for r in bekleyen:
         r.continue_()
     g.locator('.present-info').wait_for()

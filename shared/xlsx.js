@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Bagimliliksiz .xlsx okuyucu (docs/SPEC-v35.md 5): hukumet kartini komitenin kendi
+// Nomos: kurgusal Model BM kriz haritasi. Bagimliliksiz .xlsx okuyucu (docs/SPEC-v35.md 5): hukumet kartini komitenin kendi
 // Excel dosyasindan almak icin. Saf modul: DOM, ag ve disk bilmez. Acici (deflate-raw) disaridan verilir: tarayicida
 // inflateRawStream (DecompressionStream), testte node:zlib. Okuyucu hucre degerlerini dondurur; formul okunmaz (formulun
 // onbellekteki sonucu alinir). Bicimden yalniz "yuzde" okunur (SPEC-v37 4.4): styles.xml'de sayi bicimi yuzde olan hucrelerin

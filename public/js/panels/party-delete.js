@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Taraf ve giris pencereleri (v24, docs/tasarim-v24/
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Taraf ve giris pencereleri (v24, docs/tasarim-v24/
 // taraf-tasarim.md 6, 9, 11): ad degistir, rengi degistir, tarafi sil, girisi sil, girisi ayir, ordu ac.
 // Silme iki ayri eylemdir ve onay dugmesi odakli gelmez. Ikon hicbir yolda silinmez.
 import { store } from '../store.js';

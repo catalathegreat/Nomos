@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s31: il aktarma (docs/SPEC-v29.md 3, 4, 5.6-5.11).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s31: il aktarma (docs/SPEC-v29.md 3, 4, 5.6-5.11).
 # Yeni tabanli (settings.borderBase 'il') demo komitesinde:
 #  - ulke panelinin "⋯" menusunden "Il aktar…": yer adiyla arama ("Antakya" Hatay ilini bulur), alici listesinde Suriye "Sinir
 #    komsusu" olarak once; 1366x768'de birinci kat kaydirmasiz; birincil dugme sonucu soyler; Ver tek country:batch: Hatay ilinin
@@ -26,7 +26,7 @@ SANLIURFA = 'TUR-3017'
 ANTAKYA = (36.2, 36.16)  # enlem, boylam
 KILIS_NOKTA = (36.72, 37.12)
 
-DURUM_JS = """(kod) => { const r = window.zorbyStore.raw; const h = r.countries[kod] || null;
+DURUM_JS = """(kod) => { const r = window.nomosStore.raw; const h = r.countries[kod] || null;
   const g = (c) => { const o = r.countries[c]; return !!(o && (o.geometry || (o.pending && o.pending.geometry))); };
   return { var: !!h, owner: h ? h.owner || null : null, pending: h && h.pending ? h.pending.owner || null : null, tur: g('TUR'), syr: g('SYR'),
     base: (r.session.settings || {}).borderBase || null }; }"""
@@ -90,13 +90,13 @@ def vazgec(p):
 
 def alici_varsayilan(masa):
     # (a) il paneli "Baska ulkeye ver…": il secili acilir, alici ilk satir
-    masa.evaluate(f"() => window.zorbyStore.select({{ kind: 'country', id: '{HATAY}' }})")
+    masa.evaluate(f"() => window.nomosStore.select({{ kind: 'country', id: '{HATAY}' }})")
     masa.locator(S['ins_il_ver']).click()
     p = pencere_bekle(masa)
     alici_ilk_secili(masa, 'K1 il paneli: alıcı ilk satır / province panel: first receiver')
     vazgec(p)
     # (b) ulke paneli + arama: il secilmeden alici yok, dugme kapali ve nedenli; il secilince ilk satir; elle secim korunur
-    masa.evaluate("() => window.zorbyStore.select({ kind: 'country', id: 'TUR' })")
+    masa.evaluate("() => window.nomosStore.select({ kind: 'country', id: 'TUR' })")
     masa.locator(S['ins_diger']).click()
     masa.locator(S['acilir_satir'], has_text='İl aktar…').click()
     p = pencere_bekle(masa)
@@ -122,7 +122,7 @@ def alici_varsayilan(masa):
         raise SenaryoHatasi(f'K1 elle seçilen alıcı korunmadı ya da görünmüyor / manual receiver not kept or not visible: {d}')
     vazgec(p)
     # (c) Haritadan sec: ulke panelinden il secilmeden acilir, haritada Kilis'e tiklanir
-    masa.evaluate("() => window.zorbyStore.select(null)")
+    masa.evaluate("() => window.nomosStore.select(null)")
     masa.evaluate(GORUNUM_JS, [36.5, 38.0, 8])
     masa.evaluate("() => import('/js/province-transfer-ui.js').then((m) => { m.openProvinceTransfer({ country: 'TUR' }); })")
     p = pencere_bekle(masa)
@@ -205,7 +205,7 @@ def kos(o):
     ortak.bekle(masa, lambda: masa.evaluate(IL_YUKLU_JS, HATAY), ms=15000, ne='Türkiye illeri yüklendi / provinces loaded')
 
     # 1. menuden: ulke paneli "⋯" › "Il aktar…", yer adiyla arama
-    masa.evaluate("() => window.zorbyStore.select({ kind: 'country', id: 'TUR' })")
+    masa.evaluate("() => window.nomosStore.select({ kind: 'country', id: 'TUR' })")
     masa.locator(S['ins_diger']).click()
     masa.locator(S['acilir_satir'], has_text='İl aktar…').click()
     p = pencere_bekle(masa)
@@ -227,7 +227,7 @@ def kos(o):
     ver(masa, p, 'Ver: Hatay → Suriye')
     d = durum(masa, HATAY, lambda x: x['pending'] == 'SYR' and x['tur'] and x['syr'], 'Hatay Suriye taslağında / Hatay drafted to Syria')
     esit('ana sahip yayına kadar yok / no main owner before publishing', d['owner'], None)
-    son = masa.evaluate("() => window.zorbyStore.raw.log.slice(-1)[0].title")
+    son = masa.evaluate("() => window.nomosStore.raw.log.slice(-1)[0].title")
     esit('günlük / log', son, 'Hatay el değiştirdi: Türkiye → Suriye')
     # delege: taslak ve yeni sahip gelmez
     ortak.bekle(dlg, lambda: dlg.evaluate(DURUM_JS, HATAY)['var'] is False, ne='delegede Hatay kaydı yok / no record for the delegate')
@@ -241,7 +241,7 @@ def kos(o):
     alici_varsayilan(masa)
 
     # 3. haritadan: sag tik "Bu ili ver: Hatay…", sonra Haritadan sec ile Kilis
-    masa.evaluate("() => window.zorbyStore.select(null)")
+    masa.evaluate("() => window.nomosStore.select(null)")
     # Hatay pencerenin solunda gorunur: pencere acilista haritayi kaydirmaz (ilin gorunur oldugu yerde ucus yok)
     masa.evaluate(GORUNUM_JS, [36.5, 38.0, 8])
     x, y = masa.evaluate(PIKSEL_JS, list(ANTAKYA))
@@ -273,7 +273,7 @@ def kos(o):
     bildirimleri_kapat(masa)
 
     # 4. yayin: Hatay'in paneli "Herkese yayinla" (bagli zincir: Turkiye, Suriye, Kilis birlikte)
-    masa.evaluate(f"() => window.zorbyStore.select({{ kind: 'country', id: '{HATAY}' }})")
+    masa.evaluate(f"() => window.nomosStore.select({{ kind: 'country', id: '{HATAY}' }})")
     masa.locator(S['yayinla_seridi']).click()
     onay = masa.locator(S['pencere']).last
     onay.wait_for()
@@ -284,10 +284,10 @@ def kos(o):
     satir_olc(masa, 'masa TR 1366x768', 4)
     durum(dlg, HATAY, lambda x: x['owner'] == 'SYR', 'delege yeni sahibi görür / the delegate sees the new owner')
     durum(dlg, KILIS, lambda x: x['owner'] == 'SYR', 'delege Kilis / delegate Kilis')
-    dlg.evaluate(f"() => window.zorbyStore.select({{ kind: 'country', id: '{HATAY}' }})")
+    dlg.evaluate(f"() => window.nomosStore.select({{ kind: 'country', id: '{HATAY}' }})")
     ortak.bekle(dlg, lambda: 'Suriye' in dlg.locator(S['denetci']).inner_text(), ms=15000, ne='delege panelinde Suriye / Syria in the panel')
     esit('delegede il aktarma düğmesi yok / no transfer button for the delegate', dlg.locator(S['ins_il_ver']).count(), 0)
-    dlg.evaluate("() => window.zorbyStore.select(null)")
+    dlg.evaluate("() => window.nomosStore.select(null)")
     dlg.evaluate(GORUNUM_JS, [36.5, 36.6, 8])
     x, y = dlg.evaluate(PIKSEL_JS, list(ANTAKYA))
     dlg.mouse.click(x, y, button='right')
@@ -303,7 +303,7 @@ def kos(o):
     o.giris(masa_en, 'kriz_masasi')
     ortak.bekle(masa_en, lambda: masa_en.evaluate(TABAN_JS) == 'il', ms=15000, ne='EN: il tabanı / il base')
     bildirimleri_kapat(masa_en)
-    masa_en.evaluate(f"() => window.zorbyStore.select({{ kind: 'country', id: '{HATAY}' }})")
+    masa_en.evaluate(f"() => window.nomosStore.select({{ kind: 'country', id: '{HATAY}' }})")
     satir_olc(masa_en, 'masa EN 1366x768', 4)
     ce.close()
 
@@ -328,7 +328,7 @@ def kos(o):
     tp.locator('.modal-foot .btn').first.click()
     tp.wait_for(state='detached')
     # telefonda il paneli: eylem satiri tasmaz
-    tel.evaluate(f"() => window.zorbyStore.select({{ kind: 'country', id: '{HATAY}' }})")
+    tel.evaluate(f"() => window.nomosStore.select({{ kind: 'country', id: '{HATAY}' }})")
     satir_olc(tel, 'telefon TR 375x812', 4)
 
 

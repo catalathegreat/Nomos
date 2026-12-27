@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Dis iliskiler: satiri olmayan ulkeyle iliski notrdur (SPEC-v46 O1,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Dis iliskiler: satiri olmayan ulkeyle iliski notrdur (SPEC-v46 O1,
 // shared/neutral-relations.js). Liste yalniz notrden ayrilanlari gosterir; otekiler tek satirda durur, masa acip kaydirinca satir dogar.
 import { store } from './store.js';
 import { el } from './ui.js';

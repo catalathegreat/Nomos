@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Acilis gorunumu ve kayitli gorunumler (SPEC-v15 5).
+// Nomos: kurgusal Model BM kriz haritasi. Acilis gorunumu ve kayitli gorunumler (SPEC-v15 5).
 // Sag altta harita denetimi (.zm-views-ctl): "Benim bolgem" (acilis gorunumu atanmis delege ve gozlemci, Kriz Masasi o
 // tarafin gozuyle bakarken) ve Kriz Masasina "Kayitli gorunumler" menusu. Sunumda denetim gizli, 1-9 tuslari ilk dokuz
 // kayitli gorunume gider. Taraflar paneline iki kanca: homeViewMenuItems (satir menusu) ve homeViewDetailRow (ayrinti).

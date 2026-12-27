@@ -1,4 +1,4 @@
-// Zorby Map kriz turlari ayri dosyada (SPEC-v7 1): <dataDir>/snapshots/<oturumId>/<turId>.json
+// Nomos kriz turlari ayri dosyada (SPEC-v7 1): <dataDir>/snapshots/<oturumId>/<turId>.json
 //
 // - Tur dosyasi turun tam icerigini tasir: { format, version, sessionId, id, name, nameEn, createdAt, by, auto?, data }.
 //   data bugunku kriz turu icerigidir (ops.js roundContent: katmanlar, ogeler, ulkeler, renk etiketleri, savas verisi).
@@ -13,7 +13,7 @@ import crypto from 'node:crypto';
 import { writeFileSynced, renameWithRetry } from './db.js';
 import { missing, readTextRetry, readTextRetrySync } from './read-retry.js';
 
-export const ROUND_FORMAT = 'zorby-map-round';
+export const ROUND_FORMAT = 'nomos-map-round';
 export const ROUND_VERSION = 1;
 // Tur kimligi dosya adidir: yol disina cikamasin (eski surum kimlikleri de bu bicimde: n_xxxxxxxx)
 export const ROUND_ID_RE = /^[a-z]+_[a-z0-9]{6,24}$/;

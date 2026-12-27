@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Savas motorunun sabitleri ve tablolari (shared/combat.js'ten tasindi,
+// Nomos: kurgusal Model BM kriz haritasi. Savas motorunun sabitleri ve tablolari (shared/combat.js'ten tasindi,
 // v19): akis, kesif, tahkimat, cephane, dayaniklilik, ihtiyat, karargah, birlesik silahlar, saat ve hava. Zararsiz kod.
 import { OBSERVER_KM } from './strike.js';
 import { VETERANCY_MAX, VETERANCY_LEVELS as LEVEL_LABELS } from './schema.js';

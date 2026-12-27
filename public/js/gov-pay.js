@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkeden ulkeye para penceresi (docs/SPEC-v47.md B1) ve dis destek satirinin
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkeden ulkeye para penceresi (docs/SPEC-v47.md B1) ve dis destek satirinin
 // ayari (B3). Yalniz Kriz Masasi; dugmeye basinca iner. Pencere iki kasanin once ve sonrasini sunucunun hesabiyla (shared/gov-pay.js) gosterir.
 import { store } from './store.js';
 import { op } from './api.js';

@@ -72,6 +72,7 @@ export {
 
 export { DEFAULT_BALANCE, BALANCE_LIMITS, normalizeBalance, haversineKm } from './strike.js';
 // Tur sinirlari units.js'te tek yerde (istemci ve sunucu da oradan okur); motorun eski disa aktarimi korunur
+export { MIN_ROUNDS, MAX_ROUNDS, DEFAULT_ROUNDS } from './units.js';
 
 // SPEC-v22: ucak gemisinin hava grubu (embarked) icin simulateBattle'in yardimcilari. Duzeltme D-3 (v22 3. gecis): bu
 // bloklar modul duzeyindedir, cunku simulateBattle govdesine eklendiklerinde islevin bayt kodu V8'in TurboFan sinirini

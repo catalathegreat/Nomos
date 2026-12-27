@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s28: komutanliklar (SPEC-v25 5).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s28: komutanliklar (SPEC-v25 5).
 # Uc sekme: masa, Kuzey delegesi, Guney delegesi (dusman). Olcut:
 #  - "Komutanlik koy": bir pencere, Shift+tiklarla uc komutanlik; adlar ayri; yalniz kendi tarafina acik dogar
 #  - "Birlik bagla" kipi: haritada gercek tiklar birikir, yanlis taraf tiki kipi kapatmaz, gizli birlikte "kendi tarafına göster"
@@ -22,13 +22,13 @@ ALAN = '#modal-root [data-field="{}"]'
 AGAC = '#command-tree-host'
 SATIR = '#command-tree-host .cmd-row[data-id="{}"]'
 CUBUK = '#map-wrap > .zm-pickbar'
-DEPO_JS = 'window.zorbyStore'
-NOKTA_JS = """(id) => { const it = window.zorbyStore.view().itemsById.get(id); const [lng, lat] = it.geometry.coordinates;
+DEPO_JS = 'window.nomosStore'
+NOKTA_JS = """(id) => { const it = window.nomosStore.view().itemsById.get(id); const [lng, lat] = it.geometry.coordinates;
   return import('/js/map.js').then((m) => { const p = m.getMap().latLngToContainerPoint([lat, lng]); const b = document.querySelector('#map').getBoundingClientRect();
     return [b.left + p.x, b.top + p.y]; }); }"""
 GIT_JS = "([lat, lng, z]) => import('/js/map.js').then((m) => { m.getMap().setView([lat, lng], z, { animate: false }); })"
-KOMUTLAR_JS = "() => window.zorbyStore.raw.items.filter((i) => i.command).map((i) => ({ id: i.id, ad: i.title, taraf: i.factionId }))"
-SAY_JS = "() => { window.__n28 = 0; window.zorbyStore.on('change', (x) => { if (!x || !x.meta) window.__n28++; }); }"
+KOMUTLAR_JS = "() => window.nomosStore.raw.items.filter((i) => i.command).map((i) => ({ id: i.id, ad: i.title, taraf: i.factionId }))"
+SAY_JS = "() => { window.__n28 = 0; window.nomosStore.on('change', (x) => { if (!x || !x.meta) window.__n28++; }); }"
 CIZGI_JS = "() => { const p = document.querySelector('.leaflet-zCommand-pane path.zm-cmd-line'); return p ? (p.getAttribute('d') || '').split('M').length - 1 : 0; }"
 
 

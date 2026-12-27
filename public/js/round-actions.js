@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Gecmis paneli "Kriz turlari" bolumunun kayit noktalari (SPEC-v17 2.2).
+// Nomos: kurgusal Model BM kriz haritasi. Gecmis paneli "Kriz turlari" bolumunun kayit noktalari (SPEC-v17 2.2).
 // Tur oynaticisi (B) panels/log.js'e yazmadan basliga ve her tur satirina dugme ekler ve onizleme surerken yazma
 // dugmelerini kilitler. panels/log.js bu modulu okur:
 //   registerRoundsHeaderAction(fn)  fn() -> dugum | dugum dizisi | null; baslik satirina eklenir

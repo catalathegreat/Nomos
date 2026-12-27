@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v17 C: "Kronoloji indir (.html)" menu kaydi ve penceresi.
+// Nomos: kurgusal Model BM kriz haritasi. SPEC-v17 C: "Kronoloji indir (.html)" menu kaydi ve penceresi.
 // - Satir hesap menusunun Dosya grubunda (registerAccountMenuRows('file', ...), U-17); yalniz Kriz Masasi ve taraf
 //   gozu/sunum/onizleme disinda (info.admin && !info.viewing); baglanti yokken pasif ve nedeni yazar.
 // - Pencere her acilista "yalnız herkese açık" kipiyle baslar; kip tarayicida SAKLANMAZ (K-14). Yalniz gorsel kutusu

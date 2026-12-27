@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v49 D-11: duz metindeki http ve https adresleri dokunulabilir olur.
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v49 D-11: duz metindeki http ve https adresleri dokunulabilir olur.
 // Metin HTML diye yorumlanmaz: parcalar metin dugumu ve <a> olarak kurulur. Adresin sonundaki noktalama baglantiya girmez.
 import { el } from './ui.js';
 

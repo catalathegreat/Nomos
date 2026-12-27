@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Kriz Masasina ozel gecici soket olaylari (SPEC-v16 2.2). Zararsiz kod.
+// Nomos: kurgusal Model BM kriz haritasi. Kriz Masasina ozel gecici soket olaylari (SPEC-v16 2.2). Zararsiz kod.
 // Kalici veri, op, gunluk ve geri alma yok. Kol B (sunum uzaktan, present:*) ve kol C (kim duzenliyor, presence:*)
 // buraya birer modul kaydeder (server/staff-modules.js). server/realtime.js bes kancayi cagirir: olusturma,
 // connection (io.on('connection') icinde; modul kendi socket.on olaylarini burada baglar), ready (soket ilk tam

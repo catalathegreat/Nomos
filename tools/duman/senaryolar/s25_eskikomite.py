@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s25: eski komitede taraflar
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s25: eski komitede taraflar
 # (docs/tasarim-v24/taraf-tasarim.md 5, 7, 8, 10, 11; akis.md 4.7). Demo komitesi eski bicimdedir: giris ve ordular ayri.
 #  - acilista hicbir sey yazilmaz; sekme basindaki oneriden Eslestir acilir, iki giris iki orduya tek islemle baglanir
 #  - toplu ekleme onizlemesi: iki hazir ve bir hatali satir; dugme "2 tarafi ekle", hatali satir kutuda kalir; "Hepsi
@@ -14,11 +14,11 @@ import ortak
 from ortak import SenaryoHatasi
 from secici import S, ad, sec
 
-DURUM_JS = """() => { const r = window.zorbyStore.raw; return {
+DURUM_JS = """() => { const r = window.nomosStore.raw; return {
   rev: r.session.rev ?? null,
   factions: r.factions.map((f) => ({ id: f.id, name: f.name, color: f.color, profiles: (f.parties && f.parties.profiles) || [] })),
   profiles: r.profiles.map((p) => ({ id: p.id, username: p.username })), relations: r.relations || {} }; }"""
-OGE_JS = """(b) => { const it = window.zorbyStore.raw.items.find((i) => i.title === b);
+OGE_JS = """(b) => { const it = window.nomosStore.raw.items.find((i) => i.title === b);
   return it ? { id: it.id, factionId: it.factionId, color: it.icon.color, vis: it.visibility } : null; }"""
 TASMA_JS = "() => [document.documentElement.scrollWidth, window.innerWidth]"
 BIRLIK = 'Piyade'  # delegenin okudugu ad; masada ordunun adi ve numarayla dogar (SPEC-v44 1.7)

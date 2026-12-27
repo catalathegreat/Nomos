@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kusatmada erime (docs/SPEC-v44.md 1.5): ikmal hatti kesik
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kusatmada erime (docs/SPEC-v44.md 1.5): ikmal hatti kesik
 // birligin cephanesi ve morali oyun tarihiyle erir. Saf kod. Butun sayilar oyun dengesidir.
 //   item.siege = { days, through }: ikmalsiz gecen gun ve islenen son tarih; yalniz cutOff iken durur (shared/schema.js), delegeye gitmez.
 // Moral saklanmaz, gunden hesaplanir. Erime toplam gunun tam sayisindan okunur: 30 kez bir gun ile bir kez 30 gun ayni sonucu verir.

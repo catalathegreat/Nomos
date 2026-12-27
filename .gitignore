@@ -1,0 +1,25 @@
+node_modules/
+data/
+paket/
+raw/
+.env
+.env.*
+.DS_Store
+BEN* OKU.txt
+__pycache__/
+Nomos Yedekleri/
+nomos-map-yedekler/
+Nomos 20*.zip
+*-onceki-20*
+.geri-yukleniyor-*
+.tasiniyor-*
+docs-old/
+Nomos Başlat.bat
+Nomos Başlat.command
+Nomos Başlat.sh
+Nomos Yedekten Geri Yükle.bat
+Nomos Yedekten Geri Yükle.command
+Nomos Yedekten Geri Yükle.sh
+public/data/owners.json
+nomos/
+ornekler/

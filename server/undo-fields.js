@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Geri al / ileri al: kayit bu arada baska masada degistiyse adimin
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Geri al / ileri al: kayit bu arada baska masada degistiyse adimin
 // YALNIZ kendi alanlari doner (docs/denetim/v49-2026-12-19/kol-k2.md). Eskiden kaydin herhangi bir alani degisince adim butunuyle
 // reddediliyordu: tarafin adi degistikten sonra oteki masa esir alinca ad geri alinamiyordu.
 // Kural: adimin degistirdigi her bolme (tek alan ya da birlikte anlam tasiyan alanlar) bugun adimin biraktigi haldeyse eski degeri

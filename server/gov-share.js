@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Toprakla birlikte ulke durumunun paylasilmasi: sunucu yazimi
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Toprakla birlikte ulke durumunun paylasilmasi: sunucu yazimi
 // (docs/SPEC-v41.md 4). Hesap shared/gov-share.js'te (pencere onizlemesi ayni islev); burada dogrulama, tavanlar ve yazim var.
 // - gov:share: tek basina ya da country:batch adimi (sonuc hemen; haritasi da hemen degisen devletlerde).
 // - settleShares: yayin bekleyen devirler (ulke taslagindaki pending.govShare) yayinla ayni islemde; server/gov-join.js cagirir.

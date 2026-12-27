@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ulke durumu kart yokken: dort adimli kurulum (docs/SPEC-v39.md 7.1, SPEC-v42.md 2). 1) Para
+// Nomos: kurgusal Model BM kriz haritasi. Ulke durumu kart yokken: dort adimli kurulum (docs/SPEC-v39.md 7.1, SPEC-v42.md 2). 1) Para
 // birimi: sahip ulkenin parasi secili gelir ("Türk lirası ₺ · 1 $ = 40 ₺"), "Değiştir" seciciyi acar; devlet ogesinde "Kurgusal para oluştur".
 // 2) Ulke tipi x buyukluk: v38'in uc hazir profil karti (gov.profile.<p>) tip secer, buyukluk cipleri Kucuk / Orta / Buyuk. 3) Kim oynuyor:
 // adi tutan taraf secili gelir. 4) Ince ayar: alti ana gosterge adimlayiciyla. "Bitti" tek gov:setup gonderir (tek geri al adimi). Her adim

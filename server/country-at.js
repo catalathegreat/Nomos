@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Noktanin BUGUNKU haritadaki ulkesi (docs/SPEC-v41.md 2.1: sivil
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Noktanin BUGUNKU haritadaki ulkesi (docs/SPEC-v41.md 2.1: sivil
 // kayip yerlesimin bulundugu ulkeden duser; el degistiren il, aktarilan toprak ve bolunen devlet dahil).
 //   countryAt(state, [boylam, enlem]) -> 'TUR', devlet ogesinin kimligi ya da ''
 // Yayinlanan harita esastir: yayin bekleyen (pending) sinir sayilmaz, o bolge yayina kadar eski ulkenindir. Geometri: ulke degisikligindeki
@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BORDER_BASE_FILES, borderBaseOf } from '../shared/border-base.js';
+import { countryBaseFile } from '../shared/border-base.js';
 import { isProvinceCode } from '../shared/admin1.js';
 
 const PUBLIC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
@@ -15,19 +15,19 @@ const COAST_RINGS = [0.05, 0.15, 0.3];
 
 const NONE = Object.freeze([]);
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
-const bases = new Map(); // taban -> Map(kod -> geometri)
+const bases = new Map(); // taban dosya yolu -> Map(kod -> geometri)
 
 export function baseOf(key) {
   if (bases.has(key)) return bases.get(key);
   const map = new Map();
   try {
-    const gj = JSON.parse(fs.readFileSync(path.join(PUBLIC, BORDER_BASE_FILES[key]), 'utf8'));
+    const gj = JSON.parse(fs.readFileSync(path.join(PUBLIC, key), 'utf8'));
     for (const f of Array.isArray(gj && gj.features) ? gj.features : []) {
       const code = typeof f.id === 'string' && f.id ? f.id : f.properties && f.properties.code;
       if (typeof code === 'string' && f.geometry && !map.has(code)) map.set(code, f.geometry);
     }
   } catch (e) {
-    console.warn(`[country-at] ${BORDER_BASE_FILES[key]} okunamadı / could not be read: ${e && e.message ? e.message : e}`);
+    console.warn(`[country-at] ${key} okunamadı / could not be read: ${e && e.message ? e.message : e}`);
   }
   bases.set(key, map);
   return map;
@@ -119,7 +119,7 @@ function inRings(rings, x, y) {
 
 function ownerAt(state, x, y) {
   const countries = isObj(state.countries) ? state.countries : {};
-  const base = baseOf(borderBaseOf(state.settings));
+  const base = baseOf(countryBaseFile(state.settings));
   let code = '';
   let draft = false; // ulkenin yayin bekleyen yeni siniri noktayi birakiyor: yeni devlet henuz dogmadi
   const seen = (c, ov) => {

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Birlikleri birlestir" penceresi (docs/SPEC-v25.md 4, 7.6;
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Birlikleri birlestir" penceresi (docs/SPEC-v25.md 4, 7.6;
 // SPEC-v28 2: iki kat, sonucu soyleyen birincil dugme, bildirimde "Geri al").
 // Toplamlar ve gorunurluk etkisi sunucuyla ayni islevlerden gelir (shared/units-merge.js); istek secimi, damgalari (expect) ve acilan
 // gorunurlugun ozetini (expose) tasir, sayilari tasimaz. Sayilar oyun puanidir.
@@ -85,7 +85,7 @@ export function mergeRequest(st, exposure) {
 
 // ---------------------------------------------------------------- SPEC-v28 2: iki kat
 
-const PREFS_KEY = 'zorby.mergePrefs';
+const PREFS_KEY = 'nomos.mergePrefs';
 export const MERGE_SECTIONS = Object.freeze(['vis', 'extra']);
 export function loadMergeOpen(storage = globalThis.localStorage) {
   const out = {};

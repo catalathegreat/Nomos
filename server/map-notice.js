@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Harita herkesin onunde geri donunce soylenen tek satirlar (v49 Z-3):
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Harita herkesin onunde geri donunce soylenen tek satirlar (v49 Z-3):
 // kayit noktasina ya da otomatik yedege donus herkese, oyun tarihinin geri alinmasi oteki masaya (delege onu kendi gorunumunden okur,
 // public/js/eco-notify.js). Islemi yapan sekme kendi bildirimini zaten gorur. Delegeye kaydin adi ve kimin dondurdugu gitmez.
 // v50: son donus oturum kokunde durur (s.backs: { map?, date? }; kayitta, yedegin harita kisminda, proje dosyasinda ve sablonda yoktur).

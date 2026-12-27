@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Isgal ve abluka izleyicisi (docs/SPEC-v41.md 4.5, 4.6): Kriz
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Isgal ve abluka izleyicisi (docs/SPEC-v41.md 4.5, 4.6): Kriz
 // Masasinin ekraninda hangi tesisin isgal ya da abluka altinda oldugunu ortak hesaptan (shared/world-inputs.js siegeOf) bulur ve
 // rozetlere, ikon paneline ve ulke penceresine verir (gov-model.js setSiege). Yalniz okur; hicbir sey yazmaz. Delege kendi kopyasindaki
 // economyView.state'i okur, burada hesap yapilmaz. Motor yalniz gerektiginde yuklenir (bagli ekonomisi acik ulkenin tesisi ve dusman
