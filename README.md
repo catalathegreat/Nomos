@@ -16,20 +16,19 @@
   <a href="https://github.com/catalathegreat/nomos/issues/new?assignees=&labels=question&template=04_SUPPORT_QUESTION.md&title=support%3A+">Ask a Question</a>
 </div>
 
-<div align="center">
-<br />
-
-[![Project License](https://badgen.net//github/license/catalathegreat/nomos.svg?style=flat-square)](LICENSE)
-
-![](https://badgen.net/github/merged-prs/catalathegreat/nomos)
-![](https://badgen.net/github/contributors/catalathegreat/nomos)
-
 > [!NOTE]
 > This project has been mostly vibe-coded
 
 > [!WARNING]
 > Original setup and simulation code is prepared by Arda Zorbozan
 
+<div align="center">
+<br />
+
+[![Project License](https://badgen.net//github/license/catalathegreat/nomos)](LICENSE)
+
+![](https://badgen.net/github/merged-prs/catalathegreat/nomos)
+![](https://badgen.net/github/contributors/catalathegreat/nomos)
 </div>
 
 <details open="open">
