@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlik eylemleri kaydi, toplu secim ve gezinme
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlik eylemleri kaydi, toplu secim ve gezinme
 // (docs/SPEC-v25.md 7.1-7.3, 8.4, 12.2). Kollar dugmelerini registerUnitAction ile ekler: bol ve birlestir (burada), bagla ve kur
 // (kol 3), saldir, vur ve gruba ata (kol 4). Dugmelerin yeri (birincil, yan) ve sirasi bilinen kimliklerde buradan gelir.
 import { t } from '/shared/i18n.js';

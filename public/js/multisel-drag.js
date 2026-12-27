@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Kutu secimi ve birlikte surukleme (SPEC-v16 3.2, kol A2).
+// Nomos: kurgusal Model BM kriz haritasi. Kutu secimi ve birlikte surukleme (SPEC-v16 3.2, kol A2).
 // Zararsiz arayuz kodu. Yalniz Kriz Masasi, Sec araci, fare (store.canMultiSelect; dokunmatikte kapali).
 // - Kutu: Shift+surukle bos harita ya da ulke ustunde baslar (oge ustunde baslamaz: orada Shift+tik A1'in toggle'i).
 //   Secim kurali shared/move.js itemsInBox; yalniz gorunur ve kilitsiz katmanlar; var olan secime EKLER.
@@ -588,6 +588,6 @@ export function initMultiSelDrag(c) {
   for (const ev of ['tool', 'viewAs', 'presenting', 'change']) store.on(ev, () => api.syncBoxZoom());
   for (const ev of ['tool', 'viewAs', 'presenting']) store.on(ev, () => api.cancel());
   api.syncBoxZoom();
-  // hata ayiklama ve tarayici olcumu: window.zorbyMultiDrag.takeSamples()
-  window.zorbyMultiDrag = api;
+  // hata ayiklama ve tarayici olcumu: window.nomosMultiDrag.takeSamples()
+  window.nomosMultiDrag = api;
 }

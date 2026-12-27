@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Kabugun ortak yardimcilari (v19 ile public/js/main.js'ten tasindi):
+// Nomos: kurgusal Model BM kriz haritasi. Kabugun ortak yardimcilari (v19 ile public/js/main.js'ten tasindi):
 // el/$, localStorage, logo, rol etiketleri, saat bicimi, tema ve dil anahtari. Kardes modul ice almaz. Zararsiz kod.
 import { store } from './store.js';
 import { api, op } from './api.js';
@@ -12,12 +12,10 @@ export const $ = (sel) => document.querySelector(sel);
 
 // Uyari ucgeni (map.js simge setinde yok): kayit durumunda dosya boyutu uyarisi (plan 14)
 export const WARN_SVG = '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M10 3L18 17H2z"/><path d="M10 8v4.5M10 14.8v.2"/></svg>';
-const LOGO_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/><circle cx="16" cy="16" r="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M16 1v7M16 24v7M1 16h7M24 16h7" stroke="currentColor" stroke-width="1.4"/><path d="M16 16L26.5 8.5" style="stroke:var(--accent)" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" style="fill:var(--accent)"/><circle cx="22.5" cy="20.5" r="1.3" style="fill:var(--amber)"/></svg>';
-
-const LS_THEME = 'zorby.theme';
-export const LS_RECENT = 'zorby.recent';
-export const LS_LEFT_TAB = 'zorby.leftTab';
-export const LS_START = 'zorby.startCard.';
+const LS_THEME = 'nomos.theme';
+export const LS_RECENT = 'nomos.recent';
+export const LS_LEFT_TAB = 'nomos.leftTab';
+export const LS_START = 'nomos.startCard.';
 export const MAX_RECENT = 8;
 
 export const ctx = { map: null, store, op, api, ui };
@@ -37,7 +35,12 @@ export function lsSet(key, value) {
 }
 
 export function logo(cls = '') {
-  return el(`span.logo${cls ? '.' + cls : ''}`, { html: LOGO_SVG });
+  const size = cls === 'big' ? 60 : cls === 'spin' ? 44 : 24;
+  const suf = cls ? '.' + cls : '';
+  // Marka isareti docs/nomosIcon.svg'den yuklenir; SVG'nin orijinal renkleri korunsun diye img olarak yerlestirilmistir.
+  return el(`span.logo${suf}`, {}, el('img.logo-img', {
+    src: 'docs/nomosIcon.svg', alt: 'Nomos', width: size, height: size,
+  }));
 }
 
 export function roleLabel(role) {
@@ -81,7 +84,7 @@ export function applyTheme(theme, { persist = true } = {}) {
   if (persist) lsSet(LS_THEME, next);
   const detail = { theme: next };
   document.documentElement.dispatchEvent(new CustomEvent('themechange', { detail }));
-  window.dispatchEvent(new CustomEvent('zorby:theme', { detail }));
+  window.dispatchEvent(new CustomEvent('nomos:theme', { detail }));
   document.querySelectorAll('.theme-btn').forEach(paintThemeButton);
 }
 

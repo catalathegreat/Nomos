@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v44 3.5 (D-23): sunum ekraninda dokunulan ulkenin herkese acik durumu, buyuk harfli tek kart.
+// Nomos: kurgusal Model BM kriz haritasi. SPEC-v44 3.5 (D-23): sunum ekraninda dokunulan ulkenin herkese acik durumu, buyuk harfli tek kart.
 // Veri sunumun goruntuleyicisinden gelir (store.view(), PUBLIC_VIEWER): gizli bolum, aylik net, tesis rakami ve delegasyon burada yoktur.
 // Ayni ulkeye, bos yere ya da X'e dokununca (Esc de) kapanir; tarih ilerleyince degerler yenilenir. Salt okunur, zararsiz arayuz kodu.
 import { store } from './store.js';

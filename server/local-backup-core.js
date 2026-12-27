@@ -2,7 +2,7 @@
 // egitim yazilimi. Zamanlama ve yer secimi server/local-backup.js'te, agir is server/local-backup-worker.js'te, geri
 // yukleme server/local-backup-restore.js'te.
 //
-// Yedek kendi kendine yeten tek bir zip'tir: "Zorby Map 2026-11-24 14-30.zip"
+// Yedek kendi kendine yeten tek bir zip'tir: "Nomos 2026-11-24 14-30.zip"
 //   veri/<veri klasorundeki yol>   sessions, history, snapshots, media, archive, trash, migration-backup
 //   dosyalar.json                  { files: [{ path, size, sha256, damaged? }] }
 //   manifest.json                  okunur ozet: tarih, surum, komite adlari ve sayilari (sifre, katilim kodu, jeton yok)
@@ -28,7 +28,7 @@ import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { createZipWriter, openZip, readZipEntry, pumpZipEntry, ZipError, ZIP_BUFFER_MAX } from './zip.js';
 
-export const LOCAL_BACKUP_FORMAT = 'zorby-map-yerel-yedek';
+export const LOCAL_BACKUP_FORMAT = 'nomos-map-yerel-yedek';
 export const LOCAL_BACKUP_VERSION = 1;
 export const MANIFEST = 'manifest.json';
 export const FILE_LIST = 'dosyalar.json';
@@ -64,8 +64,8 @@ const MANIFEST_MAX = 4 * 1024 * 1024;
 const UNREADABLE_LIST = 200;
 const PATIENT_FILES = 10;
 
-const NAME_RE = /^Zorby Map \d{4}-\d{2}-\d{2} \d{2}-\d{2}(?:-\d{2})?(?: \(\d+\))?\.zip$/;
-const TMP_RE = /^\.zorby-yedek-([0-9a-f]{16})-(\d{1,10})-[0-9a-f]{8}\.tmp$/;
+const NAME_RE = /^Nomos \d{4}-\d{2}-\d{2} \d{2}-\d{2}(?:-\d{2})?(?: \(\d+\))?\.zip$/;
+const TMP_RE = /^\.nomos-yedek-([0-9a-f]{16})-(\d{1,10})-[0-9a-f]{8}\.tmp$/;
 const SID_RE = /^s_[a-z0-9]{6,24}$/;
 const SEGMENT_RE = /^[A-Za-z0-9_][A-Za-z0-9._-]{0,119}$/;
 const WIN_RESERVED = /^(con|prn|aux|nul|com\d|lpt\d)(\..*)?$/i;
@@ -79,7 +79,7 @@ const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 // Iki dilli yedek hatasi. code kullaniciya gidecek kisa nedeni secer (local-backup.js reasonOf); mesajda yol olabilir,
 // bu yuzden istemciye mesaj degil neden gider.
 export class LocalBackupError extends Error {
-  constructor(message, messageEn, code = 'ZORBY_LOCAL_BACKUP') {
+  constructor(message, messageEn, code = 'NOMOS_LOCAL_BACKUP') {
     super(message);
     this.messageEn = messageEn;
     this.code = code;
@@ -92,9 +92,9 @@ const gone = (e) => e.code === 'ENOENT' || e.code === 'ENOTDIR';
 // Surecin kendi siniri: dosyanin kusuru degil, yedek duser ve sonra yeniden denenir
 const RESOURCE = new Set(['EMFILE', 'ENFILE', 'ENOMEM']);
 const unreadable = (rel, e) => new LocalBackupError(`Veri dosyası okunamadı: ${rel} (${e.code || e.message})`,
-  `A data file could not be read: ${rel} (${e.code || e.message})`, 'ZORBY_SOURCE');
+  `A data file could not be read: ${rel} (${e.code || e.message})`, 'NOMOS_SOURCE');
 
-// Veri klasorunden okuma. Dosya kaybolduysa hata aynen firlar (ENOENT); okunamiyorsa birkac denemeden sonra ZORBY_SOURCE:
+// Veri klasorunden okuma. Dosya kaybolduysa hata aynen firlar (ENOENT); okunamiyorsa birkac denemeden sonra NOMOS_SOURCE:
 // yedek klasorunun hatasiyla (dolu disk, izin) karismasin.
 async function fromSource(rel, fn, tries = 5) {
   for (let i = 0; ; i++) {
@@ -102,7 +102,7 @@ async function fromSource(rel, fn, tries = 5) {
       if (gone(e) || e.target) throw e; // kayboldu, ya da kaynak degil yedek dosyasi yazilamadi
       if (i < tries - 1) { await sleep(40 * 2 ** i); continue; }
       if (RESOURCE.has(e.code)) throw e;
-      throw e.code === 'ZORBY_SOURCE' ? e : unreadable(rel, e);
+      throw e.code === 'NOMOS_SOURCE' ? e : unreadable(rel, e);
     }
   }
 }
@@ -157,7 +157,7 @@ async function walk(dataDir, top, faults = null) {
       }, 3);
     } catch (e) {
       if (gone(e)) return;
-      if (e.code !== 'ZORBY_SOURCE') throw e;
+      if (e.code !== 'NOMOS_SOURCE') throw e;
       unread.push(rel);
       return;
     }
@@ -175,7 +175,7 @@ async function walk(dataDir, top, faults = null) {
         files.push({ rel: r, size: st.size, mtimeMs: st.mtimeMs });
       } catch (err) {
         if (gone(err)) continue;
-        if (err.code !== 'ZORBY_SOURCE') throw err;
+        if (err.code !== 'NOMOS_SOURCE') throw err;
         unread.push(r);
       }
     }
@@ -266,10 +266,10 @@ export function sourceOf(dataDir, host = os.hostname(), platform = process.platf
 
 export function backupFileName(ms, seconds = false) {
   const d = new Date(ms);
-  return `Zorby Map ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}-${pad(d.getMinutes())}${seconds ? `-${pad(d.getSeconds())}` : ''}.zip`;
+  return `Nomos ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}-${pad(d.getMinutes())}${seconds ? `-${pad(d.getSeconds())}` : ''}.zip`;
 }
 export const isBackupFileName = (name) => NAME_RE.test(name);
-export const tmpFileName = (source) => `.zorby-yedek-${source}-${process.pid}-${crypto.randomBytes(4).toString('hex')}.tmp`;
+export const tmpFileName = (source) => `.nomos-yedek-${source}-${process.pid}-${crypto.randomBytes(4).toString('hex')}.tmp`;
 
 function* freeNames(at) {
   yield backupFileName(at);
@@ -354,16 +354,16 @@ async function* fileChunks(file, rel, faults) {
 }
 
 const READ_ME_TEXT = [
-  'Zorby Map',
+  'Nomos',
   '',
-  'Bu dosya Zorby Map komitelerinizin yedeğidir. Açmanıza gerek yok; olduğu gibi saklayın.',
-  'Geri yüklemek için: Zorby Map klasöründeki "Zorby Map Yedekten Geri Yükle" dosyasını çalıştırın.',
+  'Bu dosya Nomos komitelerinizin yedeğidir. Açmanıza gerek yok; olduğu gibi saklayın.',
+  'Geri yüklemek için: Nomos klasöründeki "Nomos Yedekten Geri Yükle" dosyasını çalıştırın.',
   'Yeni bilgisayara taşımak için: bu dosyayı yeni bilgisayardaki yedek klasörüne kopyalayın, sonra geri yükleyin.',
   'Dosyada şifrelerin özetleri vardır (şifrelerin kendisi yoktur). Kimseyle paylaşmayın.',
   'Dosyayı açıp yeniden paketlemeyin; öyle bir dosya geri yüklenmez.',
   '',
-  'This file is a backup of your Zorby Map committees. You do not need to open it; keep it as it is.',
-  'To restore: run "Zorby Map Yedekten Geri Yükle" in the Zorby Map folder.',
+  'This file is a backup of your Nomos committees. You do not need to open it; keep it as it is.',
+  'To restore: run "Nomos Yedekten Geri Yükle" in the Nomos folder.',
   'To move to a new computer: copy this file into the backup folder there, then restore it.',
   'The file holds password hashes (not the passwords themselves). Do not share it.',
   'Do not unpack and repack it; such a file cannot be restored.',
@@ -371,13 +371,13 @@ const READ_ME_TEXT = [
 ].join('\r\n');
 
 // Tek dosyayi zip'e yazar. Doner: { entry: { path, size, sha256, damaged? }, doc } ; dosya kaybolduysa ENOENT, okunamiyorsa
-// ZORBY_SOURCE firlar (zip'te yarim kayit kalmaz)
+// NOMOS_SOURCE firlar (zip'te yarim kayit kalmaz)
 async function addFile(zip, dataDir, rel, { tries, faults }) {
   const abs = path.join(dataDir, ...rel.split('/'));
   const name = DATA_PREFIX + rel;
   const st = await fromSource(rel, () => fsp.stat(abs), tries);
   if (st.size > FILE_MAX_BYTES) {
-    throw new LocalBackupError(`Dosya yedek sınırından büyük: ${rel}`, `The file is over the backup limit: ${rel}`, 'ZORBY_ZIP_TOO_BIG');
+    throw new LocalBackupError(`Dosya yedek sınırından büyük: ${rel}`, `The file is over the backup limit: ${rel}`, 'NOMOS_ZIP_TOO_BIG');
   }
   if (st.size > ZIP_BUFFER_MAX && isRawMedia(rel)) {
     // Buyuk gorsel bellege alinmaz: once ozeti, sonra oldugu gibi. Yazarken okunamaz olursa kayit geri alinir (server/zip.js)
@@ -389,7 +389,7 @@ async function addFile(zip, dataDir, rel, { tries, faults }) {
       try {
         await zip.addStored({ name, size: n, crc, mtime: st.mtime }, fileChunks(abs, rel, faults));
       } catch (e) {
-        if (e.code === 'ZORBY_SOURCE' || e.code === 'ZORBY_CHANGED' || gone(e)) throw e;
+        if (e.code === 'NOMOS_SOURCE' || e.code === 'NOMOS_CHANGED' || gone(e)) throw e;
         throw Object.assign(e, { target: true });
       }
       return { entry: { path: rel, size: n, sha256: sha.digest('hex') }, doc: null };
@@ -426,7 +426,7 @@ async function writeZip(dataDir, tmpPath, { createdAt, order, appVersion, source
         const tries = unread.length < PATIENT_FILES ? 5 : 1;
         try { res = await addFile(zip, dataDir, f.rel, { tries, faults }); } catch (e) {
           if (gone(e)) continue; // yedek sirasinda silindi ya da tasindi (komitelerin yeri sonda denetlenir)
-          if (e.code !== 'ZORBY_SOURCE') throw e;
+          if (e.code !== 'NOMOS_SOURCE') throw e;
           unread.push(f.rel);
           continue;
         }
@@ -435,7 +435,7 @@ async function writeZip(dataDir, tmpPath, { createdAt, order, appVersion, source
         counts.files++;
         counts.bytes += entry.size;
         if (entry.damaged) counts.damaged++;
-        if (counts.bytes > UNPACKED_MAX_BYTES) throw new LocalBackupError('Veri yedek sınırından büyük (8 GB)', 'The data is over the backup limit (8 GB)', 'ZORBY_ZIP_TOO_BIG');
+        if (counts.bytes > UNPACKED_MAX_BYTES) throw new LocalBackupError('Veri yedek sınırından büyük (8 GB)', 'The data is over the backup limit (8 GB)', 'NOMOS_ZIP_TOO_BIG');
         const c = committeeOf(f.rel);
         if (c) {
           written.add(c.id);
@@ -456,7 +456,7 @@ async function writeZip(dataDir, tmpPath, { createdAt, order, appVersion, source
     // Okunabilen tek komite yoksa bu bir yedek degildir: eski yedekler yerinde kalir ve uyarilir
     if (unread.length && !written.size) {
       throw new LocalBackupError(`Veri klasöründe hiçbir komite dosyası okunamadı (${unread[0]})`,
-        `No committee file in the data folder could be read (${unread[0]})`, 'ZORBY_SOURCE');
+        `No committee file in the data folder could be read (${unread[0]})`, 'NOMOS_SOURCE');
     }
     counts.unreadable = unread.length;
     const when = new Date(createdAt);
@@ -465,7 +465,7 @@ async function writeZip(dataDir, tmpPath, { createdAt, order, appVersion, source
     const manifest = {
       format: LOCAL_BACKUP_FORMAT,
       version: LOCAL_BACKUP_VERSION,
-      app: 'Zorby Map',
+      app: 'Nomos',
       appVersion,
       createdAt,
       createdAtText: whenText(createdAt),
@@ -526,7 +526,7 @@ export async function createBackup({
   const brief = latest ? { name: latest.name, createdAt: latest.createdAt, counts: latest.counts, unreadable: latest.unreadable } : null;
   if (!before.files.length) {
     if (before.unread.length) {
-      throw new LocalBackupError(`Veri klasörü okunamadı (${before.unread[0]})`, `The data folder could not be read (${before.unread[0]})`, 'ZORBY_SOURCE');
+      throw new LocalBackupError(`Veri klasörü okunamadı (${before.unread[0]})`, `The data folder could not be read (${before.unread[0]})`, 'NOMOS_SOURCE');
     }
     return { made: false, reason: 'empty', latest: brief };
   }
@@ -546,7 +546,7 @@ export async function createBackup({
   if (process.platform !== 'win32' && (!existed || privateDir)) await fsp.chmod(dir, 0o700).catch(() => {});
   const free = faults && Number.isFinite(faults.freeBytes) ? faults.freeBytes : await freeBytes(dir);
   if (free - before.bytes < minFreeBytes) {
-    throw new LocalBackupError(`Diskte yeterli boş yer yok (${Math.round(free / 1048576)} MB boş)`, `Not enough free disk space (${Math.round(free / 1048576)} MB free)`, 'ZORBY_NO_SPACE');
+    throw new LocalBackupError(`Diskte yeterli boş yer yok (${Math.round(free / 1048576)} MB boş)`, `Not enough free disk space (${Math.round(free / 1048576)} MB free)`, 'NOMOS_NO_SPACE');
   }
   await cleanTmp(dir, source);
   const tmp = path.join(dir, tmpName || tmpFileName(source));
@@ -560,13 +560,13 @@ export async function createBackup({
       const moved = committeesMoved(scan, later);
       if (!moved && (attempt >= 2 || !companionsGone(scan, later))) { written = res; break; }
       await fsp.unlink(tmp);
-      if (attempt >= 2) throw new LocalBackupError('Yedek alınırken komiteler taşındı, yedek tamamlanamadı', 'Committees were moved while the backup was being taken; it could not be completed', 'ZORBY_MOVING');
+      if (attempt >= 2) throw new LocalBackupError('Yedek alınırken komiteler taşındı, yedek tamamlanamadı', 'Committees were moved while the backup was being taken; it could not be completed', 'NOMOS_MOVING');
     }
     if (faults && faults.afterWrite) await faults.afterWrite(tmp);
     try {
       await verifyBackup(tmp);
     } catch (e) {
-      throw new LocalBackupError(`Yazılan yedek doğrulanamadı ve silindi: ${e.message}`, `The written backup could not be verified and was deleted: ${e.messageEn || e.message}`, 'ZORBY_VERIFY');
+      throw new LocalBackupError(`Yazılan yedek doğrulanamadı ve silindi: ${e.message}`, `The written backup could not be verified and was deleted: ${e.messageEn || e.message}`, 'NOMOS_VERIFY');
     }
     const name = await publish(tmp, dir, now, faults);
     const file = path.join(dir, name);
@@ -795,9 +795,9 @@ export async function prune(dir, { source, now = Date.now(), totalMaxBytes = TOT
 
 // ---------------------------------------------------------------- dogrulama
 
-const notBackup = () => new LocalBackupError('Bu dosya sağlam bir Zorby Map yedeği değil. Dosyayı açıp yeniden paketlemeyin; yedek klasöründeki haliyle kullanın.',
-  'This file is not a sound Zorby Map backup. Do not unpack and repack it; use it exactly as it is in the backup folder.', 'ZORBY_NOT_BACKUP');
-export const badBackup = (tr, en) => new LocalBackupError(`Yedek kabul edilmedi: ${tr}`, `The backup was refused: ${en}`, 'ZORBY_BAD_BACKUP');
+const notBackup = () => new LocalBackupError('Bu dosya sağlam bir Nomos yedeği değil. Dosyayı açıp yeniden paketlemeyin; yedek klasöründeki haliyle kullanın.',
+  'This file is not a sound Nomos backup. Do not unpack and repack it; use it exactly as it is in the backup folder.', 'NOMOS_NOT_BACKUP');
+export const badBackup = (tr, en) => new LocalBackupError(`Yedek kabul edilmedi: ${tr}`, `The backup was refused: ${en}`, 'NOMOS_BAD_BACKUP');
 const OWN_ENTRIES = new Set([MANIFEST, FILE_LIST, READ_ME]);
 
 // Yedegi bastan sona dogrular. onManifest(manifest, acilmisBoyut): dosyalardan once. onFile(rel, chunk | null): her
@@ -811,7 +811,7 @@ export async function verifyBackup(file, { onFile = null, onManifest = null } = 
       entries = await openZip(fh, size);
     } catch (e) {
       if (!(e instanceof ZipError)) throw e;
-      throw e.code === 'ZORBY_ZIP_REFUSED' ? badBackup(e.message, e.messageEn) : notBackup();
+      throw e.code === 'NOMOS_ZIP_REFUSED' ? badBackup(e.message, e.messageEn) : notBackup();
     }
     const byName = new Map(entries.map((e) => [e.name, e]));
     if (!byName.has(MANIFEST) || !byName.has(FILE_LIST)) throw notBackup();

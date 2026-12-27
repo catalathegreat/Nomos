@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v30 duzeltme 2: surukleme sirasinda dunya
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v30 duzeltme 2: surukleme sirasinda dunya
 // atlamasi. Leaflet worldCopyJump, harita surukleniyorken merkez 180. meridyeni gecince paneli bir dunya genisligi kaydirir
 // (Map.Drag._onPreDragWrap): merkez boylami 360 derece atlar. Cizim katmanlari (ulke ve il canvas'i, oge SVG'si, isaretler) ve
 // SPEC-v30 yeniden konumlamasi yalniz moveend'de calistigi icin atlamadan birakmaya kadar her sey ekranin 360 derece

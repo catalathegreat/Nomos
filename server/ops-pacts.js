@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Anlasmalar ve kararlar ile yaklasan isler (docs/SPEC-v44.md 2.1, 2.2):
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Anlasmalar ve kararlar ile yaklasan isler (docs/SPEC-v44.md 2.1, 2.2):
 //   pact:sign    { type, sides, targets?, text?, visibility?, end?, apply? }  taraf iliskisi ve ulkeler arasi bag ayni islemde (apply: false dokunmaz)
 //   pact:update  { id, text?, end?, visibility? }   pact:end { id, apply? }   pact:delete { id } (yalniz kayit; iliski ve bag kalir)
 //   agenda:add   { date, text } | { date, itemId, to: { lat, lng } }          agenda:remove { id }   agenda:move { id } (ikonu varis yerine tasir)

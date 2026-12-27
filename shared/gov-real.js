@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Gercek ulkelerin resmi verisi (docs/SPEC-v43.md 1, 2.3, 4.1).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Gercek ulkelerin resmi verisi (docs/SPEC-v43.md 1, 2.3, 4.1).
 // Kaynak: Dunya Bankasi, World Development Indicators ve Worldwide Governance Indicators, CC BY 4.0. Degerler pakete gomuludur
 // (public/data/ulke-verisi.json, tools/ulke-verisi.mjs uretir); calisirken ag istegi yok. Saf modul: veri parametreyle gelir.
 // Tahmin yok: resmi degeri olmayan alan bos kalir. "Oyun degeriyle doldur" secilirse bos alanlar hazir tipten gelir ve isaretlenir.

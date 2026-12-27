@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulke durumu penceresinde vergi ve kamu harcamasi kaldiraclari
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulke durumu penceresinde vergi ve kamu harcamasi kaldiraclari
 // (docs/SPEC-v41.md 5.1: bes basamak, etkisi basmadan once yazar; yalniz Kriz Masasi degistirir), siyasi sarsinti gostergesi (4.4, 5.3)
 // ve barindirilan multeci satiri (5.4). Tarih ilerleyince masaya multeci ozeti de burada kurulur. Butun rakamlar oyun verisidir.
 import { el } from './ui.js';

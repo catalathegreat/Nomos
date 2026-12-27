@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Taraf karti cekirdegi (v24,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Taraf karti cekirdegi (v24,
 // docs/tasarim-v24/taraf-tasarim.md 3.3, 4.3, 5, 6, 10, 11). Saf ve belirlenimci: DOM, ag, disk, rastgelelik yok; istemci ve
 // sunucu ayni islevleri kullanir.
 //

@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s65: katman sirasi (v51).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s65: katman sirasi (v51).
 # Sahibin sikayeti: "layer yaratiyorum asagi yukari gitmiyor". Kriz Masasi iki yeni katman (KX, KY) olusturur; ikisi listenin
 # sonuna gelir. Masa (1440x900): basliktaki tutamak gorunur (imlec grab, ipucu TR), tutamaktan surukleyip Esc ile vazgecer (sira ayni),
 # KX'i surukleyerek listenin en ustune tasir (kenarda liste kendiliginden kayar, ilk katmanin ustunde yerlestirme cizgisi), Ctrl+Z
@@ -38,7 +38,7 @@ OGE_JS = """async ([lid, adlar]) => {
   }
   return out;
 }"""
-SIRA_JS = "() => zorbyStore.view().layers.map((l) => l.id)"
+SIRA_JS = "() => nomosStore.view().layers.map((l) => l.id)"
 OGELER_JS = """(lid) => [...document.querySelectorAll(`#layers-host .layer[data-layer="${lid}"] .item-row[data-id]`)]
   .map((r) => r.querySelector('.item-title').textContent.trim())"""
 TASMA_JS = """() => { const p = document.getElementById('panel-layers');
@@ -548,7 +548,7 @@ def telefon_kenar(o, t, ctx):
     ortak.bekle(t, lambda: not t.evaluate("() => document.body.classList.contains('zm-layer-dragging')"), ms=3000, ne='telefon: iptal / cancel')
     esit('telefon: iptal sonrası sıra / order after cancel', sira(t), once)
     # uzun katmanin (KU, 24 oge) son ogesi
-    ku = t.evaluate("() => zorbyStore.view().layers.find((l) => l.name === 'KU Uzun').id")
+    ku = t.evaluate("() => nomosStore.view().layers.find((l) => l.name === 'KU Uzun').id")
     son = t.evaluate(f"""() => {{ const r = [...document.querySelectorAll('#layers-host .layer[data-layer="{ku}"] .item-row[data-id]')].at(-1);
       r.scrollIntoView({{ block: 'end' }}); return r.dataset.id; }}""")
     gsel = f'#layers-host .item-row[data-id="{son}"] > .drag-grip'
@@ -600,7 +600,7 @@ def telefon(o, kx, ky):
     ortak.bekle(t, lambda: sira(t)[:3] == [once[1], kx, hedef], ne='telefon: katman sürükleme / layer drag')
     # oge: KY'de S3 tutamaktan Z2'nin ustune
     oge = t.evaluate(OGELER_JS, ky)
-    ids = t.evaluate("""(lid) => Object.fromEntries(zorbyStore.raw.items.filter((i) => i.layerId === lid).map((i) => [i.title, i.id]))""", ky)
+    ids = t.evaluate("""(lid) => Object.fromEntries(nomosStore.raw.items.filter((i) => i.layerId === lid).map((i) => [i.title, i.id]))""", ky)
     t.evaluate(f"""document.querySelector('#layers-host .item-row[data-id="{ids['S2']}"]').scrollIntoView({{ block: 'center' }})""")
     sonuc = t.evaluate(DOKUN_SURUKLE_JS, [f'#layers-host .item-row[data-id="{ids["S3"]}"] > .drag-grip', f'#layers-host .item-row[data-id="{ids[oge[0]]}"]', 0.2])
     esit('öğe tutamağı bulundu / item grip found', sonuc != 'yok', True)

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlik ve komutanlik islemleri (docs/SPEC-v25.md 3-5):
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlik ve komutanlik islemleri (docs/SPEC-v25.md 3-5):
 // unit:split, unit:merge, command:create, command:assign, command:dissolve, command:setFaction. Hepsi yalniz Kriz Masasi.
 // Kural: ONCE her sey dogrulanir, SONRA yazilir (applyOp geri sarmaz); reddedilen istek oturumu bayt bayt ayni birakir.
 // Varliklar yerinde degistirilmez, yenisi konur. Hesap shared/units-split.js, units-merge.js ve command.js'te (pencere de onlari

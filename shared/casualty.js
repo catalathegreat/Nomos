@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Savas bilancosu (SPEC-v15 4): masa oyununun uygulanmis catisma
+// Nomos: kurgusal Model BM kriz haritasi. Savas bilancosu (SPEC-v15 4): masa oyununun uygulanmis catisma
 // raporlarindan taraf (faction) basina kurgusal kayip tablosu ve iki dilli bulten metni. Saf moduldur: ag, DOM, saat
 // yok. Istemci /shared/casualty.js, testler ../shared/casualty.js olarak alir. Hesap yalniz Kriz Masasinin elindeki
 // raporlarla yapilir; catisma kayitlari delegeye hic gitmez, bilanco da gitmez.

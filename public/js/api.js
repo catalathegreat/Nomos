@@ -2,7 +2,7 @@
 import { store } from './store.js';
 import { t, errorText } from '/shared/i18n.js';
 
-const AUTH_KEY = 'zorby.auth';
+const AUTH_KEY = 'nomos.auth';
 
 export function saveAuth(auth) {
   try { localStorage.setItem(AUTH_KEY, JSON.stringify(auth)); } catch { /* gizli pencere */ }
@@ -13,18 +13,18 @@ export function loadAuth() {
 export function clearAuth() {
   try {
     localStorage.removeItem(AUTH_KEY);
-    localStorage.removeItem('zorby.warScoreMemo'); // Kriz Masasinin birlik puanlari ortak bilgisayarda kalmasin
+    localStorage.removeItem('nomos.warScoreMemo'); // Kriz Masasinin birlik puanlari ortak bilgisayarda kalmasin
     // kopyalanan oge (gizli birlik listesi dahil olabilir) cikistan sonra tarayicida kalmasin (genel denetim O6)
-    localStorage.removeItem('zorby.clipboard');
+    localStorage.removeItem('nomos.clipboard');
     // SPEC-v25 8.7: kontrol gruplari (birlik kimlikleri) ortak bilgisayarda kalmasin
     const keys = typeof localStorage.key === 'function' ? Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)) : [];
-    for (const k of keys) if (typeof k === 'string' && k.startsWith('zorby.ctrlGroups.')) localStorage.removeItem(k);
+    for (const k of keys) if (typeof k === 'string' && k.startsWith('nomos.ctrlGroups.')) localStorage.removeItem(k);
   } catch { /* gizli pencere */ }
-  try { sessionStorage.removeItem('zorby.presenting'); } catch { /* gizli pencere */ } // v49 H-1: sunum isareti (shell.js keepPresenting)
+  try { sessionStorage.removeItem('nomos.presenting'); } catch { /* gizli pencere */ } // v49 H-1: sunum isareti (shell.js keepPresenting)
 }
 
 // Kurulum anahtari basligi (gece 9 Kas sozlesmesi): komite acma ve ice aktarma. Bos anahtar baslik eklemez.
-export const SETUP_KEY_HEADER = 'X-Zorby-Setup-Key';
+export const SETUP_KEY_HEADER = 'X-Nomos-Setup-Key';
 export function setupKeyHeaders(key) {
   const k = typeof key === 'string' ? key.trim() : '';
   return k ? { [SETUP_KEY_HEADER]: k } : {};
@@ -132,17 +132,17 @@ function mediaError(status, data, retryAfter = 0) {
 }
 
 // Gorseli (File ya da Blob) ham govdeyle yukler. of verilirse govde o gorselin kucuk gorunumudur.
-// clean (SPEC-v12 madde 8): tarayici konum ve cihaz bilgisini sildi (X-Zorby-Media-Clean; sunucu yeniden dogrular).
+// clean (SPEC-v12 madde 8): tarayici konum ve cihaz bilgisini sildi (X-Nomos-Media-Clean; sunucu yeniden dogrular).
 // onProgress(0..1): yukleme ilerlemesi (XMLHttpRequest varsa). signal: AbortSignal (vazgecme).
 // Doner: { media: { id, mime, bytes, name, w, h } } ya da { of, preview: { bytes, mime } }.
 // Hata: Error; e.status HTTP kodu, e.retryAfter saniye (503/429), e.code 'offline' (ag) ya da 'abort'.
 export function uploadMedia(blob, { name = '', w = 0, h = 0, of = '', clean = false, onProgress = null, signal = null } = {}) {
   const headers = { ...bearerHeader(), Accept: 'application/json', 'Content-Type': blob.type || 'application/octet-stream' };
-  if (of) headers['X-Zorby-Media-Of'] = of;
+  if (of) headers['X-Nomos-Media-Of'] = of;
   else {
-    headers['X-Zorby-Media-Name'] = encodeURIComponent(String(name || '').slice(0, 160));
-    if (w > 0 && h > 0) headers['X-Zorby-Media-Size'] = `${Math.round(w)},${Math.round(h)}`;
-    if (clean) headers['X-Zorby-Media-Clean'] = '1';
+    headers['X-Nomos-Media-Name'] = encodeURIComponent(String(name || '').slice(0, 160));
+    if (w > 0 && h > 0) headers['X-Nomos-Media-Size'] = `${Math.round(w)},${Math.round(h)}`;
+    if (clean) headers['X-Nomos-Media-Clean'] = '1';
   }
   const offline = () => Object.assign(new Error(t('Sunucuya ulaşılamadı. Bağlantıyı denetleyip yeniden deneyin.', 'Could not reach the server. Check the connection and try again.')), { code: 'offline' });
   const aborted = () => Object.assign(new Error(t('Yükleme iptal edildi', 'The upload was cancelled')), { code: 'abort' });
@@ -202,7 +202,7 @@ let lastAuthCheck = -Infinity; // connect_error -> /api/auth/check sikligi
 // Kriz Masasinin geri alma sirasi sekme basinadir. Anahtar bu sekmede bir kez uretilir ve sessionStorage'da durur:
 // sayfa yenilense de yeniden baglansa da ayni sira surer; baska sekme baska anahtar alir. Soket el sikismasinda
 // (auth.tab) gider. Anahtar yetki vermez: sunucu sirayi ayrica komiteye ve Kriz Masasi profiline baglar.
-const TAB_KEY = 'zorby.tab';
+const TAB_KEY = 'nomos.tab';
 const TAB_KEY_RE = /^[A-Za-z0-9_-]{16,64}$/;
 let tabKeyValue = '';
 
@@ -239,7 +239,7 @@ function watchTabKey() {
   if (tabWatched || typeof globalThis.BroadcastChannel !== 'function') return;
   tabWatched = true;
   let bc;
-  try { bc = new globalThis.BroadcastChannel('zorby.tab'); } catch { return; }
+  try { bc = new globalThis.BroadcastChannel('nomos.tab'); } catch { return; }
   if (typeof bc.unref === 'function') bc.unref(); // Node testinde kanal sureci acik tutmasin
   const nonce = randomTabKey();
   bc.onmessage = (e) => {

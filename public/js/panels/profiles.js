@@ -758,7 +758,7 @@ function credRows(onlyKnown) {
 function credsText(rows, url) {
   const s = store.raw.session;
   const lines = [
-    `Zorby Map · ${pick(s, 'name')}`,
+    `Nomos · ${pick(s, 'name')}`,
     t('Oturum kodu: {code}', 'Session code: {code}', { code: s.code }),
     t('Adres: {url}', 'Address: {url}', { url }),
     '',
@@ -780,7 +780,7 @@ function printCreds(rows, url) {
   const slips = rows.map(({ p, pw }) => `
     <div class="slip${qr ? ' has-qr' : ''}">
       ${qr ? `<div class="qr">${qr}</div>` : ''}
-      <div class="brand">ZORBY MAP</div>
+      <div class="brand">NOMOS</div>
       <div class="sess">${escapeHtml(sname)}</div>
       <div class="who">${escapeHtml(nameOf(p))} <span class="role">${escapeHtml(roleLabel(p.role))}</span></div>
       <table>

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kendiliginden birlik adi (docs/SPEC-v44.md 1.7, D-18): yeni birlik ikonu
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kendiliginden birlik adi (docs/SPEC-v44.md 1.7, D-18): yeni birlik ikonu
 // masada "Türkiye Tank 1" gibi dogar. Ordu adi delegeye gitmez (v24) ve numara gizli birligi ele verirdi; bu yuzden ikon yaninda
 // `cover: { name, party, f? }` tasir:
 //   name   oteki herkesin okudugu ad: ikonun kendi adi ("Zırhlı / Tank", v44 oncesinin adi)

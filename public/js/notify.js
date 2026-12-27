@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Yeni bulten icin ses, titresim ve sistem bildirimi (v19 bildirim kolu,
+// Nomos: kurgusal Model BM kriz haritasi. Yeni bulten icin ses, titresim ve sistem bildirimi (v19 bildirim kolu,
 // 22 Kasim karari "hem bilgisayarda hem telefonda bildirim sesi olsun"); zararsiz arayuz kodu.
 // Saf kurallar notify-core.js'te. Bu modul tarayiciya baglar:
 //   - Gelismeler paneli yeni bulten bildirimini verdiginde 'bulletin:fresh' yayar (panels/updates.js); burada dinlenir.
@@ -185,7 +185,7 @@ export async function showSystemNotice({ count = 1, bulletinId = '', withVibrate
   if (reg) {
     // isci odakta bir uygulama sekmesi var mi diye bakar (ayni profil baska sekmede aciksa bildirim gereksiz)
     if (reg.active && typeof reg.active.postMessage === 'function') {
-      try { reg.active.postMessage({ type: 'zorby:notify', title, options }); return 'worker'; } catch { /* asagi */ }
+      try { reg.active.postMessage({ type: 'nomos:notify', title, options }); return 'worker'; } catch { /* asagi */ }
     }
     if (typeof reg.showNotification === 'function') {
       try { await reg.showNotification(title, options); return 'registration'; } catch { /* asagi */ }
@@ -209,7 +209,7 @@ export async function showSystemNotice({ count = 1, bulletinId = '', withVibrate
 
 function onWorkerMessage(e) {
   const d = e && e.data;
-  if (!d || typeof d !== 'object' || d.type !== 'zorby:open-bulletin') return;
+  if (!d || typeof d !== 'object' || d.type !== 'nomos:open-bulletin') return;
   const sid = store.raw && store.raw.session ? store.raw.session.id : '';
   if (d.sessionId && sid && d.sessionId !== sid) return;
   openBulletin(typeof d.bulletinId === 'string' ? d.bulletinId : '');

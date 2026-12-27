@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Suren olaylarin iki ulkede baska baska islenen etkisi (docs/SPEC-v42.md
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Suren olaylarin iki ulkede baska baska islenen etkisi (docs/SPEC-v42.md
 // 1.1): birlesmede ve toprak devrinde iki ulkenin tabani hep olaysiz tutarlarla toplanir ya da bolunur; o an ekranda gorulen toplam ise karta
 // yazilan payla (model.mix, shared/crises.js crisisMix) yerinde kalir. Pay olayla birlikte soner, olay bitince olaysiz toplam gorunur: kalici iz
 // birakmaz. Saf modul: server/gov-join.js ve shared/gov-share.js kullanir. Butun sayilar komitenin kurgusudur.

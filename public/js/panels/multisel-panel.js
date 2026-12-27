@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Coklu secim paneli #multisel (SPEC-v16 3.1, kol A1). Zararsiz arayuz kodu.
+// Nomos: kurgusal Model BM kriz haritasi. Coklu secim paneli #multisel (SPEC-v16 3.1, kol A1). Zararsiz arayuz kodu.
 // SPEC-v25 7.2: baslik (Odaklan, Onceki, Sonraki, Secimi temizle), birlik ozeti, birlik eylemleri (unit-actions.js kaydi), sonra
 // kapanir "Oteki toplu eylemler" izgarasi, Kaydir ve oge listesi.
 // Sag panelde "{n} oge secili", tur dokumu, "Secimi temizle", toplu eylemler (Kimler gorebilir, Durum, Taraf (SPEC-v37 2.9;
@@ -466,7 +466,7 @@ function unitActsBlock(ids, items) {
 }
 
 // "Oteki toplu eylemler": son hali bu tarayicida saklanir (masaustu ve telefon ayri); ilk acilista masaustunde acik
-const bulkKey = () => (isNarrow() ? 'zorby.mselBulk.narrow' : 'zorby.mselBulk');
+const bulkKey = () => (isNarrow() ? 'nomos.mselBulk.narrow' : 'nomos.mselBulk');
 function bulkOpen() {
   try {
     const v = localStorage.getItem(bulkKey());

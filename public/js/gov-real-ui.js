@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Gercek ulkelerin resmi verisi, ekran (docs/SPEC-v43.md 2.1, 2.2, 4.2):
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Gercek ulkelerin resmi verisi, ekran (docs/SPEC-v43.md 2.1, 2.2, 4.2):
 // "Gerçek veri" karti, bos alan anahtari, kurulmus ulkeyi gercek verilere gecirme, kaynak satirlari ve "Kaynaklar" sayfasi. Veri dosyasi
 // (public/data/ulke-verisi.json) ilk kez bir ulke penceresi acilinca iner; indirilemezse ekran hazir tiplerle calisir. Sunucu degeri dosyadan
 // kendisi okur: buradaki hesap yalniz onizlemedir. gov-dialog.js ve gov-setup-many.js tembel yukler.

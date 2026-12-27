@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz arayuz kodu). Ulkenin gidisi (docs/SPEC-v44.md 3.1): kadranin altinda kucuk cizgi ve
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz arayuz kodu). Ulkenin gidisi (docs/SPEC-v44.md 3.1): kadranin altinda kucuk cizgi ve
 // baslangic degeri; dokununca buyuk cizgi, "başlangıçtan bu yana" cumlesi ve aylarin dokumu. Bes gosterge: istikrar, enflasyon, buyume, kasa,
 // GSYIH. Gecmis pencere acilinca istenir (api.govTrack; sunucu izleyiciye gore suzer), son nokta ekrandaki degerdir. Tek seri, tek renk:
 // anlam cizgide degil yazidadir; ok tuslari ve parmak noktalari okutur, ekran okuyucu ayni cumleyi duyar. Butun rakamlar komitenin kurgusudur.

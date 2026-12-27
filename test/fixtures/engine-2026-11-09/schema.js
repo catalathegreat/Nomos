@@ -1,10 +1,10 @@
-// Zorby Map ortak veri semasi. Sunucu (Node) ve istemci (tarayici) ayni dosyayi kullanir.
+// Nomos ortak veri semasi. Sunucu (Node) ve istemci (tarayici) ayni dosyayi kullanir.
 // Tarayicida /shared/schema.js adresinden ES modul olarak yuklenir.
 // Kurallar: docs/SPEC.md + docs/SPEC-v2.md (iki dil, anlamsiz renk sistemi, NATO'suz birim sembolleri).
 import { bilingualError } from './i18n.js';
 import { unitCategory, TARGET_CLASSES, RELATIONS, DEFAULT_RELATION, relationKey } from './units.js';
 
-export const APP_NAME = 'Zorby Map';
+export const APP_NAME = 'Nomos';
 
 export const ITEM_TYPES = ['marker', 'polygon', 'line', 'arrow', 'circle', 'label'];
 export const ROLES = ['admin', 'delegate', 'observer'];
@@ -285,7 +285,7 @@ export function normalizeStyle(s = {}, type = 'polygon') {
 
 export const ICON_SHAPES = ['circle', 'square', 'diamond', 'pin', 'none'];
 
-// Ikon anahtari: 'mm:<id>' My Maps yeni set, 'mmo:<id>' My Maps eski set, 'zm:<ad>' Zorby ozel sembolu.
+// Ikon anahtari: 'mm:<id>' My Maps yeni set, 'mmo:<id>' My Maps eski set, 'zm:<ad>' Nomos ozel sembolu.
 // Oneksiz eski anahtarlar (v1: 'pin', 'infantry'...) 'zm:' sayilir.
 export function normalizeIconKey(k) {
   const s = str(k, 64, '').trim();

@@ -52,13 +52,13 @@ const OFFLINE_RETRY_MS = 30000;
 // Disk onbellegi tavani (ogle turu, yayin denetimi O-4): terrain-cache/ eskiden sinirsiz buyurdu. Tavan asilinca en
 // eski kullanilan dosyalar silinir, toplam tavanin %90'ina iner. Onbellek kullanici verisi degildir; silinen doseme
 // gerekirse yeniden indirilir. Son kullanim dosyanin mtime'i: diskten her okumada guncellenir, boylece sira yeniden
-// acilista da korunur. ZORBY_TERRAIN_CACHE_MB (en az 16, gecersizse varsayilan 512).
+// acilista da korunur. NOMOS_TERRAIN_CACHE_MB (en az 16, gecersizse varsayilan 512).
 export const TERRAIN_CACHE_MB_DEFAULT = 512;
 export const TERRAIN_CACHE_MB_MIN = 16;
 export const TERRAIN_CACHE_LOW_WATER = 0.9;
 const STALE_TMP_MS = 60 * 60 * 1000; // yarida kalmis .tmp yazimi (cokus) bu kadar eskiyse budamada silinir
 export function terrainCacheBytesFromEnv(env = process.env) {
-  const raw = String(env.ZORBY_TERRAIN_CACHE_MB ?? '').trim();
+  const raw = String(env.NOMOS_TERRAIN_CACHE_MB ?? '').trim();
   const n = raw === '' ? NaN : Number(raw);
   const mb = Number.isFinite(n) && n > 0 ? Math.max(TERRAIN_CACHE_MB_MIN, n) : TERRAIN_CACHE_MB_DEFAULT;
   return Math.round(mb * 1024 * 1024);
@@ -456,7 +456,7 @@ export function landPath(from, to, wet, {
 export function createTerrain({
   dataDir, fetchImpl, timeoutMs = FETCH_TIMEOUT_MS, placesPath = PLACES_PATH, cities = null, zoom = TILE_ZOOM,
   countriesPath = COUNTRIES_PATH, countries = null, offlineRetryMs = OFFLINE_RETRY_MS, now = () => Date.now(),
-  cacheMaxBytes, // disk onbellegi tavani (bayt); verilmezse ZORBY_TERRAIN_CACHE_MB (terrainCacheBytesFromEnv)
+  cacheMaxBytes, // disk onbellegi tavani (bayt); verilmezse NOMOS_TERRAIN_CACHE_MB (terrainCacheBytesFromEnv)
   memoryTiles = MEMORY_TILES, // bellekteki cozulmus doseme sayisi (testler kucultur: diskten okumayi zorlar)
 } = {}) {
   const doFetch = fetchImpl || ((...args) => globalThis.fetch(...args));

@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman takiminin ortak son denetimleri (SPEC-v18 3).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman takiminin ortak son denetimleri (SPEC-v18 3).
 # Konsol, sayfa hatasi, CSP, kacak istek, yasakli sozcuk (v17 adlandirma), yatay tasma ve gizli baslik taramasi.
 import re
 

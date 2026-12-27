@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Bulten kutusuna disaridan metin koymanin tek kurali (SPEC-v15 2).
+// Nomos: kurgusal Model BM kriz haritasi. Bulten kutusuna disaridan metin koymanin tek kurali (SPEC-v15 2).
 // Catisma raporu, tur karsilastirmasi, tur sonu penceresi ve bilanco hepsi store.emit('bulletin:compose', metin)
 // cagirir; Gelismeler paneli (panels/updates.js compose) kutuya ne yazacagina bu saf islevle karar verir.
 // Kurallar:

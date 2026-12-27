@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; "Hazir katalogdan ekle" penceresi (SPEC-v20 3).
+// Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; "Hazir katalogdan ekle" penceresi (SPEC-v20 3).
 // Yalniz Kriz Masasi. Savas sekmesinin Birlik katalogu bolumu ve ikonun birlik satiri seciciligi ("Katalogdan sec") bu
 // modulu ilk tiklamada import() ile yukler; katalog verisi (public/data/katalog.json) de pencere ilk acilinca bir kez
 // indirilir, uygulamanin ilk yuklemesine girmez. Sifirdan olusturma (Kategoriden baslat) ayni kalir; bu pencere ek bir

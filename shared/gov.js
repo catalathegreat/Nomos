@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Hukumet karti (docs/SPEC-v35.md 1.1-1.4, 2): alan katalogu, normalize, sinirlar
+// Nomos: kurgusal Model BM kriz haritasi. Hukumet karti (docs/SPEC-v35.md 1.1-1.4, 2): alan katalogu, normalize, sinirlar
 // ve delege kopyasi. Butun rakamlar komitenin kendi senaryosudur; hicbir gercek ulke verisi hesaplanmaz. Saf modul: DOM, ag ve
 // disk bilmez; sunucu, istemci ve "gozuyle bak" ayni kodu kullanir. Etiketler { label, labelEn } olarak durur (istemci label()).
 import { normalizeVisibility, normalizeParties, normalizeGameDate } from './schema.js';

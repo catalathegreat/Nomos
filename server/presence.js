@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Kriz ekibinde "kim duzenliyor" sunucu modulu (SPEC-v16 5, kol C):
+// Nomos: kurgusal Model BM kriz haritasi. Kriz ekibinde "kim duzenliyor" sunucu modulu (SPEC-v16 5, kol C):
 // presence:select, presence:update, presence:snapshot. Kalici veri yok; yalniz Kriz Masasi soketleri. Zararsiz kod.
 // staff ve deps: server/staff-modules.js basindaki aciklama. Testler deps.now, deps.setTimer, deps.clearTimer verebilir.
 //

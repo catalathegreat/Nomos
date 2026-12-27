@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz arayuz kodu). Buyuk sayinin okunur hali, kutunun altinda ve yazarken (docs/SPEC-v47.md D2):
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz arayuz kodu). Buyuk sayinin okunur hali, kutunun altinda ve yazarken (docs/SPEC-v47.md D2):
 // uzun sayida basamak sayilmaz. Kutu degismez; ekran okuyucu kutunun kendisini okur.
 import { el } from './ui.js';
 import { fmtNum } from './unit-text.js';

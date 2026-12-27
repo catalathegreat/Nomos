@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Topragin sabit noktalari (docs/SPEC-v46.md 2). Her ilin agirligi
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Topragin sabit noktalari (docs/SPEC-v46.md 2). Her ilin agirligi
 // (public/data/il-payi.json) noktalara dagilir: %70'i yerlesimlerine, kalani esit aralikli noktalara; ulke basina yaklasik 4.000 nokta.
 // Bir ulke elinde tuttugu noktalarin toplamidir (server/land.js). Ulke basina bir kez kurulur, sonra yalniz okunur. Butun sayilar oyun
 // verisidir.

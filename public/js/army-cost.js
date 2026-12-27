@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birligin gideri ve odeyen ulke, Kriz Masasinin ekrani (docs/SPEC-v46.md
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birligin gideri ve odeyen ulke, Kriz Masasinin ekrani (docs/SPEC-v46.md
 // 1): birlik panelinde "aylik gider" ve "Türkiye öder · Değiştir", odeyeni secme penceresi, takviye, katalog ve "Kac tane?" icin birim gideri,
 // ulke penceresinde ordunun dokumu. Sayilar shared/upkeep-view.js'ten (motorla ayni hesap). Yalniz masada ve tembel iner (forces.js ister).
 import { store } from './store.js';

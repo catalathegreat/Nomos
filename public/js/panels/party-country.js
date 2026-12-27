@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Taraf kartinda "Ülkesi: Türkiye (kendiliğinden)" satiri ve degistirme
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Taraf kartinda "Ülkesi: Türkiye (kendiliğinden)" satiri ve degistirme
 // (docs/SPEC-v41.md 1). Savas kaybi, ordu gideri ve takviye bedeli bu ulkeye yazilir. Kendiliginden bulma shared/party-country.js'te.
 // Yalniz Kriz Masasi: taraf listesi ve bu bag delegeye hic gitmez.
 import { store } from '../store.js';

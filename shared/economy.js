@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ekonomik tesis ve gelir/gider hesabi (docs/SPEC-v35.md 1.5, 1.6, 2). Rakamlar
+// Nomos: kurgusal Model BM kriz haritasi. Ekonomik tesis ve gelir/gider hesabi (docs/SPEC-v35.md 1.5, 1.6, 2). Rakamlar
 // komitenin kendi senaryosudur; tesis cesidinin varsayilan rakami yoktur. Saf modul: DOM, ag ve disk bilmez (sunucu, istemci ve "gozuyle
 // bak" ayni kodu kullanir). Oyun zamani kendiliginden ilerlemez: gelir/gider tarihe gore birikir; SPEC-v36 5'ten beri oyun tarihi ileri
 // alininca sunucu ayni islemde isler (server/ops-gov.js planSettleOnDate), elle isleme yedek olarak kalir.
