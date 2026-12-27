@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Klavye kisayollarinin dagiticisi (docs/SPEC-v25.md 8.2, 8.4-8.6).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Klavye kisayollarinin dagiticisi (docs/SPEC-v25.md 8.2, 8.4-8.6).
 // Tablo shortcuts.js'tedir; buradaki match, when ve run islevleri satirlara yazilir. Tek dinleyici yakalama evresindedir: tukettigi
 // tusta stopImmediatePropagation cagirir, tus Leaflet'e ve oteki dinleyicilere gecmez.
 import { store } from './store.js';

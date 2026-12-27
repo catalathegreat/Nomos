@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Birligi bol" penceresi (docs/SPEC-v25.md 3, 7.5; SPEC-v28 1:
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Birligi bol" penceresi (docs/SPEC-v25.md 3, 7.5; SPEC-v28 1:
 // iki kat, kipler, "Ikiye bol" hizli yolu, haritada hayalet onizleme).
 // Onizleme sunucuyla ayni islevden gelir (shared/units-split.js splitItem); istek plani ve damgayi (expect) tasir, sayilari tasimaz.
 // Sayilar oyun puanidir. Saf islevler (satirlar, kaliplar, hazir boyutlar, uyarilar) Node testinde dogrudan sinanir.
@@ -24,7 +24,7 @@ import { clearGhost, ghostSpots, showGhost } from './split-ghost.js';
 // 3.10: parcalar arasi onerilen aralik (ekranda). K2 (gecis 2): 44 px'te 36 px ikonun ustundeki rozet komsu ikona biniyordu;
 // 60 px altigen dizilimde dikey komsuyu 52 px uzakta tutar (ikon + rozet + pay)
 export const SPREAD_PX = 60;
-const SIZES_KEY = 'zorby.splitSizes';
+const SIZES_KEY = 'nomos.splitSizes';
 // Hazir boyutlar (duzenlenebilir), buyukten kucuge. Anahtar hem rozet (ECHELONS) hem komutanlik seviyesidir
 export const SIZE_DEFAULTS = Object.freeze({ corps: 30000, division: 10000, brigade: 3000, regiment: 1000, battalion: 500, platoon: 300 });
 const SIZE_KEYS = Object.keys(SIZE_DEFAULTS);
@@ -276,7 +276,7 @@ const clampKm = (km) => (Number.isFinite(km) ? Math.min(2000, Math.max(0.05, km)
 
 // 1.2: "Nasil bolunsun?" kipleri. Tek gercek kaynak satir tablosudur; Esit, Hazir boy ve Ture gore tabloyu doldurur
 export const DIALOG_MODES = Object.freeze(['equal', 'preset', 'bytype', 'custom']);
-const PREFS_KEY = 'zorby.splitPrefs';
+const PREFS_KEY = 'nomos.splitPrefs';
 // 0.2: ikinci kattaki acilir bolumler
 export const SPLIT_SECTIONS = Object.freeze(['command', 'rest', 'names', 'place', 'sizes', 'detail']);
 

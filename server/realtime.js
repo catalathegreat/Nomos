@@ -1,4 +1,4 @@
-// Zorby Map gercek zamanli katman: socket kimlik dogrulama, op isleme, profil bazli yama yayini.
+// Nomos gercek zamanli katman: socket kimlik dogrulama, op isleme, profil bazli yama yayini.
 // Delegeye giden her mesaj shared/visibility.js ile o profile gore suzulur; gizli veri asla yola cikmaz.
 import fs from 'node:fs';
 import v8 from 'node:v8';
@@ -424,10 +424,10 @@ export function lockLostWarning(lost = {}) {
     at: Number.isFinite(lost.at) ? lost.at : Date.now(),
     host,
     port,
-    message: 'Bu sunucu artık veri klasörünün sahibi değil: aynı klasörü başka bir Zorby Map sunucusu açtı. '
+    message: 'Bu sunucu artık veri klasörünün sahibi değil: aynı klasörü başka bir Nomos sunucusu açtı. '
       + 'Bu pencerede yapılan değişiklikler artık diske kaydedilmiyor. Diğer sunucuyu kullanın ya da bu sunucuyu kapatıp yeniden başlatın.'
       + (where ? ` Diğer sunucu: ${where}.` : ''),
-    messageEn: 'This server no longer owns the data folder: another Zorby Map server opened the same folder. '
+    messageEn: 'This server no longer owns the data folder: another Nomos server opened the same folder. '
       + 'Changes made in this window are no longer saved to disk. Use the other server, or close this server and start it again.'
       + (where ? ` Other server: ${where}.` : ''),
   };
@@ -453,7 +453,7 @@ export const ADMIN_OP_RATE_MAX = 600;
 // ayristiriliyordu). Istemci jetonu baglanti sorgusunda SOCKET_TOKEN_PARAM ('zt') ile gonderir (auth.token'a ek; io.use
 // yine denetler). Gece dogrulamasi D-1: ad once 't' idi, ama engine.io istemcisi polling isteklerinde 't'yi kendi zaman
 // damgasina yazar ve jetonu ezer (polling her zaman 403). 't' artik jeton sayilmaz.
-// enabled false: yalniz gelistirme denemesi icin (ZORBY_SOCKET_AUTH=0), sorgu jetonu istenmez.
+// enabled false: yalniz gelistirme denemesi icin (NOMOS_SOCKET_AUTH=0), sorgu jetonu istenmez.
 export const SOCKET_TOKEN_PARAM = 'zt';
 // Ogle turu D-4: jeton basina el sikisma sikligi. Her el sikismada sunucu tam durum gonderir; ayni jetonla art arda
 // baglanan istemci (ya da betik) bunu dakikada en fazla SOCKET_CONNECT_MAX kez alir. Sayac jeton ozetiyle (sha256)
@@ -518,7 +518,7 @@ const tokenRejects = new Map(); // "<oturum>:<jeton ozeti>" -> { start, count }
 // SPEC-v13 G-1 / I-3: eszamanli soket tavani. Jeton basina 6 (bir kisinin birkac sekmesi), profil basina 120 (bir tarafin
 // hesabini paylasan 30-40 delege, kisi basina telefon ve bilgisayar; v13 kapanis: 60 bu ekibe yetmiyordu), komite ve ag
 // cifti basina 300 (ayni okul agindan ya da tunelin ortak cikisindan bu komiteye giren 30-40 delege ve sekmeleri). Uc
-// deger de ortam degiskeniyle ayarlanir (README "Ortam degiskenleri"; ZORBY_SOCKETS_PER_IP adi korunur).
+// deger de ortam degiskeniyle ayarlanir (README "Ortam degiskenleri"; NOMOS_SOCKETS_PER_IP adi korunur).
 // 22 Kasim 2026 karari (G-3): ag tavani eskiden butun komitelere ortakti (anahtar i:<ip>); kendi komitesini acan biri
 // ayni agdaki baska komitelerin delegelerini haritadan disarida birakabiliyordu. Anahtar artik i:<komite>|<ip>.
 // Duzeltme 1. gecis (S-1): ayni adresin (IPv4 adresi ya da IPv6 /64) butun komitelerdeki toplamina yigin butcesinden
@@ -528,7 +528,7 @@ const tokenRejects = new Map(); // "<oturum>:<jeton ozeti>" -> { start, count }
 // sigar; tek adres bu tavana ulasmak icin 29'dan fazla komite acmali (yayinda kurulum anahtariyla) ve iki adres
 // birlikte bile yiginin yarisini doldurmaz. Olcum ve gerekce: docs/denetim/kod-soket-2026-11-22/duzeltme.md
 // 14 Aralik 2026 karari (kullanici): bir tarafa girebilecek kisi sayisinda sinir YOK; 50 ya da 100 delege ayni taraf
-// girisini kullanir. Profil tavani varsayilan olarak kapali (Infinity; ZORBY_SOCKETS_PER_PROFILE yazilirsa o gecerli).
+// girisini kullanir. Profil tavani varsayilan olarak kapali (Infinity; NOMOS_SOCKETS_PER_PROFILE yazilirsa o gecerli).
 // Komite + ag tavani da varsayilan olarak ag toplamina esit (ipTotalCapFor): bir salondaki butun delegeler tek ortak
 // adresten gelir, 300 ust uste bir komitede birkac kalabalik tarafi disarida birakiyordu. Bellek sigortasi ag toplami
 // (a:<ag>) olarak kalir. SOCKETS_PER_IP ag toplaminin alt siniri.
@@ -562,10 +562,10 @@ export function socketCapsFromEnv(env = process.env) {
   };
   const netCap = ipTotalCapFor(heapBudgetBytes());
   return {
-    perToken: num(env.ZORBY_SOCKETS_PER_TOKEN, SOCKETS_PER_TOKEN),
-    perProfile: num(env.ZORBY_SOCKETS_PER_PROFILE, SOCKETS_PER_PROFILE),
-    perIp: num(env.ZORBY_SOCKETS_PER_IP, netCap),
-    perIpTotal: num(env.ZORBY_SOCKETS_PER_IP_TOTAL, netCap),
+    perToken: num(env.NOMOS_SOCKETS_PER_TOKEN, SOCKETS_PER_TOKEN),
+    perProfile: num(env.NOMOS_SOCKETS_PER_PROFILE, SOCKETS_PER_PROFILE),
+    perIp: num(env.NOMOS_SOCKETS_PER_IP, netCap),
+    perIpTotal: num(env.NOMOS_SOCKETS_PER_IP_TOTAL, netCap),
   };
 }
 // Ret metni "auth" kelimesini TASIMAZ: istemci connect_error'da /auth/i gorurse oturumu kapatir. Istemci data.code

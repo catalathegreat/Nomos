@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz masa oyunu). Pencere acikken bildirimin yeri (SPEC-v48 A1).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz masa oyunu). Pencere acikken bildirimin yeri (SPEC-v48 A1).
 // CSS'in verdigi yer (base.css: dar ekranda en ust, genis ekranda sol alt) pencerenin basligina, alt dugmelerine ya da pencere icindeki
 // sekmelere, eylem satirina ve odaktaki kutuya degiyorsa bildirim bos bir yere tasinir: pencerenin ustu, alti, yoksa icerik alaninda ilk bos
 // aralik. Pencere hic oynamaz. Gecerli yer korunur: bildirim kendiliginden gezinmez. Olcu yalniz pencere ve bildirim birlikte varken alinir.

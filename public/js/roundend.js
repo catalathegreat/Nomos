@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Tur sonu penceresi (SPEC-v15 3, kol A).
+// Nomos: kurgusal Model BM kriz haritasi. Tur sonu penceresi (SPEC-v15 3, kol A).
 // Tek pencerede dort adim: turu kaydet, oyun tarihini ilerlet, gunun saati ve hava, onceki turla karsilastirma ozetini
 // bulten kutusuna taslak olarak koy. Yalniz Kriz Masasi; taraf gozuyle bakarken ve sunumda acilmaz. Yeni sunucu islemi
 // ve yeni kalici alan yok: var olan snapshot:create, snapshot:compare ve TEK session:update sirayla gider, en son

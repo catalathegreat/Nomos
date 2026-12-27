@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Hukumet kartini Excel'den alma penceresi (docs/SPEC-v35.md 5): dosya sec (.xlsx,
+// Nomos: kurgusal Model BM kriz haritasi. Hukumet kartini Excel'den alma penceresi (docs/SPEC-v35.md 5): dosya sec (.xlsx,
 // en cok 20 MB) ya da Excel/Google E-Tablolar'dan kopyalanan tabloyu yapistir; onizleme tablosu (bolum, alan, deger, "metin
 // olarak alindi" isareti, notlar ve uyarilar); karttaki degerler icin iki secenek (uzerine yaz ya da yalniz bos alanlari doldur);
 // onay tek gov:update gonderir (Ctrl+Z tek adimda geri alir). Rakamlar komitenin kendi senaryosudur; gercek ulke verisi yok.

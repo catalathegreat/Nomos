@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24: "Lejantta goster" (docs/tasarim-v24/
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24: "Lejantta goster" (docs/tasarim-v24/
 // taraf-tasarim.md 8). Tarafin adi ve rengi herkese acik bir renk etiketi olur; hicbir ikon etikete baglanmaz. Acarken
 // ne gorulecegi yazar ve onay ister, kapatmak sormaz (ikisi de geri alinir). Yalniz Kriz Masasinin kendi gorunumunde.
 import { el, guard, modal } from '../ui.js';

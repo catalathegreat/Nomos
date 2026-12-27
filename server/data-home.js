@@ -1,10 +1,10 @@
-// Zorby Map veri klasorunun yeri (gelistirme plani 5).
+// Nomos veri klasorunun yeri (gelistirme plani 5).
 // Eskiden komiteler proje klasorundeki data/ altindaydi; proje OneDrive'in esitledigi Masaustu'nde durdugu icin
 // her kayit OneDrive'a yuklenmeye calisiliyor ve dosya kilitlenince kayit gecikebiliyordu. Yeni varsayilan yer
-// esitlenmeyen yerel klasordur: Windows'ta %LOCALAPPDATA%\ZorbyMap\data, macOS'ta ~/Library/Application Support/ZorbyMap/data,
-// Linux'ta $XDG_DATA_HOME/zorby-map/data ya da ~/.local/share/zorby-map/data (localDataDir).
+// esitlenmeyen yerel klasordur: Windows'ta %LOCALAPPDATA%\NomosMap\data, macOS'ta ~/Library/Application Support/NomosMap/data,
+// Linux'ta $XDG_DATA_HOME/nomos-map/data ya da ~/.local/share/nomos-map/data (localDataDir).
 //
-// ZORBY_DATA_DIR verilmisse ya da startServer'a dataDir gecilmisse bu dosya hic devreye girmez.
+// NOMOS_DATA_DIR verilmisse ya da startServer'a dataDir gecilmisse bu dosya hic devreye girmez.
 //
 // Tek seferlik tasima (prepareDataHome):
 // - Eski klasorde dosya varsa ve yeni yerde komite yoksa eski klasor yeni yere KOPYALANIR. Eski klasor silinmez,
@@ -43,17 +43,17 @@ const COMMITTEE_DIRS = ['sessions', 'archive', 'trash', 'snapshots', 'backups', 
 const STALE_SLACK_MS = 5000;
 
 // Esitlenmeyen yerel veri klasoru. Bulunamazsa null (eski klasor kullanilir).
-// macOS (v19 paket): ~/Library/Application Support/ZorbyMap/data. Gizli ~/.local/share'i Finder gostermez; ama daha
+// macOS (v19 paket): ~/Library/Application Support/NomosMap/data. Gizli ~/.local/share'i Finder gostermez; ama daha
 // once orada komite acilmissa (v18'e kadarki macOS varsayilani) yer degismez, komiteler kaybolmus gibi gorunmesin.
 // XDG_DATA_HOME elle verilmisse her Unix'te o kullanilir. exists: testler icin.
 export function localDataDir(env = process.env, platform = process.platform, home = os.homedir(), exists = fs.existsSync) {
   if (platform === 'win32') {
-    return env.LOCALAPPDATA ? path.join(env.LOCALAPPDATA, 'ZorbyMap', 'data') : null;
+    return env.LOCALAPPDATA ? path.join(env.LOCALAPPDATA, 'NomosMap', 'data') : null;
   }
-  if (env.XDG_DATA_HOME) return path.join(env.XDG_DATA_HOME, 'zorby-map', 'data');
+  if (env.XDG_DATA_HOME) return path.join(env.XDG_DATA_HOME, 'nomos-map', 'data');
   if (!home) return null;
-  const xdg = path.join(home, '.local', 'share', 'zorby-map', 'data');
-  if (platform === 'darwin' && !exists(xdg)) return path.join(home, 'Library', 'Application Support', 'ZorbyMap', 'data');
+  const xdg = path.join(home, '.local', 'share', 'nomos-map', 'data');
+  if (platform === 'darwin' && !exists(xdg)) return path.join(home, 'Library', 'Application Support', 'NomosMap', 'data');
   return xdg;
 }
 
@@ -170,10 +170,10 @@ function copyVerified(legacyDir, targetDir, { now, faults }) {
       const free = Number(st.bavail) * Number(st.bsize);
       if (Number.isFinite(free) && free < bytes * 1.1 + 16 * 1024 * 1024) {
         const err = new Error(`yeni yerde yeterli boş alan yok (${sizeText(free)} boş, ${sizeText(bytes)} gerekli) / not enough free space at the new place (${sizeText(free)} free, ${sizeText(bytes)} needed)`);
-        err.code = 'ZORBY_NO_SPACE';
+        err.code = 'NOMOS_NO_SPACE';
         throw err;
       }
-    } catch (e) { if (e.code === 'ZORBY_NO_SPACE') throw e; }
+    } catch (e) { if (e.code === 'NOMOS_NO_SPACE') throw e; }
   }
   try {
     fs.mkdirSync(staging);
@@ -230,7 +230,7 @@ function writeMarkers(legacyDir, targetDir, info, now, notes) {
     fs.writeFileSync(path.join(legacyDir, MOVED_MARKER), JSON.stringify(marker, null, 2), 'utf8');
     const day = new Date(at).toISOString().slice(0, 10).split('-').reverse().join('/');
     const note = [
-      'Zorby Map',
+      'Nomos',
       '',
       `Bu klasördeki komiteler ${day} tarihinde şu klasöre kopyalandı ve artık oradan çalışıyor:`,
       `  ${targetDir}`,
@@ -257,8 +257,8 @@ export function folderProblem(e, fallbackDir = '') {
   const dir = fallbackDir || (typeof e.path === 'string' && e.path ? path.dirname(e.path) : '');
   const full = e.code === 'ENOSPC' || e.code === 'EDQUOT';
   return {
-    tr: `Veri klasörüne yazılamıyor${full ? ' (diskte yer kalmamış)' : ''}: diskteki boş yere ve virüs koruyucunun klasör korumasına bakıp Zorby Map'i yeniden açın${dir ? `. Klasör: ${dir}` : '.'}`,
-    en: `The data folder cannot be written to${full ? ' (the disk is full)' : ''}: check the free disk space and your antivirus folder protection, then start Zorby Map again${dir ? `. Folder: ${dir}` : '.'}`,
+    tr: `Veri klasörüne yazılamıyor${full ? ' (diskte yer kalmamış)' : ''}: diskteki boş yere ve virüs koruyucunun klasör korumasına bakıp Nomos'i yeniden açın${dir ? `. Klasör: ${dir}` : '.'}`,
+    en: `The data folder cannot be written to${full ? ' (the disk is full)' : ''}: check the free disk space and your antivirus folder protection, then start Nomos again${dir ? `. Folder: ${dir}` : '.'}`,
   };
 }
 
@@ -344,7 +344,7 @@ export function prepareDataHome({
     if (!record) {
       notes.push(`  Uyarı: eski veri klasöründe taşınmamış komiteler var, yeni klasörde de komite olduğu için birleştirilmedi: ${legacy}`);
       notes.push(`  Warning: the old data folder has committees that were not moved; the new folder already has committees, so nothing was merged: ${legacy}`);
-      notes.push('  Eski klasörü açmak için / To open the old folder: ZORBY_DATA_DIR ortam değişkeni / environment variable.');
+      notes.push('  Eski klasörü açmak için / To open the old folder: NOMOS_DATA_DIR ortam değişkeni / environment variable.');
     } else if (newestSessionMtime(legacy) > Number(record.at || 0) + STALE_SLACK_MS) {
       notes.push(`  Uyarı: eski veri klasöründe taşımadan sonra değişmiş komite var (eski bir sürüm mü çalıştırıldı?): ${legacy}`);
       notes.push(`  Warning: a committee in the old data folder changed after the move (was an older version run?): ${legacy}`);

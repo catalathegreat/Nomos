@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Taraf ekle" ve "Giriş ekle" pencerelerinin ortak
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Taraf ekle" ve "Giriş ekle" pencerelerinin ortak
 // alanlari ve kurallari (v24, docs/tasarim-v24/taraf-tasarim.md 4.1, 4.3, 4.5, 4.7).
 import { store } from '../store.js';
 import { el, clear, showFieldError } from '../ui.js';

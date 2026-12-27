@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s20: hazir birlik katalogu
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s20: hazir birlik katalogu
 # (SPEC-v20 3). Puanlar soyut 0-100 oyun degeridir. Kriz Masasi 1280 px'te:
 #  - sifirdan olusturma ("Kategoriden baslat") bugunku gibi calisir; tur katalog bagi tasimaz
 #  - katalog verisi pencere acilmadan indirilmez (tembel), pencere 3 sn icinde listeyi gosterir
@@ -18,7 +18,7 @@ import denetim
 from ortak import SenaryoHatasi
 from secici import S, ad, sec
 
-TURLER_JS = '() => (window.zorbyStore.raw.unitTypes || []).map((u) => ({ id: u.id, catalogId: u.catalogId || null, name: u.name }))'
+TURLER_JS = '() => (window.nomosStore.raw.unitTypes || []).map((u) => ({ id: u.id, catalogId: u.catalogId || null, name: u.name }))'
 TASMA_JS = """(sel) => { const b = document.querySelector(sel); if (!b) return -1;
   const r = b.getBoundingClientRect(); return Math.max(0, Math.ceil(r.right - window.innerWidth), Math.ceil(-r.left), b.scrollWidth - b.clientWidth); }"""
 
@@ -195,7 +195,7 @@ def kos(o):
     pen.locator(S['katalog_ekle']).click()
     pen.wait_for(state='detached')
     ortak.bekle(masa, lambda: masa.locator(S['ins_birlik_sayisi']).count() == satir_once + 1, ne='birlik satırı açıldı / unit row opened')
-    ok = masa.evaluate("""(hedef) => { const s = window.zorbyStore.raw;
+    ok = masa.evaluate("""(hedef) => { const s = window.nomosStore.raw;
       const it = s.items.find((i) => i.title === 'A Ordusu'); const u = s.unitTypes.find((x) => x.catalogId === hedef);
       return !!(it && u && it.forces.some((f) => f.typeId === u.id)); }""", hedef)
     if not ok:
@@ -247,7 +247,7 @@ def kos(o):
     ekle.click()
     pen.wait_for(state='detached')
     ortak.bekle(masa, lambda: len(turler(masa)) == once + 4, ne='kamikaze ve uçak gemisi eklendi / loitering munitions and carriers added')
-    gelen = masa.evaluate("""(ids) => window.zorbyStore.raw.unitTypes.filter((u) => ids.includes(u.catalogId))
+    gelen = masa.evaluate("""(ids) => window.nomosStore.raw.unitTypes.filter((u) => ids.includes(u.catalogId))
       .map((u) => [u.catalogId, u.category])""", list(yeni_kayit))
     if dict(gelen) != yeni_kayit or len(gelen) != 4:
         raise SenaryoHatasi(f'yeni kategori türleri / new category types: {gelen} != {yeni_kayit}')

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkelerin oynayan tarafin renginde boyanmasi (v49 P-11). Saf modul: kurulum
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkelerin oynayan tarafin renginde boyanmasi (v49 P-11). Saf modul: kurulum
 // islemi (server/ops-gov-setup.js, paint) ve kurulmus komitenin dugmesi (public/js/gov-setup-many.js) ayni adimlari kullanir. Renk sorulmaz, yalniz
 // taraf; ulkeye yeni alan yazilmaz, panelin Taraf cipiyle ayni stil. Masanin elle boyadigi (notr olmayan, etiketli ya da taslakta renkli) ulkeye
 // dokunulmaz. Yeni degisiklik herkese aciktir; var olanin gorunurlugu ve katmani kalir. Toprak aktarilinca sinir oynar, renk yeni sahibinin olur.

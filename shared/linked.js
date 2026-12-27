@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Bagli kumenin gecisli kapanisi (D V-3, son-kabul Y-1). Zararsiz kod.
+// Nomos: kurgusal Model BM kriz haritasi. Bagli kumenin gecisli kapanisi (D V-3, son-kabul Y-1). Zararsiz kod.
 // server/ops.js publish:linked ("Herkese yayinla") ve SPEC-v16 6 hazir guncelleme yayini ayni islevi kullanir; DOM ve
 // ag yok, sunucu ve istemci (yayin onayi penceresi) ayni sonucu kurar.
 //

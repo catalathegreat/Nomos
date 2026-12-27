@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s58: teslim alma, puanin ne yaptigi, kaybin tutari
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s58: teslim alma, puanin ne yaptigi, kaybin tutari
 # (SPEC-v47 C1, C2, C5). s51'in yari dolu komitesi. Butun rakamlar oyun verisidir. Olcut:
 #  - "Teslim olabilir" birligin panelinde "Teslim al": kusatan taraf hazir secili, yazilacak esir sayisi gorunur; birlik haritadan kalkar; ayni
 #    pencere ikinci masada acik kaldiysa orada nedeni yazar ve kapanir, esir iki kez yazilmaz
@@ -14,7 +14,7 @@ from senaryolar.s51_gider import iste, kur, metin, OGE, PANEL, SEC_OGE, SIFRE
 from senaryolar.s52_kayip import bildirimsiz, cephe, op, HAM, PENCERE
 
 AL = PANEL + '[data-field="yield"] ' + ALAN.format('yield.take')
-BIRAK_JS = """(ad) => import('/js/prisoners-ui.js').then((m) => { const f = window.zorbyStore.raw.factions; const h = f.find((x) => x.held);
+BIRAK_JS = """(ad) => import('/js/prisoners-ui.js').then((m) => { const f = window.nomosStore.raw.factions; const h = f.find((x) => x.held);
   m.freeDialog(h, f.find((x) => x.id === h.held[0].factionId), h.held[0].count); })"""
 RAPOR_JS = "(id) => import('/js/battle.js').then((b) => { b.openReport(id); })"
 
@@ -125,7 +125,7 @@ def oteki_ekranlar(o, kale, kollar, tur, rapor):
     ortak.bekle(d, lambda: satir.count() and '₺' in metin(satir), ne='kendi kaybının tutarı / the cost of its own losses')
     bildirimsiz(d)
     o.ekran(d, '10-delege')
-    ham = d.evaluate("() => JSON.stringify(window.zorbyStore.raw.items)")
+    ham = d.evaluate("() => JSON.stringify(window.nomosStore.raw.items)")
     iste('"toll"' not in ham and 'toll' not in str(d.evaluate(OGE, kale)), 'rakibin tutarı delegede', 'the cost of the other side on a delegate screen')
 
     _, tel, _ = o.baglam('telefon', kip='telefon', tema='dark', boyut=(375, 812), dil='en')

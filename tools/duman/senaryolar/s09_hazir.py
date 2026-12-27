@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s09: hazir guncelleme.
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s09: hazir guncelleme.
 # Kriz Masasi Gelismeler'de bir bulten taslagini "Hazir olarak sakla" ile hazir guncellemelere ekler, sonra elle
 # yayinlar. Olcut: yayindan once hazir guncellemenin metni Kabine A delegesinin cercevelerinde ve DOM'unda 0; yayindan
 # sonra delege bulteni 2 sn icinde gorur.

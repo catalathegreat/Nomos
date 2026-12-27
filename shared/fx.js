@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kur tablosu (docs/SPEC-v39.md 2.1, 2.3, 4.7, 5.1).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kur tablosu (docs/SPEC-v39.md 2.1, 2.3, 4.7, 5.1).
 // settings.fx komite geneli, herkese acik, USD tabanli: rates.KOD.perUsd = "1 USD kac birim". Butun kurlar komitenin kurgusudur.
 // Saf modul: DOM, ag ve disk bilmez; sunucu (normalizeSettings, fx:update, kasa islemesi) ve istemci (gosterim) ayni kodu kullanir.
 // Hesaplanan her sey (capraz kur, sok referansinin sonumu, deger kaybi) tabloya yazilmaz; tabloyu Kriz Masasi yazar, oyun tarihi

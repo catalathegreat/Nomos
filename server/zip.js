@@ -14,7 +14,7 @@ export const ZIP_MAX_ENTRIES = 0xffff;
 const SIG_LOCAL = 0x04034b50;
 const SIG_CENTRAL = 0x02014b50;
 const SIG_END = 0x06054b50;
-const UTF8_BAYRAGI = 0x0800; // ad UTF-8: "Zorby Map Baslat.bat" gibi Turkce harfli adlar Windows'ta dogru acilir
+const UTF8_BAYRAGI = 0x0800; // ad UTF-8: "Nomos Baslat.bat" gibi Turkce harfli adlar Windows'ta dogru acilir
 // Yapan sistem Unix (3), surum 2.0: macOS Arsiv Izlencesi ve unzip dis niteligin ust 16 bitini izin olarak okur
 const YAPAN_UNIX = (3 << 8) | 20;
 const S_IFMT = 0o170000;
@@ -25,14 +25,14 @@ export const ZIP_BUFFER_MAX = 32 * 1024 * 1024;
 const CHUNK = 1 << 20;
 
 export class ZipError extends Error {
-  constructor(message, messageEn, code = 'ZORBY_ZIP') {
+  constructor(message, messageEn, code = 'NOMOS_ZIP') {
     super(message);
     this.messageEn = messageEn;
     this.code = code;
   }
 }
 const damaged = (why) => new ZipError(`Zip dosyası bozuk (${why})`, `The zip file is damaged (${why})`);
-const refused = (tr, en) => new ZipError(`Zip dosyası kabul edilmedi: ${tr}`, `The zip file was refused: ${en}`, 'ZORBY_ZIP_REFUSED');
+const refused = (tr, en) => new ZipError(`Zip dosyası kabul edilmedi: ${tr}`, `The zip file was refused: ${en}`, 'NOMOS_ZIP_REFUSED');
 
 // MS-DOS tarih/saat alanlari (yerel saat, 2 sn cozunurluk; 1980 oncesi 1980'e cekilir)
 function dosZamani(d) {
@@ -141,7 +141,7 @@ export function createZipWriter(fh) {
     const nm = Buffer.from(name, 'utf8');
     if (count + 1 > ZIP_MAX_ENTRIES || offset + 30 + nm.length + bodyLen > ZIP_MAX_BYTES) {
       throw new ZipError('Yedek tek bir zip dosyasına sığmıyor (4 GB ya da 65535 dosya üstü)',
-        'The backup does not fit into a single zip file (over 4 GB or 65535 files)', 'ZORBY_ZIP_TOO_BIG');
+        'The backup does not fit into a single zip file (over 4 GB or 65535 files)', 'NOMOS_ZIP_TOO_BIG');
     }
     return nm;
   }
@@ -181,13 +181,13 @@ export function createZipWriter(fh) {
         await writeAt(fh, chunk, body + n);
         n += chunk.length;
       }
-      if (n !== size || c !== crc) throw Object.assign(new Error(`${name}: dosya yazılırken değişti / the file changed while it was being written`), { code: 'ZORBY_CHANGED' });
+      if (n !== size || c !== crc) throw Object.assign(new Error(`${name}: dosya yazılırken değişti / the file changed while it was being written`), { code: 'NOMOS_CHANGED' });
       record(name, nm, meta);
     },
     async finish() {
       const cd = Buffer.concat(centrals);
       if (offset + cd.length + 22 > ZIP_MAX_BYTES) {
-        throw new ZipError('Yedek tek bir zip dosyasına sığmıyor (4 GB üstü)', 'The backup does not fit into a single zip file (over 4 GB)', 'ZORBY_ZIP_TOO_BIG');
+        throw new ZipError('Yedek tek bir zip dosyasına sığmıyor (4 GB üstü)', 'The backup does not fit into a single zip file (over 4 GB)', 'NOMOS_ZIP_TOO_BIG');
       }
       await writeAt(fh, cd, offset);
       await writeAt(fh, endRecord(count, cd.length, offset), offset + cd.length);

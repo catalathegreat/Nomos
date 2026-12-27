@@ -1,4 +1,4 @@
-/* Zorby Map: kurgusal Model BM kriz haritasi. Kisisel yazi boyutu tercihi (SPEC-v18 bolum 6, K4); zararsiz arayuz stili.
+/* Nomos: kurgusal Model BM kriz haritasi. Kisisel yazi boyutu tercihi (SPEC-v18 bolum 6, K4); zararsiz arayuz stili.
    html[data-ui-scale] ve html[data-label-scale] yalniz carpan 1 degilken konur (theme.js ilk boyamada, textsize.js
    pencereden). Varsayilanda bu dosyadaki hicbir kural eslesmez (K-5). zoom ve rem kullanilmaz (U-15): arayuz icin
    base.css'teki alti --fs-* degiskeni --ui-scale ile carpilir; harita etiketleri sunum olceginin kalibiyla buyur. */

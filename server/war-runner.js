@@ -162,10 +162,10 @@ export async function checkAdvancePaths({ planOf, pathWater, landRoute = null, l
 // adimlarin toplamindan (yol denetimi, arazi) uzun olmali: test/v7-isci.test.js denetler
 export const WAR_WORKER_TIMEOUT_MS = 120000;
 // Iscinin bellek tavani: asilirsa yalniz isci kapanir (cokme hatasi), sunucu ayakta kalir. Kucuk makinede (yayin
-// denetimi D-6) ZORBY_WAR_HEAP_MB ile dusurulur; gecersiz ya da 64-8192 disi deger varsayilana duser.
+// denetimi D-6) NOMOS_WAR_HEAP_MB ile dusurulur; gecersiz ya da 64-8192 disi deger varsayilana duser.
 export const WAR_WORKER_HEAP_MB = 1024;
 export function warHeapMbFromEnv(env = process.env) {
-  const raw = String(env.ZORBY_WAR_HEAP_MB ?? '').trim();
+  const raw = String(env.NOMOS_WAR_HEAP_MB ?? '').trim();
   const n = Number(raw);
   return raw && Number.isInteger(n) && n >= 64 && n <= 8192 ? n : WAR_WORKER_HEAP_MB;
 }

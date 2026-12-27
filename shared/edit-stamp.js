@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Duzenleme kutusunun acildigi andaki kaydin icerik ozeti (SPEC-v46 Y7,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Duzenleme kutusunun acildigi andaki kaydin icerik ozeti (SPEC-v46 Y7,
 // AL-01): bulten ve anlasma kaydedilirken gider; sunucu farkli bulursa reddeder, boylece oteki masanin arada gizledigi kayit acik duran
 // kutudan yeniden yayinlanmaz. updatedAt yetmez: gorunurluk degisince bilerek oynamaz (delege zamani okumasin). Sir degildir.
 const sorted = (v) => (Array.isArray(v) ? v.map(sorted) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sorted(v[k])])) : v);

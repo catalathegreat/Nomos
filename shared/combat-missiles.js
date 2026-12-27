@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi, zararsiz egitim yazilimi. SPEC-v40 bolum 3 (U1): hava savunmasinin roket ve fuze
+// Nomos: kurgusal Model BM kriz haritasi, zararsiz egitim yazilimi. SPEC-v40 bolum 3 (U1): hava savunmasinin roket ve fuze
 // atisini onlemesi. shared/combat.js'ten ayri dosya: simulateBattle'in bayt kodu V8 sinirina yaklasmasin (v22 duzeltme D-3).
 // Saf hesap: rastgele sayi cekmez (beklenen deger). Sayilar oyun dengesidir (shared/combat-tables.js MISSILE_*), gercek veri degil.
 //

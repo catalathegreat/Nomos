@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ulke durumu penceresi (eski adi hukumet karti; docs/SPEC-v35.md 4.2, 4.4; SPEC-v36
+// Nomos: kurgusal Model BM kriz haritasi. Ulke durumu penceresi (eski adi hukumet karti; docs/SPEC-v35.md 4.2, 4.4; SPEC-v36
 // 6.4; SPEC-v37 3): ilk acilista tek "Durum" ekrani (baslik ve harita rengi serit, dort manset kadrani, en cok uc uyari, grup
 // karolari, haber bandi, etkileyenler); altta "Tüm veriler" eski sekmeleri acar (Ekonomi ve kasa, Toplum, Siyaset, Olaylar; Kriz
 // Masasinda Ayarlar). Eski sekme anahtarlari (treasury, health, cabinet ...) M.TAB_ALIAS ile sekmeye ve alt bolume yonlenir. Butun

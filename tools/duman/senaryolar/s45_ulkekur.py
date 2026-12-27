@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s45: ulkeleri hizli kurma ve kim oynuyor (SPEC-v42
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s45: ulkeleri hizli kurma ve kim oynuyor (SPEC-v42
 # bolum 2). Yari dolu eski komite: Urdun'un karti ve elle secilmis delegasyonu var, Irak'ta birlik, Misir'in tesisi, sahnede gizli bir devlet.
 # Masa, Turkiye'nin girisleri, 375 px telefonda masa ve Ingilizce masa. Butun rakamlar oyun verisidir. Olcut:
 #  - Dunya bolumundeki "Ülkeleri kur…": adaylar kendiliginden (taraf, birlik, tesis, devlet), Urdun "Hazır"; adi tutan taraf secili; "Hepsine
@@ -13,8 +13,8 @@ from senaryolar.s39_kurborc import BOLUM_AC, telefon_denetimi, kart, duz, ALAN, 
 
 SIFRE = 'Duman-45-Deneme'
 COK = '#modal-root .modal.gov-many-modal'
-DUNYA_JS = "() => { localStorage.setItem('zorby.worldOpen', '1'); localStorage.setItem('zorby.worldTab', 'countries'); window.zorbyStore.emit('viewAs', ''); }"
-KARTLAR_JS = "() => Object.keys(window.zorbyStore.view().govs || {}).sort().join()"
+DUNYA_JS = "() => { localStorage.setItem('nomos.worldOpen', '1'); localStorage.setItem('nomos.worldTab', 'countries'); window.nomosStore.emit('viewAs', ''); }"
+KARTLAR_JS = "() => Object.keys(window.nomosStore.view().govs || {}).sort().join()"
 GIZLI = 'Orfe Emirliği'
 
 
@@ -112,7 +112,7 @@ def kos(o):
     karo('GRC').wait_for()
     if not p.locator(ALAN.format('many.paint')).is_checked():
         raise SenaryoHatasi('taraf renginde boyama açık gelmiyor / painting in party colors is not on')
-    renk = lambda u: masa.evaluate("(u) => ((window.zorbyStore.raw.countries[u] || {}).style || {}).color || ''", u)
+    renk = lambda u: masa.evaluate("(u) => ((window.nomosStore.raw.countries[u] || {}).style || {}).color || ''", u)
     o.ekran(masa, '04-secimler')
     once = masa.evaluate(KARTLAR_JS)
     dugme = duz(p.locator(ALAN.format('many.ok')).text_content())  # "7 ülkeyi kur"
@@ -122,7 +122,7 @@ def kos(o):
     sonra = masa.evaluate(KARTLAR_JS)
     masa.locator('.toast', has_text=dugme.split()[0] + ' ülke kuruldu').wait_for()
     o.ekran(masa, '05-kuruldu')
-    trk = masa.evaluate("(id) => window.zorbyStore.raw.factions.find((f) => f.id === id).color", k['tr'])
+    trk = masa.evaluate("(id) => window.nomosStore.raw.factions.find((f) => f.id === id).color", k['tr'])
     if renk('TUR') != trk or renk('EGY'):
         raise SenaryoHatasi(f'ülke tarafının renginde değil: {renk("TUR")} / the country is not in the color of its party')
     if delegasyon(masa) != [k['trp']] or kart(masa, 'SYR')['econ']['population'] != 5000000:
@@ -175,7 +175,7 @@ def kos(o):
     o.ekran(dost, '10-delege-iliskiler')
     if dost.locator('[data-part="player"], [data-field^="gov.player"]').count():
         raise SenaryoHatasi('delege "Kim oynuyor?" satırını görüyor / the delegate sees the player line')
-    ham = dost.evaluate("() => JSON.stringify(window.zorbyStore.raw)")
+    ham = dost.evaluate("() => JSON.stringify(window.nomosStore.raw)")
     if GIZLI in ham or '"delegation"' in ham:
         raise SenaryoHatasi('delegeye gizli bilgi gitti / hidden data reached the delegate')
     dost.keyboard.press('Escape')

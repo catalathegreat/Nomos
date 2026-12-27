@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birligin giderinin ekrandaki hali (docs/SPEC-v46.md 1, Ekran): bir
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birligin giderinin ekrandaki hali (docs/SPEC-v46.md 1, Ekran): bir
 // birligin ya da turun aylik gideri odeyen ulkenin parasiyla, kimin odedigi ve ulkenin ordusunun dokumu. Motorun hesabi (shared/econ-link.js
 // flow.armyK) ile ayni sayi: pay x o gunun GSYIH'si / nufus. Yalniz Kriz Masasi: girdisi ham durumdur. Saf modul.
 import { armyHead, econView, headNow, modelOf, popOf, upOpen } from './econ-link.js';

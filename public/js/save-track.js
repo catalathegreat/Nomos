@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ust cubuk kayit durumunun ("Kaydediliyor…" / "Kaydedildi") saf karari;
+// Nomos: kurgusal Model BM kriz haritasi. Ust cubuk kayit durumunun ("Kaydediliyor…" / "Kaydedildi") saf karari;
 // main.js trackSave kullanir, Node testinde dogrudan sinanir (v17 son dogrulama Y-5, R3-5b). DOM yok, store yok.
 // Zararsiz arayuz kodu.
 

@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s02: taraf ekleme.
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s02: taraf ekleme.
 # Kriz Masasi Taraflar sekmesinden bir grup ve "Taraf ekle" penceresinden (Gelismis acilir) o gruba bir taraf ekler; yeni
 # delege ikinci baglamda girer.
 # Olcut: delege girer, kendi gorunen adi hesap menusu dugmesinde.

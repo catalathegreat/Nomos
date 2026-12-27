@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Komutanlik eylemleri (docs/SPEC-v25.md 5.3, 5.6, 5.7, 5.9,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Komutanlik eylemleri (docs/SPEC-v25.md 5.3, 5.6, 5.7, 5.9,
 // 5.10, 5.15): hepsini secme, H, yer secme ve birlik baglama kipleri (pick.js), sag tik satirlari, birlik dugmeleri, silme kapisi.
 // Pencereler command-dialog.js'te, "kendi tarafina goster" secenegi command-reveal.js'te.
 import { store } from './store.js';

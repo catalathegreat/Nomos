@@ -25,6 +25,9 @@ export const WEATHERS = [
   { key: 'storm', label: 'Fırtınalı', labelEn: 'Storm' },
 ];
 const DEFAULT_CONDITIONS = { time: 'day', weather: 'clear' };
+const eraOfSettings = (settings) => settings && settings.era === 'ancient' ? 'ancient' : 'modern';
+const currentSettings = () => (store.view() && store.view().session && store.view().session.settings) || (store.raw.session && store.raw.session.settings) || {};
+const currentEra = () => eraOfSettings(currentSettings());
 const ISO_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 const CAL_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
@@ -36,23 +39,27 @@ let lastSig = '';
 
 // ---------------------------------------------------------------- ortak yardimcilar (war.js ve battle.js de kullanir)
 
-function validParts(y, m, d) {
-  if (!(y >= 1000 && y <= 9999 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return false;
-  const dt = new Date(Date.UTC(y, m - 1, d));
+function validParts(y, m, d, { min = 1000, max = 9999 } = {}) {
+  if (!(y >= min && y <= max && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return false;
+  const dt = new Date(0);
+  dt.setUTCHours(0, 0, 0, 0);
+  dt.setUTCFullYear(y, m - 1, d);
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
 }
 
 // "YYYY-MM-DD" gecerli bir gun mu
-export function isIsoDate(iso) {
+export function isIsoDate(iso, opts = {}) {
   const m = ISO_RE.exec(String(iso || ''));
-  return !!m && validParts(Number(m[1]), Number(m[2]), Number(m[3]));
+  if (!m) return false;
+  const era = opts.era || (opts.settings ? eraOfSettings(opts.settings) : currentEra());
+  return validParts(Number(m[1]), Number(m[2]), Number(m[3]), era === 'ancient' ? { min: 1, max: 2400 } : undefined);
 }
 
-// "YYYY-MM-DD" -> "GG/AA/YYYY" (her dilde ayni)
+// "YYYY-MM-DD" -> modern "GG/AA/YYYY"; antikte "GG/AA/YYYY BC" / "GG/AA/MÖ YYYY" (gosterim dili currentEra/getLang)
 export function fmtGameDate(iso) {
   if (!isIsoDate(iso)) return '';
-  const [y, m, d] = String(iso).split('-');
-  return `${d}/${m}/${y}`;
+  const settings = currentSettings();
+  return formatGameDate(iso, { era: eraOfSettings(settings), lang: getLang() });
 }
 
 // Tarih ayiraclari: bolu, nokta, tire, bosluk ve virgul (TR telefon klavyesinin ondalik tusu virguldur)
@@ -61,8 +68,24 @@ const DATE_RE = new RegExp(`^\\s*(\\d{1,2})${DATE_SEP}(\\d{1,2})${DATE_SEP}(\\d{
 const DATE_DIGITS_RE = /^\s*(\d{2})(\d{2})(\d{4})\s*$/;
 
 // "GG/AA/YYYY" -> "YYYY-MM-DD"; gecersizse null. Tek haneli gun ve ay olur (1/1/2026, 1.1.2026, 01-01-2026), ayiracsiz
-// yalniz sekiz rakam (08112026). Cip ve Savas sekmesindeki Kosullar kutusu ayni ayristiriciyi kullanir.
+// yalniz sekiz rakam (08112026). Antikte "GG/AA/YYYY BC" (EN) ya da "GG/AA/MÖ YYYY" (TR). Cip ve Savas sekmesindeki
+// Kosullar kutusu ayni ayristiriciyi kullanir.
 export function parseGameDate(text) {
+  if (currentEra() === 'ancient') {
+    const lang = getLang();
+    const re = lang === 'en'
+      ? /^\s*(\d{1,2})[\/.,\-\s](\d{1,2})[\/.,\-\s](\d{1,4})\s*BC\s*$/i
+      : /^\s*(\d{1,2})[\/.,\-\s](\d{1,2})[\/.,\-\s]MÖ\s*(\d{1,4})\s*$/i;
+    const m = re.exec(String(text || ''));
+    if (!m) return null;
+    const d = Number(m[1]);
+    const mo = Number(m[2]);
+    const bc = Number(m[3]);
+    if (bc < 1 || bc > 2400) return null;
+    const y = 2401 - bc;
+    const iso = `${String(y).padStart(4, '0')}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    return isIsoDate(iso, { era: 'ancient' }) ? iso : null;
+  }
   const s = String(text || '');
   const m = DATE_RE.exec(s) || DATE_DIGITS_RE.exec(s);
   if (!m) return null;
@@ -77,11 +100,12 @@ export function parseGameDate(text) {
 // eklendi) iken iki haneli gun ya da ay bitince ayirac kendiliginden eklenir: "08" -> "08/", "1/12" -> "1/12/". Tek haneli
 // gun ya da ay icin kullanici ayiraci kendisi yazar ("1/"); eski maske bunu siliyordu (v6-arayuz bulgu 2).
 export function cleanDateInput(raw, { typing = false } = {}) {
+  const ancient = currentEra() === 'ancient';
   let s = String(raw ?? '')
-    .replace(/[^\d/.,\-\s]/g, '')
+    .replace(ancient ? /[^\d/.,\-\sBCMÖbcmö]/g : /[^\d/.,\-\s]/g, '')
     .replace(/^[/.,\-\s]+/, '')
     .replace(/([/.,\-\s])[/.,\-\s]+/g, '$1')
-    .slice(0, 10);
+    .slice(0, ancient ? 18 : 10);
   if (typing) {
     const used = /[/.,\-\s]/.exec(s);
     const sep = used ? used[0] : '/';
@@ -102,6 +126,9 @@ export function dateCommit(raw, currentIso) {
 }
 
 export function dateErrorText() {
+  if (currentEra() === 'ancient') {
+    return t('Geçerli bir MÖ tarih yazın: GG/AA/MÖ YYYY (ör. 15/01/MÖ 200)', 'Enter a valid BC date: DD/MM/YYYY BC (e.g. 15/01/200 BC)');
+  }
   return t('Geçerli bir tarih yazın: GG/AA/YYYY (ör. 15/01/2027 ya da 1.1.2027)', 'Enter a valid date: DD/MM/YYYY (e.g. 15/01/2027 or 1.1.2027)');
 }
 
@@ -337,18 +364,26 @@ export function quickStepLabel(key) {
 // "YYYY-MM-DD" + { days, months } -> "YYYY-MM-DD" ya da '' (gecersiz giris ya da 9999 sonrasi). Ay eklemede gun ayin son gunune
 // kirpilir: 31 Ocak + 1 ay = 28 Subat (artik yilda 29 Subat), 31 Mart + 1 ay = 30 Nisan.
 export function shiftGameDate(iso, { days = 0, months = 0 } = {}) {
-  if (!isIsoDate(iso)) return '';
+  const ancient = currentEra() === 'ancient';
+  const opts = ancient ? { era: 'ancient' } : undefined;
+  if (!isIsoDate(iso, opts)) return '';
   let [y, m, d] = String(iso).split('-').map(Number);
   if (months) {
     const total = y * 12 + (m - 1) + Math.trunc(months);
     y = Math.floor(total / 12);
     m = total - y * 12 + 1;
-    const last = new Date(Date.UTC(y, m, 0)).getUTCDate(); // m. ayin son gunu (y >= 1000: iki haneli yil kurali isin disinda)
+    const end = new Date(0);
+    end.setUTCHours(0, 0, 0, 0);
+    end.setUTCFullYear(y, m, 0); // m. ayin son gunu
+    const last = end.getUTCDate();
     if (d > last) d = last;
   }
-  const dt = new Date(Date.UTC(y, m - 1, d + Math.trunc(days)));
+  const dt = new Date(0);
+  dt.setUTCHours(0, 0, 0, 0);
+  dt.setUTCFullYear(y, m - 1, d);
+  dt.setUTCDate(dt.getUTCDate() + Math.trunc(days));
   const out = `${String(dt.getUTCFullYear()).padStart(4, '0')}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
-  return isIsoDate(out) ? out : '';
+  return isIsoDate(out, opts) ? out : '';
 }
 
 // Hizli dugme: onaylanmis tarihi bir adim ileri alir. Tarih yoksa, yetki yoksa ya da bir tarih istegi yoldaysa bir sey
@@ -379,7 +414,8 @@ function canEditDate() {
 // ---------------------------------------------------------------- cip
 
 function chipParts() {
-  const date = formatGameDate(viewGameDate());
+  const settings = currentSettings();
+  const date = formatGameDate(viewGameDate(), { era: eraOfSettings(settings), lang: getLang() });
   const cond = conditionsText(viewConditions());
   return { date, cond };
 }
@@ -509,10 +545,13 @@ function commitText() {
 
 function openPopover() {
   if (pop || !canEditDate()) return;
+  const initialSettings = currentSettings();
+  const initialAncient = eraOfSettings(initialSettings) === 'ancient';
   const text = el('input.input.sm.zm-gd-text', {
     // decimal: telefon klavyesinde rakamla birlikte nokta ya da virgul de cikar (numeric yalniz rakam verir)
-    type: 'text', inputMode: 'decimal', maxLength: 10, autocomplete: 'off', placeholder: t('GG/AA/YYYY', 'DD/MM/YYYY'),
-    'aria-label': t('Oyun tarihi (GG/AA/YYYY)', 'Game date (DD/MM/YYYY)'),
+    type: 'text', inputMode: 'decimal', maxLength: initialAncient ? 18 : 10, autocomplete: 'off',
+    placeholder: initialAncient ? t('GG/AA/MÖ YYYY', 'DD/MM/YYYY BC') : t('GG/AA/YYYY', 'DD/MM/YYYY'),
+    'aria-label': initialAncient ? t('Oyun tarihi (GG/AA/MÖ YYYY)', 'Game date (DD/MM/YYYY BC)') : t('Oyun tarihi (GG/AA/YYYY)', 'Game date (DD/MM/YYYY)'),
     oninput: (e) => {
       const atEnd = text.selectionStart === text.value.length;
       const typing = atEnd && !!e && typeof e.inputType === 'string' && e.inputType.startsWith('insert') && e.inputType !== 'insertFromPaste';
@@ -530,8 +569,10 @@ function openPopover() {
     onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); commitText(); } },
   });
   // yerel takvim: gorunmez kutu, takvim dugmesi acar; secilen gun metin kutusuna GG/AA/YYYY olarak yazilir
+  const settings = currentSettings();
+  const ancient = eraOfSettings(settings) === 'ancient';
   const native = el('input.zm-gd-native', {
-    type: 'date', tabIndex: -1, 'aria-hidden': 'true', min: '1000-01-01', max: '9999-12-31',
+    type: 'date', tabIndex: -1, 'aria-hidden': 'true', min: ancient ? '0001-01-01' : '1000-01-01', max: ancient ? '2400-12-31' : '9999-12-31', hidden: ancient,
     onchange: () => {
       if (!isIsoDate(native.value)) return;
       text.value = fmtGameDate(native.value);
@@ -542,7 +583,7 @@ function openPopover() {
     },
   });
   const calBtn = el('button.icon-btn.zm-gd-cal', {
-    type: 'button', title: t('Takvimden seç', 'Pick from the calendar'), 'aria-label': t('Takvimden seç', 'Pick from the calendar'),
+    type: 'button', hidden: ancient, title: t('Takvimden seç', 'Pick from the calendar'), 'aria-label': t('Takvimden seç', 'Pick from the calendar'),
     html: CAL_SVG,
     onclick: () => {
       native.value = gameDateOf() || parseGameDate(text.value) || '';

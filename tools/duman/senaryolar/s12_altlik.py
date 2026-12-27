@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s12: cevrimdisi altlik.
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s12: cevrimdisi altlik.
 # Tarayicinin butun dis istekleri (doseme sunuculari dahil) kesik. Kriz Masasi koyu ve acik temada girer. Olcut: harita
 # girisin gonderilmesinden sonra 2 sn icinde cevrimdisi sade altliga gecer, bildirim tam 1 kez, kayitli altlik tercihi (localStorage) degismez.
 import time
@@ -7,9 +7,9 @@ import ortak
 from ortak import SenaryoHatasi
 from secici import S, ad
 
-TERCIH_JS = "() => { try { return localStorage.getItem('zorby.basemap'); } catch (e) { return 'okunamadi'; } }"
+TERCIH_JS = "() => { try { return localStorage.getItem('nomos.basemap'); } catch (e) { return 'okunamadi'; } }"
 # Bildirim sekme basina bir kez: basemap-fallback.js NOTED_KEY kaydi
-BILDIRILDI_JS = "() => { try { return JSON.parse(sessionStorage.getItem('zorby.bmFallbackNoted') || '[]').length; } catch (e) { return -1; } }"
+BILDIRILDI_JS = "() => { try { return JSON.parse(sessionStorage.getItem('nomos.bmFallbackNoted') || '[]').length; } catch (e) { return -1; } }"
 
 
 def kos(o):

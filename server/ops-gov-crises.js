@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Hazir olaylar (docs/SPEC-v42.md 1): gov:crisis ve hazir guncellemenin
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Hazir olaylar (docs/SPEC-v42.md 1): gov:crisis ve hazir guncellemenin
 // yayiniyla baslayan olaylar (server/prepared.js). Hesap shared/crises-plan.js'te (onizleme ayni islev); burada dogrulama, tavanlar ve yazim var.
 // Yalniz Kriz Masasi; tek geri al adimi. Kural: once hepsi dogrulanir, sonra yazilir. Butun rakamlar oyun verisidir.
 import { newId } from '../shared/schema.js';

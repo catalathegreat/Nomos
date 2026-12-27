@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulke penceresinde "Haritaya göre yeniden hesapla" (docs/SPEC-v46.md
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulke penceresinde "Haritaya göre yeniden hesapla" (docs/SPEC-v46.md
 // 2, Eski komite): kart, elindeki topragin resmi nufusundan ayrismissa satir gorunur; masa iki sayiyi gorup onaylar. Beklenen deger
 // sunucudan sorulur (api.govLand), kendiliginden hicbir sey degismez. Yalniz Kriz Masasi.
 import { store } from './store.js';

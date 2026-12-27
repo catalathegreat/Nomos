@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s53: buyuk olayin buyuk sonucu (SPEC-v46 Y8, Y9, O12-O16).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s53: buyuk olayin buyuk sonucu (SPEC-v46 Y8, Y9, O12-O16).
 # Dort ulke: borcunu odeyemeyen Suriye (alacaklisi Almanya), Almanya, Turkiye ve yari dolu eski kartli Lubnan. Olcut:
 #  - Borc bolumu odeyememeyi ve ne olacagini soyler; +1 ay: "Neden?" buyumede ve enflasyonda "Ülke borcunu ödeyemiyor" yazar, alacaklida borc
 #    "ödenmiyor"; "Borcu yapılandır" onaydan sonra kasayi sifirlar, faizi yariya indirir; tek geri al, yinele

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Toprak degisince ekonomi (docs/SPEC-v46.md 2). Kural: ulke elinde
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Toprak degisince ekonomi (docs/SPEC-v46.md 2). Kural: ulke elinde
 // tuttugu sabit noktalarin (land-points.js) toplamidir; savas, vergi ve zamanla degisen her sey bu toplamin ustunde carpan olarak kalir.
 // - settleLand: applyOp her degisen islemden sonra cagirir: settleCountries'ten (katilan ulke, payi yazili eski taslaklar) sonra, taraflarin
 //   ulkesine (followPlayers, settlePartyArmies) bakilmadan once. Yayindaki haritada (land-owner.js) el degistiren noktalar (veren, alan)

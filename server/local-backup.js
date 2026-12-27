@@ -5,13 +5,13 @@
 // Kullanici karari (24 Kasim 2026): "komiteler her serveri acan bilgisayarin kendisinde bir yerde yedeklensin ve
 // kaydedilsin simdilik, bir servera gecene kadar boyle idare etsin bi".
 //
-// Yer (defaultBackupDir): ev klasorunun kokunde gorunur "Zorby Map Yedekleri" (Linux'ta zorby-map-yedekler). Belgeler ve
+// Yer (defaultBackupDir): ev klasorunun kokunde gorunur "Nomos Yedekleri" (Linux'ta nomos-map-yedekler). Belgeler ve
 // Masaustu kullanilmaz: OneDrive/iCloud esitleyebilir (sifre ozetleri buluta gitmesin, dosya kilidi olmasin). Ev klasorunun
 // kendisi esitleniyorsa yerel bir yer (Windows LOCALAPPDATA; Unix XDG_*, son care /Users/Shared ya da /var/tmp).
 // Acik mi (resolveLocalBackup):
-//   ZORBY_BACKUP_DIR=0/off/kapali            kapali
-//   ZORBY_BACKUP_DIR=<mutlak yol>            o klasore (her kurulumda)
-//   startServer({ dataDir }) / ZORBY_DATA_DIR / NODE_ENV=production    kapali (testler, duman, sunucu kurulumlari)
+//   NOMOS_BACKUP_DIR=0/off/kapali            kapali
+//   NOMOS_BACKUP_DIR=<mutlak yol>            o klasore (her kurulumda)
+//   startServer({ dataDir }) / NOMOS_DATA_DIR / NODE_ENV=production    kapali (testler, duman, sunucu kurulumlari)
 //   aksi halde (baslatici ve npm start, varsayilan veri klasoru)       acik, varsayilan yere
 // Yedek klasoru veri klasorunun icinde, ustunde ya da ayniysa reddedilir (iki dilli uyari; sunucu calisir).
 import fs from 'node:fs';
@@ -21,8 +21,8 @@ import { Worker } from 'node:worker_threads';
 import { fileURLToPath } from 'node:url';
 import { listBackups, isBackupFileName, sourceOf, tmpFileName, whenText, MIN_FREE_BYTES } from './local-backup-core.js';
 
-export const BACKUP_FOLDER = 'Zorby Map Yedekleri';
-export const BACKUP_FOLDER_LINUX = 'zorby-map-yedekler';
+export const BACKUP_FOLDER = 'Nomos Yedekleri';
+export const BACKUP_FOLDER_LINUX = 'nomos-map-yedekler';
 export const LOCAL_BACKUP_INTERVAL_MS = 30 * 60 * 1000;
 export const LOCAL_BACKUP_TICK_MS = 5 * 60 * 1000;
 // Arsivleme ve silmeden onceki yedek icin en cok bu kadar beklenir (istemcinin islem suresi 20 sn)
@@ -73,7 +73,7 @@ function lastResortDir(platform, home, lstat, uid) {
 }
 
 // Varsayilan yedek klasoru ya da null (yerel, esitlenmeyen yer bulunamadi). Ev klasorunun kendisi esitleniyorsa yerel
-// uygulama klasorlerine bakilir; veri klasorunun ustune ya da yanindaki ZorbyMap klasorune dusmez.
+// uygulama klasorlerine bakilir; veri klasorunun ustune ya da yanindaki NomosMap klasorune dusmez.
 export function defaultBackupDir(env = process.env, platform = process.platform, home = os.homedir(), {
   lstat = fs.lstatSync, uid = typeof process.getuid === 'function' ? process.getuid() : null,
 } = {}) {
@@ -112,20 +112,20 @@ export function nestedDirs(a, b, platform = process.platform) {
   return within(x, y) || within(y, x);
 }
 
-// Acik/kapali karari. explicitData: veri klasoru elle verildi (startServer dataDir / ZORBY_DATA_DIR).
+// Acik/kapali karari. explicitData: veri klasoru elle verildi (startServer dataDir / NOMOS_DATA_DIR).
 // Doner: { enabled, dir, isDefault, reason, notes: [[tr, en]] }
 // reason: '' | 'off' | 'explicit-data' | 'production' | 'relative' | 'nested' | 'no-place'
 export function resolveLocalBackup({ dataDir, explicitData = false, env = process.env, platform = process.platform, home = os.homedir() }) {
   const off = (reason, notes = []) => ({ enabled: false, dir: null, isDefault: false, reason, notes });
   const notes = [];
-  const raw = String(env.ZORBY_BACKUP_DIR ?? '').trim();
+  const raw = String(env.NOMOS_BACKUP_DIR ?? '').trim();
   if (OFF_RE.test(raw)) return off('off');
   let dir;
   if (raw) {
     const given = /^~[\\/]/.test(raw) && home ? path.join(home, raw.slice(2)) : raw;
     if (!path.isAbsolute(given)) {
-      return off('relative', [[`Uyarı: ZORBY_BACKUP_DIR tam yol olmalı, ikinci yedek alınmıyor: ${raw}`,
-        `Warning: ZORBY_BACKUP_DIR must be a full path; no second backup is taken: ${raw}`]]);
+      return off('relative', [[`Uyarı: NOMOS_BACKUP_DIR tam yol olmalı, ikinci yedek alınmıyor: ${raw}`,
+        `Warning: NOMOS_BACKUP_DIR must be a full path; no second backup is taken: ${raw}`]]);
     }
     dir = path.resolve(given);
   } else {
@@ -133,12 +133,12 @@ export function resolveLocalBackup({ dataDir, explicitData = false, env = proces
     if (String(env.NODE_ENV || '').trim() === 'production') return off('production');
     dir = defaultBackupDir(env, platform, home);
     if (dir && platform !== 'win32' && /^\/(var\/tmp|Users\/Shared)\//.test(dir)) {
-      notes.push([`Uyarı: ev klasörü buluta eşitlendiği için ikinci yedek şuraya yazılıyor: ${dir}  Sistem bu klasörü zamanla temizleyebilir; kalıcı bir yer için ZORBY_BACKUP_DIR verin.`,
-        `Warning: the home folder is synced to a cloud, so the second backup is written here: ${dir}  The system may clean this folder over time; set ZORBY_BACKUP_DIR for a permanent place.`]);
+      notes.push([`Uyarı: ev klasörü buluta eşitlendiği için ikinci yedek şuraya yazılıyor: ${dir}  Sistem bu klasörü zamanla temizleyebilir; kalıcı bir yer için NOMOS_BACKUP_DIR verin.`,
+        `Warning: the home folder is synced to a cloud, so the second backup is written here: ${dir}  The system may clean this folder over time; set NOMOS_BACKUP_DIR for a permanent place.`]);
     }
     if (!dir) {
-      return off('no-place', [['Uyarı: ikinci yedek için eşitlenmeyen yerel bir klasör bulunamadı, yedek alınmıyor. ZORBY_BACKUP_DIR ile bir klasör verin.',
-        'Warning: no local folder that is not synced was found for the second backup, so none is taken. Set a folder with ZORBY_BACKUP_DIR.']]);
+      return off('no-place', [['Uyarı: ikinci yedek için eşitlenmeyen yerel bir klasör bulunamadı, yedek alınmıyor. NOMOS_BACKUP_DIR ile bir klasör verin.',
+        'Warning: no local folder that is not synced was found for the second backup, so none is taken. Set a folder with NOMOS_BACKUP_DIR.']]);
     }
   }
   if (dataDir && nestedDirs(dir, dataDir, platform)) {
@@ -163,11 +163,11 @@ const REASONS = {
   other: ['beklenmeyen bir hata oldu', 'an unexpected error happened'],
 };
 const CODE_REASON = {
-  ENOSPC: 'space', EDQUOT: 'space', ZORBY_NO_SPACE: 'space',
+  ENOSPC: 'space', EDQUOT: 'space', NOMOS_NO_SPACE: 'space',
   EACCES: 'denied', EPERM: 'denied', EROFS: 'denied', EBUSY: 'denied', EEXIST: 'denied', ENOTDIR: 'denied',
   ENOENT: 'missing', ENODEV: 'missing', ENXIO: 'missing', EIO: 'missing',
-  ZORBY_ZIP_TOO_BIG: 'big', ZORBY_VERIFY: 'verify', ZORBY_SOURCE: 'source', ZORBY_MOVING: 'moving',
-  ZORBY_PARTIAL: 'partial', ZORBY_DAMAGED: 'damaged',
+  NOMOS_ZIP_TOO_BIG: 'big', NOMOS_VERIFY: 'verify', NOMOS_SOURCE: 'source', NOMOS_MOVING: 'moving',
+  NOMOS_PARTIAL: 'partial', NOMOS_DAMAGED: 'damaged',
 };
 // Hata -> kullaniciya giden kisa neden. Hata metni (yol tasiyabilir) istemciye hic gitmez.
 export function reasonOf(code) {
@@ -201,7 +201,7 @@ export function failureNotice(reason) {
 // Baslatici ve npm start penceresindeki tek satir (iki dilli)
 export function offLine(reason) {
   const why = {
-    off: 'ZORBY_BACKUP_DIR', 'explicit-data': 'ZORBY_DATA_DIR', production: 'NODE_ENV=production', relative: 'ZORBY_BACKUP_DIR',
+    off: 'NOMOS_BACKUP_DIR', 'explicit-data': 'NOMOS_DATA_DIR', production: 'NODE_ENV=production', relative: 'NOMOS_BACKUP_DIR',
     nested: 'veri klasörüyle iç içe / nested with the data folder', 'no-place': 'yerel klasör bulunamadı / no local folder found',
   }[reason] || '';
   return `  Yedek klasörü / Backup folder: kapalı / off${why ? ` (${why})` : ''}`;
@@ -231,7 +231,7 @@ export function runInWorker(options) {
       else reject(Object.assign(new Error((m && m.error && m.error.message) || 'yedek is parcacigi'), m && m.error));
     });
     worker.once('error', reject);
-    worker.once('exit', (code) => reject(Object.assign(new Error(`yedek iş parçacığı kapandı / backup worker exited (${code})`), { code: 'ZORBY_WORKER' })));
+    worker.once('exit', (code) => reject(Object.assign(new Error(`yedek iş parçacığı kapandı / backup worker exited (${code})`), { code: 'NOMOS_WORKER' })));
   });
   return { promise, cancel: () => (worker ? worker.terminate() : undefined) };
 }
@@ -312,11 +312,11 @@ export function createLocalBackup({
     if (res.made || res.verified) checkedAt = now();
     const missing = res.latest && res.reason !== 'empty' ? res.latest.unreadable || 0 : 0;
     if (missing) {
-      const reason = reasonOf('ZORBY_PARTIAL');
+      const reason = reasonOf('NOMOS_PARTIAL');
       const list = (res.unread || []).slice(0, 5).join(', ');
       setFailure(reason, `[yedek] Okunamayan dosya / unreadable files: ${missing}${list ? ` (${list}${missing > 5 ? ', ...' : ''})` : ''}. Yedek eksik; bu dosyalar okunur olunca yeniden alınır / The backup is incomplete; it is taken again once they can be read`);
     } else if (res.damagedLatest) {
-      const reason = reasonOf('ZORBY_DAMAGED');
+      const reason = reasonOf('NOMOS_DAMAGED');
       setFailure(reason, `[yedek] ${res.damagedLatest}: ${reason.tr} / ${reason.en}`, now() + RECHECK_MS);
     } else if (failure && !(failure.until > now())) {
       failure = null;

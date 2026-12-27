@@ -14,7 +14,7 @@ import { t, pick } from '/shared/i18n.js';
 import { partyIndex } from '/shared/party.js';
 import { SIEGE_SVG } from './siege-mark.js';
 
-const LS_COLLAPSED = 'zorby.legend.collapsed';
+const LS_COLLAPSED = 'nomos.legend.collapsed';
 
 let mapRef = null;
 let control = null;

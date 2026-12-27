@@ -1,6 +1,6 @@
 // SPEC-v27 1.3 bekcisi: 2a8b957'deki shared/units-merge.js dosyasinin donmus kopyasi; yalniz ice aktarma yollari degisti (sira kurali
 // disindaki moduller ../../../shared'den). Eslestirilmis testler v26 sonucunu ayni islemlerle bu kopyadan alir. Degistirme.
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlik birlestirme (docs/SPEC-v25.md 2.3, 4).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlik birlestirme (docs/SPEC-v25.md 2.3, 4).
 // Onizleme (istemci) ve sunucu ayni islevleri kullanir. Saf kod; hicbir islev firlatmaz. Sayilar oyun puanidir.
 import { MULTI_MAX, fnv1a32 } from '../../../shared/move.js';
 import { FORT_KINDS, LIMITS, PARTY_IDS_MAX, normalizeParties, normalizeVisibility } from '../../../shared/schema.js';

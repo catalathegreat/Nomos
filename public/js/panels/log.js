@@ -19,8 +19,8 @@ import { dropText, droppedText } from '../round-text.js';
 import { restoredText } from './party-match.js';
 
 const MAX_SHOWN = 300;
-const LS_HIST_OPEN = 'zorby.histOpen';
-const LS_SETTINGS_TAGS = 'zorby.logSettingsTags';
+const LS_HIST_OPEN = 'nomos.histOpen';
+const LS_SETTINGS_TAGS = 'nomos.logSettingsTags';
 const SETTINGS_TAGS_MAX = 200;
 
 const ACTION_LABELS = {

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24: Taraflar sekmesinin ek parcalari tek yerde
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24: Taraflar sekmesinin ek parcalari tek yerde
 // (docs/tasarim-v24/taraf-tasarim.md 8, 10, 11; akis.md 4.7). Sekme bu islevleri cagirir, pencerelerin icini bilmez:
 //   notices()      sekme basindaki seritler (girissiz taraflara giris, eslestirme onerisi)
 //   headMenu()     ⋯ menusunun satirlari (popupMenu)

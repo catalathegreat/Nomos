@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman takiminin komut satiri (SPEC-v18 3).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman takiminin komut satiri (SPEC-v18 3).
 # Senaryo kesfi, sira, ortak son denetim, ozet tablo ve cikis kodu. node tools/duman/kos.mjs bunu -I -B ile cagirir.
 # Cikis: 0 hepsi gecti, 1 en az bir senaryo dustu (ya da kosu kesildi), 2 ortam eksik, 3 kullanim hatasi,
 # 4 guvenlik bekcisi reddetti.
@@ -196,8 +196,8 @@ class Ortam:
             raise ortak.SenaryoHatasi(iki(f'{ad} {deger:.0f} {birim}, hedef {hedef} {birim}', f'{ad} {deger:.0f} {birim}, target {hedef} {birim}'))
 
     def ekran(self, sayfa, ad):
-        """Istenirse (ZORBY_DUMAN_EKRAN=<klasor>) adimin ekran goruntusu: <senaryo>-<motor>-<ad>.png. Degisken yoksa hicbir sey yazilmaz."""
-        klasor = os.environ.get('ZORBY_DUMAN_EKRAN')
+        """Istenirse (NOMOS_DUMAN_EKRAN=<klasor>) adimin ekran goruntusu: <senaryo>-<motor>-<ad>.png. Degisken yoksa hicbir sey yazilmaz."""
+        klasor = os.environ.get('NOMOS_DUMAN_EKRAN')
         if not klasor:
             return
         Path(klasor).mkdir(parents=True, exist_ok=True)

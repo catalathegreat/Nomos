@@ -40,7 +40,7 @@ function removeEmptyDirs(dir) {
 }
 
 const notEmpty = (target) => new LocalBackupError(`Veri klasöründe komite var, üstüne yazılmaz: ${target}`,
-  `The data folder already has committees and is not overwritten: ${target}`, 'ZORBY_NOT_EMPTY');
+  `The data folder already has committees and is not overwritten: ${target}`, 'NOMOS_NOT_EMPTY');
 
 // Geri yuklemenin kenara aldigi klasorler ("<klasor>-onceki-<zaman>", icinde komite olanlar), en yenisi basta. Geri yukleme
 // tam iki yeniden adlandirmanin arasinda kesilirse eski veri yalniz oradadir.
@@ -67,7 +67,7 @@ async function unpack(file, staging, minFreeBytes) {
     return await verifyBackup(file, {
       onManifest: async (manifest, bytes) => {
         if (await freeBytes(staging) - bytes < minFreeBytes) {
-          throw new LocalBackupError('Geri yüklemek için diskte yeterli boş yer yok', 'Not enough free disk space to restore', 'ZORBY_NO_SPACE');
+          throw new LocalBackupError('Geri yüklemek için diskte yeterli boş yer yok', 'Not enough free disk space to restore', 'NOMOS_NO_SPACE');
         }
       },
       onFile: async (rel, chunk) => {
@@ -88,7 +88,7 @@ async function unpack(file, staging, minFreeBytes) {
 }
 
 // Yedegi veri klasorune geri yukler. Hicbir sey silinmez:
-// - veri klasorunde komite varsa ve moveAside degilse ZORBY_NOT_EMPTY (dokunulmaz);
+// - veri klasorunde komite varsa ve moveAside degilse NOMOS_NOT_EMPTY (dokunulmaz);
 // - moveAside ile mevcut klasor oldugu gibi "<klasor>-onceki-<zaman>" adina TASINIR;
 // - veri klasorunun kilidi baska surecteyse (sunucu calisiyor) DataDirLockedError.
 // Once butun yedek dogrulanarak veri klasorunun yanindaki gecici klasore acilir, sonra yeniden adlandirmayla yerine
@@ -99,7 +99,7 @@ export async function restoreBackup({
   const target = path.resolve(dataDir);
   const inside = path.relative(target, path.resolve(file));
   if (inside && !inside.startsWith('..') && !path.isAbsolute(inside)) {
-    throw new LocalBackupError('Yedek dosyası veri klasörünün içinde; önce başka bir klasöre taşıyın', 'The backup file is inside the data folder; move it to another folder first', 'ZORBY_NESTED');
+    throw new LocalBackupError('Yedek dosyası veri klasörünün içinde; önce başka bir klasöre taşıyın', 'The backup file is inside the data folder; move it to another folder first', 'NOMOS_NESTED');
   }
   if (!moveAside && hasCommittees(target)) throw notEmpty(target);
   const parent = path.dirname(target);
@@ -119,7 +119,7 @@ export async function restoreBackup({
     if (faults && faults.beforeSwap) await faults.beforeSwap(staging, target);
     const full = hasCommittees(target);
     if (full && !moveAside) throw notEmpty(target);
-    if (!lock.check()) throw new LocalBackupError('Veri klasörünün kilidi kaybedildi; geri yüklenmedi', 'The lock of the data folder was lost; nothing was restored', 'ZORBY_LOCK_LOST');
+    if (!lock.check()) throw new LocalBackupError('Veri klasörünün kilidi kaybedildi; geri yüklenmedi', 'The lock of the data folder was lost; nothing was restored', 'NOMOS_LOCK_LOST');
     // Kilit yeni klasore de yazilir: yer degistirme sirasinda ve sonrasinda klasor bizim
     fs.copyFileSync(path.join(target, LOCK_FILE), path.join(staging, LOCK_FILE));
     let aside = `${target}-onceki-${stampLocal(now)}`;
@@ -132,7 +132,7 @@ export async function restoreBackup({
     } catch (e) {
       try { renameRetry(aside, target); } catch (e2) {
         throw new LocalBackupError(`Geri yükleme yarıda kaldı. Önceki klasörünüz burada duruyor: ${aside} (${e2.message})`,
-          `The restore stopped halfway. Your previous folder is here: ${aside} (${e2.message})`, 'ZORBY_SWAP');
+          `The restore stopped halfway. Your previous folder is here: ${aside} (${e2.message})`, 'NOMOS_SWAP');
       }
       throw e;
     }

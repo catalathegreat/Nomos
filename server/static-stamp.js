@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz sunucu kodu). SPEC-v44 3.4: surum damgali dosya adresleri.
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz sunucu kodu). SPEC-v44 3.4: surum damgali dosya adresleri.
 // Sayfa kod, stil ve veriyi /v/<damga>/js/..., /v/<damga>/data/... adresinden ister; damga yapi kimligidir (index.js
 // makeBuildId: dosyalarin icerik ozeti). Boyle bir adres hic degismez: tarayici bir yil saklar ve bir daha sormaz. Guncellemede damga, onunla butun
 // adresler degisir. index.html hic saklanmaz, o yuzden eski damga acilista kalmaz.

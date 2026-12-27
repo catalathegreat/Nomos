@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catisma ve vurus pencerelerinin SPEC-v46 parcalari: yalniz bu
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catisma ve vurus pencerelerinin SPEC-v46 parcalari: yalniz bu
 // catismanin saati ve havasi (SA-18), raporun basinda "Neden böyle bitti" (SA-17), kac gun surdugu ve tarihi ilerletme dugmesi (SA-19),
 // vurusta karsi ates satiri (O9). Yalniz Kriz Masasi acar.
 import { store } from './store.js';
