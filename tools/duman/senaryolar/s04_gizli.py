@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s04: gizli oge.
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s04: gizli oge.
 # Kabine A delegesi (savunma_bakani, 390 dokunmatik) girer; Kriz Masasi bir gizli ogeyi herkese acar, bir acik ogeyi
 # yalniz Kriz Masasina ceker. Olcut: delegenin WebSocket cercevelerinde, DOM'unda ve tarayici deposunda gizli baslik 0;
 # acilan oge gelir, gizlenen oge delegeden kalkar (tasarim 1.3 yontemi; kiyas: acik ogeler cercevede var).
@@ -56,7 +56,7 @@ def kos(o):
     # Gizlenen oge acikken gorulmustu: Gelismeler'in "goruldu" kaydi adini "artik gorunmuyor" satiri icin bilerek tutar
     # (public/js/updates.js SEEN_PREFIX); baska hicbir depo anahtarinda ve DOM'da kalmamali
     st = denetim.gizli_tara(dk, delege, (GIZLENEN,))
-    depo = [x for x in st['depo'] if ' @ zorby.updatesSeen.' not in x]
+    depo = [x for x in st['depo'] if ' @ nomos.updatesSeen.' not in x]
     if st['dom'] or depo:
         raise SenaryoHatasi(f'gizlenen öğe delegenin DOM ya da deposunda kaldı / hidden item stayed: {st}')
 

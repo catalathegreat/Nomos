@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkenin gidisini okuma ucu (docs/SPEC-v44.md 3.1).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkenin gidisini okuma ucu (docs/SPEC-v44.md 3.1).
 // GET /sessions/:sid/gov-track/:owner -> { track: [...] | null } (bicim: shared/gov-track.js). Her giris okur, kimse yazmaz: gidis ne
 // durumla ne yamayla gider. Kriz Masasi ham diziyi, ulkenin delegasyonu kendi degerlerini, otekiler yalniz o ay da bugun de herkese acik olani
 // alir. Gorunmeyen devletin, olmayan kartin ve bilinmeyen kodun yaniti aynidir (404).

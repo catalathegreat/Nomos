@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Takviye islemi (docs/SPEC-v41.md 3.3), yalniz Kriz Masasi:
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Takviye islemi (docs/SPEC-v41.md 3.3), yalniz Kriz Masasi:
 //   unit:reinforce { ids, size: 'p25' | 'p50' | 'full', stamp? } tek islem, tek geri al: sayilar, kasa ve defter satiri (src.army) birlikte; kasasi bos ulkede borc.
 // Plan shared/reinforce.js'te; stamp pencerenin gosterdigi plandir, harita ya da ulke bu arada degistiyse islem reddedilir. Kasa yetmezse
 // engellenmez (pencere uyarir). Elle yazilan sayi bedelsiz kalir (item:update).

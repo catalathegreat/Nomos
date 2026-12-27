@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Aracin, ucagin ve geminin icindeki insanlar (docs/SPEC-v46.md 1,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Aracin, ucagin ve geminin icindeki insanlar (docs/SPEC-v46.md 1,
 // "mürettebat" sutunu). Yalniz savas kaybina girer: satirda crew { killed, wounded, captured } (shared/combat-factors.js casualtiesOf), bilancoda
 // ve ulkede oteki kayiplarin icinde. Gidere giren kadro ayridir (shared/upkeep-cost.js men). Oyun katsayisidir, gercek kadro degil.
 import { unitCategory } from './units.js';

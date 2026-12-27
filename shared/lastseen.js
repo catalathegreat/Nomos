@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Son bilinen konum (v19, 22 Kasim 2026 karari).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Son bilinen konum (v19, 22 Kasim 2026 karari).
 // Istihbarat acilisi geri alinirken Kriz Masasi "Son bilinen konumu birak" secerse ikonu artik goremeyen taraf icin donmus
 // bir isaret kalir. Isaret yalniz o tarafin geri alma anina kadar ZATEN gordugu alanlari tasir (konum, ikon, ad, durum,
 // tahmini sayi, tahkimat); asil oge sonra degisse ya da silinse de isaret degismez. Sunucu, sema ve istemci ayni modulu

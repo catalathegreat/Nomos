@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulke durumunun siyaset ekrani (docs/SPEC-v41.md 5.3): hukumet
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulke durumunun siyaset ekrani (docs/SPEC-v41.md 5.3): hukumet
 // destegi cubugu, parti kartlari (destek kaydiricisi, "Hükümette" isareti), secim ve hukumetin dusmesi penceresi, kabine koltuklari (hazir
 // gorev dugmeleri, bos koltuk). Yazim gov-dialog.js'in liste yazimindan (kutu ve dugme adlari eskisiyle ayni: gov.parties.0.name ...);
 // secim tek islemdir (gov:politics). Kriz Masasi disindakiler salt okur. Parti ve kisi adlari komitenin kurgusudur.

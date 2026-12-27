@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Harita paneli modeli (SPEC-v18 5): DOM yok, Node'da sinanir. Zararsiz
+// Nomos: kurgusal Model BM kriz haritasi. Harita paneli modeli (SPEC-v18 5): DOM yok, Node'da sinanir. Zararsiz
 // arayuz kodu. Panelin hangi bloklari ve satirlari hangi sirayla gosterecegi ve her satirin imzasi burada kurulur;
 // panels/layers.js bu modeli anahtarli artimli uzlastirmayla DOM'a yazar (tek cizim yolu: bos kaba uzlastirma = tam
 // cizim). Sira, suzme, ITEMS_PAGE, yetim katman ve arama kurallari eski renderList ile birebir aynidir.

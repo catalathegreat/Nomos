@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Bagli ekonominin haritadan gelen girdileri (docs/SPEC-v41.md 3,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Bagli ekonominin haritadan gelen girdileri (docs/SPEC-v41.md 3,
 // 4.5, 4.6, 5.4): tesis etkileri ve netleri (isgal ve abluka dahil), ordu, ulkeler arasi baglar ve alacaklar. Sunucu (oyun tarihi, delege
 // gorunumu) ve Kriz Masasinin istemcisi ayni islevi kullanir; girdiler islem ya da cizim basina bir kez kurulur:
 //   const W = worldInputs(state); econView(card, { fx, gameDate, world: W.of(owner) })

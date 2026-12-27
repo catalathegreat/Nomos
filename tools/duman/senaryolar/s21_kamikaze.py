@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s21: kamikaze IHA (SPEC-v21 1).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s21: kamikaze IHA (SPEC-v21 1).
 # Puanlar soyut 0-100 oyun degeridir. Kriz Masasi Savas sekmesinde "Kategoriden baslat" ile kamikaze IHA turu olusturur,
 # A Ordusuna 12 muhimmat verir, "Uzaktan vur" penceresinde A Ordusu ile B Ordusunu vurur. Olcut: rapor 5 sn icinde acilir,
 # saldiri adi cipi "Kamikaze saldırısı", ozet "kamikaze saldırısı yaptı" der, kamikaze tablosu (gonderilen 12) gorunur;
@@ -15,10 +15,10 @@ import ortak
 from ortak import SenaryoHatasi
 from secici import S, ad, ad_kalip, sec
 
-TURLER_JS = "() => (window.zorbyStore.raw.unitTypes || []).map((u) => ({ id: u.id, category: u.category }))"
-OGE_JS = """(baslik) => { const it = (window.zorbyStore.raw.items || []).find((i) => i.title === baslik);
+TURLER_JS = "() => (window.nomosStore.raw.unitTypes || []).map((u) => ({ id: u.id, category: u.category }))"
+OGE_JS = """(baslik) => { const it = (window.nomosStore.raw.items || []).find((i) => i.title === baslik);
   return it ? { id: it.id, forces: (it.forces || []).map((f) => ({ typeId: f.typeId, count: f.count })) } : null; }"""
-SAYI_JS = """([baslik, tur]) => { const it = (window.zorbyStore.raw.items || []).find((i) => i.title === baslik);
+SAYI_JS = """([baslik, tur]) => { const it = (window.nomosStore.raw.items || []).find((i) => i.title === baslik);
   const f = it && (it.forces || []).find((x) => x.typeId === tur); return f ? f.count : 0; }"""
 MUHIMMAT = 12
 HAVA_GRUBU = 12  # komuta 50: 6 + 0,12 x 50 (shared/combat-tables.js CARRIER_WING)
@@ -34,7 +34,7 @@ DAR_JS = """(sec) => { const t = document.querySelector(sec); if (!t) return 'ta
   const etiketsiz = [...t.querySelectorAll('td.num')].filter((td) => { const c = getComputedStyle(td, '::before').content || '';
     return !td.dataset.label || c === 'none' || c === 'normal' || c === ''; }).length;
   return etiketsiz ? `etiketsiz ${etiketsiz} / ${etiketsiz} unlabelled` : null; }"""
-SON_RAPOR_JS = """() => { const b = window.zorbyStore.raw.battles || []; const x = b[b.length - 1];
+SON_RAPOR_JS = """() => { const b = window.nomosStore.raw.battles || []; const x = b[b.length - 1];
   return x ? { id: x.id, applied: !!x.applied, attack: x.attack || null } : null; }"""
 
 

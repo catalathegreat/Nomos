@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Hazir olaylarin baslatilmasi (docs/SPEC-v42.md 1.2, 1.5, 1.6):
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Hazir olaylarin baslatilmasi (docs/SPEC-v42.md 1.2, 1.5, 1.6):
 //   planCrises(state, starts)     -> baslatilinca ne yazilir (hicbir sey yazmaz). Sunucu: server/ops-gov-crises.js
 //   previewCrises(state, starts)  -> "Ne olacak?": ulke basina once ve sonra, ayni motorla
 // state: sunucunun oturumu ya da masanin istemci durumu (ayarlar state.session.settings'te). Saf modul; econ-link ile dinamik yuklenir.

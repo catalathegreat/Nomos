@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24: "Secili taraflar" listesi (docs/tasarim-v24/
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24: "Secili taraflar" listesi (docs/tasarim-v24/
 // taraf-tasarim.md 5). Tarafin tek satiri kendi girislerini birlikte isaretler (uc durumlu kutu), oku acinca girisler tek
 // tek secilir. Kurallar shared/party.js visibilityRows'ta; burada yalniz cizim. Kayitta yine giris kimlikleri durur.
 // Istisnalar: ogede istihbaratla acilmis girisi olan tarafin toplu kutusu kapalidir (kardes giris kesin sayi gormesin);

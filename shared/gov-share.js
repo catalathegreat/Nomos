@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Topragin bir kismi el degistirince ya da ulke bolununce ulke
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Topragin bir kismi el degistirince ya da ulke bolununce ulke
 // durumunun paylasilmasi (docs/SPEC-v41.md 4.1-4.4). Saf modul: sunucu (server/gov-share.js) yazimi, istemci (public/js/countries-share.js)
 // onizlemeyi ayni islevle kurar. Butun sayilar komitenin kurgusudur.
 //

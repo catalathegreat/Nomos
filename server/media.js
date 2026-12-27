@@ -1,4 +1,4 @@
-// Zorby Map bulten gorselleri ayri dosyada (SPEC-v11 karar 11; tasarim docs/denetim/analiz-2026-11-14/yetki.md 5).
+// Nomos bulten gorselleri ayri dosyada (SPEC-v11 karar 11; tasarim docs/denetim/analiz-2026-11-14/yetki.md 5).
 // Kurgusal Model BM kriz haritasi oyunu: Kriz Masasinin Gelismeler sekmesine ekledigi haber gorselleri.
 //
 //   <dataDir>/media/<oturumId>/<medyaId>      orijinal baytlar (uzantisiz; yeniden sikistirma, boyutlandirma yok)
@@ -22,7 +22,7 @@ import { isMetadataFree } from '../shared/photometa.js';
 import { monoNow } from './clock.js';
 
 // Sinirlar (routes.js; testler startServer({ limits }) ile kucultur). Tek gorsel ve komite toplami ortam degiskeniyle
-// degisir: ZORBY_MEDIA_MAX_MB (1-200), ZORBY_MEDIA_TOTAL_MB (1-20000).
+// degisir: NOMOS_MEDIA_MAX_MB (1-200), NOMOS_MEDIA_TOTAL_MB (1-20000).
 export const MEDIA_MAX_BYTES = 15 * 1024 * 1024;
 export const MEDIA_PREVIEW_MAX_BYTES = 1024 * 1024;
 export const MEDIA_TOTAL_BYTES = 300 * 1024 * 1024;
@@ -35,7 +35,7 @@ export const MEDIA_PARALLEL_PER_SESSION = 2;
 // baglanti Node'un 300 saniyelik istek suresi boyunca yukleme yuvalarini tutuyordu)
 export const MEDIA_IDLE_MS = 30 * 1000;
 // SPEC-v12 madde 9: tek yuklemenin toplam suresi. Agir cekim baglanti (30 saniyede bir bayt yollayip bosta kuralini
-// asan) yuvayi bundan uzun tutamaz. Ortam degiskeni ZORBY_MEDIA_UPLOAD_MAX_S (30-600 saniye).
+// asan) yuvayi bundan uzun tutamaz. Ortam degiskeni NOMOS_MEDIA_UPLOAD_MAX_S (30-600 saniye).
 export const MEDIA_UPLOAD_MAX_MS = 180 * 1000;
 // SPEC-v12 madde 7: gorsel yedegi (arsiv) yuklemesinin toplam suresi; Node'un 300 saniyelik istek suresinin altinda
 export const MEDIA_RESTORE_MAX_MS = 280 * 1000;
@@ -60,9 +60,9 @@ function mbFromEnv(raw, min, max) {
 
 // { mediaBytes, mediaTotalBytes, mediaUploadMaxMs }: gecersiz ya da aralik disi deger varsayilana duser
 export function mediaLimitsFromEnv(env = process.env) {
-  const one = mbFromEnv(env.ZORBY_MEDIA_MAX_MB, 1, 200);
-  const total = mbFromEnv(env.ZORBY_MEDIA_TOTAL_MB, 1, 20000);
-  const maxS = mbFromEnv(env.ZORBY_MEDIA_UPLOAD_MAX_S, 30, 600); // ayni tamsayi ve aralik denetimi (saniye)
+  const one = mbFromEnv(env.NOMOS_MEDIA_MAX_MB, 1, 200);
+  const total = mbFromEnv(env.NOMOS_MEDIA_TOTAL_MB, 1, 20000);
+  const maxS = mbFromEnv(env.NOMOS_MEDIA_UPLOAD_MAX_S, 30, 600); // ayni tamsayi ve aralik denetimi (saniye)
   return {
     mediaBytes: one ? one * 1024 * 1024 : MEDIA_MAX_BYTES,
     mediaTotalBytes: total ? total * 1024 * 1024 : MEDIA_TOTAL_BYTES,
@@ -125,7 +125,7 @@ export function contentDisposition(name, download) {
 function lockedError() {
   const e = new Error('Veri klasörü bu sunucunun değil; görsel diske yazılamaz');
   e.messageEn = 'The data folder is not held by this server; the image cannot be written to disk';
-  e.code = 'ZORBY_MEDIA_LOCKED';
+  e.code = 'NOMOS_MEDIA_LOCKED';
   return e;
 }
 
@@ -296,7 +296,7 @@ export function createMediaStore(dataDir, { canWrite = null } = {}) {
     previewBusy.add(key);
     try {
       const orig = await fsp.stat(fileOf(sid, id)).catch(() => null);
-      if (!orig || !orig.isFile() || removedRecently(sid, id)) { const e = new Error('orijinal gorsel yok'); e.code = 'ZORBY_MEDIA_MISSING'; throw e; }
+      if (!orig || !orig.isFile() || removedRecently(sid, id)) { const e = new Error('orijinal gorsel yok'); e.code = 'NOMOS_MEDIA_MISSING'; throw e; }
       const old = await fsp.stat(file).catch(() => null);
       if (old) throw exists();
       await usage(sid);

@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s34: ikonlarin ulkeye etkisi (SPEC-v36).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s34: ikonlarin ulkeye etkisi (SPEC-v36).
 # Uc sekme: masa, Botsvana delegasyonu, rakip delege. Olcut:
 #  - masa taninan glifli ikonu tek tikla tesis yapar; tur, ulke ve hazir etki (Genel istikrar +1) gelir; etkin istikrar Orta -> Yuksek
 #  - durum yongasiyla Hasarli: etkin istikrar Orta'ya duser ve bildirim "Yuksek -> Orta" der; Imha da Orta; Aktif yine Yuksek
@@ -13,12 +13,12 @@ from ortak import SenaryoHatasi
 SIFRE = 'Duman-34-Deneme'
 ULKE = 'BWA'
 ALAN = '[data-field="{}"]'
-GOV_JS = "(id) => { const g = window.zorbyStore.raw.govs && window.zorbyStore.raw.govs[id]; return g ? JSON.parse(JSON.stringify(g)) : null; }"
-ETKIN_JS = """(id) => import('/js/gov-model.js').then((M) => { const s = window.zorbyStore.raw; const g = s.govs && s.govs[id];
+GOV_JS = "(id) => { const g = window.nomosStore.raw.govs && window.nomosStore.raw.govs[id]; return g ? JSON.parse(JSON.stringify(g)) : null; }"
+ETKIN_JS = """(id) => import('/js/gov-model.js').then((M) => { const s = window.nomosStore.raw; const g = s.govs && s.govs[id];
   return g ? M.effectiveCard(g, s, id).card.welfare.stability : null; })"""
-OGE_JS = "(id) => { const it = window.zorbyStore.raw.items.find((i) => i.id === id); return it ? JSON.parse(JSON.stringify(it)) : null; }"
-SEC_ULKE = "(id) => window.zorbyStore.select({ kind: 'country', id })"
-SEC_OGE = "(id) => window.zorbyStore.select({ kind: 'item', id })"
+OGE_JS = "(id) => { const it = window.nomosStore.raw.items.find((i) => i.id === id); return it ? JSON.parse(JSON.stringify(it)) : null; }"
+SEC_ULKE = "(id) => window.nomosStore.select({ kind: 'country', id })"
+SEC_OGE = "(id) => window.nomosStore.select({ kind: 'item', id })"
 BILDIRIM_JS = "() => [...document.querySelectorAll('#toast-root .toast')].map((n) => n.textContent).join(' | ')"
 
 

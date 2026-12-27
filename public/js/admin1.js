@@ -1,14 +1,22 @@
-// Zorby Map: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. Il / vilayet (admin-1) verisinin tembel
+// Nomos: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. Il / vilayet (admin-1) verisinin tembel
 // yukleyicisi ve il katmaninin saf yardimcilari. Cizim, secim ve boyama countries.js'tedir: il, ulke katmaninin bir
 // parcasi gibi davranir (ayni degisiklik kaydi, ayni panel, ayni gorunurluk). Bu dosya DOM'a dokunmaz.
 //
 // Veri: public/data/admin1/<ULKE>.json (tools/admin1_data.mjs uretir; Natural Earth 10m admin-1, kamu mali).
-// Hicbir il dosyasi uygulamanin ilk yuklemesine girmez: yalniz il sinirlari acik ulke ya da gorunur bir il
-// degisikligi olan ulke istendiginde yuklenir. index.json da ancak Kriz Masasi bir ulke panelini actiginda istenir.
+// Ozel harita setinde public/data/maps/<set>/admin1/<ULKE>.json. Hicbir il dosyasi uygulamanin ilk
+// yuklemesine girmez: yalniz il sinirlari acik ulke ya da gorunur bir il degisikligi olan ulke
+// istendiginde yuklenir. index.json da ancak Kriz Masasi bir ulke panelini actiginda istenir.
 import { isProvinceCode } from '/shared/admin1.js';
 import { asset } from './asset.js';
+import { mapSetOf } from '/shared/border-base.js';
 
 export const ADMIN1_BASE = asset('/data/admin1/');
+
+// Ayarlara gore admin1 dizini: ozel harita seti icin maps/<set>/admin1/, digeride global admin1/
+export function admin1Base(settings) {
+  const ms = mapSetOf(settings);
+  return ms ? asset(`/data/maps/${ms}/admin1/`) : ADMIN1_BASE;
+}
 
 // ---------------------------------------------------------------- saf yardimcilar (test/v19-il-istemci.test.js)
 
@@ -75,6 +83,7 @@ export function admin1Patch(settings, adm0, mode) {
 const cache = new Map(); // ulke -> Promise<feature[]>
 let indexPromise = null;
 let indexData = null;
+let indexPromiseFor = null;
 
 async function getJson(url, fetchFn) {
   const res = await fetchFn(url);
@@ -83,30 +92,37 @@ async function getJson(url, fetchFn) {
 }
 
 // Ulkenin illeri (ayni ulke ikinci kez indirilmez; basarisiz yukleme sonra yeniden denenebilir)
-export function loadAdmin1Country(adm0, fetchFn = globalThis.fetch) {
+export function loadAdmin1Country(adm0, fetchFn = globalThis.fetch, settings = null) {
   if (!/^[A-Z]{3}$/.test(adm0)) return Promise.resolve([]);
-  let p = cache.get(adm0);
+  const cacheKey = settings ? `${adm0}|${mapSetOf(settings)}` : adm0;
+  let p = cache.get(cacheKey);
   if (!p) {
-    p = getJson(`${ADMIN1_BASE}${adm0}.json`, fetchFn).then((gj) => parseAdmin1(adm0, gj));
-    p.catch(() => cache.delete(adm0));
-    cache.set(adm0, p);
+    p = getJson(`${admin1Base(settings)}${adm0}.json`, fetchFn).then((gj) => parseAdmin1(adm0, gj));
+    p.catch(() => cache.delete(cacheKey));
+    cache.set(cacheKey, p);
   }
   return p;
 }
 
-// { ULKE: { n, bytes } } dizini; yuklenemezse bos
-export function loadAdmin1Index(fetchFn = globalThis.fetch) {
-  if (!indexPromise) {
-    indexPromise = getJson(`${ADMIN1_BASE}index.json`, fetchFn)
-      .then((d) => { indexData = d && d.countries && typeof d.countries === 'object' ? d.countries : {}; return indexData; })
-      .catch((e) => { indexPromise = null; throw e; });
-  }
+// { ULKE: { n, bytes } } dizini; yuklenemezse bos. Ozel harita setinde o setin kendi dizini okunur.
+export function loadAdmin1Index(fetchFn = globalThis.fetch, settings = null) {
+  const ms = mapSetOf(settings);
+  const key = ms || 'global';
+  if (indexPromiseFor === key && indexData) return indexPromise;
+  indexPromiseFor = key;
+  indexPromise = null;
+  indexData = null;
+  indexPromise = getJson(`${admin1Base(settings)}index.json`, fetchFn)
+    .then((d) => { indexData = d && d.countries && typeof d.countries === 'object' ? d.countries : {}; return indexData; })
+    .catch((e) => { indexPromiseFor = null; indexPromise = null; throw e; });
   return indexPromise;
 }
 
 // Dizin yuklendiyse ulkenin il sayisi, yuklenmediyse null
-export function admin1CountOf(adm0) {
-  if (!indexData) return null;
+export function admin1CountOf(adm0, settings = null) {
+  const ms = mapSetOf(settings);
+  const key = ms || 'global';
+  if (indexPromiseFor !== key || !indexData) return null;
   const c = indexData[adm0];
   return c && Number.isFinite(c.n) ? c.n : 0;
 }
@@ -115,5 +131,6 @@ export function admin1CountOf(adm0) {
 export function resetAdmin1Cache() {
   cache.clear();
   indexPromise = null;
+  indexPromiseFor = null;
   indexData = null;
 }

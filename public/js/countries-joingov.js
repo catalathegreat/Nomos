@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Birlestirme onayindaki "Ulke durumu da katilsin" kutusu (docs/SPEC-v40.md 4, B-01).
+// Nomos: kurgusal Model BM kriz haritasi. Birlestirme onayindaki "Ulke durumu da katilsin" kutusu (docs/SPEC-v40.md 4, B-01).
 // Hesap shared/gov-join.js'te (sunucuyla ayni kural); o modul para listesini de getirdigi icin yalniz birlestirirken yuklenir.
 // Zararsiz arayuz kodu.
 import { t } from '/shared/i18n.js';

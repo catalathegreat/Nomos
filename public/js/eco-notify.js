@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Etki bildirimi (docs/SPEC-v36.md 6.5): bir ikonun durumu degisince ya da ikon silinince
+// Nomos: kurgusal Model BM kriz haritasi. Etki bildirimi (docs/SPEC-v36.md 6.5): bir ikonun durumu degisince ya da ikon silinince
 // bir ulkenin etkin derecesi (istikrar gibi) ya da aylik neti degistiyse kisa bildirim: "Gaborone Universitesi hasar aldi: Botsvana
 // istikrari Yuksek -> Orta". Kriz Masasinda ve o ulkenin delegasyonunda; hesap istemcinin kendi gorunumunden yapilir (delegasyon
 // yalniz kendi gordugunu karsilastirir, gizlilik kendiliginden korunur). Ilk tam durumda, yeniden baglanmada, kayit noktasi

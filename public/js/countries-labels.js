@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Haritadaki ulke ve il adlari: yerlesim, olcum, cakisma ve etiket CSS'i
+// Nomos: kurgusal Model BM kriz haritasi. Haritadaki ulke ve il adlari: yerlesim, olcum, cakisma ve etiket CSS'i
 // (v19: public/js/countries.js'ten tasindi). Zararsiz arayuz kodu.
 import { t, pick, getLang, upperLabel } from '/shared/i18n.js';
 import { isProvinceCode } from '/shared/admin1.js';
@@ -518,7 +518,7 @@ export function installCountryLabelLayer() {
   // SPEC-v33 3.7: pay karari ad olcegine bagli; etiket boyu ya da sunum olcegi degisince yeniden
   for (const ev of ['labelScale', 'presentScale', 'presenting']) store.on(ev, scheduleCountryLabels);
   // tema ya da altlik (acik/koyu) degisince sinir rengi
-  window.addEventListener('zorby:theme', () => requestAnimationFrame(refreshBaseStyle));
+  window.addEventListener('nomos:theme', () => requestAnimationFrame(refreshBaseStyle));
   // SPEC-v33 3.2: yalniz altlik/tema siniflari degisince (countries-core.js watchBaseStyle)
   try {
     watchBaseStyle();

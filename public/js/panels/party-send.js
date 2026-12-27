@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). party:create gonderimi (v24, docs/tasarim-v24/
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). party:create gonderimi (v24, docs/tasarim-v24/
 // taraf-tasarim.md 4.5, arayuz-sozlesme.md 2.1). Yanit gelmeyince (timeout) ya da istek gittikten sonra baglanti kopunca
 // (lost) sonuc BILINMIYOR: ayni basis ikinci taraf dogurmaz, ayni reqId ve AYNI yuk yeniden gider. Kutular degistiyse once
 // eski istegin sonucu sorulur (peek: hicbir sey acmaz); acilmissa sifresi ilk yuktedir, yeni ad ayri istek olarak gider.

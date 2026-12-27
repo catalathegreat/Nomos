@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s41: savasin ulkelere etkisi ve takviye
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s41: savasin ulkelere etkisi ve takviye
 # (SPEC-v41 2, 3). Masa, Turkiye delegasyonu, 375 px telefonda masa. Butun sayilar oyun verisidir. Olcut:
 #  - taraf kartinda "Ülkesi: Suriye" satiri; listeden degistirilir, "Kendiliğinden" adiyla geri bulur
 #  - catisma raporunda "Ülkelere etkisi": iki ulke, yorgunluk cubugu; kutu acik gelir; uygulaninca kartlara o rakamlar yazilir
@@ -15,11 +15,11 @@ from secici import S, ad, sec
 
 SIFRE = 'Duman-41-Deneme'
 ALAN = '[data-field="{}"]'
-GOV_JS = "(id) => JSON.parse(JSON.stringify(window.zorbyStore.raw.govs[id] || null))"
-SAYI_JS = "(id) => window.zorbyStore.raw.items.find((i) => i.id === id).forces[0].count"
+GOV_JS = "(id) => JSON.parse(JSON.stringify(window.nomosStore.raw.govs[id] || null))"
+SAYI_JS = "(id) => window.nomosStore.raw.items.find((i) => i.id === id).forces[0].count"
 KUR_JS = """async (id) => { const M = await import('/js/gov-model.js'); const { op } = await import('/js/api.js');
   await op('gov:update', { id, patch: M.setupPatch({ kind: 'middle', size: 'm', currency: 'USD' }) }); }"""
-SEC_OGE = "(id) => window.zorbyStore.select({ kind: 'item', id })"
+SEC_OGE = "(id) => window.nomosStore.select({ kind: 'item', id })"
 AC_JS = "(id) => import('/js/gov-dialog.js').then((m) => { m.openGovDialog(id); })"
 RAPOR_JS = """async ([a, b]) => { const { op } = await import('/js/api.js'); const r = await op('battle:simulate', { sideA: [a], sideB: [b], seed: 5, force: true });
   (await import('/js/battle.js')).openReport(r.battle); return r.battle.id; }"""
@@ -163,14 +163,14 @@ def kos(o):
     if not bolum.is_visible():
         masa.locator('#panel-war details.war-sec[data-sec="balance"] > summary').click()
     bolum.click()
-    ortak.bekle(masa, lambda: masa.evaluate("() => window.zorbyStore.raw.balance.economyImpact") == 0, ne='etki kapalı / effect off')
+    ortak.bekle(masa, lambda: masa.evaluate("() => window.nomosStore.raw.balance.economyImpact") == 0, ne='etki kapalı / effect off')
     r = rapor_ac(masa, at, bt)
     ortak.bekle(masa, lambda: 'kapalı' in r.locator('.wi-slot').inner_text(), ne='rapor kapalı diyor / the report says off')
     pencere_kapat(masa, r)
     masa.locator(ALAN.format('bal.economyImpact.1')).click()
 
     # 7. delege: takviye dugmesi ve taraf ulkesi yok
-    if dost.locator(ALAN.format('unit-reinforce')).count() or 'country' in str(dost.evaluate("() => window.zorbyStore.raw.factions || []")):
+    if dost.locator(ALAN.format('unit-reinforce')).count() or 'country' in str(dost.evaluate("() => window.nomosStore.raw.factions || []")):
         raise SenaryoHatasi('delege takviye ya da taraf ülkesi görüyor / a delegate sees reinforcement or the party country')
 
     # 8. 375 px

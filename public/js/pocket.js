@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Cevrilen birlikler (docs/SPEC-v46.md, O11), yalniz Kriz Masasi: hesap
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Cevrilen birlikler (docs/SPEC-v46.md, O11), yalniz Kriz Masasi: hesap
 // shared/encircle.js; burada birlik panelindeki ve Savas sekmesindeki oneri ile cevrilme haberi durur. Ikmali kesen hep masanin dugmesidir.
 import { store } from './store.js';
 import { op } from './api.js';

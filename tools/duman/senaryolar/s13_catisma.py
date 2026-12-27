@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s13: catisma (masa simulasyonu).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s13: catisma (masa simulasyonu).
 # Kriz Masasi Savas sekmesinden A Ordusu ile B Ordusu arasinda yeni catisma acar, simule eder, raporu haritaya uygular.
 # Sunucunun dis istegi kesik oldugu icin arazi duz varsayilir (server/terrain.js unavailable). Olcut: rapor simule
 # tiklamasindan 5 sn icinde acilir; uygulama sonrasi B Ordusunun birlik sayilari degisir; Kabine A delegesinin

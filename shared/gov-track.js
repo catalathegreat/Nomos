@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkenin gidisi (docs/SPEC-v44.md 3.1): bes gostergenin (istikrar,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkenin gidisi (docs/SPEC-v44.md 3.1): bes gostergenin (istikrar,
 // enflasyon, buyume, kasa, GSYIH) ay baslarindaki degerleri. Saf modul; yazan server/ops-gov.js, okuyan public/js/gov-trend.js.
 //
 // Kartta tek kucuk dizi: card.track = ['2026-01-15', satir, satir, ...]. Ilk oge ilk satirin gunu; sonraki satirlar ardisik ay baslaridir,

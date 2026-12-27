@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24: eski komitede ayri duran giris ve ordular
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24: eski komitede ayri duran giris ve ordular
 // (docs/tasarim-v24/taraf-tasarim.md 11). Acilista hicbir sey yazilmaz: sekme basinda kapatilabilir oneri, "Eslestir"
 // penceresi (tek party:link, tek geri al adimi). Ayirma party-delete.js'te. Oneri kurali shared/party.js matchSuggestions.
 // Bag kurmak hicbir ikonu acmaz: girisler yalniz istihbarat acilirken okunur. Yalniz Kriz Masasinin kendi gorunumunde.
@@ -11,7 +11,7 @@ import { cardBadge } from '../idbadge.js';
 import { t, pick, getLang } from '/shared/i18n.js';
 import { matchSuggestions, partyCards } from '/shared/party.js';
 
-const LS_LATER = 'zorby.matchLater.';
+const LS_LATER = 'nomos.matchLater.';
 const canWrite = () => store.isAdmin() && !store.isViewingAs();
 
 // '' hic kapatilmadi | 'later' kapatildi | 'again' bir kayit noktasina donus girisleri ayirdi (oneri yeniden cikar)

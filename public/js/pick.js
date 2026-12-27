@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Secim bekleyen kiplerin ortak arayuzu (docs/SPEC-v25.md
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Secim bekleyen kiplerin ortak arayuzu (docs/SPEC-v25.md
 // 7.4): ustte durum cubugu, Esc, tiklarin kipe dagitilmasi. Kip store.pick'tedir (store.setPick); tiklar render.js, draw.js ve
 // countries-core.js'ten 'pick:item' ve 'pick:map' olarak gelir. Kol 3 'attach' ve 'place', kol 4 'attack' ve 'strike' kiplerini
 // registerPickMode ile kaydeder. Halka (vurgulanan aday, baglama kipinde isaretliler), N gezinmesi ve "Listeden sec" de buradadir.
