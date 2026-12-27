@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. SPEC-v39 kabul 16 (basarim, saf islev duzeyinde): 600 kart
+// Nomos: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. SPEC-v39 kabul 16 (basarim, saf islev duzeyinde): 600 kart
 // (her biri bagli ekonomi acik, 20 borc kalemi) icin 3660 gunluk tek ilerletme 1 sn altinda. test/v39-zaman.test.js'ten tasindi
 // (v39 Asama 1 incelemesi): paralel takimin yuku duvar saatini sisirir (v34 dersi); bu dosya npm test'in ikinci, seri asamasinda
 // kosar (test/basarim/olcum.js). Karar duvar saatiyle; CPU ve doluluk yalniz hata metninde. Butun rakamlar komitenin kurgusudur.

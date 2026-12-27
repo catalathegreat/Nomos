@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s18: ayni profil iki sekmede,
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s18: ayni profil iki sekmede,
 # yeni bultende tek uyari (v19 1. gecis A-1). Ayni tarayici baglaminda savunma_bakani iki sekmede acilir (oturum
 # localStorage'da, ikinci sekme girissiz acilir); iki sekmede de bir tus basilir (ses ancak kullanici etkilesiminden sonra
 # acilir). Kriz Masasi iki "Herkes" bulteni yayinlar. Iki kip: Web Locks ile (guvenli baglanti) ve Web Locks gizlenmis
@@ -19,11 +19,11 @@ SAYAC_JS = """() => { window.__dumanTon = 0; window.__dumanKazanan = 0;
   const M = window.LockManager && LockManager.prototype;
   if (M && M.request && !M.__duman) { const r = M.request; M.request = function (name, opts, cb) {
     return r.call(this, name, opts, (lock) => {
-      if (lock && String(name).startsWith('zorby.notify.alert:')) window.__dumanKazanan++; return cb(lock); }); };
+      if (lock && String(name).startsWith('nomos.notify.alert:')) window.__dumanKazanan++; return cb(lock); }); };
     M.__duman = 1; }
   const B = window.BroadcastChannel && BroadcastChannel.prototype;
   if (B && !B.__duman) { const pm = B.postMessage; B.postMessage = function (d) {
-    if (this.name === 'zorby.notify.alert' && d && d.t === 'played') window.__dumanKazanan++; return pm.call(this, d); }; B.__duman = 1; }
+    if (this.name === 'nomos.notify.alert' && d && d.t === 'played') window.__dumanKazanan++; return pm.call(this, d); }; B.__duman = 1; }
 }"""
 OKU_JS = '() => [window.__dumanTon || 0, window.__dumanKazanan || 0]'
 SES_JS = "() => typeof (window.AudioContext || window.webkitAudioContext) === 'function'"

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulke kurulumunun cekirdegi (docs/SPEC-v39.md 7.1, SPEC-v42.md 2).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulke kurulumunun cekirdegi (docs/SPEC-v39.md 7.1, SPEC-v42.md 2).
 // Saf modul: ekran (public/js/gov-model.js) ve sunucu (server/ops-gov-setup.js) ayni islevle kurar.
 import { t } from './i18n.js';
 import { GOV_LIMITS, isLevel } from './gov.js';

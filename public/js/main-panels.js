@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Panel kayit tablosu (v19 ile public/js/main.js'ten tasindi). Sira ve
+// Nomos: kurgusal Model BM kriz haritasi. Panel kayit tablosu (v19 ile public/js/main.js'ten tasindi). Sira ve
 // yollar aynidir; tembel yukleme main-app.js enterApp icinde import(m.path) ile kalir (yollar bu klasore goredir). Zararsiz kod.
 
 // ================================================================ uygulama kabugu

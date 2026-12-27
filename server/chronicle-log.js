@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v44 2.4: kronolojiye giren islemlerin gunlukteki izi.
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v44 2.4: kronolojiye giren islemlerin gunlukteki izi.
 // Gunluk kaydinin istege bagli `mark` alani: { land?: [kimlik...], tr?, en?, gov?, d?, off? }
 //   land: yayindaki siniri degisen ulke, il ve devlet ogeleri (ilin eski ve yeni sahibi de); taslak degisiklik yayina kadar yazilmaz
 //   tr, en: hazir olayin ya da secimin metni; gov: secimin ulkesi; d: o gunku oyun tarihi; off: kacinci geri alma (sayi; yeniden

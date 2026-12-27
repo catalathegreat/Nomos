@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Denizden çıkarma" kutusunun gorunme kosulu (docs/SPEC-v44.md 1.4):
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Denizden çıkarma" kutusunun gorunme kosulu (docs/SPEC-v44.md 1.4):
 // ilerleme yolu sudan geciyor mu. Yaklasiktir (ulke poligonu, duz hat); kesin denetim sunucudadir. Ulke sinirlari bu sekmede zaten yukludur.
 import { pathSamples, waterRun, ADVANCE_WATER_KM } from '/shared/advance.js';
 

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Uygulamanin urettigi bulten metinleri icin ortak bicim (SPEC-v15 2).
+// Nomos: kurgusal Model BM kriz haritasi. Uygulamanin urettigi bulten metinleri icin ortak bicim (SPEC-v15 2).
 // Tur sonu ozeti ve bilanco metni tek kutuda iki dilli gider: Turkce paragraf, bos satir, Ingilizce paragraf.
 // Bu, kullanici icerigini iki kutuya bolmek degildir; tek metin alani vardir ve Kriz Masasi yayinlamadan once duzenler.
 

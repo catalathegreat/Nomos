@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v26 4.4 (basarim): 120 x 120 yakin cephenin
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v26 4.4 (basarim): 120 x 120 yakin cephenin
 // arazi adimi bos makinede sure sinirinin altinda ve olay dongusunu 100 ms'den uzun tutmaz. Birlik sayilari ve catisma soyut
 // oyun puanidir. test/v26-cephe-hiz.test.js'ten tasindi (v34): SPEC-v27 2.5 ile ayni olcu, tekrar penceresi yoktu; paralel
 // takimin yukunde dusme adayiydi. Bu dosya npm test'in ikinci, seri asamasinda kosar (test/basarim/olcum.js). Ag yok:
@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { createTerrain } from '../../server/terrain.js';
 import { terrainForBattle } from '../../server/battle-terrain.js';
-import { cepheKur, sahteFetch } from '../../tools/cephe-hiz.mjs';
+import { cepheKur, sahteFetch } from '../../tools/cephe/cephe-hiz.mjs';
 import { cpuAnlik, doluluk, bekle, PENCERE_BEKLEME_MS } from './olcum.js';
 
 // Sure siniri (SPEC-v26 4.4): 120 x 120, 7 km, sahte dosemeler bellekte. Bu makinede tek basina ~0,5 sn

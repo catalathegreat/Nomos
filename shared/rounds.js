@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Otomatik kriz turu tanima, sunucu ve istemci icin tek kopya (SPEC-v17
+// Nomos: kurgusal Model BM kriz haritasi. Otomatik kriz turu tanima, sunucu ve istemci icin tek kopya (SPEC-v17
 // 2.1, K-8). Bu turda yalniz yeni kod (A, B, C) kullanir; public/js/rounds.js, server/snapshots.js ve panels/log.js
 // icindeki eski kopyalar yerinde kalir (test ayni karari verdiklerini denetler).
 

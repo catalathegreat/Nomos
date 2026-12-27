@@ -1,6 +1,6 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman takiminin Node sarmalayicisi (SPEC-v18 3).
+// Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman takiminin Node sarmalayicisi (SPEC-v18 3).
 // npm run duman [-- s04 s13 | --cekirdek | --basarim | --liste | --birim | --gorunur | --sakla | --json]
-// Python'u bulur (sira: ZORBY_PYTHON, python, python3, py -3), Playwright'in kurulu oldugunu denetler ve
+// Python'u bulur (sira: NOMOS_PYTHON, python, python3, py -3), Playwright'in kurulu oldugunu denetler ve
 // tools/duman/kos.py'yi -I -B ile calistirir; cikis kodunu aynen gecirir. Python ya da Playwright yoksa iki dilli
 // iletiyle ve 2 koduyla durur; hicbir seyi kendisi kurmaz, indirmez. Windows'ta PATH'teki "python" Python Install
 // Manager'in takma adi olabilir; kurulu calisma zamani yoksa onu indirip kurar. Yoklama ve kos.py bu yuzden
@@ -16,7 +16,7 @@ export const CIKIS = Object.freeze({ tamam: 0, dustu: 1, ortam: 2, kullanim: 3, 
 // Python aday listesi: [komut, onek argumanlar]
 export function pythonAdaylari(env = process.env, platform = process.platform) {
   const out = [];
-  const ozel = String(env.ZORBY_PYTHON || '').trim();
+  const ozel = String(env.NOMOS_PYTHON || '').trim();
   if (ozel) return [[ozel, []]]; // acikca verilmisse yalniz o denenir
   out.push(['python', []], ['python3', []]);
   if (platform === 'win32') out.push(['py', ['-3']]);
@@ -42,8 +42,8 @@ export function ortamKarari(python, playwrightVar) {
   if (!python) {
     return {
       kod: CIKIS.ortam,
-      tr: 'Python bulunamadı. Python 3 kurun ya da ZORBY_PYTHON ile yolunu verin.',
-      en: 'Python was not found. Install Python 3 or set its path with ZORBY_PYTHON.',
+      tr: 'Python bulunamadı. Python 3 kurun ya da NOMOS_PYTHON ile yolunu verin.',
+      en: 'Python was not found. Install Python 3 or set its path with NOMOS_PYTHON.',
     };
   }
   if (!playwrightVar) {

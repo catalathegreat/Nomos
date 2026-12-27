@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Islemin sonucunun izleyicilere dagitimi (SPEC-v46 O3, O4).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Islemin sonucunun izleyicilere dagitimi (SPEC-v46 O3, O4).
 // Her ayri giris icin yama ya da tam durum ayri hesaplanir; 50-100 ayri giriste genis islem (katman, kayda donus, tarih) olay dongusunu
 // saniyelerce tutuyordu. Kriz Masasi hemen alir; oteki izleyicilerden SLICE_MS icinde yetisemeyenler siraya girer ve kalan is dilimlerle
 // (setImmediate) islenir, araya baska islemler girer. Sirada bekleyen izleyiciye aradaki islemlerin yamasi gitmez: sirasi gelince ilk

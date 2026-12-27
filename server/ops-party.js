@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Taraf islemleri (v24, docs/tasarim-v24/
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Taraf islemleri (v24, docs/tasarim-v24/
 // taraf-tasarim.md 12): party:create, party:update, party:link, party:joinVisibility, party:legend, faction:relations.
 // Hepsi yalniz Kriz Masasi (admin: true). Kural: ONCE her sey dogrulanir, SONRA yazilir (applyOp geri sarmaz); reddedilen
 // istek oturumu bayt bayt ayni birakir. Varliklar yerinde degistirilmez, yenisi konur.

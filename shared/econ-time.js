@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Bagli ekonominin zaman katmani (docs/SPEC-v39.md 4.4, 4.6).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Bagli ekonominin zaman katmani (docs/SPEC-v39.md 4.4, 4.6).
 // Oyun tarihi ilerleyince model acik ya da borc kalemli kart icin kasa, borc kalemleri, GSYIH, fiyat endeksi, nufus ve dereceler
 // birlikte islenir. Saf modul: karti degistirmez, yeni karti dondurur; sunucu (server/ops-gov.js settlePlan) ayni islemde yazar.
 // Butun rakamlar komitenin kurgusudur.

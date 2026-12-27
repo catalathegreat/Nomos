@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Hazir olaylarin ekrani (docs/SPEC-v42.md 1.6, 1.8): "Olay başlat"
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Hazir olaylarin ekrani (docs/SPEC-v42.md 1.6, 1.8): "Olay başlat"
 // penceresi (olay karti, agirlik, ulkeler, "Ne olacak?"), Dunya bolumunde suren olaylarin kartlari, ulke durumunda suren olay seridi ve
 // hazir guncellemenin ayni pencereyle secilen olaylari. Yalniz Kriz Masasi: liste (settings.crises) oteki izleyiciye hic gitmez.
 // Onizleme sunucuyla ayni islevden (shared/crises-plan.js; gec yuklenir). Butun rakamlar komitenin kurgusudur.

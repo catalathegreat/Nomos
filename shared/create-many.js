@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. items:createMany istek sinirlari (SPEC-v16 3.3, kol A3). Zararsiz ortak
+// Nomos: kurgusal Model BM kriz haritasi. items:createMany istek sinirlari (SPEC-v16 3.3, kol A3). Zararsiz ortak
 // kod; DOM istemez, Node testinde sinanir. Istemci (coklu Cogalt, Kriz Masasinin cok ogeli yapistirmasi) gondermeden
 // once sorar: oge sayisi CREATE_MANY_MAX'i ya da istek govdesi (JSON, UTF-8 bayt) 4 MB'i asarsa gonderilmez ve neden
 // sayisiyla soylenir. Soket paket tavani varsayilan 25 MB (server/index.js); 4 MB bunun rahatca altinda (U-7).

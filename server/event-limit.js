@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v18 bolum 4 (K2): baglanti basina olay sikligi siniri. Zararsiz
+// Nomos: kurgusal Model BM kriz haritasi. SPEC-v18 bolum 4 (K2): baglanti basina olay sikligi siniri. Zararsiz
 // sunucu kodu; "sel" ve "kesme" sunucunun kendini korumasiyla ilgili teknik terimlerdir.
 //
 // Sayac motor duzeyindedir (U-1, K-21): io.engine 'connection' ile her engine.io baglantisina takilir ve paketi
@@ -61,10 +61,10 @@ export const LIMIT_TEXTS = Object.freeze({
     'Too many requests came from this tab; the connection was closed and will reconnect by itself. Unsent edits are retried when the connection is back.'],
 });
 
-// ZORBY_EVENT_LIMIT_SCALE: bos ya da gecersiz 1, 0 sinir kapali, 1-20 arasi butun esikleri carpar (aralik disi
+// NOMOS_EVENT_LIMIT_SCALE: bos ya da gecersiz 1, 0 sinir kapali, 1-20 arasi butun esikleri carpar (aralik disi
 // kirpilir). Doner: { scale, raw, invalid, clamped }.
 export function eventLimitScaleFromEnv(env = process.env) {
-  const raw = String(env.ZORBY_EVENT_LIMIT_SCALE ?? '').trim();
+  const raw = String(env.NOMOS_EVENT_LIMIT_SCALE ?? '').trim();
   if (raw === '') return { scale: 1, raw, invalid: false, clamped: false };
   const n = Number(raw);
   if (!Number.isFinite(n) || n < 0) return { scale: 1, raw, invalid: true, clamped: false };
@@ -74,7 +74,7 @@ export function eventLimitScaleFromEnv(env = process.env) {
 }
 
 // startServer({ eventLimits }) degerinden kesin ayar: false / 0 kapali (null doner); nesne verilirse ortam okunmaz
-// (testler kesin esik ister); undefined ise ZORBY_EVENT_LIMIT_SCALE. socketMaxBytes buyutulmusse Kriz Masasinin bayt
+// (testler kesin esik ister); undefined ise NOMOS_EVENT_LIMIT_SCALE. socketMaxBytes buyutulmusse Kriz Masasinin bayt
 // esikleri de buyur: tek bir tam ice aktarma hicbir ayarda kesilmez.
 export function resolveEventLimits(eventLimits, { env = process.env, socketMaxBytes = 25 * MB } = {}) {
   if (eventLimits === false || eventLimits === 0) return null;

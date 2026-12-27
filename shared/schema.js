@@ -1,4 +1,4 @@
-// Zorby Map ortak veri semasi. Sunucu (Node) ve istemci (tarayici) ayni dosyayi kullanir.
+// Nomos ortak veri semasi. Sunucu (Node) ve istemci (tarayici) ayni dosyayi kullanir.
 // Tarayicida /shared/schema.js adresinden ES modul olarak yuklenir.
 // Kurallar: docs/SPEC.md + docs/SPEC-v2.md (iki dil, anlamsiz renk sistemi, NATO'suz birim sembolleri).
 import { bilingualError } from './i18n.js';
@@ -10,7 +10,7 @@ import { BATTLE_SIDE_MAX } from './battle-limits.js';
 import { normalizeEconomy } from './economy.js';
 import { normalizeShares } from './share-entry.js';
 
-export const APP_NAME = 'Zorby Map';
+export const APP_NAME = 'Nomos';
 
 export const ITEM_TYPES = ['marker', 'polygon', 'line', 'arrow', 'circle', 'label'];
 export const ROLES = ['admin', 'delegate', 'observer'];
@@ -311,7 +311,7 @@ export function normalizeStyle(s = {}, type = 'polygon') {
 
 export const ICON_SHAPES = ['circle', 'square', 'diamond', 'pin', 'none'];
 
-// Ikon anahtari: 'mm:<id>' My Maps yeni set, 'mmo:<id>' My Maps eski set, 'zm:<ad>' Zorby ozel sembolu.
+// Ikon anahtari: 'mm:<id>' My Maps yeni set, 'mmo:<id>' My Maps eski set, 'zm:<ad>' Nomos ozel sembolu.
 // Oneksiz eski anahtarlar (v1: 'pin', 'infantry'...) 'zm:' sayilir.
 export function normalizeIconKey(k) {
   const s = str(k, 64, '').trim();
@@ -568,7 +568,23 @@ export function normalizeRepairs(v) {
 export const normalizeRecovering = normalizeRepairs;
 
 // SPEC-v8 8: oyun tarihine gun ekler ("YYYY-MM-DD" + n gun). Gecersiz tarih null; 9999 yilini asan sonuc 9999-12-31'de durur
-export function addGameDays(date, days) {
+export function addGameDays(date, days, opts = {}) {
+  const era = opts.settings && opts.settings.era === 'ancient' ? 'ancient'
+    : opts.era === 'ancient' ? 'ancient' : 'modern';
+  if (era === 'ancient') {
+    const normalized = normalizeGameDate(date, { era });
+    if (!normalized) return null;
+    const raw = Math.trunc(Number(days) || 0);
+    if (raw < 0) return '';
+    const [y, mo, day] = normalized.split('-').map(Number);
+    const dt = new Date(Date.UTC(2000, mo - 1, day));
+    dt.setUTCFullYear(y);
+    dt.setUTCDate(dt.getUTCDate() + raw);
+    const yy = dt.getUTCFullYear();
+    if (yy < 1 || yy > 2400) return '';
+    const pad = (x, w = 2) => String(x).padStart(w, '0');
+    return `${pad(yy, 4)}-${pad(dt.getUTCMonth() + 1)}-${pad(dt.getUTCDate())}`;
+  }
   const d = normalizeGameDate(date);
   if (!d) return null;
   const n = Math.max(0, Math.trunc(Number(days) || 0));
@@ -765,12 +781,14 @@ export function normalizeTimer(v, now = Date.now()) {
 }
 
 // Oyun tarihi (settings.gameDate): "YYYY-MM-DD", takvimde gecerli olmali (yil 1-9999). Gecersiz deger null.
-export function normalizeGameDate(v) {
+export function normalizeGameDate(v, opts = {}) {
   if (typeof v !== 'string') return null;
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v.trim());
   if (!m) return null;
   const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
-  if (y < 1 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const era = opts.settings && opts.settings.era === 'ancient' ? 'ancient'
+    : opts.era === 'ancient' ? 'ancient' : 'modern';
+  if (y < 1 || (era === 'ancient' && y > 2400) || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
   const dt = new Date(Date.UTC(2000, mo - 1, d));
   dt.setUTCFullYear(y);
   if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
@@ -778,10 +796,18 @@ export function normalizeGameDate(v) {
 }
 
 // "YYYY-MM-DD" -> "GG/AA/YYYY" (her dilde ayni gosterim). Gecersizse ''.
-export function formatGameDate(v) {
+export function formatGameDate(v, opts = {}) {
   const iso = normalizeGameDate(v);
   if (!iso) return '';
+  const era = opts.settings && opts.settings.era === 'ancient' ? 'ancient'
+    : opts.era === 'ancient' ? 'ancient' : 'modern';
   const [y, mo, d] = iso.split('-');
+  if (era === 'ancient') {
+    const stored = Number(y);
+    if (stored < 1 || stored > 2400) return '';
+    const bc = 2401 - stored;
+    return opts.lang === 'en' ? `${d}/${mo}/${bc} BC` : `${d}/${mo}/MÖ ${bc}`;
+  }
   return `${d}/${mo}/${y}`;
 }
 

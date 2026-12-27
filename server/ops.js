@@ -1,4 +1,4 @@
-// Zorby Map op'lari: dogrulama + duruma uygulama. Saf fonksiyonlar (ag/disk yok), test edilebilir.
+// Nomos op'lari: dogrulama + duruma uygulama. Saf fonksiyonlar (ag/disk yok), test edilebilir.
 //
 // applyOp(session, profile, op, ctx?) ->
 //   { changed: { items:Set, layers:Set, countries:Set, profiles:Set, groups:Set, palette:Set, factions:Set, unitTypes:Set,
@@ -72,6 +72,7 @@ import { unlinkedSignIns, takesPartyStyle, partyStyle, styleParty } from '../sha
 import { isAdmin, canEditEntity, canSeeEntity, viewOfItem, paletteIdsOf, effectiveVisibility, econContextFor } from '../shared/visibility.js';
 import { hashPasswordSync, revokeProfileTokens } from './auth.js';
 import { countryNameOf } from './country-names.js';
+import { normalizeEra, eraOf } from '../shared/era.js';
 
 // SPEC-v18 7: ops.js bolundu. Yardimcilar server/ops-helpers.js, savas simulasyonu server/ops-war.js, savas
 // derinlestirme server/ops-war-depth.js; tasinan disa aktarimlar burada yeniden disa aktarilir (ice aktarma yollari ayni).
@@ -184,7 +185,8 @@ export function sanitizeContent(src, { checkLayers = true, keepTimes = true, war
   const balance = storedBalance(src.balance); // SPEC-v8 anahtarlari varsayilanda yazilmaz
   // SPEC-v13 M-3: kriz turunun oyun tarihi ve kosullari yalniz kayit tasiyorsa yazilir (eski tur ve proje kokunde yok)
   const dated = {};
-  if (hasOwn(src, 'gameDate')) dated.gameDate = normalizeGameDate(src.gameDate) || null;
+  if (hasOwn(src, 'era')) dated.era = normalizeEra(src.era) || undefined;
+  if (hasOwn(src, 'gameDate')) dated.gameDate = normalizeGameDate(src.gameDate, { era: dated.era }) || null;
   if (isObj(src.conditions)) dated.conditions = normalizeConditions(src.conditions);
   // SPEC-v39 Asama 3: kur tablosu yalniz kayit tasiyorsa (kayit noktasi, yedek); bozuk ya da bos tablo alan birakmaz
   // SPEC-v40 BR-05: bos tablo ({}) "o gun kur yoktu" demektir ve null olarak tasinir: donunce tablo bosalir
@@ -1604,6 +1606,14 @@ H['session:update'] = { admin: true, fn(s, P, op, r) {
   if (hasOwn(op.patch, 'settings')) {
     const st = op.patch.settings;
     if (!isObj(st)) fail('Geçersiz ayarlar', 'Invalid settings');
+    if (hasOwn(st, 'era')) {
+      const era = normalizeEra(st.era);
+      if (!era) fail('Era geçersiz', 'The era is invalid');
+      if (era !== eraOf(oldSettings) && ((Array.isArray(s.layers) && s.layers.length)
+        || (Array.isArray(s.items) && s.items.length) || Object.keys(isObj(s.countries) ? s.countries : {}).length)) {
+        fail('Harita içeriği varsa era değiştirilemez', 'The era cannot be changed once map content exists');
+      }
+    }
     // SPEC-v39 2.3: kur tablosu yalniz fx:update ile (ve para secimi/borc isleminin tohumlamasiyla) degisir
     if (hasOwn(st, 'pacts') || hasOwn(st, 'agenda')) fail('Anlaşmalar ve hatırlatmalar buradan değiştirilemez; Gelişmeler panelini kullanın', 'Agreements and reminders cannot be changed here; use the Updates panel');
     if (hasOwn(st, 'crises')) fail('Olaylar buradan değiştirilemez; Gelişmeler panelini kullanın', 'Events cannot be changed here; use the Updates panel');
@@ -1614,6 +1624,8 @@ H['session:update'] = { admin: true, fn(s, P, op, r) {
       const err = borderBasePatchError(s, st.borderBase, oldSettings, (c) => { const n = countryNameOf(c); return n ? [n.nameTr || n.name, n.name || n.nameTr] : null; });
       if (err) fail(err[0], err[1]);
     }
+    // Harita seti olusturularda secilir; acik oturumda degistirilemez (yeni komite icin server/routes.js).
+    if (hasOwn(st, 'mapSet')) fail('Harita seti olusturulduktan sonra degistirilemez', 'The map set cannot be changed after the session is created');
     settings = normalizeSettings(st, oldSettings);
   }
   // Gunluk kaydina neyin degistigi yazilir (genel denetim D-4): ['name', 'gameDate', 'conditions', ...]
@@ -1946,6 +1958,7 @@ function restoreContent(s, P, raw, r, ctx = {}) {
   // SPEC-v13 M-3: oyun tarihini ve kosullari tasiyan (yeni) kayitta onlar da doner; tasimayan eski kayitta bugunku kalir.
   // Kamera, altlik ve diger ayarlar degismez
   const dated = {};
+  if (hasOwn(data, 'era')) dated.era = data.era;
   if (hasOwn(data, 'gameDate')) dated.gameDate = data.gameDate;
   if (hasOwn(data, 'conditions')) dated.conditions = data.conditions;
   // SPEC-v39 Asama 3: kur tablosunu tasiyan kayitta kur da doner (kartlar, borc kalemleri ve kur birlikte; tek geri al adimi);

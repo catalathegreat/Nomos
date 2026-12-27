@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulke durumu paylasiminin kaydi (docs/SPEC-v41.md 4.3): yayin
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulke durumu paylasiminin kaydi (docs/SPEC-v41.md 4.3): yayin
 // bekleyen devir ulke taslaginda (pending.govShare) durur. Kucuk modul: shared/schema.js acilista yukler; hesap shared/gov-share.js'te.
 // SPEC-v46 2: payi sunucu haritadan bulur (server/land.js). Kayitta yalniz masanin elle degistirdigi durur (not, asagida); payi yazili eski
 // kayit kendi payiyla islenir.

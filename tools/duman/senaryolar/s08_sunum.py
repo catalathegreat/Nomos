@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s08: sunum ve uzaktan gonderme.
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s08: sunum ve uzaktan gonderme.
 # Kriz Masasi iki sekme acar: biri hesap menusunden sunum kipinde (projeksiyon), oteki haritayi yakinlastirip ust
 # cubuktaki sunum yongasindan "Su anki gorunumumu gonder" der. Olcut: sunum sekmesinin haritasi 2 sn icinde gonderilen
 # gorunume gider. Gorunum, iki herkese acik ogenin etiketinin harita merkezine gore konumundan karsilastirilir (kap

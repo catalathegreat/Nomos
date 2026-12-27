@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Bulteni haritaya ilistirme, istemci yardimcilari (SPEC-v15 6).
+// Nomos: kurgusal Model BM kriz haritasi. Bulteni haritaya ilistirme, istemci yardimcilari (SPEC-v15 6).
 // Bir bulten ya bir koordinata (bulletin.place) ya da bir ogeye (bulletin.itemId) baglanir. Suzme sunucuda yapilir:
 // delege gormedigi ogeye bagli bultende itemId anahtarini hic almaz, bu yuzden "Haritada goster" dugmesi yalniz elinde
 // gercekten bir yer olan profilde cikar. Bu dosyadaki hesaplar DOM'suzdur (Node testinde dogrudan sinanir); yalniz

@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s33: ulke durumu (eski adi hukumet karti) ve
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s33: ulke durumu (eski adi hukumet karti) ve
 # ekonomik tesisler (SPEC-v35, SPEC-v37 1, 3). Uc sekme: masa, Botsvana delegasyonu, rakip delege. Olcut:
 #  - masa ulke panelinden ulke durumunu olusturur (Hizli baslangic), "Tüm veriler"den Ekonomi sekmesinde kasayi kalemle yazar (SPEC-v39
 #    Asama 4: sayi kutusu acik durmaz, kaleme basinca acilir; Esc vazgecer, Enter yazar, deger okunur hale doner) ve Toplum
@@ -17,10 +17,10 @@ SIFRE = 'Duman-33-Deneme'
 ULKE = 'BWA'
 PENCERE = '#modal-root .modal.gov-modal'
 ALAN = '[data-field="{}"]'
-GOV_JS = "(id) => { const g = window.zorbyStore.raw.govs && window.zorbyStore.raw.govs[id]; return g ? JSON.parse(JSON.stringify(g)) : null; }"
-SEC_JS = "(id) => window.zorbyStore.select({ kind: 'country', id })"
-OGE_JS = "(id) => { const it = window.zorbyStore.view().itemsById.get(id); return it ? JSON.parse(JSON.stringify(it)) : null; }"
-TARIH_JS = "() => (window.zorbyStore.raw.session && window.zorbyStore.raw.session.settings && window.zorbyStore.raw.session.settings.gameDate) || null"
+GOV_JS = "(id) => { const g = window.nomosStore.raw.govs && window.nomosStore.raw.govs[id]; return g ? JSON.parse(JSON.stringify(g)) : null; }"
+SEC_JS = "(id) => window.nomosStore.select({ kind: 'country', id })"
+OGE_JS = "(id) => { const it = window.nomosStore.view().itemsById.get(id); return it ? JSON.parse(JSON.stringify(it)) : null; }"
+TARIH_JS = "() => (window.nomosStore.raw.session && window.nomosStore.raw.session.settings && window.nomosStore.raw.session.settings.gameDate) || null"
 
 
 def kur(o):
@@ -94,7 +94,7 @@ def kos(o):
     ]})
     maden = sonuc[0]['item']['id']
     ortak.bekle(masa, lambda: masa.evaluate(OGE_JS, maden) is not None, ne='tesis masada / facility at the desk')
-    masa.evaluate("(id) => window.zorbyStore.select({ kind: 'item', id })", maden)
+    masa.evaluate("(id) => window.nomosStore.select({ kind: 'item', id })", maden)
     masa.locator('#inspector ' + ALAN.format('economy.card')).wait_for()
 
     # 3. SPEC-v36 5: kart oyun tarihiyle dogdu; tarih bir takvim ayi ilerleyince kasa kendiliginden islenir (tiklama yok)

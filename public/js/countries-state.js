@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Haritada dogan devlet (kind 'state') ulke gibi davranir (docs/SPEC-v46.md
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Haritada dogan devlet (kind 'state') ulke gibi davranir (docs/SPEC-v46.md
 // 3.5, 3.7; SPEC-v47 A1): silme onayi ve topraginin geldigi ulkeye donmesi; secimle (multisel.js) ve katmaniyla (panels/layers.js) silinince de.
 // Devlet bir ulkenin ustune cizilmisse toprak zaten altindaki ulkenindir; siniri ulkeden kesilmisse (bol, toprak aktar, il aktar) hazir secim topragi geri verir. Hepsi tek country:batch: tek Ctrl+Z, ulke durumu da
 // toprakla doner (server/land.js). Delegelerin gordugu ulkeye dogrudan yazilir: devlet haritadan hemen kalkar, yeri bos kalmasin.

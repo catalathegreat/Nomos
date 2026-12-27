@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkeden ulkeye para ve dis destek (docs/SPEC-v47.md B1, B3). Yalniz Kriz Masasi.
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkeden ulkeye para ve dis destek (docs/SPEC-v47.md B1, B3). Yalniz Kriz Masasi.
 //   gov:pay { from, to, amount, cur, mode: 'grant' | 'loan', rate?, due? }  iki kasa, iki defter satiri ve (borcta) kalem tek islemde, tek geri al.
 //   gov:aid { id, share: yillik GSYIH payi | null }  acilis aciginin dis destekle kapanan kismi; 0 kapatir, null bastaki haline doner.
 // Once dogrulama, sonra yazim. Hesap shared/gov-pay.js'te: pencere ayni sayilari gosterir. Butun rakamlar oyun verisidir.

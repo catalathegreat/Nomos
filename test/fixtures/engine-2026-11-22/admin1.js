@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. Il / vilayet (admin-1) ortak kurallari.
+// Nomos: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. Il / vilayet (admin-1) ortak kurallari.
 // Sunucu (ayar normallestirme, delege suzgeci, gunluk basligi) ve istemci (il katmani) ayni islevleri kullanir.
 //
 // Il degisikligi ulke degisikligiyle AYNI kayittir (s.countries[kod]); kodu il kodudur: 'TUR-4839' bicimi

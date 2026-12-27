@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s11: kronoloji.
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s11: kronoloji.
 # On kosul (soketle): bir herkese acik bulten, bir yalniz Kriz Masasi bulteni, bir kayit noktasi. Kriz Masasi hesap
 # menusunden kronolojiyi iki kipte indirir (herkese acik, Kriz Masasi arsivi); dosyalar ag kapali bir tarayicida
 # file:// ile acilir. Olcut: herkese acik kipte gizli baslik ve gizli bulten 0, <script> 0, dis kaynak 0; arsivde gizli

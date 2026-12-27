@@ -1,0 +1,34 @@
+# Datasets under nomos-map/public/data/. Owner-supplied geometry is never fetched or generated.
+
+datasets:
+  - id: countries-50m.geojson
+    role: Old country base; also used to tell land from water.
+  - id: countries-il.geojson
+    role: Countries as unions of provinces; default for new committees.
+  - id: admin1/XXX.json
+    role: Provinces of one country.
+  - id: admin1/index.json
+    role: Province count and byte size per country.
+  - id: admin1/owners.json
+    role: Ownership exceptions (duplicated in shared/admin1.js).
+  - id: places.json
+    role: Modern cities: labels, urban cover, civilian losses. Must NOT appear in custom/ancient sets.
+  - id: il-payi.json
+    role: Population and economy share of each province.
+  - id: maps/<set-id>/manifest.json
+    role: Custom map set manifest: id, name, nameEn, center, zoom, source, landMask (modern | countries).
+  - id: maps/<set-id>/countries.geojson
+    role: Merged country polygons per owner. Fields: id, properties code/iso/name/nameTr/nameLong/continent/mapcolor.
+  - id: maps/<set-id>/admin1/XXX.json (+ index.json)
+    role: Province features: name, nameTr, nameEn, type, typeEn; IDs like XRO-1 matching PROVINCE_CODE_RE.
+  - id: maps/<set-id>/places.json
+    role: Optional. Cities for the set; empty if absent (modern cities must not appear).
+  - id: places-ancient.json (owner-supplied, not yet present)
+    role: Ancient cities, same fields as places.json.
+  - id: katalog-ancient.json (to be created)
+    role: ~40-60 ancient unit records, existing record shape.
+
+schema_notes:
+  polity_feature: id + properties {code, iso, name, nameTr, nameLong, continent, mapcolor}; Polygon or MultiPolygon.
+  province_id: "<CODE>-<n>" (e.g. XRO-1), stable across importer reruns (saved committees refer to them).
+  ancient_polity_codes: X-prefixed 3 letters (XRO, XCA, XSE ...); never collide with real ISO codes.
