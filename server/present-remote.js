@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Sunum ekranini uzaktan yonetme sunucu modulu (SPEC-v16 4, kol B):
+// Nomos: kurgusal Model BM kriz haritasi. Sunum ekranini uzaktan yonetme sunucu modulu (SPEC-v16 4, kol B):
 // present:state, present:send, present:command, present:screens. Kalici veri yok; yalniz Kriz Masasi soketleri.
 // Zararsiz kod. staff ve deps: server/staff-modules.js basindaki aciklama.
 //

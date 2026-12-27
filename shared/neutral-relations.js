@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Yazilmayan dis iliski notrdur (SPEC-v46 O1): kartta satiri olmayan
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Yazilmayan dis iliski notrdur (SPEC-v46 O1): kartta satiri olmayan
 // ulkeyle puan 5'tir, satir yazilmaz. Sunucu, motor ve istemci ayni kurali buradan okur.
 import { offMap } from './gov.js';
 

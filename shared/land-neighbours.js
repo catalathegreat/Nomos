@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Haritadaki devletler dahil kara komsulugu (docs/SPEC-v46.md 3.4). Yeni
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Haritadaki devletler dahil kara komsulugu (docs/SPEC-v46.md 3.4). Yeni
 // devletin komsulari, topraginin geldigi ulkeler ile onlarin tablodaki (neighbours.js) komsularidir; iliski iki yonludur. Koken kartta durur
 // (land; gercek veriyle kurulan devlette real.from), geometri hesabi yoktur. Herkese acik olmayan devlet kimsenin komsusu degildir: goc, gizli
 // devleti ele vermesin. Saf modul; saklanan durumu (sunucu) ve masanin istemci durumunu ayni bicimde okur.

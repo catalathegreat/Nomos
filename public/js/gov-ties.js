@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkeler arasi baglar (docs/SPEC-v41.md 5.4): yaptirim ve ticaret
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkeler arasi baglar (docs/SPEC-v41.md 5.4): yaptirim ve ticaret
 // anlasmasi. Ulke durumu penceresinde "Yaptırım ve anlaşmalar" bolumu, Dunya listesindeki ulkede rozetler ve iki dugme, baglanacak ulkeyi
 // ciple secen pencere ve taraflar Dusman olunca masaya tek dokunusluk oneri ("ticareti kes"). Yalniz Kriz Masasi yazar (gov:tie); oteki
 // izleyici sunucunun gonderdigi listeyi okur (iki ulkeyi de goruyorsa). Butun rakamlar komitenin kurgusudur.
@@ -62,7 +62,7 @@ export async function loadPartyCountry() {
   return PC;
 }
 // "Hayır" denen ciftler bu tarayicida, komite basina durur; taraflar Dusman olmaktan cikinca silinir (yeniden dusman olurlarsa sorulur)
-const noKey = () => `zorby.tieNo.${(store.raw && store.raw.session && store.raw.session.id) || ''}`;
+const noKey = () => `nomos.tieNo.${(store.raw && store.raw.session && store.raw.session.id) || ''}`;
 let noMem = new Map();
 function refused() {
   const k = noKey();

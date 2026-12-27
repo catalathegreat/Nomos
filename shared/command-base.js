@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Komutanlik verisi ve bag kurallari (docs/SPEC-v25.md
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Komutanlik verisi ve bag kurallari (docs/SPEC-v25.md
 // 1, 2.1). Disari shared/command.js'ten acilir; ayri dosya olmasinin nedeni shared/schema.js'in de buradan almasidir (dongu
 // olmasin: bu dosya hicbir modulu ice aktarmaz). Saf kod: DOM, ag ve saat yok; hicbir islev firlatmaz.
 //

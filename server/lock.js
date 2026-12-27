@@ -6,7 +6,7 @@
 // Ayni bilgisayarda pid yasiyorsa kilit yasi NE OLURSA OLSUN bayat sayilmaz (S Y-1: uyku ya da takilan olay dongusu
 // dosya zamanini geride birakir; eskiden 5 dakikayi gecen canli sunucunun kilidi caliniyordu). Tek istisna pid'in
 // cokme sonrasi baska bir programa gecmesi: kilit LOCK_STALE_MS'den eskiyse kayitli porta /api/health sorulur;
-// orada kimse dinlemiyorsa (baglanti reddedildi) ya da Zorby Map olmayan bir program yanit veriyorsa kilit bayattir.
+// orada kimse dinlemiyorsa (baglanti reddedildi) ya da Nomos olmayan bir program yanit veriyorsa kilit bayattir.
 // Yanit gecikirse (takilmis olay dongusu) sahip canli sayilir. Kapanista kilit silinir; cokmede kalir, sonraki
 // acilis alir.
 import fs from 'node:fs';
@@ -27,11 +27,11 @@ const held = new Set(); // bu surecin tuttugu kilit dosyalari
 export class DataDirLockedError extends Error {
   constructor(file, info) {
     const where = info && Number.isFinite(info.port) && info.port > 0 ? ` (http://localhost:${info.port})` : '';
-    super(`Zorby Map zaten çalışıyor${where}. Aynı veri klasörünü iki sunucu birden açamaz: açık olan pencereyi kullanın `
+    super(`Nomos zaten çalışıyor${where}. Aynı veri klasörünü iki sunucu birden açamaz: açık olan pencereyi kullanın `
       + 'ya da onu kapatıp yeniden başlatın.');
     this.name = 'DataDirLockedError';
-    this.code = 'ZORBY_LOCKED';
-    this.messageEn = `Zorby Map is already running${where}. Two servers cannot open the same data folder: use the open `
+    this.code = 'NOMOS_LOCKED';
+    this.messageEn = `Nomos is already running${where}. Two servers cannot open the same data folder: use the open `
       + 'window, or close it and start again.';
     this.file = file;
     this.info = info || null;
@@ -61,15 +61,15 @@ function readInfo(file) {
   return { info, age: Date.now() - stat.mtimeMs };
 }
 
-// Kayitli portta kim var? 'zorby' | 'other' | 'refused' | 'unknown' (zaman asimi ve diger hatalar).
+// Kayitli portta kim var? 'nomos' | 'other' | 'refused' | 'unknown' (zaman asimi ve diger hatalar).
 // acquireDataLock senkron oldugu icin kisa bir alt surecle sorulur; yalniz eski + pid'i yasayan kilitte calisir.
-// v13 duzeltme RS-5: saglik ucu yazamayan komite varken 503 { ok: false, name } doner; o sunucu yine Zorby'dir
+// v13 duzeltme RS-5: saglik ucu yazamayan komite varken 503 { ok: false, name } doner; o sunucu yine Nomos'dir
 // (kilidi devralinmamali), bu yuzden yalniz name alanina bakilir.
 const PROBE_SCRIPT = `
 const [port, addr, name] = process.argv.slice(1);
 const h = addr.includes(':') ? '[' + addr + ']' : addr;
 fetch('http://' + h + ':' + port + '/api/health', { signal: AbortSignal.timeout(1500) })
-  .then((r) => r.json().then((j) => (j && j.name === name ? 'zorby' : 'other'), () => 'other'))
+  .then((r) => r.json().then((j) => (j && j.name === name ? 'nomos' : 'other'), () => 'other'))
   .catch((e) => { const c = e && e.cause && e.cause.code; return c === 'ECONNREFUSED' ? 'refused' : 'unknown'; })
   .then((v) => process.stdout.write(v));
 `;
@@ -84,7 +84,7 @@ export function probeOwner(port, addr) {
     const r = spawnSync(process.execPath, ['-e', PROBE_SCRIPT, String(port), probeAddr(addr), APP_NAME],
       { encoding: 'utf8', timeout: 4000, windowsHide: true });
     const out = String(r.stdout || '').trim();
-    return ['zorby', 'other', 'refused'].includes(out) ? out : 'unknown';
+    return ['nomos', 'other', 'refused'].includes(out) ? out : 'unknown';
   } catch {
     return 'unknown';
   }

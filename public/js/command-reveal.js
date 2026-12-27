@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Kendi tarafina goster" secenegi (docs/SPEC-v25.md 5.3):
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Kendi tarafina goster" secenegi (docs/SPEC-v25.md 5.3):
 // bolme, birlestirme, komutanlik kurma ve baglama pencereleri ayni blogu kullanir. Kurallar shared/command.js'te (closedToOwnSide,
 // revealPlan, ownViewers); burada yalniz cizim ve secim. Hicbir sey yazmaz: value() istegin reveal alanini verir.
 import { store } from './store.js';

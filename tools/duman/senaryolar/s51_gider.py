@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s51: birligin gideri ve odeyen ulke (SPEC-v46 1).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s51: birligin gideri ve odeyen ulke (SPEC-v46 1).
 # Yari dolu eski komite: Lubnan'in elle girilmis uc alani var, bagli ekonomisi kapali; Kuzey Kore'nin GSYIH'si yok; Turkiye ve Suriye gercek
 # veriyle. Masa, Turkiye'nin girisi, 375 px telefonda masa ve Ingilizce masa. Butun rakamlar oyun verisidir. Olcut:
 #  - yeni taraf penceresinde "Ülkesi": ad Lubnan'i bulur, "Ülkesi yok" milisi ulkesiz acar
@@ -16,8 +16,8 @@ from senaryolar.s45_ulkekur import ac
 from senaryolar.s46_ilkbirlik import IKON
 
 SIFRE = 'Duman-51-Deneme'
-SEC_OGE = "(id) => window.zorbyStore.select({ kind: 'item', id })"
-OGE = "(id) => JSON.parse(JSON.stringify(window.zorbyStore.raw.items.find((i) => i.id === id) || null))"
+SEC_OGE = "(id) => window.nomosStore.select({ kind: 'item', id })"
+OGE = "(id) => JSON.parse(JSON.stringify(window.nomosStore.raw.items.find((i) => i.id === id) || null))"
 PANEL = '#inspector '
 GIDER = PANEL + '[data-field="cost"] dd'
 ODEYEN = PANEL + '.zm-unit-head .ac-payer'
@@ -99,7 +99,7 @@ def masa_akisi(o, id_):
     p.locator(ALAN.format('np.country')).select_option('-')
     iste('hiçbir ülkeye' in metin(p.locator('.party-ctry .hint')), 'ülkesiz tarafın notu', 'the note of a party without a country')
     p.locator('.modal-foot .btn', has_text='Ekle ve bitir').click()
-    ortak.bekle(masa, lambda: masa.evaluate("() => (window.zorbyStore.raw.factions.find((f) => f.name === 'Dağ Milisi') || {}).country") == '-', ne='milis ülkesiz açıldı / the militia has no country')
+    ortak.bekle(masa, lambda: masa.evaluate("() => (window.nomosStore.raw.factions.find((f) => f.name === 'Dağ Milisi') || {}).country") == '-', ne='milis ülkesiz açıldı / the militia has no country')
     karti = masa.locator('#modal-root .modal', has_text='Giriş kartı')
     karti.wait_for()
     karti.get_by_role('button', name='Kapat').last.click()
@@ -188,7 +188,7 @@ def masa_akisi(o, id_):
     masa.keyboard.press('Control+z')
 
     # coklu secim ozeti: ulke ulke aylik gider
-    masa.evaluate("(ids) => window.zorbyStore.selectMany(ids)", [id_['tank'], id_['suriye'], id_['lubnan']])
+    masa.evaluate("(ids) => window.nomosStore.selectMany(ids)", [id_['tank'], id_['suriye'], id_['lubnan']])
     toplam = masa.locator('.zm-msel-units-cost')
     ortak.bekle(masa, lambda: 'Türkiye ₺' in metin(toplam) and 'Suriye ' in metin(toplam) and 'Lübnan' not in metin(toplam), ne='seçimin aylık gideri / the cost of the selection')
     o.ekran(masa, '07-coklu')
@@ -201,14 +201,14 @@ def masa_akisi(o, id_):
     iste('aylık gideri' in metin(p.locator('.rf-cost')) and 'artar' in metin(p.locator('.rf-cost')), f"takviye: {metin(p.locator('.rf-cost'))}", 'the reinforcement lines')
     o.ekran(masa, '08-takviye')
     kapat(masa, p)
-    masa.evaluate("(id) => import('/js/panels/war-catalog.js').then((m) => { m.openCatalogWindow({ single: true, category: 'fighter', item: window.zorbyStore.rawItem(id) }); })", id_['ucak'])
+    masa.evaluate("(id) => import('/js/panels/war-catalog.js').then((m) => { m.openCatalogWindow({ single: true, category: 'fighter', item: window.nomosStore.rawItem(id) }); })", id_['ucak'])
     p = masa.locator('#modal-root .modal').last
     p.locator('.kat-row').first.wait_for(timeout=20000)
     iste('ayda ₺' in metin(p.locator('.kat-meta').first), f"katalog satırı: {metin(p.locator('.kat-meta').first)}", 'the catalog row')
     o.ekran(masa, '09-katalog')
     kapat(masa, p)
     masa.keyboard.press('Escape')
-    masa.evaluate("() => import('/js/panels/party-place.js').then((p) => { p.startPlacing({ factionId: window.zorbyStore.raw.factions.find((f) => f.name === 'Türkiye').id }); })")
+    masa.evaluate("() => import('/js/panels/party-place.js').then((p) => { p.startPlacing({ factionId: window.nomosStore.raw.factions.find((f) => f.name === 'Türkiye').id }); })")
     masa.mouse.click(620, 300)
     masa.locator(IKON.format('zm:armor')).click()
     tutar = masa.locator(ALAN.format('unit.cost'))
@@ -222,7 +222,7 @@ def delege_akisi(o, id_):
     o.giris_ham(d, 'turkiye51', SIFRE)
     pen, satir = ordu(d, 'TUR')
     iste('Ordu' in satir, 'delege toplamı görmüyor', 'the delegate does not see the total')
-    iste(not pen.locator('.ac-army').count() and not d.evaluate("() => window.zorbyStore.raw.items.some((i) => 'payer' in i)"), 'döküm ya da ödeyen delegede', 'the breakdown or the payer reached the delegate')
+    iste(not pen.locator('.ac-army').count() and not d.evaluate("() => window.nomosStore.raw.items.some((i) => 'payer' in i)"), 'döküm ya da ödeyen delegede', 'the breakdown or the payer reached the delegate')
     o.ekran(d, '20-delege')
     kapat(d, pen)
     iste(not d.locator('.ac-payer').count(), 'ödeyen satırı delegede', 'the payer line on a delegate screen')

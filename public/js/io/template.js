@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v17 A: sablon penceresi (indirme) ve sablondan yeni komite (acma).
+// Nomos: kurgusal Model BM kriz haritasi. SPEC-v17 A: sablon penceresi (indirme) ve sablondan yeni komite (acma).
 // Zararsiz bir egitim ve oyun yazilimi; "birlik", "kayip" sozcukleri masa oyununun kurgusal sayilaridir.
 // Ayiklama sunucuda yapilir (server/template.js scrubTemplate); bu modul yalniz secim, sayim ve form isidir.
 // - exportTemplateDialog(ctx, deps): neyin gelip gelmedigi listesi (sayilarla), kaynak secimi (bugunku hal ya da kriz
@@ -126,12 +126,12 @@ function stamp(d = new Date()) {
 }
 function safeName(s) {
   const map = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', Ç: 'C', Ğ: 'G', İ: 'I', Ö: 'O', Ş: 'S', Ü: 'U' };
-  return String(s || 'zorby-map').replace(/[çğıöşüÇĞİÖŞÜ]/g, (c) => map[c]).replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'zorby-map';
+  return String(s || 'nomos-map').replace(/[çğıöşüÇĞİÖŞÜ]/g, (c) => map[c]).replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'nomos-map';
 }
 
 // Sifreli dosyanin adi komite adini tasimaz (dosya adi her yerde acik metindir)
 export function templateFileName(name, encrypted, d = new Date()) {
-  return `${encrypted ? 'zorby-map' : safeName(name)}-sablon-${stamp(d)}.zorby`;
+  return `${encrypted ? 'nomos-map' : safeName(name)}-sablon-${stamp(d)}.nomos`;
 }
 
 function listBox(title, items) {

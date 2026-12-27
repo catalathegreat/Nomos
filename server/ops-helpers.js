@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Op yardimcilari (SPEC-v18 7 ile server/ops.js'ten tasindi): sabitler,
+// Nomos: kurgusal Model BM kriz haritasi. Op yardimcilari (SPEC-v18 7 ile server/ops.js'ten tasindi): sabitler,
 // OpError, metin denetimi, oturum ve kayit noktasi yardimcilari, savas alanlari listesi ve delege karsilastirmasi. Zararsiz kod.
 import crypto from 'node:crypto';
 import {
@@ -9,12 +9,13 @@ import { isAdmin, canSeeEntity, viewOfLayer, filterPalette, paletteIdsOf, approx
 import { countryNameOf } from './country-names.js';
 import { normalizeAdmin1Setting, settingsForViewer, isProvinceCode, isItemOwner, ownerOf } from '../shared/admin1.js';
 import { normalizePartyCountry, NO_COUNTRY } from '../shared/party-country.js';
-import { normalizeBorderBase } from '../shared/border-base.js';
+import { normalizeBorderBase, normalizeMapSet, MAP_SET_CARTHAGEROME } from '../shared/border-base.js';
 import { normalizeFx } from '../shared/fx.js';
 import { normalizeTies } from '../shared/ties.js';
 import { normalizeCrises } from '../shared/crises.js';
 import { normalizePacts } from '../shared/pacts.js';
 import { normalizeAgenda } from '../shared/agenda.js';
+import { normalizeEra, ANCIENT_START_ISO } from '../shared/era.js';
 import { resolveColors } from '../shared/colors.js';
 import { COMMANDS_MAX, LINK_TEXT, isCommand, linkOk } from '../shared/command.js';
 import { SPLIT_TEXT } from '../shared/units-split.js';
@@ -125,13 +126,15 @@ export const DROPPED_SETTINGS = new Set(['googleMapsKey']);
 // SPEC-v41 5.4: ties (ulkeler arasi yaptirim ve ticaret anlasmalari, shared/ties.js) da; bossa yazilmaz
 // SPEC-v42 1.1: crises (suren hazir olaylar, shared/crises.js) da; bossa yazilmaz, yalniz Kriz Masasina gider
 // SPEC-v44 2.1, 2.2: pacts (anlasmalar ve kararlar) ve agenda (yaklasan isler, yalniz Kriz Masasina) da; bossa yazilmaz
-export const TYPED_SETTINGS = new Set(['gameDate', 'conditions', 'admin1', 'borderBase', 'fx', 'ties', 'crises', 'pacts', 'agenda']);
+export const TYPED_SETTINGS = new Set(['era', 'gameDate', 'conditions', 'admin1', 'borderBase', 'mapSet', 'fx', 'ties', 'crises', 'pacts', 'agenda']);
 
 export function normalizeSettings(raw = {}, base = {}) {
   const b = isObj(base) ? base : {};
   const r = isObj(raw) ? raw : {};
   const src = { ...b, ...r };
   const out = {};
+  const era = normalizeEra(src.era);
+  if (era) out.era = era;
   const c = src.center;
   if (Array.isArray(c) && c.length === 2 && Number.isFinite(Number(c[0])) && Number.isFinite(Number(c[1]))) {
     out.center = [Math.max(-90, Math.min(90, Number(c[0]))), Math.max(-180, Math.min(180, Number(c[1])))];
@@ -152,7 +155,8 @@ export function normalizeSettings(raw = {}, base = {}) {
   // varsayilanda (gunduz, acik) yazilmaz; yamadaki kismi kosul eskisiyle birlestirilir. Ikisi de herkese gider.
   // Yamadaki gecersiz tarih atilir ve eski tarih kalir; null ya da '' tarihi kaldirir.
   const clearDate = hasOwn(r, 'gameDate') && (r.gameDate === null || r.gameDate === '');
-  const gameDate = clearDate ? null : (normalizeGameDate(r.gameDate) || normalizeGameDate(b.gameDate));
+  const eraOpts = { era };
+  const gameDate = clearDate ? null : (normalizeGameDate(r.gameDate, eraOpts) || normalizeGameDate(b.gameDate, eraOpts));
   if (gameDate) out.gameDate = gameDate;
   const cond = normalizeConditions(isObj(r.conditions)
     ? { ...(isObj(b.conditions) ? b.conditions : {}), ...r.conditions }
@@ -165,6 +169,10 @@ export function normalizeSettings(raw = {}, base = {}) {
   // SPEC-v29 2.2: ulke sinir tabani (shared/border-base.js). Yalniz 'il' yazilir; yoksa eski taban (countries-50m) ve
   // alan hic yazilmaz (eski komite ac-kaydet bayt bayt ayni). Gecis kurali session:update'te (borderBasePatchError).
   if (normalizeBorderBase(src.borderBase)) out.borderBase = normalizeBorderBase(src.borderBase);
+  // Harita seti sadece olusturularda secilir (session:update reddeder). Yalniz otelek bir set kaydedilir; modern
+  // (bos) varsayilan alana yazilmaz, bu sayi mapSet'i olmayan eski komiteler bayt bayt ayni kalir.
+  const ms = normalizeMapSet(src.mapSet);
+  if (ms === MAP_SET_CARTHAGEROME) out.mapSet = ms;
   // SPEC-v39 2.3: kur tablosu (herkese acik). Bos tablo yazilmaz: eski komite ac-kaydet bayt bayt ayni. Yamadaki fx'i
   // session:update reddeder; kur yalniz fx:update ve secim/borc islemlerinin tohumlamasiyla degisir.
   const fx = normalizeFx(src.fx);
@@ -224,7 +232,11 @@ export function intelSaltOf(s) {
 }
 
 // Yeni bos oturum (kod ve id cakismasini db.add cozer). SPEC-v3 2: hazir katman YOK, her seyi kullanici kurar.
-export function newSessionData({ name, nameEn, admin }) {
+export function newSessionData({ name, nameEn, admin, era }) {
+  const normalizedEra = normalizeEra(era);
+  if (era !== undefined && !normalizedEra) throw new TypeError('Invalid era');
+  const settings = normalizedEra === 'ancient' ? { era: normalizedEra, gameDate: ANCIENT_START_ISO }
+    : normalizedEra ? { era: normalizedEra } : {};
   const now = Date.now();
   let tr = clampStr(name, LIMITS.name).trim();
   let en = clampStr(nameEn, LIMITS.name).trim();
@@ -237,7 +249,7 @@ export function newSessionData({ name, nameEn, admin }) {
     createdAt: now,
     updatedAt: now,
     rev: 0,
-    settings: normalizeSettings({}),
+    settings: normalizeSettings(settings),
     profiles: admin ? [admin] : [],
     groups: [],
     layers: [],
@@ -403,6 +415,7 @@ export function roundContent(s) {
     battles: s.battles.map(({ roundsLog, replay, ...rest }) => rest),
     balance: s.balance, // SPEC-v6: denge ayarlari da kriz turuyla geri gelir
     // SPEC-v13 M-3: oyun tarihi (yoksa null: tura donunce tarih de kalkar) ve gun saati/hava. Kamera ve altlik alinmaz
+    era: normalizeEra(isObj(s.settings) ? s.settings.era : null) || undefined,
     gameDate: normalizeGameDate(s.settings && s.settings.gameDate) || null,
     conditions: normalizeConditions(s.settings && s.settings.conditions),
     // v19: son bilinen konum isaretleri (bos liste de yazilir: bu kayda donmek o anki "isaret yok" halini getirir)

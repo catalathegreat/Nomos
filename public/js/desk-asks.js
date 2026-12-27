@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v46 Y6: Kriz Masasina iki oneri, ikisi de tek dokunus ve tek geri al:
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v46 Y6: Kriz Masasina iki oneri, ikisi de tek dokunus ve tek geri al:
 //   players  adi ulkeyle ayni olan ama o ulkeyi oynamayan taraflar ulkesine baglanir (gov:player list). Gelismeler'in ve Taraflar'in basinda
 //   money    kasasi ya da aylik butcesi bos gercek ulkelerde yalniz onlar oyun degeriyle dolar (gov:setup fill). Yalniz Gelismeler'de
 // "Hayır" o ulkeler icin oneriyi bu tarayicida kapatir. Masanin bilerek ulkesiz biraktigi taraf onerilmez. Yalniz Kriz Masasinda iner.
@@ -16,7 +16,7 @@ import { baseNamesOf, isDesk, ownerName } from './gov-names.js';
 
 const num = (v) => typeof v === 'number' && Number.isFinite(v);
 const MAX = 250; // server/ops-gov-setup.js SETUP_MAX
-const keyOf = (kind) => `zorby.ask.${kind}.${(store.raw.session && store.raw.session.id) || ''}`;
+const keyOf = (kind) => `nomos.ask.${kind}.${(store.raw.session && store.raw.session.id) || ''}`;
 const mem = new Map(); // depolama kapaliysa bu sekmede gecerli
 const refused = (kind) => {
   try { const v = JSON.parse(localStorage.getItem(keyOf(kind)) || '[]'); if (Array.isArray(v)) return [...v, ...(mem.get(keyOf(kind)) || [])]; } catch { /* okunamadi */ }

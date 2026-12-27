@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s59: dokunma olcusu, buyuk sayi, bildirimin yeri (SPEC-v47 D1-D3)
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s59: dokunma olcusu, buyuk sayi, bildirimin yeri (SPEC-v47 D1-D3)
 #  - 375 px: sag panelde (birlik, tesis, alan, ulke, il, coklu secim; masa ve delege) her dugme ve kutu en az 44 px, yana tasma yok
 #  - birlik sayisi ve tutar yazilirken okunur hali gorunur ("60.000", "1,2 Mr"); kutu sayiyi kesmez
 #  - 1264, 1366, 1439 px: ulke penceresi acikken bildirim pencereye degmez
@@ -13,8 +13,8 @@ from secici import S
 SIFRE = 'Duman-59-Deneme'
 IL = 'TUR-2289'
 TUR_VE_IL = (('country', 'TUR', 'ülke / country'), ('country', IL, 'il / province'))
-SEC_JS = "([kind, id]) => window.zorbyStore.select({ kind, id })"
-COKLU_JS = "(ids) => window.zorbyStore.selectMany(ids)"
+SEC_JS = "([kind, id]) => window.nomosStore.select({ kind, id })"
+COKLU_JS = "(ids) => window.nomosStore.selectMany(ids)"
 GORUNUM_JS = "() => { import('/js/map.js').then((m) => { m.getMap().setView([36.4, 36.6], 8, { animate: false }); }); }"
 TABAN_JS = "() => import('/js/countries-core.js').then((m) => m.loadedBorderBase())"
 # Soz donmez: Chromium ara sira bekleyen dinamik import sozunu toplayip evaluate'i dusuruyor
@@ -45,7 +45,7 @@ GENISLIKLER = ((320, 568), (375, 812), (414, 896), (768, 1024), (1024, 768), (12
 PENCERELER = (
     ('ülke / country', "import('/js/gov-dialog.js').then((m) => { m.openGovDialog('TUR'); })"),
     ('çatışma / battle', "import('/js/battle.js').then((m) => { m.openBattleDialog({ size: 'big' }); })"),
-    ('rapor / report', "import('/js/battle.js').then((m) => { m.openReport(window.zorbyStore.raw.battles.at(-1).id); })"),
+    ('rapor / report', "import('/js/battle.js').then((m) => { m.openReport(window.nomosStore.raw.battles.at(-1).id); })"),
     ('katalog / catalog', "import('/js/panels/war-catalog.js').then((m) => { m.openCatalogWindow({}); })"),
     ('para gönder / give money', "import('/js/gov-pay.js').then((m) => { m.openPayDialog({ owner: 'TUR' }); })"),
     ('nasıl oynanır / how to play', "import('/js/howto.js').then((m) => { m.openHowTo(); })"),
@@ -81,7 +81,7 @@ def pencere_yerleri(o):
     """Her genislikte her pencere: bildirim gelmeden once ve geldikten sonra pencere ayni yerde, ortulen yok."""
     _, s, _ = o.baglam('bildirim-yeri', boyut=(1440, 900), tema='light')
     o.giris(s, 'kriz_masasi')
-    cek = os.environ.get('ZORBY_DUMAN_EKRAN')
+    cek = os.environ.get('NOMOS_DUMAN_EKRAN')
     dusen = []
     for w, h in GENISLIKLER:
         s.set_viewport_size({'width': w, 'height': h})

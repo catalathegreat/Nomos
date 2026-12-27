@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s24: tek adimda taraf (v24).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s24: tek adimda taraf (v24).
 # Olcut (docs/tasarim-v24/taraf-tasarim.md 0, 4, 9): tek taraf en cok 3 tik ve 1 kutu; iki taraf ve Dusman iliskisi en cok 8
 # islem (tik + dolan kutu + Enter); ayni is yalniz klavyeyle yapilir. Kartta gorunen sifreyle delege ikinci baglamda girer ve
 # oteki tarafin adini gormez. Hizli ek Enter karti kapatmaz; odak "Taraf ekle"ye doner; silinen taraf listeden kalkar.

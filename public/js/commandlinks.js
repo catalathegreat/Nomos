@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Bag cizgileri, notr halka ve seviye rozeti
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Bag cizgileri, notr halka ve seviye rozeti
 // (docs/SPEC-v25.md 5.11, 5.12). Cizgi ve halka zCommand bolmesinde: isaretlerin altinda, tiklamaz. Rozet zCommandBadge bolmesinde:
 // isaretlerin ustunde (K2, gecis 2: kalabalikta komsu ikonun altinda kayboluyordu), tiklamaz; render.js cakisma cozumunde sabit engel. Cizgiler tek cok parcali polyline'dir ve
 // geometriden kurulur (render.js'in ekran disi ayiklamasi etkilemez); imza degismedikce yeniden cizilmez, harita hareketinde bu modul
@@ -17,7 +17,7 @@ export const COMMAND_PANE = 'zCommand';
 const COMMAND_PANE_Z = 580;
 export const BADGE_PANE = 'zCommandBadge';
 const BADGE_PANE_Z = 610; // isaretlerin (600) ustu, oge adlarinin (620) alti
-const LS_KEY = 'zorby.commandLinks';
+const LS_KEY = 'nomos.commandLinks';
 const RING_PX = 5; // halka ikonun kenarindan bu kadar tasar
 const RING_STROKE = 2;
 

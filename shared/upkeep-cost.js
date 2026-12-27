@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birligin gideri (docs/SPEC-v46.md 1). Gider hicbir yere yazilmaz,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birligin gideri (docs/SPEC-v46.md 1). Gider hicbir yere yazilmaz,
 // haritadan hesaplanir; odeyen ulke index.payerOf(ikon) (shared/party-country.js). Saf modul. Butun sayilar oyun verisidir.
 // Tek yapi { army, recruits }:
 //   army      yillik gider, odeyen ulkenin kisi basi GSYIH'sinin kati (GSYIH payi = army / nufus). Boyle tutulunca toprak, nufus ve fiyat

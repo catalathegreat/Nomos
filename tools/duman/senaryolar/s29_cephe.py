@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s29: toplu saldiri ve cephe savasi (SPEC-v25 6).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s29: toplu saldiri ve cephe savasi (SPEC-v25 6).
 # Kriz Masasi iki tarafa birer komutanlik agaci kurar (on kosul, sayfa icinden islemle), haritada iki birligi Shift+tik ile secer,
 # fare dusman ikonundayken F'ye basar: pencere hemen acilir, boy "Kucuk" gelir ve B yani yalniz hedeftir (6.7, 11.7). "Cephe savasi"
 # secilince iki komutanligin butun birlikleri girer; simulasyon raporu komutanlik gruplu acilir (6.14). Kabine B delegesinin
@@ -15,7 +15,7 @@ RAPOR = '#modal-root .modal.rep-modal'
 
 KUR_JS = """async (gizli) => {
   const { op } = await import('/js/api.js');
-  const s = window.zorbyStore;
+  const s = window.nomosStore;
   const layer = s.raw.layers.find((l) => !l.locked).id;
   const T = (cat) => s.raw.unitTypes.find((u) => u.category === cat).id;
   const [fa, fb] = s.raw.factions;
@@ -63,7 +63,7 @@ def kos(o):
     masa.keyboard.down('Shift')
     masa.mouse.click(*nokta(masa, 'K4-A2'))
     masa.keyboard.up('Shift')
-    ortak.bekle(masa, lambda: masa.evaluate('zorbyStore.selectedItemIds().length') == 2, ne='iki birlik seçili')
+    ortak.bekle(masa, lambda: masa.evaluate('nomosStore.selectedItemIds().length') == 2, ne='iki birlik seçili')
 
     # fare dusman ikonundayken F: pencere hemen (6.5)
     hedef = nokta(masa, 'K4-B1')

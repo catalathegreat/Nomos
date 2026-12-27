@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s56: birlikte silinen ulkeler (SPEC-v47 A1, A2)
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s56: birlikte silinen ulkeler (SPEC-v47 A1, A2)
 #  - Turkiye'den ayrilmis iki ve Irak'tan ayrilmis bir ulke, bir ikonla birlikte secilip silinir: pencere topraklarin nereye donecegini sorar
 #    (hazir secim geri doner), tek islem; haritadaki toplam nufus ayni, tek Geri al hepsini getirir
 #  - katman silinince "İçerikle birlikte sil" secilirse ayni soru cikar; 375 px'te yana tasmaz
@@ -11,8 +11,8 @@ import ortak
 from ortak import SenaryoHatasi
 from secici import S
 
-NUFUS_JS = "() => Object.entries(window.zorbyStore.raw.govs || {}).filter(([k]) => !(window.zorbyStore.raw.countries[k] || {}).hidden).reduce((n, [, g]) => n + ((g.econ && g.econ.population) || 0), 0)"
-ULKELER_JS = "() => window.zorbyStore.raw.items.filter((i) => i.kind === 'state').map((i) => i.title).sort()"
+NUFUS_JS = "() => Object.entries(window.nomosStore.raw.govs || {}).filter(([k]) => !(window.nomosStore.raw.countries[k] || {}).hidden).reduce((n, [, g]) => n + ((g.econ && g.econ.population) || 0), 0)"
+ULKELER_JS = "() => window.nomosStore.raw.items.filter((i) => i.kind === 'state').map((i) => i.title).sort()"
 YUKLU_JS = "() => import('/js/countries-core.js').then((m) => m.loaded && m.loadedBorderBase())"
 GORUNUM_JS = "([lat, lng, z]) => import('/js/map.js').then((m) => { m.getMap().setView([lat, lng], z, { animate: false }); })"
 # Ulkeler gercek sinirdan kesilir (bolmenin yaptigi gibi): tek country:batch
@@ -30,11 +30,11 @@ KUR_JS = """(katman) => Promise.all([import('/js/countries-core.js'), import('/j
     { kind: 'country:update', code: 'TUR', patch: { geometry: op2('difference', g('TUR'), dogu), visibility: pub } },
     { kind: 'country:update', code: 'IRQ', patch: { geometry: op2('difference', g('IRQ'), guney), visibility: pub } }] });
 })"""
-SEC_JS = "() => window.zorbyStore.selectMany(window.zorbyStore.raw.items.filter((i) => /56$/.test(i.title)).map((i) => i.id))"
+SEC_JS = "() => window.nomosStore.selectMany(window.nomosStore.raw.items.filter((i) => /56$/.test(i.title)).map((i) => i.id))"
 
 
 def resim(sayfa, ad):
-    klasor = os.environ.get('ZORBY_T_RESIM')
+    klasor = os.environ.get('NOMOS_T_RESIM')
     if klasor:
         sayfa.screenshot(path=os.path.join(klasor, f'{ad}.png'))
 
@@ -46,7 +46,7 @@ def iste(kosul, tr, en):
 
 def sinir_ayni(masa, ne):
     """Iki ulkenin kaydinda sinir kalmadi: taban sinirina dondu"""
-    ortak.bekle(masa, lambda: masa.evaluate("() => ['TUR', 'IRQ'].every((k) => !(window.zorbyStore.raw.countries[k] || {}).geometry)"), ms=20000, ne=ne)
+    ortak.bekle(masa, lambda: masa.evaluate("() => ['TUR', 'IRQ'].every((k) => !(window.nomosStore.raw.countries[k] || {}).geometry)"), ms=20000, ne=ne)
 
 
 def katman_sil_ac(sayfa, dokun):
@@ -113,7 +113,7 @@ def kos(o):
     p.locator('input[value="none"]').check()
     p.get_by_role('button', name='Sil', exact=True).click()
     ortak.bekle(masa, lambda: masa.evaluate(ULKELER_JS) == [], ms=20000, ne='silindi / deleted')
-    iste(masa.evaluate("() => !!window.zorbyStore.raw.countries.TUR.geometry"), 'sınır kesik kalır', 'the border stays cut')
+    iste(masa.evaluate("() => !!window.nomosStore.raw.countries.TUR.geometry"), 'sınır kesik kalır', 'the border stays cut')
     masa.keyboard.press('Control+z')
     ortak.bekle(masa, lambda: masa.evaluate(ULKELER_JS) == UC, ms=20000, ne='Geri al / undo')
 
@@ -131,7 +131,7 @@ def kos(o):
     resim(masa, '04-yapistir')
     masa.keyboard.press('Control+z')
     masa.keyboard.press('Control+z')
-    ortak.bekle(masa, lambda: masa.evaluate(ULKELER_JS) == UC and masa.evaluate("() => !!window.zorbyStore.raw.countries.TUR.geometry"), ms=20000, ne='iki Geri al / two undos')
+    ortak.bekle(masa, lambda: masa.evaluate(ULKELER_JS) == UC and masa.evaluate("() => !!window.nomosStore.raw.countries.TUR.geometry"), ms=20000, ne='iki Geri al / two undos')
 
     # 4. isgal bildirimi: il, ulke, tutan; bitince de
     tumen = o.hazirla('islemler', {'islemler': [
@@ -157,7 +157,7 @@ def kos(o):
             iste(denetim.yatay_tasma(sayfa) <= 0, 'telefonda yana taşıyor', 'overflows on the phone')
             sayfa.keyboard.press('Escape')
     w.get_by_role('button', name='Sil', exact=True).click()
-    ortak.bekle(masa, lambda: masa.evaluate(ULKELER_JS) == [] and not masa.evaluate("(id) => window.zorbyStore.raw.layers.some((l) => l.id === id)", katman), ms=20000, ne='katman silindi / layer deleted')
+    ortak.bekle(masa, lambda: masa.evaluate(ULKELER_JS) == [] and not masa.evaluate("(id) => window.nomosStore.raw.layers.some((l) => l.id === id)", katman), ms=20000, ne='katman silindi / layer deleted')
     sinir_ayni(masa, 'katmanla silinince de sınırlar döndü / the borders are back after the layer too')
     iste(abs(masa.evaluate(NUFUS_JS) - once) <= 5, 'nüfus toplamı', 'population total')
     masa.keyboard.press('Control+z')

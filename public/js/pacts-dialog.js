@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Anlasma ve karar penceresi (docs/SPEC-v44.md 2.1; yalniz Kriz
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Anlasma ve karar penceresi (docs/SPEC-v44.md 2.1; yalniz Kriz
 // Masasi, gerektiginde yuklenir): ne imzalaniyor (kart), kimler (yonga), ne zamana kadar, metin, kim gorur, "Ne değişecek?". Degisecekler
 // sunucuyla ayni islevden (shared/pacts-plan.js). Duzenlemede yalniz metin, bitis gunu ve gorunurluk. endPact: sona erdirme onayi.
 import { store } from './store.js';

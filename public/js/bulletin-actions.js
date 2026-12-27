@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Bulten kartinin islem satiri icin uzatma noktasi (SPEC-v16 2.3).
+// Nomos: kurgusal Model BM kriz haritasi. Bulten kartinin islem satiri icin uzatma noktasi (SPEC-v16 2.3).
 // Gelismeler paneli (panels/updates.js) Kriz Masasi kartinin islem satirina bulletinActionExtras(b, view) ile disaridan
 // kayitli dugmeleri ekler. Kol B "Sunumda goster" dugmesini buradan kaydeder. Zararsiz arayuz kodu.
 //

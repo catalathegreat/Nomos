@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Kayit noktasi siniri dolunca hangi kaydin silinecegi ve silindigi (SPEC-v46 O4).
+// Nomos: kurgusal Model BM kriz haritasi. Kayit noktasi siniri dolunca hangi kaydin silinecegi ve silindigi (SPEC-v46 O4).
 import { t, pick } from '/shared/i18n.js';
 
 export const dropText = (name) => t("Kayıt noktası sınırı dolu: en eski kayıt ('{name}') silinecek.", "The save point limit is full: the oldest save point ('{name}') will be deleted.", { name });

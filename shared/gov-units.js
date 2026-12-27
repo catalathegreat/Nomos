@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ulke durumu alanlarinin birim tablosu (docs/SPEC-v39.md 3.1-3.5): her alanin birim
+// Nomos: kurgusal Model BM kriz haritasi. Ulke durumu alanlarinin birim tablosu (docs/SPEC-v39.md 3.1-3.5): her alanin birim
 // turu, donemi, araligi, kucuk ve buyuk adimi, hazir degerleri, turetilmis olup olmadigi ve giris bicimi. GOV_FIELDS (shared/gov.js)
 // degismez; bu tablo yaninda durur ve gov-model.js stepRange / stepValue / SHARE_PERCENT buradan turer (tek dogruluk kaynagi). Hazir
 // degerler oyun ici baslangic onerisidir; hicbir gercek ulkenin verisi degildir. Saf modul: DOM, ag, disk ve yerel ayar bilmez;

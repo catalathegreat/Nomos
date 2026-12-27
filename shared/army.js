@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ordunun buyuklugu ve savas kaybinin ulkeye etkisi
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ordunun buyuklugu ve savas kaybinin ulkeye etkisi
 // (docs/SPEC-v41.md 2, 3). Agirliklar oyun dengesidir; hicbir gercek ordunun kadrosu degildir. Saf modul.
 import { unitCategory, UNIT_CATEGORIES, combatValue } from './units.js';
 import { partyCountryIndex } from './party-country.js';

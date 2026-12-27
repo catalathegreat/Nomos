@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v47 A6 (basarim): dunya boyunda tek parcanin pay onizlemesi, sunucu
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v47 A6 (basarim): dunya boyunda tek parcanin pay onizlemesi, sunucu
 // acildiktan sonraki ilk cagrida da 2 saniyenin altinda (v46'da 5,7-9 sn). Ilk cagri surec basina bir kez olculebilir: pencere tekrari yoktur.
 // Karar duvar saatiyle; CPU ve doluluk yalniz hata metninde. Sayilarin ayni kaldigini test/v47-a-onizleme.test.js sinar.
 import { test } from 'node:test';

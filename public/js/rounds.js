@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Kriz turu listesi icin ortak saf yardimcilar (SPEC-v15 2).
+// Nomos: kurgusal Model BM kriz haritasi. Kriz turu listesi icin ortak saf yardimcilar (SPEC-v15 2).
 // "Onceki tur" tanimi tek yerde durur: tur sonu penceresi (roundend.js) ve bilanco araligi (panels/war-tally.js)
 // ayni turu gormeli. Girdi snapshot:list yanitindaki basliklardir: { id, name, nameEn, createdAt, auto?, missing? }.
 // panels/log.js bu turda kendi kopyasini (AUTO_SNAPSHOT_RE) tutar; test ikisinin ayni oldugunu denetler.

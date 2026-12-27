@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kur tablosu islemi (docs/SPEC-v39.md 2.3, 4.7, 9, 10).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kur tablosu islemi (docs/SPEC-v39.md 2.3, 4.7, 9, 10).
 // settings.fx komite geneldir; izleyiciye gizli kullanilan paranin satiri gitmez (SPEC-v40 5, fxForViewer). Yalniz Kriz Masasi yazar. Butun kurlar komitenin kurgusudur.
 // fx:update { rates?: { KOD: perUsd | null }, pair?: { a, b, x }, shock?: { code, pct }, rebase?: KOD, custom?: { add?, remove? }, forGov?: ulke }
 // Kural: ONCE her sey dogrulanir, SONRA yazilir; reddedilen istek oturumu bayt bayt ayni birakir. Tek islem, tek geri al adimi.

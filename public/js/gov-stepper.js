@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ulke durumunun birimli giris parcalari (docs/SPEC-v39.md 3.3, 3.4): birimli adimlayici
+// Nomos: kurgusal Model BM kriz haritasi. Ulke durumunun birimli giris parcalari (docs/SPEC-v39.md 3.3, 3.4): birimli adimlayici
 // [-] deger BIRIM [+], basili tutunca hizlanma, Shift ile buyuk adim, klavye (oklar, PageUp/PageDown, Home/End), hazir deger cipleri,
 // olcek cipleri (Bin / Mn / Mr / Tn), metin deger rozeti ve toplami 100 olan paylarin bolme cubugu. Birim kutunun disinda sabit
 // yazidir; kullanici "%", "Mn" ya da para birimi yazmaz. Yalniz gorunum ve olay: yazim, sinir ve deger hesabi cagirandadir

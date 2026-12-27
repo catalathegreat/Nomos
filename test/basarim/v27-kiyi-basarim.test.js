@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v27 2.5 (basarim): su iceren 120 x 120
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v27 2.5 (basarim): su iceren 120 x 120
 // cephenin arazi adimi bos makinede sinirin altinda ve olay dongusunu 100 ms'den uzun tutmaz. Birlik sayilari ve catisma
 // soyut oyun puanidir. test/v27-kiyi.test.js'ten tasindi (v34): paralel takimin yuku 6 iscili adimi sinira yaklastiriyordu.
 // Bu dosya npm test'in ikinci, seri asamasinda kosar (test/basarim/olcum.js). Ag yok: dosemeler tools/cephe-hiz.mjs'in
@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { createTerrain } from '../../server/terrain.js';
 import { terrainForBattle } from '../../server/battle-terrain.js';
-import { cepheKur, sahteFetch, alcakYukseklik } from '../../tools/cephe-hiz.mjs';
+import { cepheKur, sahteFetch, alcakYukseklik } from '../../tools/cephe/cephe-hiz.mjs';
 import { cpuAnlik, doluluk, bekle, PENCERE_BEKLEME_MS } from './olcum.js';
 
 // Kiyi senaryolarinin sinirlari (SPEC-v27 2.5): canli sunucuda hedef 2,5 sn ve 3 sn (bosta 0,6-0,85 sn olculdu)

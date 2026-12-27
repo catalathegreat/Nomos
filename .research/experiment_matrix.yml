@@ -1,0 +1,45 @@
+# Per-experiment / branch status. Gate: full npm test green; one commit per task;
+# never edit existing tests to fit. See branch plan: "Nomos ancient mode - branch plan.md".
+
+experiments:
+  - id: ancient-mode
+    scope: |
+      Integration of ancient Mediterranean mode (200-100 BC): era setting + map data,
+      BC dates, unit categories, combat rules, catalogue, states/economy/politics,
+      wording + demo + docs.
+    branches:
+      - ancient-mode-01-audit        # search literals/dates -> docs/ANCIENT-MODE.md
+      - ancient-mode-02-era-map-data # settings.era, shared/era.js, owner geometry, land mask
+      - ancient-mode-03-bc-dates     # stored-year offset, BC parse/display/rollover
+      - ancient-mode-04-unit-categories # era-selected category list, icons, pace/crew/upkeep
+      - ancient-mode-05-combat       # era constants, terrain/elephants/walls, supplies/refit
+      - ancient-mode-06-catalogue    # public/data/katalog-ancient.json, culture groups
+      - ancient-mode-07-states-economy-politics
+      - ancient-mode-08-wording-demo-docs
+    integration_branch: ancient-mode-integration
+    status: merged_into_integration_per_git_log
+    gate: full npm test green + manual ancient demo passes
+
+  - id: custom-map-sets
+    scope: |
+      Choose a map set at committee creation (built-in modern or custom). First custom set
+      from owner's stripped-down GeoJSON of provinces. Importer: tools/import-mapset.mjs.
+      settings.mapSet set at creation only; delegates receive it; missing set -> clear error,
+      never silent fallback to modern map.
+    branches: []
+    status: in_progress_recent_commit
+    gate: npm test green; importer run twice on owner file -> identical output
+
+  - id: qol-file-cleanup
+    scope: |
+      File renames "Zorby Map ..." -> "Nomos ...", deploy config changes, SPEC doc removals.
+    branch: qol/file-cleanup
+    status: uncommitted_working_tree
+    gate: confirm before merge; existing tests must still pass
+
+open_items_from_plan:
+  - Delivery format and schema check of owner-supplied polity/city/coast geometry.
+  - Starting currency rates and annual event weights.
+  - Province files: supplied or hidden?
+  - Winter sailing penalty as on/off setting.
+  - Which states hold elections; confirm start year 200 BC with owner.

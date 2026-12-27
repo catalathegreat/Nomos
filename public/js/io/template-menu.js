@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v17 A: "Sablon dosyasi indir" menu kaydi (istemci girisi).
+// Nomos: kurgusal Model BM kriz haritasi. SPEC-v17 A: "Sablon dosyasi indir" menu kaydi (istemci girisi).
 // registerAccountMenuRows('file', fn) ile hesap menusunun Dosya grubuna "Proje dosyasini indir" satirindan hemen sonra
 // satir ekler. Gorunurluk: info.admin && !info.viewing (U-9; viewing = store.isViewingAs(): taraf gozu, sunum, tur
 // onizlemesi). Agir pencere kodu (io/template.js) yalniz tiklaninca import() ile yuklenir.
@@ -15,7 +15,7 @@ export function templateMenuRows(info, open) {
   const i = info || {};
   const offline = i.connected === false;
   return [i.admin === true && !i.viewing && {
-    label: t('Şablon dosyası indir (.zorby)…', 'Download template file (.zorby)…'),
+    label: t('Şablon dosyası indir (.nomos)…', 'Download template file (.nomos)…'),
     icon: 'save',
     hint: t('girişler hariç', 'no sign-ins'),
     disabled: offline,

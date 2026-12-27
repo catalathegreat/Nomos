@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Sunum ekranini uzaktan yonetme, ortak saf kurallar (SPEC-v16 4, kol B).
+// Nomos: kurgusal Model BM kriz haritasi. Sunum ekranini uzaktan yonetme, ortak saf kurallar (SPEC-v16 4, kol B).
 // Sunucu (server/present-remote.js) ve istemci (public/js/present-remote.js) ayni dogrulamayi kullanir. Zararsiz kod.
 //
 // Komut bicimi (present:send yuku): { kind: 'view', view } | { kind: 'view', viewId } | { kind: 'bulletin', id } |
