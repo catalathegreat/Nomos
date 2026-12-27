@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v30: harita 180. meridyende yirtilmaz.
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v30: harita 180. meridyende yirtilmaz.
 // Saf yardimci (Leaflet ve DOM yok; Node'da test edilir, test/v30-dunya-dikis.test.js). Yalniz CIZIM icindir: saklanan
 // koordinat, kayit ve istek degismez.
 //

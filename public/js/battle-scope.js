@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catisma penceresinin kapsam hesabi (docs/SPEC-v25.md
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catisma penceresinin kapsam hesabi (docs/SPEC-v25.md
 // 6.6-6.10): komutanlik kademeleri, adaylar, tavana sigdirma. Saf kod: DOM ve store yok (battle.js verir). Catisma soyut oyun puanidir.
 import { haversineKm } from '/shared/strike.js';
 import { BATTLE_SIDE_MAX, BATTLE_SIDE_ROWS_MAX, BATTLE_ITEMS_LEGACY, sideRows } from '/shared/battle-limits.js';

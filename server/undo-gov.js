@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Savas kaybinin, takviyenin, oyun tarihinin ve ordu tabani
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Savas kaybinin, takviyenin, oyun tarihinin ve ordu tabani
 // kaymasinin ulke kartindaki payini geri / ileri alma (docs/SPEC-v41.md 0, "her işlem tek Ctrl+Z ile döner"). Kart her tarih adiminda
 // ve oteki masanin her kaydinda degisir; butun karsilastirilsaydi haritadaki catisma geri alinamaz, borclu ile alacakli yarim donerdi.
 // Yalniz adimin degistirdigi alanlar doner, sayida fark kadar:

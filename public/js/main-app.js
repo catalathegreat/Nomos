@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Uygulama kabugu (v19 ile public/js/main.js'ten tasindi): modul duzeyi
+// Nomos: kurgusal Model BM kriz haritasi. Uygulama kabugu (v19 ile public/js/main.js'ten tasindi): modul duzeyi
 // durum, acilis, baglanti, kilit kaybi, cikis, enterApp, bantlar, sunum kipi, sol sekmeler, baslangic karti. Zararsiz kod.
 import { store } from './store.js';
 import { api, connectSocket, disconnectSocket, loadAuth, clearAuth, socketLimitBootText } from './api.js';
@@ -231,8 +231,8 @@ function renderLockBanner() {
   const fromServer = !!(lockLost.message || lockLost.messageEn);
   const msg = fromServer
     ? t(lockLost.message || lockLost.messageEn, lockLost.messageEn || lockLost.message)
-    : t('Bu sunucu artık veri klasörünün sahibi değil: aynı klasörü başka bir Zorby Map sunucusu açtı. Bu pencerede yapılan değişiklikler artık diske kaydedilmiyor. Diğer sunucuyu kullanın ya da bu sunucuyu kapatıp yeniden başlatın.',
-      'This server no longer owns the data folder: another Zorby Map server opened the same folder. Changes made in this window are no longer saved to disk. Use the other server, or close this server and start it again.');
+    : t('Bu sunucu artık veri klasörünün sahibi değil: aynı klasörü başka bir Nomos sunucusu açtı. Bu pencerede yapılan değişiklikler artık diske kaydedilmiyor. Diğer sunucuyu kullanın ya da bu sunucuyu kapatıp yeniden başlatın.',
+      'This server no longer owns the data folder: another Nomos server opened the same folder. Changes made in this window are no longer saved to disk. Use the other server, or close this server and start it again.');
   const since = lockLost.at ? t('{time} itibarıyla', 'Since {time}', { time: timeHM(lockLost.at) }) : '';
   banner.append(
     svgIcon('cloudOff'),
@@ -355,7 +355,7 @@ async function enterApp() {
   installUnloadGuard();
   setupInspectorWatch();
   initSaveState();
-  renderStartCard().catch((e) => console.error('[zorby] baslangic karti', e));
+  renderStartCard().catch((e) => console.error('[nomos] baslangic karti', e));
   if (ctx.partiesFirst) { ctx.partiesFirst = false; setTimeout(openFirstParty, 0); }
   if (store.isPresenting()) store.emit('presenting', true); // modullerden once acildi (resumePresenting)
   // modullerin hepsi ilk durumu tam cizsin
@@ -599,7 +599,7 @@ function watchLeftPanel() {
 }
 
 // ---------------------------------------------------------------- guncelleme bandi (gece 9 Kas O1)
-// Sunucu yeniden baslayip farkli bir yapi kimligi (state.buildId) gonderince: "Zorby Map guncellendi" bandi ve Yenile.
+// Sunucu yeniden baslayip farkli bir yapi kimligi (state.buildId) gonderince: "Nomos guncellendi" bandi ve Yenile.
 // Yenilemeden once bekleyen yazimlar gonderilir (runBeforeReload). Alan gelmezse (eski sunucu) bant hic cikmaz.
 function renderUpdateBanner() {
   const app = $('#screen-app');
@@ -615,7 +615,7 @@ function renderUpdateBanner() {
   clear(banner);
   banner.append(
     svgIcon('sync'),
-    el('span.update-banner-text', {}, t('Zorby Map güncellendi, sayfayı yenileyin.', 'Zorby Map was updated, reload the page.')),
+    el('span.update-banner-text', {}, t('Nomos güncellendi, sayfayı yenileyin.', 'Nomos was updated, reload the page.')),
     el('button.btn.sm.primary', {
       type: 'button',
       onclick: async () => {
@@ -832,7 +832,7 @@ function buildTopbar() {
       onclick: () => { leftAutoCollapsed = false; document.body.classList.toggle('left-collapsed'); },
     }, svgIcon('menu')),
     logo(),
-    el('span.brand-name', {}, 'ZORBY MAP'));
+    el('span.brand-name', {}, 'NOMOS'));
   const right = $('#topbar-right');
   clear(right);
   // sira: Davet et, Delege gozuyle bak, tema, TR|EN, hesap (docs/SPEC-v3.md 3.3)

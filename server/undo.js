@@ -1,4 +1,4 @@
-// Zorby Map geri al / ileri al gunlugu (docs/SPEC-v12.md bolum 2). Kurgusal Model BM kriz haritasi oyunu: zararsiz
+// Nomos geri al / ileri al gunlugu (docs/SPEC-v12.md bolum 2). Kurgusal Model BM kriz haritasi oyunu: zararsiz
 // bir oyun aracinin "yaptigimi geri al" ozelligi. Saf modul (ag ve disk yok), test edilebilir.
 //
 // Nasil calisir

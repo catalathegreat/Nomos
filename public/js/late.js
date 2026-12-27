@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v44 3.4: giristen sonra inen parcalar (delegenin ozellikler paneli, ulke penceresi, kur tahtasi).
+// Nomos: kurgusal Model BM kriz haritasi. SPEC-v44 3.4: giristen sonra inen parcalar (delegenin ozellikler paneli, ulke penceresi, kur tahtasi).
 // Tarayicilar inemeyen modulu bir daha istemez (Chrome, Firefox ve Safari'de denendi): baglanti koptugu anda yapilan ilk dokunus o parcayi
 // sayfa yenilenene kadar oldururdu. Bu yuzden once sunucuya ulasilir, modul sonra istenir. Zararsiz arayuz kodu.
 import { store } from './store.js';

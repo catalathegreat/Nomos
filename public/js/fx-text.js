@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Kur ve tutar yazimi (SPEC-v44 3.4 ile fx-panel.js'ten ayrildi; kurallar SPEC-v39 7.6): kuru oku,
+// Nomos: kurgusal Model BM kriz haritasi. Kur ve tutar yazimi (SPEC-v44 3.4 ile fx-panel.js'ten ayrildi; kurallar SPEC-v39 7.6): kuru oku,
 // "1 $ = 50 ₺", "≈ $300 Mr", degisim yuzdesi, borc yukunun kura tepkisi. Para listesi ve kur modulu (shared/currencies.js,
 // shared/fx.js) dinamik yuklenir; yuklenene kadar kod yazilir. Saf arayuz yardimcilari, zararsiz kod.
 import { store } from './store.js';

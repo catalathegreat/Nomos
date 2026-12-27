@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ust cubuk baglantilari (v19 ile public/js/main.js'ten tasindi): oturum
+// Nomos: kurgusal Model BM kriz haritasi. Ust cubuk baglantilari (v19 ile public/js/main.js'ten tasindi): oturum
 // adi, canli yongalar, kayit durumu, davet et, delege gozuyle bak, delegenin "Ulkem" kisayolu (SPEC-v37 1.5). Zararsiz kod.
 import { store, onlinePartyCount } from './store.js';
 import { op, api } from './api.js';

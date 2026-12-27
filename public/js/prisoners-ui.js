@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Esirleri serbest birakma penceresi (docs/SPEC-v46.md, O11): kac esir
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Esirleri serbest birakma penceresi (docs/SPEC-v46.md, O11): kac esir
 // ve hangi birlige donecekleri; donenler o birligin iyilesenler listesine yazilir. Teslim alinan birlik (SPEC-v47 C1) yerine geri gelir.
 // "Teslim al" penceresi de burada. Her biri tek islem, tek Ctrl+Z. Yalniz Kriz Masasi.
 import { store } from './store.js';

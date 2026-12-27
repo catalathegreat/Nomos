@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Gelismeler sekmesinde "Anlaşmalar ve kararlar" (docs/SPEC-v44.md
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Gelismeler sekmesinde "Anlaşmalar ve kararlar" (docs/SPEC-v44.md
 // 2.1): suren anlasmalar kart olarak, sona erenler katli. Delege ve gozlemci yalniz okur (sunucunun suzdugu kopya, shared/pacts.js
 // pactsForViewer) ve gorecek bir sey yoksa bolumu hic gormez. Kriz Masasinda imzala, duzenle ve bitir (pacts-dialog.js, gec yuklenir).
 // foldSection: katlanan bolumun ortak iskeleti; yaklasan isler (agenda-panel.js) de kullanir.
@@ -23,7 +23,7 @@ const FIRST = 4; // ilk bakista bu kadar suren anlasma
 // o: { cls, key (secim hatirlanir), title, open() -> hazir durum, after: [secici] (ilk bulunanin altina konur) }
 // Doner { draw(count, note, build), setOpen(on), host() }: draw(null) bolumu kaldirir; build(govde) yalniz acikken cagrilir
 export function foldSection(o) {
-  const store1 = `zorby.${o.key}Open`;
+  const store1 = `nomos.${o.key}Open`;
   let host = null;
   let last = null;
   const root = () => document.getElementById('panel-updates');

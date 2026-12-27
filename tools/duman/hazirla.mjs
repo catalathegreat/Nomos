@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman takiminin on kosul tarifleri (SPEC-v18 3).
+// Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman takiminin on kosul tarifleri (SPEC-v18 3).
 // Bir senaryonun konusu olmayan on kosullar (kayit noktasi, bulten, hazir guncelleme ...) arayuz yerine soketle kurulur.
 // Kullanim: node tools/duman/hazirla.mjs http://127.0.0.1:<port> <tarif>
 //   standart girdiden JSON: { "kod": "...", "kullanici": "...", "sifre": "...", ...tarifin girdisi }

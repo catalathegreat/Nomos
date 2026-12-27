@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Coklu cogaltma, tek adimli yapistirma ve dokunarak ekle (SPEC-v16 3.3, kol A3).
+// Nomos: kurgusal Model BM kriz haritasi. Coklu cogaltma, tek adimli yapistirma ve dokunarak ekle (SPEC-v16 3.3, kol A3).
 // Zararsiz arayuz kodu. Burada: coklu Cogalt (Ctrl+D draw.js'te 'multi:duplicate' yayar; panelde "Cogalt" dugmesi) tek
 // items:createMany ile; "Coklu sec" kipi (SPEC-v25 7.1; store.multiAdd): panel dugmesi (aria-pressed), kip acikken haritada durum
 // cubugu (gorunen birlikler, tarafin hepsi, temizle, kapat) ve Esc ile kapanma. Ogeye dokunma yolu render.js onItemClick'te zaten

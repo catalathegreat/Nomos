@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v33 3.1: kabuk bayraklari.
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v33 3.1: kabuk bayraklari.
 //
 // Neden: CSS'teki `body:has(...)`, `#workspace:has(...)`, `#map-wrap:has(...)`, `#map:has(...)` ve `:root:has(...)`
 // kurallari haritanin atalarina baglidir. Chromium'da haritanin icine eklenen ya da stili degisen her dugum (karo,

@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s10: sablon.
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s10: sablon.
 # Kriz Masasi hesap menusunden sablon dosyasini sifresiz indirir; dosya taranir; ayri bir tarayicida giris ekranindan
 # "Proje dosyasindan ac" ile sablondan yeni komite acilir. Olcut: dosyada sifre ozeti, kullanici adi, katilim kodu,
 # jeton 0; yeni komite acilir ve sablonun haritasini tasir. Indirilen dosya senaryonun gecici klasorune yazilir.
@@ -24,7 +24,7 @@ def kos(o):
         p.get_by_role('button', name=ad('indir'), exact=True).click()
     klasor = os.path.join(o.sunucu.klasor, 'indirilen')
     os.makedirs(klasor, exist_ok=True)
-    yol = os.path.join(klasor, 'sablon.zorby')
+    yol = os.path.join(klasor, 'sablon.nomos')
     indirme.value.save_as(yol)
     metin = open(yol, encoding='utf-8').read()
     json.loads(metin)

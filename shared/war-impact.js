@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catisma raporunun ulkelere etkisi (docs/SPEC-v41.md 2). Asker
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catisma raporunun ulkelere etkisi (docs/SPEC-v41.md 2). Asker
 // kaybi tarafin ulkesinden, sivil kayip yerlesimin bulundugu ulkeden duser. Saf modul; sunucu (server/ops-impact.js) ayni islevle hem
 // uygular hem onizler. Butun sayilar oyun verisidir.
 //   warLosses(report, state, { index, ownerAt }) -> { by: Map(ulke -> { won, rest }), stray: [taraf], people }

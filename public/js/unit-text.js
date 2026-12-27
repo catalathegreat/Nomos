@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Birlik turu, taraf ve ikonun kuvvet ozetinin yazimi (SPEC-v44 3.4 ile battle.js'ten ayrildi):
+// Nomos: kurgusal Model BM kriz haritasi. Birlik turu, taraf ve ikonun kuvvet ozetinin yazimi (SPEC-v44 3.4 ile battle.js'ten ayrildi):
 // agac, bag cizgileri ve paneller catisma penceresi yuklenmeden bunlari okur. Zararsiz arayuz kodu.
 import { store } from './store.js';
 import { localeCompare } from './map.js';

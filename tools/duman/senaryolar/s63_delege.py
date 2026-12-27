@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s63: delege ekrani ve bulten kutusu (v49 kol D)
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s63: delege ekrani ve bulten kutusu (v49 kol D)
 #  - 390 px dokunmatik delege: ilk "Ülkem" basisinda ulke kartin ustunde gorunur; geri tusu pencereyi kapatir, siteden cikarmaz; dugmeyle kapanan
 #    pencere gecmiste iz birakmaz; pencere icinden pencere sirayla kapanir; yenilemeden sonra da calisir
 #  - gorunurlugu daralan ve yine de gordugu ikon icin haber cikmaz; bultendeki adres baglantidir, isaretleme metin kalir
@@ -141,7 +141,7 @@ def duzenleyen(o):
     if 'KML / GeoJSON' in menu(s).inner_text():
         raise SenaryoHatasi('delegenin menüsünde içe aktarma satırı / an import row in the delegate menu')
     s.keyboard.press('Escape')
-    s.evaluate("() => window.zorbyStore.emit('openLeftTab', 'updates')")
+    s.evaluate("() => window.nomosStore.emit('openLeftTab', 'updates')")
     ortak.bekle(s, lambda: s.locator('#panel-updates .pacts-section, #panel-updates [class*=pact]').count() > 0, ne='anlaşmalar bölümü / agreements section')
     bas = s.locator('#panel-updates .hist-toggle', has_text='Agreements')
     if bas.count() and bas.first.get_attribute('aria-expanded') == 'false':
@@ -160,7 +160,7 @@ def masa(o):
     _, s, _ = o.baglam('masa', boyut=(1366, 768))
     o.giris(s, 'kriz_masasi')
     s.locator(S['bulten_metni']).wait_for(state='attached')
-    s.evaluate("(m) => window.zorbyStore.emit('bulletin:compose', m)", '\n'.join(f'Satır {i}' for i in range(12)))
+    s.evaluate("(m) => window.nomosStore.emit('bulletin:compose', m)", '\n'.join(f'Satır {i}' for i in range(12)))
     s.locator(S['bulten_gonder']).wait_for()
     ekle = s.locator('#panel-updates details.upd-add')
     alt = s.evaluate(KUTU_JS, '#left-panel')[1]

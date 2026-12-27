@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s07: coklu secim.
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s07: coklu secim.
 # Kriz Masasi Shift + surukle kutu secimiyle uc birligi secer (A Ordusu, B Ordusu, A Ordusu Topcusu), secim panelinden
 # "Kaydir" (saga) yapar, sonra Ctrl+Z. Olcut: uc oge secimde; konumlar degisir; Ctrl+Z sonrasi ilk konumlara doner.
 # Konum, ogenin harita etiketinin ekran konumundan okunur (Leaflet isaretinin capasi = ogenin noktasi); harita bu

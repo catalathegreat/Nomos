@@ -113,7 +113,7 @@ const TRANSFER_COLOR = '#0ea5e9';
 
 // ---------------------------------------------------------------- son kullanilan renk
 
-const LAST_STYLE_KEY = 'zorby.lastStyle';
+const LAST_STYLE_KEY = 'nomos.lastStyle';
 // My Maps ikon paletindeki 'A52714' (koyu kirmizi)
 const DEFAULT_DRAW_COLOR = '#a52714';
 const HEX6 = /^#[0-9a-fA-F]{6}$/;
@@ -135,7 +135,7 @@ function cleanColorSpec(s) {
 // Yeni cizilen poligon/cizgi/ok/cember icin son kullanilan ColorSpec.
 // kind: 'area' | 'line'. Ana renk her ture gecer; ikinci renk, desen ve kontur
 // yalniz ayni turden (alan desenli bir renk cizgide beyaz ikinci cizgiye donusmesin).
-// SPEC-v38: Kriz Masasinda son secilen taraf ('zorby.lastParty', ikon koyma ve panel Taraf cipleriyle ayni anahtar) varsa
+// SPEC-v38: Kriz Masasinda son secilen taraf ('nomos.lastParty', ikon koyma ve panel Taraf cipleriyle ayni anahtar) varsa
 // yeni cizim o tarafin renginde dogar; yoksa son stil. Arayuzde renk etiketi yok: donen spec hicbir zaman paletteId tasimaz.
 export function lastColorSpec(kind = 'area') {
   // SPEC-v37 2.6: delegeye renk sorulmaz; alan, cizgi, ok ve menzil kendi renginde (me.color) dogar
@@ -726,7 +726,7 @@ function onGeomanCreate(e) {
 
 // ---------------------------------------------------------------- ikon ve etiket
 
-const LAST_ICON_KEY = 'zorby.lastIcon';
+const LAST_ICON_KEY = 'nomos.lastIcon';
 function loadLastIcon() {
   try { return JSON.parse(localStorage.getItem(LAST_ICON_KEY) || 'null'); } catch { return null; }
 }
@@ -1091,11 +1091,11 @@ function onMapMove(e) {
 
 // ---------------------------------------------------------------- kopyala / kes / yapistir (SPEC-v4 3)
 //
-// Pano bellekte ve localStorage['zorby.clipboard'] ({ v:1, at, by, items }) icinde: ayni tarayicidaki baska sekmede de
+// Pano bellekte ve localStorage['nomos.clipboard'] ({ v:1, at, by, items }) icinde: ayni tarayicidaki baska sekmede de
 // yapistirilabilir. Kopyadan kimlik, sahiplik, duzenleyiciler, gorunurluk, yayin baglari ve zaman alanlari atilir;
 // yapistirilan oge hedef katmanin gorunurlugunu alir (SPEC-v3 7).
 
-const CLIP_KEY = 'zorby.clipboard';
+const CLIP_KEY = 'nomos.clipboard';
 // Savas gecmisi (catisma, onarim, istihbarat, deneyim, cephane, kusatma, sarsilma) oge kopyasina gecmez; yeni oge temiz
 // baslar. Liste itemcopy.js'de, "Cogalt" ile ortak (gece duzeltme D-1). Pano cikista silinir (api.js clearAuth).
 const PASTE_STEP_PX = 24;

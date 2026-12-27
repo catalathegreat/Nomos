@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Takviye (docs/SPEC-v41.md 3.3): birliklerin sayisi hazir bir
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Takviye (docs/SPEC-v41.md 3.3): birliklerin sayisi hazir bir
 // buyuklukle artar, bedeli tarafin ulkesinin kasasindan duser. Saf modul: pencere (public/js/reinforce.js) onizler, sunucu
 // (server/ops-reinforce.js) ayni plani yeniden kurup yazar. Is gucu burada yazilmaz: B57 capanin ustundeki orduyu kendisi ceker.
 // Butun sayilar oyun verisidir.

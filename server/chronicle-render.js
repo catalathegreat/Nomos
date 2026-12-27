@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v17 C: komite kronolojisinin saf HTML ureticisi. Ag, disk ve saat
+// Nomos: kurgusal Model BM kriz haritasi. SPEC-v17 C: komite kronolojisinin saf HTML ureticisi. Ag, disk ve saat
 // yok (zaman disaridan gelir). Masa oyununun kurgusal bulten, tur ve catisma kayitlarini tek bir HTML dosyasina dizer.
 // Kurallar (SPEC-v17 bolum 5, K-15, U-14, U-16):
 // - Her kullanici dizesi tek islevden gecer: escHtml (kacis + denetim karakteri temizligi + yarim vekil birimi).
@@ -93,7 +93,7 @@ export const LABELS = {
     battlesKept: 'Kayıtta en son {n} çatışma raporu ayrıntısıyla tutulur; daha eski {k} çatışmanın yalnız tarihi, tarafları ve toplam kaybı vardır.',
     emptyAll: 'Henüz kayıt yok: bu komitede bülten, kayıt noktası ya da çatışma sonucu yok.',
     emptyPublic: 'Henüz herkese açık bülten yok.',
-    foot: 'Zorby Map ile üretildi. Kurgusal Model BM kriz komitesi.',
+    foot: 'Nomos ile üretildi. Kurgusal Model BM kriz komitesi.',
     filePublic: 'kronoloji-herkese-acik',
     fileArchive: 'kronoloji-kriz-masasi-arsivi-gizli-icerik-var',
   },
@@ -174,7 +174,7 @@ export const LABELS = {
     battlesKept: 'Only the latest {n} battle reports are kept in full; for {k} older battles only the date, the parties and the total losses remain.',
     emptyAll: 'Nothing recorded yet: this committee has no bulletins, save points or battle results.',
     emptyPublic: 'No public bulletins yet.',
-    foot: 'Made with Zorby Map. A fictional Model UN crisis committee.',
+    foot: 'Made with Nomos. A fictional Model UN crisis committee.',
     filePublic: 'chronicle-public',
     fileArchive: 'chronicle-crisis-staff-archive-hidden-content',
   },
@@ -309,7 +309,7 @@ export function groupByDay(entries, tz) {
 function asciiSlug(s) {
   const map = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', Ç: 'c', Ğ: 'g', İ: 'i', Ö: 'o', Ş: 's', Ü: 'u' };
   return String(s || '').replace(/[çğıöşüÇĞİÖŞÜ]/g, (c) => map[c]).normalize('NFKD').replace(/[̀-ͯ]/g, '')
-    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'zorby-map';
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'nomos-map';
 }
 
 export function chronicleFileName({ name, scope, lang, at, tz }) {

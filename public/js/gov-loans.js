@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ulke durumunun borc panosu (docs/SPEC-v39.md 5, 7.4): toplam borc, GSYIH'ye orani,
+// Nomos: kurgusal Model BM kriz haritasi. Ulke durumunun borc panosu (docs/SPEC-v39.md 5, 7.4): toplam borc, GSYIH'ye orani,
 // dovizli pay, tavan kullanimi, aylik faiz, bu yilin anaparasi; her kalem kendi parasinda (para cipi, yerel karsilik, faiz, vade). Kur
 // degisince yerel karsilik ve faiz kendiliginden degisir (hesaplanir, karta yazilmaz). Kriz Masasi "Yeni borç al", "Var olan borcu
 // kaydet", "Öde" ve "Kaydı sil" pencerelerini yazi yazmadan cip ve adimlayiciyla kullanir; delege ve gozlemci salt okunur gorur.

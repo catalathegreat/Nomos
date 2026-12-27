@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Elindeki topraga gore resmi veri (docs/SPEC-v46.md 3.2, 3.3). Yeni
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Elindeki topraga gore resmi veri (docs/SPEC-v46.md 3.2, 3.3). Yeni
 // devletin ve topragi azalan (ya da buyuyen) ulkenin satiri, topraklarinin geldigi ulkelerin Dunya Bankasi satirlarindan kurulur: kisiler
 // nufus, para GSYIH payiyla toplanir, oranlar ayni paylarla ortalanir. Satir shared/gov-real.js realRow ile ayni bicimdedir: kart, onizleme ve
 // fark listesi onu degismeden okur. Saf modul; paylari sunucu haritadan bulur (server/land-held.js). Sonuc oyun hesabidir, resmi sayi degil.

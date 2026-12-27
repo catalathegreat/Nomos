@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Gercek ulkelerin resmi verisi, sunucu yani (docs/SPEC-v43.md 2.3).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Gercek ulkelerin resmi verisi, sunucu yani (docs/SPEC-v43.md 2.3).
 // Veri pakete gomuludur ve sunucu kendisi okur: istemciden sayi alinmaz, calisirken ag istegi yok.
 import fs from 'node:fs';
 import path from 'node:path';

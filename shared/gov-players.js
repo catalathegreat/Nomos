@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkeyi kim oynuyor (docs/SPEC-v42.md 2.3, 2.4). Saf modul: sunucu
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkeyi kim oynuyor (docs/SPEC-v42.md 2.3, 2.4). Saf modul: sunucu
 // (server/ops-gov-setup.js) ve Kriz Masasinin ekrani ayni islevi kullanir. Yeni bir kayit yok: oynayan taraf, girisleri ulkenin
 // delegasyonunda (card.delegation) olan taraftir; girisi olmayan tarafta elle secilen ulke (faction.country).
 //   taraf: { id (ordu ya da ordusuz giris kimligi), name, nameEn, color, faction | null, members: [giris kimligi] }

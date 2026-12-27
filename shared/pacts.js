@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Anlasmalar ve kararlar (docs/SPEC-v44.md 2.1), komite geneli:
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Anlasmalar ve kararlar (docs/SPEC-v44.md 2.1), komite geneli:
 //   settings.pacts: [{ id, kind, sides: [taraf ya da ulke...], targets?: [...], text?, visibility, at?, end?, over?, free? }]
 // sides: taraf (ordu ya da ordusuz giris kimligi) ya da ulke (kod ya da devlet ogesi); yaptirimda uygulayanlar, targets hedefler. at ve end
 // oyun tarihidir; over: sona erdigi gun (tarihsiz komitede true). free: imzada "iliskiyi de degistir" kapaliydi, bitince de dokunulmaz.

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Hukumet kartini komitenin kendi Excel dosyasindan ya da yapistirilan tablodan
+// Nomos: kurgusal Model BM kriz haritasi. Hukumet kartini komitenin kendi Excel dosyasindan ya da yapistirilan tablodan
 // alma (docs/SPEC-v35.md 5). Rakamlar komitenin kendi senaryosudur; burada hicbir gercek ulke verisi hesaplanmaz, yalniz
 // komitenin yazdigi hucreler okunur. Saf modul: DOM, ag ve disk bilmez; sonuc gov:update yamasidir (shared/gov.js normalizeGov).
 //

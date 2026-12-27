@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Geri al adimindaki ulke kartinin diskte alan alan saklanmasi
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Geri al adimindaki ulke kartinin diskte alan alan saklanmasi
 // (SPEC-v46 O2). Bir aylik tarih adimi her karti degistirir ama kartin dortte ucu iki uctada aynidir (kaynak kaydi, refah, capalar); gecmis
 // dosyasi 4 MB oldugundan buyuk komitede yeniden acilista tek adim kaliyordu. Dosyaya yalniz degisen alanlar ({ p: yol, b: once, a: sonra })
 // ve kartin geri kalaninin ozeti (rest) yazilir. Adim uygulanacagi anda (completeCut) geri kalan, o gunku karttan tamamlanir:

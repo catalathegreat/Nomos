@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Yuzer cubuk ve gorunur alanla sinirli sinir duzenleme
+// Nomos: kurgusal Model BM kriz haritasi. Yuzer cubuk ve gorunur alanla sinirli sinir duzenleme
 // (v19: public/js/countries.js'ten tasindi). Zararsiz arayuz kodu.
 import { withBusy } from './render.js';
 import { t, pick } from '/shared/i18n.js';

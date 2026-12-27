@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Siyaset ve ulkeler arasi islemler (docs/SPEC-v41.md 5.3, 5.4):
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Siyaset ve ulkeler arasi islemler (docs/SPEC-v41.md 5.3, 5.4):
 //   gov:tie       yaptirim ve ticaret anlasmasi ekle ya da kaldir (settings.ties, shared/ties.js)
 //   gov:politics  secim ya da hukumetin dusmesi: yeni hukumet, olay satiri ve siyasi sarsinti tek islemde
 //   mirrorRelations (gov:update), lendSide (gov:loan): iki ulkenin kartini birden tutarli yazan yardimcilar

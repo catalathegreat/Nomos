@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s43: siyaset ve ulkeler arasi baglar (SPEC-v41
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s43: siyaset ve ulkeler arasi baglar (SPEC-v41
 # bolum 5). Uc baglam: masa, Turkiye delegasyonu ve 375 px telefonda acik temali Kriz Masasi. Butun rakamlar oyun verisidir. Olcut:
 #  - vergi kolu: etkisi basmadan yazar; "Yüksek" karta policy.tax 1 yazar, tek Ctrl+Z Normal'e doner
 #  - siyaset sayfasi: destek kaydiricisi hukumet destegini degistirir; hazir gorev dugmesi bos koltuk acar; "Seçim" tek islemde hukumeti,
@@ -16,8 +16,8 @@ SIFRE = 'Duman-42-Deneme'
 SIYASET = '#modal-root .modal.pol-modal'
 BAG = '#modal-root .modal.gov-tie-modal'
 BORC = '#modal-root .modal.gov-loan-modal'
-BAGLAR_JS = "() => (window.zorbyStore.view().session.settings.ties || []).map((t) => t.kind + ':' + t.a + ':' + t.b).sort().join()"
-DUNYA_JS = "() => { localStorage.setItem('zorby.worldOpen', '1'); localStorage.setItem('zorby.worldTab', 'countries'); window.zorbyStore.emit('viewAs', ''); }"
+BAGLAR_JS = "() => (window.nomosStore.view().session.settings.ties || []).map((t) => t.kind + ':' + t.a + ':' + t.b).sort().join()"
+DUNYA_JS = "() => { localStorage.setItem('nomos.worldOpen', '1'); localStorage.setItem('nomos.worldTab', 'countries'); window.nomosStore.emit('viewAs', ''); }"
 
 
 def ulke(id_, para, gsyih, nufus, istikrar, **ek):
@@ -259,7 +259,7 @@ def telefon(o):
     pen.get_by_role('button', name='Kapat').last.tap()
     pen.wait_for(state='detached')
     # Kriz Masasinin telefonunda alt cubuk yok: kur tahtasina gecis cekmeceyi acar, sonra "Ülkeler" sekmesi
-    tel.evaluate("() => { window.zorbyStore.select(null); window.zorbyStore.emit('openFx', 'TRY'); }")
+    tel.evaluate("() => { window.nomosStore.select(null); window.nomosStore.emit('openFx', 'TRY'); }")
     tel.locator(ALAN.format('world.tab.countries')).tap()
     tel.locator('.wld-acts').first.wait_for()
     ortak.kararli(tel, lambda: tel.locator('.wld-section').evaluate('(n) => `${Math.round(n.getBoundingClientRect().left)}`'), ne='çekmece yerleşti / the drawer settled')

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkelerin arama sozcukleri (SPEC-v49 E-10).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkelerin arama sozcukleri (SPEC-v49 E-10).
 // Komitede yazilan oteki adlar: yaygin kisa adlar ve Model BM'deki resmi adlar; haritadaki ad uzun, kisaltilmis ya da farklidir ("Çin Halk
 // Cumhuriyeti", "S. Sudan"). Yalniz kurulum ekraninin onerisi ve aramasi okur, hicbir yerde yazilmaz; ordunun kendiliginden bagi
 // (party-country.js) degismez. Iki ulkeye uyan ad ("Kongo") yazilmaz.

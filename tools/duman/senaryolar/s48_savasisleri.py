@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s48: savasin gunluk isleri (SPEC-v44 1). Demo
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s48: savasin gunluk isleri (SPEC-v44 1). Demo
 # komitede (eski, yari dolu) masa, iki delege ve 375 px telefonda masa. Butun sayilar oyun verisidir. Olcut:
 #  - yeni birlik "Kuzey 48 Tank 1" gibi dogar; kendi tarafi "Tank 1", oteki taraf yalniz ikonun adini gorur
 #  - "Bültene gönder" sonrasi bildirim "Sonuçları uygula" der, listede "Uygulanmadı" isareti kalkar
@@ -19,7 +19,7 @@ from secici import S, ad, sec
 SIFRE = 'Duman-48-Deneme'
 ALAN = '[data-field="{}"]'
 OP_JS = "([k, p]) => import('/js/api.js').then((m) => m.op(k, p))"
-OGE_JS = "(id) => JSON.parse(JSON.stringify(window.zorbyStore.raw.items.find((i) => i.id === id) || null))"
+OGE_JS = "(id) => JSON.parse(JSON.stringify(window.nomosStore.raw.items.find((i) => i.id === id) || null))"
 GIT_JS = "([lat, lng, z]) => import('/js/map.js').then((m) => { m.getMap().setView([lat, lng], z, { animate: false }); })"
 NOKTA_JS = """([lat, lng]) => import('/js/map.js').then(({ getMap }) => { const m = getMap(); const p = m.latLngToContainerPoint([lat, lng]);
   const r = m.getContainer().getBoundingClientRect(); return [p.x + r.left, p.y + r.top]; })"""
@@ -114,10 +114,10 @@ def kos(o):
         masa.locator('.zm-pick-party .zm-party-chip', has_text='Kuzey 48').click()
         masa.locator('#modal-root .modal-foot .btn.primary').click()
         n = i + 1
-        ortak.bekle(masa, lambda: masa.evaluate("(t) => window.zorbyStore.raw.items.some((i) => i.title === t)", f'Kuzey 48 Tank {n}'), ne=f'Kuzey 48 Tank {n}')
+        ortak.bekle(masa, lambda: masa.evaluate("(t) => window.nomosStore.raw.items.some((i) => i.title === t)", f'Kuzey 48 Tank {n}'), ne=f'Kuzey 48 Tank {n}')
         adlar.append(f'Kuzey 48 Tank {n}')
-    ADLAR_JS = "() => window.zorbyStore.raw.items.map((i) => i.title).filter((t) => /Tank( \\d)?$/.test(t)).sort()"
-    acik = masa.evaluate("(t) => { const s = window.zorbyStore; const i = s.raw.items.find((x) => x.title === t); return i.layerId; }", adlar[0])
+    ADLAR_JS = "() => window.nomosStore.raw.items.map((i) => i.title).filter((t) => /Tank( \\d)?$/.test(t)).sort()"
+    acik = masa.evaluate("(t) => { const s = window.nomosStore; const i = s.raw.items.find((x) => x.title === t); return i.layerId; }", adlar[0])
     masa.evaluate(OP_JS, ['layer:update', {'id': acik, 'patch': {'visibility': {'mode': 'public'}}}])
     ortak.bekle(rakip, lambda: rakip.evaluate(ADLAR_JS) == ['Zırhlı / Tank', 'Zırhlı / Tank'], ne='rakip numarasız ad görür / the opponent sees no number')
     ortak.bekle(dost, lambda: dost.evaluate(ADLAR_JS) == ['Tank 1', 'Tank 2'], ne='kendi tarafı görür / own side sees them')
@@ -169,7 +169,7 @@ def kos(o):
 
     # 5. coklu secim: kesik birlik atlanir ve soylenir; tek geri al
     masa.evaluate(GIT_JS, [ULKE[0], 34.5, 9])
-    masa.evaluate("(ids) => window.zorbyStore.selectMany(ids)", [k['a'], k['b'], k['kesik']])
+    masa.evaluate("(ids) => window.nomosStore.selectMany(ids)", [k['a'], k['b'], k['kesik']])
     panel = masa.locator('#multisel')
     ikmal = panel.locator(ALAN.format('upkeep.supply'))
     ikmal.wait_for()
@@ -186,7 +186,7 @@ def kos(o):
 
     # 5b. komutanlik panelinde ayni dugmeler (kendisi ve baglilari)
     masa.evaluate(OP_JS, ['command:create', {'reqId': 'duman48komutanlik', 'itemId': k['a'], 'level': 'brigade', 'members': [k['kesik']]}])
-    masa.evaluate("(id) => window.zorbyStore.select({ kind: 'item', id })", k['a'])
+    masa.evaluate("(id) => window.nomosStore.select({ kind: 'item', id })", k['a'])
     bolum = masa.locator('#inspector .cmd-sec ' + ALAN.format('upkeep.supply'))
     bolum.scroll_into_view_if_needed()
     o.ekran(masa, '6b-komutanlik')
@@ -195,7 +195,7 @@ def kos(o):
     bildirim(masa, r'1 birlik ikmal edildi.*ikmal hattı kesik: 1')
 
     # 6. sehri vur
-    masa.evaluate("() => window.zorbyStore.select(null)")
+    masa.evaluate("() => window.nomosStore.select(null)")
     masa.evaluate(GIT_JS, [ULKE[0], 35.0, 10])
     temizle(masa)
     x, y = masa.evaluate(NOKTA_JS, [ULKE[0], 35.05])
@@ -217,7 +217,7 @@ def kos(o):
     kapat(masa, r)
 
     # 7. 50 rapordan sonra: eski catisma satiri, bilanco eksilmez
-    SAY_JS = "() => { const b = window.zorbyStore.raw.battles; return [b.filter((x) => !x.total).length, b.filter((x) => x.total).length]; }"
+    SAY_JS = "() => { const b = window.nomosStore.raw.battles; return [b.filter((x) => !x.total).length, b.filter((x) => x.total).length]; }"
     masa.evaluate("""async ([a, b]) => { const { op } = await import('/js/api.js');
       for (let i = 0; i < 52; i++) { const r = await op('battle:simulate', { sideA: [a], sideB: [b], seed: 100 + i, rounds: 2, force: true }); await op('battle:apply', { id: r.battle.id, impact: false }); } }""", [k['kesik'], k['b']])
     ortak.bekle(masa, lambda: masa.evaluate(SAY_JS) == [50, 3], ms=20000, ne='50 rapor ve 3 toplam / 50 reports and 3 totals')
@@ -319,15 +319,15 @@ def kos(o):
     if not ileri.is_visible():
         masa.locator('.zm-gamedate').click()
     masa.locator('.zm-gd-step[data-step="month"]').click()
-    ortak.bekle(masa, lambda: masa.evaluate("() => window.zorbyStore.raw.session.settings.gameDate") == '2026-04-01', ne='+1 ay')
+    ortak.bekle(masa, lambda: masa.evaluate("() => window.nomosStore.raw.session.settings.gameDate") == '2026-04-01', ne='+1 ay')
     if masa.evaluate(OGE_JS, k['kesik']) != once:
         raise SenaryoHatasi('denge kapalıyken kuşatma eritti / wear while the setting is off')
     masa.evaluate(OP_JS, ['session:balance', {'patch': {'siegeDrain': 1}}])
-    masa.evaluate("(id) => window.zorbyStore.select({ kind: 'item', id })", k['kesik'])
+    masa.evaluate("(id) => window.nomosStore.select({ kind: 'item', id })", k['kesik'])
     temizle(masa)
     for ay in ('2026-05-01', '2026-06-01'):
         masa.locator('.zm-gd-step[data-step="month"]').click()
-        ortak.bekle(masa, lambda: masa.evaluate("() => window.zorbyStore.raw.session.settings.gameDate") == ay, ne=ay)
+        ortak.bekle(masa, lambda: masa.evaluate("() => window.nomosStore.raw.session.settings.gameDate") == ay, ne=ay)
     bildirim(masa, 'Teslim olabilir: Kuşatılan')
     eriyen = masa.evaluate(OGE_JS, k['kesik'])
     if eriyen.get('ammo') != 0 or eriyen.get('siege', {}).get('days') != 61:
@@ -342,7 +342,7 @@ def kos(o):
     durum.scroll_into_view_if_needed()
     o.ekran(masa, '19-kusatma')
     for s_ in (dost, rakip):
-        if 'siege' in s_.evaluate("() => JSON.stringify(window.zorbyStore.raw.items)") or s_.locator('.zm-yield-badge').count():
+        if 'siege' in s_.evaluate("() => JSON.stringify(window.nomosStore.raw.items)") or s_.locator('.zm-yield-badge').count():
             raise SenaryoHatasi('delege kuşatmayı görüyor / a delegate sees the siege')
     masa.locator(sec('sekme', ad='war')).click()
     denge = masa.locator(ALAN.format('bal.siegeDrain.1'))
@@ -356,12 +356,12 @@ def kos(o):
     # 11. 375 px
     _, tel, _ = o.baglam('tel', kip='telefon', boyut=(375, 812))
     o.giris(tel, 'kriz_masasi')
-    r = rapor(tel, tel.evaluate("() => window.zorbyStore.raw.battles.filter((b) => b.applied && !b.total).at(-1).id"))
+    r = rapor(tel, tel.evaluate("() => window.nomosStore.raw.battles.filter((b) => b.applied && !b.total).at(-1).id"))
     r.locator('.rep-upkeep').scroll_into_view_if_needed()
     o.ekran(tel, '11-tel-rapor')
     sig(tel, 'rapor')
     kapat(tel, r)
-    tel.evaluate("(ids) => window.zorbyStore.selectMany(ids)", [k['a'], k['b'], k['kesik']])
+    tel.evaluate("(ids) => window.nomosStore.selectMany(ids)", [k['a'], k['b'], k['kesik']])
     tel.locator('#multisel ' + ALAN.format('upkeep.supply')).scroll_into_view_if_needed()
     o.ekran(tel, '12-tel-coklu')
     sig(tel, 'seçim paneli')
@@ -392,7 +392,7 @@ def kos(o):
     o.ekran(tel, '23-tel-cikarma')
     sig(tel, 'çatışma penceresi')
     kapat(tel, p)
-    tel.evaluate("(id) => window.zorbyStore.select({ kind: 'item', id })", k['kesik'])
+    tel.evaluate("(id) => window.nomosStore.select({ kind: 'item', id })", k['kesik'])
     tel.locator('#inspector [data-field="yield"]').wait_for()
     o.ekran(tel, '24-tel-kusatma')
 

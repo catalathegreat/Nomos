@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Komutanlik pencereleri (docs/SPEC-v25.md 5.3, 5.6, 5.7,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Komutanlik pencereleri (docs/SPEC-v25.md 5.3, 5.6, 5.7,
 // 5.15): komutanlik koyma ve kurma, "Komutanliga bagla", kaldirma, silme, taraf degistirme. Veriye yalniz command:* islemleriyle
 // yazar (server/ops-units.js). Kullanici metni HTML'e girmez. Yalniz Kriz Masasinin kendi gorunumunde.
 import { store } from './store.js';
@@ -53,7 +53,7 @@ function enterSubmits(body) {
 
 // ---------------------------------------------------------------- son kullanilan taraf ve seviye (yalniz bu tarayici)
 
-const memoryKey = () => `zorby.cmdLast.${(store.raw.session && store.raw.session.id) || ''}`;
+const memoryKey = () => `nomos.cmdLast.${(store.raw.session && store.raw.session.id) || ''}`;
 function readMemory() {
   try {
     const v = JSON.parse(localStorage.getItem(memoryKey()) || 'null');

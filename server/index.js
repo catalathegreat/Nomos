@@ -1,4 +1,4 @@
-// Zorby Map sunucusu: Express 4 + Socket.io 4. Calistir: npm start (PORT, HOST, ZORBY_DATA_DIR ortam degiskenleri;
+// Nomos sunucusu: Express 4 + Socket.io 4. Calistir: npm start (PORT, HOST, NOMOS_DATA_DIR ortam degiskenleri;
 // butun liste README "Ortam degiskenleri" tablosunda)
 import http from 'node:http';
 import fs from 'node:fs';
@@ -75,7 +75,7 @@ export function makeBuildId() {
   return cachedBuildId;
 }
 
-// Icerik guvenlik politikasi (gece denetimi 16 / yayin D-2): ZORBY_CSP=1 iken (Docker imajinda acik). Harita dosemeleri
+// Icerik guvenlik politikasi (gece denetimi 16 / yayin D-2): NOMOS_CSP=1 iken (Docker imajinda acik). Harita dosemeleri
 // public/js/map.js'teki uc kaynaktan (Esri, OSM, OpenTopoMap), My Maps ikonlari sunucunun /mymaps vekilinden gelir;
 // countries.js Blob iscisi kullanir (worker-src blob:); Leaflet satir ici stil kullandigi icin style-src 'unsafe-inline'.
 // Gece dogrulamasi D-7: oge gorselleri (imageUrl, sema yalniz http/https kabul eder) kullanicinin verdigi herhangi bir
@@ -126,17 +126,17 @@ const envOn = (v) => /^(1|true|yes|evet|on)$/i.test(String(v ?? '').trim());
 const envOff = (v) => /^(0|false|no|hayir|off)$/i.test(String(v ?? '').trim());
 const isProduction = (env = process.env) => String(env.NODE_ENV || '').trim() === 'production';
 
-// Soket el sikismasi jetonu acik mi? ZORBY_SOCKET_AUTH=0 yalniz gelistirme icin; NODE_ENV=production iken yok sayilir
+// Soket el sikismasi jetonu acik mi? NOMOS_SOCKET_AUTH=0 yalniz gelistirme icin; NODE_ENV=production iken yok sayilir
 // (gece dogrulamasi D-5)
 export function socketAuthFromEnv(env = process.env) {
-  return !(envOff(env.ZORBY_SOCKET_AUTH) && !isProduction(env));
+  return !(envOff(env.NOMOS_SOCKET_AUTH) && !isProduction(env));
 }
 
 // Soket paket tavani (ogle turu, sunucu denetimi D-4). Paket rol ve yetki denetiminden once ayristirilir; tavan en
 // buyuk mesru op'a gore secilir. Olcum (docs/build/ogle-sunucu.md): en buyugu KML/GeoJSON ice aktarmasi (bulk:import);
 // istemci (public/js/io/kml.js MAX_BYTES) JSON'un UTF-8 bayt boyu 20 MiB'a kadar olani gonderir (ogle birlesmesinde
 // karakterden bayta gecti; once Turkce metinli icerik 41,9 MB pakete cikabiliyordu), paket en cok 20,97 MB. Sonra 200.000 noktali tek oge (7,8 MB) ve 200 adimli toprak islemi (en cok 5,4 MB). Bu yuzden varsayilan
-// 25 MB kalir; daha kucuk deger buyuk ice aktarmayi keser (acilis uyarisi). ZORBY_SOCKET_MAX_MB ile degisir.
+// 25 MB kalir; daha kucuk deger buyuk ice aktarmayi keser (acilis uyarisi). NOMOS_SOCKET_MAX_MB ile degisir.
 export const SOCKET_MAX_MB_DEFAULT = 25;
 export const SOCKET_MAX_MB_MIN = 1;
 export const SOCKET_MAX_MB_MAX = 200;
@@ -144,7 +144,7 @@ export const SOCKET_MAX_MB_MAX = 200;
 export const CLIENT_IMPORT_MAX_CHARS = 20 * 1024 * 1024;
 export const SOCKET_ENVELOPE_BYTES = 4096;
 export function socketMaxBytesFromEnv(env = process.env) {
-  const raw = String(env.ZORBY_SOCKET_MAX_MB ?? '').trim();
+  const raw = String(env.NOMOS_SOCKET_MAX_MB ?? '').trim();
   const n = raw === '' ? NaN : Number(raw);
   const mb = Number.isFinite(n) && n > 0 ? Math.min(SOCKET_MAX_MB_MAX, Math.max(SOCKET_MAX_MB_MIN, n)) : SOCKET_MAX_MB_DEFAULT;
   return Math.round(mb * 1e6);
@@ -154,9 +154,9 @@ export function socketMaxBytesFromEnv(env = process.env) {
 // degistirmeyi unutan kisinin anahtari depoyu okuyan herkesin bildigi metin olurdu
 export class SampleSetupKeyError extends Error {
   constructor() {
-    super('ZORBY_SETUP_KEY hâlâ deploy/ornek.env içindeki örnek değer. Uzun, rastgele bir anahtar yazın (ör. openssl rand -base64 24) ve sunucuyu yeniden başlatın.');
-    this.messageEn = 'ZORBY_SETUP_KEY is still the sample value from deploy/ornek.env. Set a long, random key (e.g. openssl rand -base64 24) and restart the server.';
-    this.code = 'ZORBY_SETUP_KEY_SAMPLE';
+    super('NOMOS_SETUP_KEY hâlâ deploy/ornek.env içindeki örnek değer. Uzun, rastgele bir anahtar yazın (ör. openssl rand -base64 24) ve sunucuyu yeniden başlatın.');
+    this.messageEn = 'NOMOS_SETUP_KEY is still the sample value from deploy/ornek.env. Set a long, random key (e.g. openssl rand -base64 24) and restart the server.';
+    this.code = 'NOMOS_SETUP_KEY_SAMPLE';
   }
 }
 
@@ -167,55 +167,55 @@ export function startupWarnings(env = process.env) {
     out.push('  UYARI: TRUST_PROXY=true ile her ziyaretçi X-Forwarded-For başlığıyla IP uydurabilir; başarılı giriş sınırı, giriş kuyruğunun adrese göre adil sırası ve komite açma sınırı işe yaramaz. Vekil sayısını (ör. 1) ya da loopback yazın.');
     out.push('  WARNING: With TRUST_PROXY=true every visitor can fake their IP with an X-Forwarded-For header; the successful sign-in limit, the per-address fair order of the sign-in queue and the committee limit stop working. Set the number of proxies (e.g. 1) or loopback.');
   }
-  const key = String(env.ZORBY_SETUP_KEY || '').trim();
+  const key = String(env.NOMOS_SETUP_KEY || '').trim();
   if (isProduction(env) && !key) {
-    out.push('  UYARI: ZORBY_SETUP_KEY verilmedi; adresi bilen herkes bu sunucuda komite açabilir ve içe aktarabilir. Uzun, rastgele bir kurulum anahtarı verin.');
-    out.push('  WARNING: ZORBY_SETUP_KEY is not set; anyone who knows the address can create and import committees on this server. Set a long, random setup key.');
+    out.push('  UYARI: NOMOS_SETUP_KEY verilmedi; adresi bilen herkes bu sunucuda komite açabilir ve içe aktarabilir. Uzun, rastgele bir kurulum anahtarı verin.');
+    out.push('  WARNING: NOMOS_SETUP_KEY is not set; anyone who knows the address can create and import committees on this server. Set a long, random setup key.');
   }
   if (key && key.length < SETUP_KEY_MIN_LENGTH && !isSampleSetupKey(key)) {
-    out.push(`  UYARI: ZORBY_SETUP_KEY ${SETUP_KEY_MIN_LENGTH} karakterden kısa; tahmin edilebilir. Uzun, rastgele bir anahtar verin (ör. openssl rand -base64 24).`);
-    out.push(`  WARNING: ZORBY_SETUP_KEY is shorter than ${SETUP_KEY_MIN_LENGTH} characters and can be guessed. Set a long, random key (e.g. openssl rand -base64 24).`);
+    out.push(`  UYARI: NOMOS_SETUP_KEY ${SETUP_KEY_MIN_LENGTH} karakterden kısa; tahmin edilebilir. Uzun, rastgele bir anahtar verin (ör. openssl rand -base64 24).`);
+    out.push(`  WARNING: NOMOS_SETUP_KEY is shorter than ${SETUP_KEY_MIN_LENGTH} characters and can be guessed. Set a long, random key (e.g. openssl rand -base64 24).`);
   }
-  if (envOff(env.ZORBY_SOCKET_AUTH)) {
+  if (envOff(env.NOMOS_SOCKET_AUTH)) {
     if (isProduction(env)) {
-      out.push('  UYARI: ZORBY_SOCKET_AUTH=0 yayında (NODE_ENV=production) yok sayıldı; soket el sıkışması yine jeton istiyor.');
-      out.push('  WARNING: ZORBY_SOCKET_AUTH=0 is ignored in production (NODE_ENV=production); the socket handshake still requires a token.');
+      out.push('  UYARI: NOMOS_SOCKET_AUTH=0 yayında (NODE_ENV=production) yok sayıldı; soket el sıkışması yine jeton istiyor.');
+      out.push('  WARNING: NOMOS_SOCKET_AUTH=0 is ignored in production (NODE_ENV=production); the socket handshake still requires a token.');
     } else {
-      out.push('  UYARI: ZORBY_SOCKET_AUTH=0: soket el sıkışmasında jeton istenmiyor. Yalnız geliştirme denemesi içindir, yayında kullanmayın.');
-      out.push('  WARNING: ZORBY_SOCKET_AUTH=0: the socket handshake does not require a token. For development tests only, never in production.');
+      out.push('  UYARI: NOMOS_SOCKET_AUTH=0: soket el sıkışmasında jeton istenmiyor. Yalnız geliştirme denemesi içindir, yayında kullanmayın.');
+      out.push('  WARNING: NOMOS_SOCKET_AUTH=0: the socket handshake does not require a token. For development tests only, never in production.');
     }
   }
   // Soket tavani istemcinin izin verdigi en buyuk ice aktarmanin altindaysa (ogle turu D-4)
   const socketMax = socketMaxBytesFromEnv(env);
   if (socketMax < CLIENT_IMPORT_MAX_CHARS + SOCKET_ENVELOPE_BYTES) {
     const mb = String(Math.round(socketMax / 1e4) / 100);
-    out.push(`  UYARI: ZORBY_SOCKET_MAX_MB=${mb}: 20 MB'a yakın KML/GeoJSON içe aktarmaları sunucuya ulaşmaz, bağlantı kopar. Büyük dosyaları katman katman aktarın ya da değeri yükseltin (varsayılan ${SOCKET_MAX_MB_DEFAULT}).`);
-    out.push(`  WARNING: ZORBY_SOCKET_MAX_MB=${mb}: KML/GeoJSON imports close to 20 MB will not reach the server and the connection drops. Import large files layer by layer or raise the value (default ${SOCKET_MAX_MB_DEFAULT}).`);
+    out.push(`  UYARI: NOMOS_SOCKET_MAX_MB=${mb}: 20 MB'a yakın KML/GeoJSON içe aktarmaları sunucuya ulaşmaz, bağlantı kopar. Büyük dosyaları katman katman aktarın ya da değeri yükseltin (varsayılan ${SOCKET_MAX_MB_DEFAULT}).`);
+    out.push(`  WARNING: NOMOS_SOCKET_MAX_MB=${mb}: KML/GeoJSON imports close to 20 MB will not reach the server and the connection drops. Import large files layer by layer or raise the value (default ${SOCKET_MAX_MB_DEFAULT}).`);
   }
   // SPEC-v18 4: olay sikligi siniri kapali, gecersiz ya da aralik disi carpan
   const scale = eventLimitScaleFromEnv(env);
   if (scale.raw !== '') {
     if (scale.scale === 0) {
-      out.push('  UYARI: ZORBY_EVENT_LIMIT_SCALE=0: bağlantı başına olay sıklığı sınırı kapalı; tek bir sekme sunucuyu herkes için yavaşlatabilir.');
-      out.push('  WARNING: ZORBY_EVENT_LIMIT_SCALE=0: the per-connection event rate limit is off; a single tab can slow the server down for everyone.');
+      out.push('  UYARI: NOMOS_EVENT_LIMIT_SCALE=0: bağlantı başına olay sıklığı sınırı kapalı; tek bir sekme sunucuyu herkes için yavaşlatabilir.');
+      out.push('  WARNING: NOMOS_EVENT_LIMIT_SCALE=0: the per-connection event rate limit is off; a single tab can slow the server down for everyone.');
     } else if (scale.invalid) {
-      out.push(`  UYARI: ZORBY_EVENT_LIMIT_SCALE=${scale.raw} geçersiz; çarpan 1 kullanılıyor. 0 (kapalı) ya da 1-${EVENT_LIMIT_SCALE_MAX} arası bir sayı yazın.`);
-      out.push(`  WARNING: ZORBY_EVENT_LIMIT_SCALE=${scale.raw} is invalid; factor 1 is used. Set 0 (off) or a number from 1 to ${EVENT_LIMIT_SCALE_MAX}.`);
+      out.push(`  UYARI: NOMOS_EVENT_LIMIT_SCALE=${scale.raw} geçersiz; çarpan 1 kullanılıyor. 0 (kapalı) ya da 1-${EVENT_LIMIT_SCALE_MAX} arası bir sayı yazın.`);
+      out.push(`  WARNING: NOMOS_EVENT_LIMIT_SCALE=${scale.raw} is invalid; factor 1 is used. Set 0 (off) or a number from 1 to ${EVENT_LIMIT_SCALE_MAX}.`);
     } else if (scale.clamped) {
-      out.push(`  UYARI: ZORBY_EVENT_LIMIT_SCALE=${scale.raw} 1-${EVENT_LIMIT_SCALE_MAX} aralığına getirildi: ${scale.scale}.`);
-      out.push(`  WARNING: ZORBY_EVENT_LIMIT_SCALE=${scale.raw} was brought into the 1-${EVENT_LIMIT_SCALE_MAX} range: ${scale.scale}.`);
+      out.push(`  UYARI: NOMOS_EVENT_LIMIT_SCALE=${scale.raw} 1-${EVENT_LIMIT_SCALE_MAX} aralığına getirildi: ${scale.scale}.`);
+      out.push(`  WARNING: NOMOS_EVENT_LIMIT_SCALE=${scale.raw} was brought into the 1-${EVENT_LIMIT_SCALE_MAX} range: ${scale.scale}.`);
     }
   }
   // SPEC-v9 3: bostaki komiteyi bellekten cikarma; gecersiz ya da aralik disi deger
-  const idleRaw = String(env.ZORBY_IDLE_UNLOAD_MIN ?? '').trim();
+  const idleRaw = String(env.NOMOS_IDLE_UNLOAD_MIN ?? '').trim();
   if (idleRaw && idleRaw !== '0') {
     const used = idleUnloadMinFromEnv(env);
     if (!used) {
-      out.push(`  UYARI: ZORBY_IDLE_UNLOAD_MIN=${idleRaw} geçersiz; boştaki komiteler bellekten çıkarılmıyor. 0 (kapalı) ya da ${IDLE_UNLOAD_MIN_MIN}-${IDLE_UNLOAD_MIN_MAX} dakika yazın.`);
-      out.push(`  WARNING: ZORBY_IDLE_UNLOAD_MIN=${idleRaw} is invalid; idle committees are not unloaded from memory. Set 0 (off) or ${IDLE_UNLOAD_MIN_MIN}-${IDLE_UNLOAD_MIN_MAX} minutes.`);
+      out.push(`  UYARI: NOMOS_IDLE_UNLOAD_MIN=${idleRaw} geçersiz; boştaki komiteler bellekten çıkarılmıyor. 0 (kapalı) ya da ${IDLE_UNLOAD_MIN_MIN}-${IDLE_UNLOAD_MIN_MAX} dakika yazın.`);
+      out.push(`  WARNING: NOMOS_IDLE_UNLOAD_MIN=${idleRaw} is invalid; idle committees are not unloaded from memory. Set 0 (off) or ${IDLE_UNLOAD_MIN_MIN}-${IDLE_UNLOAD_MIN_MAX} minutes.`);
     } else if (String(used) !== idleRaw) {
-      out.push(`  UYARI: ZORBY_IDLE_UNLOAD_MIN=${idleRaw} ${IDLE_UNLOAD_MIN_MIN}-${IDLE_UNLOAD_MIN_MAX} aralığına getirildi: ${used} dakika.`);
-      out.push(`  WARNING: ZORBY_IDLE_UNLOAD_MIN=${idleRaw} was brought into the ${IDLE_UNLOAD_MIN_MIN}-${IDLE_UNLOAD_MIN_MAX} range: ${used} minutes.`);
+      out.push(`  UYARI: NOMOS_IDLE_UNLOAD_MIN=${idleRaw} ${IDLE_UNLOAD_MIN_MIN}-${IDLE_UNLOAD_MIN_MAX} aralığına getirildi: ${used} dakika.`);
+      out.push(`  WARNING: NOMOS_IDLE_UNLOAD_MIN=${idleRaw} was brought into the ${IDLE_UNLOAD_MIN_MIN}-${IDLE_UNLOAD_MIN_MAX} range: ${used} minutes.`);
     }
   }
   return out;
@@ -267,7 +267,7 @@ function lazyWar(dataDir, fetchImpl, cacheMaxBytes) {
 export async function startServer({
   port = process.env.PORT ?? 3000,
   host = process.env.HOST || '0.0.0.0',
-  dataDir = process.env.ZORBY_DATA_DIR || undefined,
+  dataDir = process.env.NOMOS_DATA_DIR || undefined,
   quiet = false,
   ownPort = false, // dinlemeden sonra portu yerel adreslerde baska bir programin tutmadigi denetlenir; tutuyorsa EADDRINUSE (server/own-port.js)
   warmMs = 1000, // en son komitenin haritasi baglanti kabul edilmeden once en cok bu kadar hazirlanir; kalani acildiktan sonra (SPEC-v48 D)
@@ -276,20 +276,20 @@ export async function startServer({
   war, // savas motoru ve arazi: { simulateBattle, pairTerrain } (testler sahtesini verir; yoksa ilk catismada yuklenir)
   backupIntervalMs, // otomatik yedek araligi (varsayilan 10 dk; 0 = zamanlayici yok, testler runOnce cagirir)
   limits, // REST sinirlari: { loginOkPerMinute, verifyParallel, verifyQueuePerKey, verifyQueueTotal, loginWarnAttempts, createPerHour, maxSessions, bodyBytes, importBytes, importParallel, minFreeBytes, maxStored, exportParallel; SPEC-v17: roundReadBytes, roundReadParallel, roundReadPerMin, chronicleParallel, chroniclePerHour, chronicleMaxMs, chronicleImageBytes, chronicleMediaBytes } (routes.js; testler kucultur)
-  setupKey, // kurulum anahtari (verilmezse her istekte ZORBY_SETUP_KEY okunur; testler dogrudan verir)
-  setupKeyLocal, // kurulum anahtarinin yerel muafiyeti (verilmezse her istekte NODE_ENV ve ZORBY_SETUP_KEY_LOCAL okunur)
-  csp = envOn(process.env.ZORBY_CSP), // icerik guvenlik politikasi basligi
+  setupKey, // kurulum anahtari (verilmezse her istekte NOMOS_SETUP_KEY okunur; testler dogrudan verir)
+  setupKeyLocal, // kurulum anahtarinin yerel muafiyeti (verilmezse her istekte NODE_ENV ve NOMOS_SETUP_KEY_LOCAL okunur)
+  csp = envOn(process.env.NOMOS_CSP), // icerik guvenlik politikasi basligi
   socketAuth = socketAuthFromEnv(), // soket el sikismasinda sorgu jetonu (false yalniz gelistirme)
-  socketMaxBytes = socketMaxBytesFromEnv(), // soket paket tavani (bayt; ZORBY_SOCKET_MAX_MB)
+  socketMaxBytes = socketMaxBytesFromEnv(), // soket paket tavani (bayt; NOMOS_SOCKET_MAX_MB)
   socketConnect, // jeton basina el sikisma siniri { max, windowMs } (realtime.js; testler kucultur)
-  terrainCacheBytes, // arazi onbellegi tavani (bayt; verilmezse ZORBY_TERRAIN_CACHE_MB, terrain.js)
+  terrainCacheBytes, // arazi onbellegi tavani (bayt; verilmezse NOMOS_TERRAIN_CACHE_MB, terrain.js)
   idleUnloadMin = idleUnloadMinFromEnv(), // SPEC-v9 3: bostaki komite kac dakika sonra bellekten cikar (0 kapali)
   idleSweepMs, // bos komite taramasi araligi (varsayilan 60 sn; 0 = zamanlayici yok, testler db.unloadIdle cagirir)
   mediaSweepMs = MEDIA_SWEEP_MS, // bagsiz bulten gorseli supurmesi (SPEC-v11; 0 = zamanlayici yok, testler sweepMedia cagirir)
   buildId = makeBuildId(),
   socketCaps = socketCapsFromEnv(), // SPEC-v13 G-1: eszamanli soket tavani { perToken, perProfile, perIp }
   dbOptions = null, // yalniz testler: createDb'nin ek ayarlari (faults, retryDelaysMs, saveDelayMs; SPEC-v13 I-1/I-2)
-  // SPEC-v18 4: baglanti basina olay sikligi siniri. Verilmezse ZORBY_EVENT_LIMIT_SCALE (0 kapali); false kapali; nesne
+  // SPEC-v18 4: baglanti basina olay sikligi siniri. Verilmezse NOMOS_EVENT_LIMIT_SCALE (0 kapali); false kapali; nesne
   // esikleri dogrudan verir (event-limit.js EVENT_LIMIT_DEFAULTS anahtarlari; testler kucultur, ortam okunmaz)
   eventLimits,
   // Giris uyari satiri (routes.js LOGIN_WARN_*): verilmezse console.warn; testler toplar
@@ -300,7 +300,7 @@ export async function startServer({
   localBackup,
 } = {}) {
   // Ornek kurulum anahtariyla acilmaz (veri klasoru kilitlenmeden once)
-  if (isSampleSetupKey(setupKey !== undefined ? setupKey : process.env.ZORBY_SETUP_KEY)) throw new SampleSetupKeyError();
+  if (isSampleSetupKey(setupKey !== undefined ? setupKey : process.env.NOMOS_SETUP_KEY)) throw new SampleSetupKeyError();
   // Veri klasoru verilmemisse yerel (OneDrive disi) varsayilan; eski proje data/ klasoru bir kez kopyalanir (data-home.js)
   let root;
   if (dataDir) root = path.resolve(dataDir);
@@ -309,7 +309,7 @@ export async function startServer({
     root = home.dir;
     if (!quiet) for (const line of home.notes) console.log(line);
   }
-  // Ayni veri klasorunu iki sunucu acamaz (SPEC-v3 5); kilit tutulamazsa DataDirLockedError (code ZORBY_LOCKED)
+  // Ayni veri klasorunu iki sunucu acamaz (SPEC-v3 5); kilit tutulamazsa DataDirLockedError (code NOMOS_LOCKED)
   const lock = acquireDataLock(root, lockHeartbeatMs > 0 ? { heartbeatMs: lockHeartbeatMs } : {});
   let db;
   let count;
@@ -328,7 +328,7 @@ export async function startServer({
     const lb = localBackup && typeof localBackup === 'object' ? localBackup : {};
     const policy = localBackup === false ? { enabled: false, reason: 'off', notes: [] } : resolveLocalBackup({
       dataDir: root, explicitData: !!dataDir && lb.defaultHome !== true,
-      env: lb.dir ? { ...process.env, ZORBY_BACKUP_DIR: lb.dir } : process.env,
+      env: lb.dir ? { ...process.env, NOMOS_BACKUP_DIR: lb.dir } : process.env,
     });
     secondCopy = createLocalBackup({
       dataDir: root, policy, db, canWrite: lock.check, ...(lb.run ? { run: lb.run } : {}), ...(lb.options ? { options: lb.options } : {}),
@@ -408,6 +408,7 @@ export async function startServer({
   app.use('/vendor/geoman', stat(GEOMAN));
   app.use('/vendor/turf', stat(path.dirname(TURF)));
   app.use('/', stat(path.join(ROOT, 'public'), true));
+  app.use('/docs', stat(path.join(ROOT, 'docs'), false));
   app.use((req, res) => { res.status(404).set('Cache-Control', 'no-store').type('text/plain; charset=utf-8').send('Bulunamadı / Not found'); });
   // Son hata yakalayici (gece denetimi 10): Express'in varsayilan sayfasi yigin izi ve dosya yolu gosteriyordu, tek
   // dilliydi. 4xx (bozuk yuzde kodlamasi URIError dahil) iki dilli "Gecersiz istek", digerleri "Sunucu hatasi";
@@ -552,7 +553,7 @@ export function startupLines({ host, port, backupIntervalMs, idleUnloadMin = 0 }
     out.push(`  ${idleUnloadMin} dakikadır kimsenin kullanmadığı komite bellekten çıkarılır, ilk erişimde diskten geri yüklenir. / A committee nobody has used for ${idleUnloadMin} minutes is unloaded from memory and reloaded from disk on first access.`);
   }
   out.push(`  Bu bilgisayar / This computer:   http://localhost:${port}`);
-  // Yayin kurulumunda (ZORBY_NO_LAN=1) yerel ag adresi yazilmaz: Docker'in ic adresi ya da sunucunun genel IP'si olur
+  // Yayin kurulumunda (NOMOS_NO_LAN=1) yerel ag adresi yazilmaz: Docker'in ic adresi ya da sunucunun genel IP'si olur
   if (noLanFromEnv()) return out;
   const lan = lanUrls(host, port);
   if (lan.length) {
@@ -625,7 +626,7 @@ if (isMain) {
     // Windows'ta konsol penceresini kapatmak SIGHUP verir: veriler yine kaydedilsin, yedek alinsin, kilit kalksin
     process.on('SIGHUP', () => stop('SIGHUP'));
   }).catch((e) => {
-    if (e && (e.code === 'ZORBY_LOCKED' || e.code === 'ZORBY_SETUP_KEY_SAMPLE')) {
+    if (e && (e.code === 'NOMOS_LOCKED' || e.code === 'NOMOS_SETUP_KEY_SAMPLE')) {
       console.error(`\n  ${e.message}\n  ${e.messageEn}\n`);
     } else if (e && e.code === 'EADDRINUSE') {
       console.error(`Port kullanımda: ${e.port}. PORT ortam değişkeniyle başka bir port seçin. / Port in use: ${e.port}. Choose another port with the PORT environment variable.`);

@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s54: gercekci savas (SPEC-v46 Y10, O8, O9, SA-17...21).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s54: gercekci savas (SPEC-v46 Y10, O8, O9, SA-17...21).
 # Demo komitede masa, bir delege ve 375 px telefonda masa (Ingilizce). Butun sayilar oyun verisidir. Olcut:
 #  - ayar kapaliyken (eski komite) vurus penceresi karsi atesten soz etmez; Savas sekmesindeki anahtar tek dokunusla acar, "?" ne degistigini soyler
 #  - acikken pencere "Karşı ateş bekleniyor" der, rapor vuranin kaybini yazar
@@ -21,10 +21,10 @@ ALAN = '[data-field="{}"]'
 OP_JS = "([k, p]) => import('/js/api.js').then((m) => m.op(k, p))"
 AC_JS = "([a, b]) => { import('/js/battle.js').then((m) => m.openBattleDialog({ sideA: [a], sideB: [b] })); }"
 VUR_JS = "([a, b]) => { import('/js/battle.js').then((m) => m.openStrikeDialog({ shooterIds: [a], targetId: b })); }"
-DENGE_JS = "(k) => (window.zorbyStore.raw.balance || {})[k] || 0"
+DENGE_JS = "(k) => (window.nomosStore.raw.balance || {})[k] || 0"
 # Ekrana yazilan hal ile haritada cizilen hal ayri mi (animasyon surerken eski hal cizilir)
-TUTUK_JS = "(id) => { const s = window.zorbyStore; return JSON.stringify(s.rawItem(id)) !== JSON.stringify(s.view().itemsById.get(id)); }"
-AYAR_JS = "() => window.zorbyStore.raw.session.settings || {}"
+TUTUK_JS = "(id) => { const s = window.nomosStore; return JSON.stringify(s.rawItem(id)) !== JSON.stringify(s.view().itemsById.get(id)); }"
+AYAR_JS = "() => window.nomosStore.raw.session.settings || {}"
 
 
 def kur(o):
@@ -148,7 +148,7 @@ def kos(o):
     o.ekran(masa, '5-rapor')
     r.get_by_role('button', name='Yeniden simüle et').click()
     ortak.bekle(masa, lambda: 'Koşullar (yalnız bu çatışma): Gece' in r.locator('.rep-summary').inner_text() and r.get_by_role('button', name='Yeniden simüle et').is_enabled(), ms=40000, ne='yeniden simüle koşulu korur / rerun keeps conditions')
-    rid = masa.evaluate("() => window.zorbyStore.raw.battles.at(-1).id")
+    rid = masa.evaluate("() => window.nomosStore.raw.battles.at(-1).id")
     # O17: sonuc hemen yazilir, ikonlar animasyon bitene dek eski halinde durur (masada ve delegede), Atla hemen gosterir
     oynayan = r.locator(S['rapor_uygula'])
     oynayan.click()
@@ -156,10 +156,10 @@ def kos(o):
     for sayfa, kim in ((masa, 'masa'), (rakip, 'delege')):
         ortak.bekle(sayfa, lambda: sayfa.evaluate(TUTUK_JS, k['b']), ne=f'{kim}: sonuç yazılı, harita eski halinde / saved while the map still shows the old state')
     o.ekran(masa, '6-oynuyor')
-    hata(not masa.evaluate("(id) => window.zorbyStore.raw.battles.find((b) => b.id === id).applied", rid), 'sonuç hemen yazılmadı / not saved at once')
+    hata(not masa.evaluate("(id) => window.nomosStore.raw.battles.find((b) => b.id === id).applied", rid), 'sonuç hemen yazılmadı / not saved at once')
     # animasyon surerken geri al beklemez; sonra yeniden uygulanir
     masa.evaluate("() => import('/js/undo.js').then((m) => m.runHistory('undo'))")
-    ortak.bekle(masa, lambda: not masa.evaluate("(id) => window.zorbyStore.raw.battles.find((b) => b.id === id).applied", rid) and not rakip.locator('.fx-banner').count(), ne='geri alındı, delegede animasyon durdu / undone and stopped for the delegate')
+    ortak.bekle(masa, lambda: not masa.evaluate("(id) => window.nomosStore.raw.battles.find((b) => b.id === id).applied", rid) and not rakip.locator('.fx-banner').count(), ne='geri alındı, delegede animasyon durdu / undone and stopped for the delegate')
     masa.evaluate(OP_JS, ['battle:apply', {'id': rid, 'play': True}])
     masa.locator(S['canlandirma_atla']).click()
     ortak.bekle(masa, lambda: not masa.evaluate(TUTUK_JS, k['b']), ne='Atla: harita sonucu gösterir / Skip shows the result')
@@ -184,7 +184,7 @@ def kos(o):
     p.wait_for()
     ortak.bekle(masa, lambda: p.locator('.zm-pt-recv input:checked').count() == 1 and 'Suriye' in p.locator('.zm-pt-summary').inner_text(), ne='alıcı hazır / receiver picked')
     o.ekran(masa, '7b-il-aktar')
-    hata(masa.evaluate("() => Object.keys(window.zorbyStore.raw.countries || {}).length") != 0, 'sınır kendiliğinden değişti / the border changed on its own')
+    hata(masa.evaluate("() => Object.keys(window.nomosStore.raw.countries || {}).length") != 0, 'sınır kendiliğinden değişti / the border changed on its own')
     kapat(masa, p)
 
     # O19: kendi isi rozeti artirmaz, tarafsiz ciftler katta, hizli gun dugmeleri
@@ -223,7 +223,7 @@ def kos(o):
     o.ekran(masa, '7c-puan')
 
     # 6. delege hicbirini gormez
-    ham = rakip.evaluate("() => JSON.stringify(window.zorbyStore.raw)")
+    ham = rakip.evaluate("() => JSON.stringify(window.nomosStore.raw)")
     for x in ('realWar', 'spotShare', 'reasons', 'ownConditions'):
         hata(x in ham, f'delegede {x} / a delegate received {x}')
 

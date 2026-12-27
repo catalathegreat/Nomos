@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s05: bulten.
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s05: bulten.
 # Kriz Masasi iki bulten yazar: once yalniz Kabine B'ye, sonra herkese acik. Olcut: Kabine A delegesi acik olani
 # 2 sn icinde gorur; Kabine B bulteninin metni onun cercevelerinde ve DOM'unda 0 (kiyas olayi: acik bulten ayni
 # baglantidan sonra geldi, yani B bulteni gitseydi once gelmis olurdu). Kiyas: Kabine B delegesi B bultenini gorur.
