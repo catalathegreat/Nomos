@@ -25,7 +25,7 @@
 <div align="center">
 <br />
 
-[![Project License](https://badgen.net//github/license/catalathegreat/nomos.svg?style=flat-square)](LICENSE)
+[![Project License](https://badgen.net//github/license/catalathegreat/nomos)](LICENSE)
 
 ![](https://badgen.net/github/merged-prs/catalathegreat/nomos)
 ![](https://badgen.net/github/contributors/catalathegreat/nomos)
