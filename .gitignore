@@ -4,6 +4,7 @@ paket/
 raw/
 .env
 .env.*
+!.env.example
 .DS_Store
 BEN* OKU.txt
 __pycache__/
