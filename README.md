@@ -16,6 +16,12 @@
   <a href="https://github.com/catalathegreat/nomos/issues/new?assignees=&labels=question&template=04_SUPPORT_QUESTION.md&title=support%3A+">Ask a Question</a>
 </div>
 
+> [!NOTE]
+> This project has been mostly vibe-coded
+
+> [!WARNING]
+> Original setup and simulation code is prepared by Arda Zorbozan
+
 <div align="center">
 <br />
 
@@ -23,13 +29,6 @@
 
 ![](https://badgen.net/github/merged-prs/catalathegreat/nomos)
 ![](https://badgen.net/github/contributors/catalathegreat/nomos)
-
-> [!NOTE]
-> This project has been mostly vibe-coded
-
-> [!WARNING]
-> Original setup and simulation code is prepared by Arda Zorbozan
-
 </div>
 
 <details open="open">
