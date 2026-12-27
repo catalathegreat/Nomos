@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Takviye et" (docs/SPEC-v41.md 3.3): birlik panelinde ve coklu
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Takviye et" (docs/SPEC-v41.md 3.3): birlik panelinde ve coklu
 // secimde dugme; kucuk pencerede uc hazir buyukluk, her birinin yaninda gelecek birim ve bedel. Plan shared/reinforce.js'ten (sunucu ayni
 // plani yeniden kurar); kasa yetmezse uyarir, engellemez. Yalniz Kriz Masasi.
 import { store } from './store.js';

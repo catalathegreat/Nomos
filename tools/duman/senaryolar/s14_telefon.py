@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s14: telefon.
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s14: telefon.
 # 390x844 dokunmatik delege: giris, alt cubukta (data-bb) Gelismeler ve Harita arasinda dokunusla gecis, hesap menusu.
 # Olcut: dokunusla gecis (aria-current), yatay kaydirma yok (ortak son denetim), menude Kriz Masasina ait satir yok,
 # delegenin "Ben kimim" satiri var.

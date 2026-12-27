@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Hazir kriz guncellemeleri cekirdegi (SPEC-v16 6, kol D). Zararsiz kod.
+// Nomos: kurgusal Model BM kriz haritasi. Hazir kriz guncellemeleri cekirdegi (SPEC-v16 6, kol D). Zararsiz kod.
 // Oturum alani `prepared: [paket]` yalniz Kriz Masasinindir (delegeye hicbir yoldan gitmez). Bos liste diske yazilmaz.
 // Paket (tasarim raporu 2.1): { id, title, text, media?, visibility, place? | itemId?, pinned?, reveal?, saveRound?,
 // roundName?, crises?, createdAt, updatedAt }. Bos ya da false alan hic yazilmaz (media, place, itemId, pinned, reveal,

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Il aktarmanin saf geometrisi (docs/SPEC-v29.md 4.1).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Il aktarmanin saf geometrisi (docs/SPEC-v29.md 4.1).
 // Tarayicida turf global (/vendor/turf), Node testinde globalThis.turf = @turf/turf. Baska modul ice aktarmaz: Node'da
 // dogrudan sinanir (test/v29-il-aktar-geo.test.js), countries.js disa aktarimlarina eklenmez.
 //

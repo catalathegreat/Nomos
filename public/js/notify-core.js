@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Yeni bulten uyarisinin saf cekirdegi (v19 bildirim kolu, 22 Kasim
+// Nomos: kurgusal Model BM kriz haritasi. Yeni bulten uyarisinin saf cekirdegi (v19 bildirim kolu, 22 Kasim
 // karari "hem bilgisayarda hem telefonda bildirim sesi olsun"); zararsiz arayuz kodu. DOM ve ag yok: Node testinde
 // dogrudan sinanir (test/v19-bildirim-cekirdek.test.js). Tarayici tarafi public/js/notify.js, isci public/sw.js.
 //
@@ -11,11 +11,11 @@
 // bildirimi kilit ekranina, saate ve isletim sisteminin gecmisine gider; uygulamanin gorunurluk kurallari oraya uzanmaz.
 import { t } from '/shared/i18n.js';
 
-export const PREFS_KEY = 'zorby.notify';
-export const CLAIM_KEY = 'zorby.notify.claim';
+export const PREFS_KEY = 'nomos.notify';
+export const CLAIM_KEY = 'nomos.notify.claim';
 export const CLAIM_WINDOW_MS = 4000;
-export const CLAIM_LOCK_PREFIX = 'zorby.notify.alert:';
-export const CLAIM_CHANNEL = 'zorby.notify.alert';
+export const CLAIM_LOCK_PREFIX = 'nomos.notify.alert:';
+export const CLAIM_CHANNEL = 'nomos.notify.alert';
 // 2. gecis D-2: 120 ms WebKit agir yukunde yetmedi (aday iletisi pencereden sonra geldi, iki sekme de caldi). 300 ms
 // gecikmeyi fark ettirmez, zamanlamaya dayali secimi saglamlastirir; yine de guvence Web Locks kipindedir (SPEC-v19 3).
 export const CLAIM_ELECT_MS = 300;
@@ -118,8 +118,8 @@ const clip = (s, n) => {
 // Yalniz sayi ve komite adi alir: bulten nesnesi bu islevin imzasinda bilerek yok
 export function noticeText({ count = 1, sessionName = '' } = {}) {
   const n = Number.isInteger(count) && count > 0 ? count : 1;
-  const name = clip(sessionName, TITLE_MAX - 'Zorby Map · '.length);
-  const title = name ? `Zorby Map · ${name}` : 'Zorby Map';
+  const name = clip(sessionName, TITLE_MAX - 'Nomos · '.length);
+  const title = name ? `Nomos · ${name}` : 'Nomos';
   const body = n === 1
     ? t('Yeni bülten var. Açmak için bildirime dokunun.', 'There is a new bulletin. Tap the notification to open it.')
     : t('{n} yeni bülten var. Açmak için bildirime dokunun.', '{n} new bulletins. Tap the notification to open them.', { n });
@@ -128,7 +128,7 @@ export function noticeText({ count = 1, sessionName = '' } = {}) {
 
 // Ayni komitenin bildirimleri ust uste yigilmaz, birbirinin yerine gecer
 export function noticeTag(sessionId) {
-  return sessionId ? `zorby-bulletin-${sessionId}` : 'zorby-bulletin';
+  return sessionId ? `nomos-bulletin-${sessionId}` : 'nomos-bulletin';
 }
 
 // ---------------------------------------------------------------- ayni tarayicida tek uyari

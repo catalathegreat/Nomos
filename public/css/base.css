@@ -1,4 +1,4 @@
-/* Zorby Map: tema tokenlari (acik + koyu), duzen, paneller, formlar, modal, toast, giris ekrani.
+/* Nomos: tema tokenlari (acik + koyu), duzen, paneller, formlar, modal, toast, giris ekrani.
    Tema <html data-theme="light|dark"> ile secilir (docs/SPEC-v3.md 3.1, 3.2). Sabit renk yalniz tema bloklarinda,
    golgelerde ve harita ustu ogelerde (yerlesim yeri etiketleri) bulunur.
    SPEC-v10 asama 1 (tasarim sistemi): token seti docs/denetim/arayuz-2026-11-09/gorsel-sistem.md "Onerilen token
@@ -580,9 +580,9 @@ html body.modal-open.zm-sf-side:not(#zm-pad) #toast-root { max-width: min(440px,
 }
 .landing-hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .logo { display: inline-flex; color: var(--text); flex: none; }
-.logo svg { width: 24px; height: 24px; display: block; }
-.logo.big svg { width: 60px; height: 60px; }
-.logo.spin svg { width: 44px; height: 44px; animation: spin 2.4s linear infinite; }
+.logo img { width: 24px; height: 24px; display: block; }
+.logo.big img { width: 60px; height: 60px; }
+.logo.spin img { width: 44px; height: 44px; animation: spin 2.4s linear infinite; }
 .brand-title { font: 700 clamp(30px, 5vw, 50px)/1 var(--font-mono); letter-spacing: 0.28em; margin-right: -0.28em; color: var(--text); }
 .brand-sub { font-size: var(--fs-title); color: var(--text-2); }
 .brand-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; margin: 6px 0 0; padding: 0; list-style: none; font-size: var(--fs-small); color: var(--text-2); }
@@ -618,7 +618,7 @@ html body.modal-open.zm-sf-side:not(#zm-pad) #toast-root { max-width: min(440px,
 
 /* devam kartlari varken: solda kartlar, sagda sekmeli tek form karti (T16) */
 .landing-inner.has-recent { padding-top: 4vh; gap: 20px; }
-.landing-inner.has-recent .logo.big svg { width: 44px; height: 44px; }
+.landing-inner.has-recent .logo.big img { width: 44px; height: 44px; }
 .landing-inner.has-recent .brand-tags { display: none; }
 .landing-split { width: 100%; max-width: 1040px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 22px; align-items: start; }
 .landing-split .recent { max-width: none; }
@@ -1460,7 +1460,7 @@ body.basemap-light .zm-place .pl-star { color: #b91c1c; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .radar-sweep, .blip, .logo.spin svg, .code-big span, .conn-dot, .ico.spin svg { animation: none !important; }
+  .radar-sweep, .blip, .logo.spin img, .code-big span, .conn-dot, .ico.spin svg { animation: none !important; }
   .blip { opacity: 0.6; }
   * { transition-duration: 0.01ms !important; }
   /* sol panelin gorunurlugu gecissiz: acilinca ve kapaninca ayni karede (SPEC-v13 A-1) */

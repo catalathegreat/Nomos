@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kirilan birligin geri cekilmesi (docs/SPEC-v44.md 1.2). Simulasyonun
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kirilan birligin geri cekilmesi (docs/SPEC-v44.md 1.2). Simulasyonun
 // on adiminda (server/war-runner.js) hesaplanir ve raporda durur: report.retreat = { moves: [{ itemId, from, to, km, home? }], stayed:
 // [{ itemId, reason }] }. reason hidden: yolun ucunda birligin kendi delegelerinin gormedigi dusman var; baska yone cekilse yon onu ele verirdi.
 // Yalniz battle:apply { retreat: true } ikonun yerine yazar (ayni islem, ayni geri al); kutu kapaliyken hicbir sey oynamaz.

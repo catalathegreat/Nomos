@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v28 1.4: "Birligi bol" penceresi acikken parcalarin
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v28 1.4: "Birligi bol" penceresi acikken parcalarin
 // konacagi yerler haritada hayalet isaretlerle gorunur. Yari saydam, kesik cizgili, numarali daireler; komutanlik olacaksa ana ikonun
 // cevresinde ince halka. Konumlar onizlemenin (splitItem -> placeParts) konumlaridir. Katman tiklanmaz, kayda ve sunucuya gitmez;
 // pencere kapaninca kalkar. Renk anlam tasimaz (notr ton, ayrim numara ile). SPEC-v30: hayalet gorunum merkezine en yakin dunya

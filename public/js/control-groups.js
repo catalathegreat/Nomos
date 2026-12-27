@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kontrol gruplari (docs/SPEC-v25.md 8.7): secimi 1-9 arasi
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kontrol gruplari (docs/SPEC-v25.md 8.7): secimi 1-9 arasi
 // numaralara baglar. Yalniz bu tarayicida, komite ve giris basina; sunucuya ve kayda yazilmaz, cikista silinir (api.js clearAuth).
 import { store } from './store.js';
 import { t } from '/shared/i18n.js';
@@ -19,7 +19,7 @@ let loadedFor = '';
 let lastPress = { n: 0, at: 0, sel: '' };
 const hosts = new Set(); // paneldeki grup kaplari (atama sonrasi tazelenir)
 
-export const groupsKey = (sid, pid) => `zorby.ctrlGroups.${sid}.${pid}`;
+export const groupsKey = (sid, pid) => `nomos.ctrlGroups.${sid}.${pid}`;
 const keyNow = () => {
   const sid = store.raw.session && store.raw.session.id;
   const pid = store.raw.me && store.raw.me.id;

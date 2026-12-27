@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s16: adlandirma taramasi.
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s16: adlandirma taramasi.
 # Kriz Masasi TR ve EN arayuzde bes sol sekmeyi, hesap menusunu, Gecmis'i, kayit noktasi ve "Tarihi ilerlet"
 # pencerelerini ve kayit oynaticisini gezer. Olcut: gorunur metinde ve title, aria-label, placeholder, alt
 # ozniteliklerinde v17 yasakli sozcukleri 0 (test/v17-adlandirma.test.js kaliplari); her acilan pencere role=dialog ve

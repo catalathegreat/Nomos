@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Yaklasan isler (docs/SPEC-v44.md 2.2), yalniz Kriz Masasi:
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Yaklasan isler (docs/SPEC-v44.md 2.2), yalniz Kriz Masasi:
 //   settings.agenda: [{ id, date, text }] elle hatirlatma, [{ id, date, itemId, to: [boylam, enlem], km? }] ikonun varisi
 // Onarim, yarali donusu, borc vadesi ve anlasma bitisi kayitli degildir, her seferinde durumdan toplanir (agendaRows). Hicbir is kendiliginden
 // yapilmaz: masa basar. Gunluk yol (marchPlan) oyun olcusudur, gercek bir birligin hizi degildir. Saf modul.

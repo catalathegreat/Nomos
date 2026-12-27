@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s52: murettebat, cevrilen birlik ve esirin donusu
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s52: murettebat, cevrilen birlik ve esirin donusu
 # (SPEC-v46 Y1, O11). s51'in yari dolu eski komitesi. Butun rakamlar oyun verisidir. Olcut:
 #  - uc yani dusmanla cevrili birligin panelinde ve Savas sekmesinde "İkmalini kes"; tek tik keser, oneri kalkar, tek Ctrl+Z
 #  - sonuc uygulaninca yeni cevrilen birlik bildirilir; ikon tasinirken bildirim yok
@@ -15,7 +15,7 @@ OP = "([k, p]) => import('/js/api.js').then((m) => m.op(k, p))"
 KUTU = PANEL + '[data-field="pocket"]'
 SERIT = '#panel-war .pocket-strip'
 PENCERE = '#modal-root .modal'
-HAM = "(ad) => JSON.parse(JSON.stringify(window.zorbyStore.raw[ad]))"
+HAM = "(ad) => JSON.parse(JSON.stringify(window.nomosStore.raw[ad]))"
 
 
 def op(sayfa, tur, veri):
@@ -131,7 +131,7 @@ def oteki_ekranlar(o, kale):
     bildirimsiz(tel)
     o.ekran(tel, '10-telefon-panel')
     telefon_denetimi(tel, KUTU, 'çevrilen birlik kutusu')
-    tel.evaluate("""(id) => import('/js/prisoners-ui.js').then((m) => { const f = window.zorbyStore.raw.factions; const h = f.find((x) => x.held);
+    tel.evaluate("""(id) => import('/js/prisoners-ui.js').then((m) => { const f = window.nomosStore.raw.factions; const h = f.find((x) => x.held);
       m.freeDialog(h, f.find((x) => x.id === h.held[0].factionId), h.held[0].count); })""", kale)
     tel.locator(PENCERE).wait_for()
     telefon_denetimi(tel, PENCERE, 'esirleri bırakma penceresi')

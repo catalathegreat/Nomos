@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s64: yan yana acilmis birlikler (v49 kol H)
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s64: yan yana acilmis birlikler (v49 kol H)
 #  - 3, 7 ve 12 birlikli yigin: suruklenen ikon birakilan yerde kalir, kayit ayni yerdedir (en cok 1 px); iki secili birlik birlikte de
 #  - alindigi yere (bir piksel oteye ya da tam tutuldugu piksele) birakilan ya da Esc ile kesilen surukleme kaydi degistirmez; parmakla ayni
 #  - surukleme surerken oteki masa baska bir birligi ya da eldekinin kendisini degistirir: birakilan piksel yine kayda gecer
@@ -13,9 +13,9 @@ from ortak import SenaryoHatasi
 YER = [26.5, 30.5]
 GIT_JS = "([la, ln, z]) => { import('/js/map.js').then((m) => { m.getMap().setView([la, ln], z, { animate: false }); }); }"
 NEREDE_JS = "() => import('/js/map.js').then((m) => { const c = m.getMap().getCenter(); return [c.lat.toFixed(2), c.lng.toFixed(2), m.getMap().getZoom()].join(' '); })"
-SEC_JS = "(ids) => { if (ids.length > 1) zorbyStore.selectMany(ids); else zorbyStore.select(ids.length ? { kind: 'item', id: ids[0] } : null); }"
+SEC_JS = "(ids) => { if (ids.length > 1) nomosStore.selectMany(ids); else nomosStore.select(ids.length ? { kind: 'item', id: ids[0] } : null); }"
 OLC_JS = """(ids) => Promise.all([import('/js/render.js'), import('/js/map.js')]).then(([r, mm]) => { const m = mm.getMap(); const k = m.getContainer().getBoundingClientRect();
-  return ids.map((id) => { const e = r.itemEntryForTest(id); if (!e || !e.main.getElement()) return { acik: false }; const n = e.main.getElement().getBoundingClientRect(); const c = zorbyStore.rawItem(id).geometry.coordinates;
+  return ids.map((id) => { const e = r.itemEntryForTest(id); if (!e || !e.main.getElement()) return { acik: false }; const n = e.main.getElement().getBoundingClientRect(); const c = nomosStore.rawItem(id).geometry.coordinates;
     const q = m.latLngToContainerPoint([c[1], c[0]]); return { ikon: [n.left + n.width / 2, n.top + n.height / 2], kayit: [q.x + k.left, q.y + k.top], acik: !!e.apart, yer: c.join(',') }; }); })"""
 # Agac satirlarinin adi, ekrandaki satirlariyla (harf konumundan)
 AD_JS = """() => [...document.querySelectorAll('.cmd-party .cmd-name, .cmd-cmd .cmd-name')].map((e) => { const r = document.createRange(); const x = e.firstChild; const out = []; let son = null;
@@ -108,7 +108,7 @@ def masa(o, yigin, hedef):
     for _, k in acildi(s, yigin[3], 2):
         s.locator('#map').focus()
         s.keyboard.press('r')
-        ortak.bekle(s, lambda: s.evaluate('() => zorbyStore.tool') == 'ruler', ne='ölçüm aracı / the ruler')
+        ortak.bekle(s, lambda: s.evaluate('() => nomosStore.tool') == 'ruler', ne='ölçüm aracı / the ruler')
         s.mouse.click(k['ikon'][0] + 8, k['ikon'][1] + 8)
         ortak.bekle(s, lambda: s.locator('.leaflet-zMeasure-pane path').count() > 0, ne='ilk nokta / first point')
         s.mouse.click(*h)
@@ -183,7 +183,7 @@ def yama_ortasi(o, s, d, kimlik, uzak):
         a = ortak.kararli(s, lambda: s.evaluate(OLC_JS, [kimlik]), ne='seçili ikon / selected icon')[0]['ikon']
         surukle(s, a, (a[0] + 60, a[1] + 40), birak=False)
         d.evaluate("([id, title]) => import('/js/api.js').then((m) => m.op('item:update', { id, patch: { title } }))", [hedef, f'{ad} {k}'])
-        ortak.bekle(s, lambda: s.evaluate('(id) => zorbyStore.rawItem(id).title', hedef) == f'{ad} {k}', ne='öteki masanın yaması / the patch of the other desk')
+        ortak.bekle(s, lambda: s.evaluate('(id) => nomosStore.rawItem(id).title', hedef) == f'{ad} {k}', ne='öteki masanın yaması / the patch of the other desk')
         son = (a[0] + 110, a[1] + 70)
         s.mouse.move(*son, steps=4)
         s.mouse.up()
@@ -212,7 +212,7 @@ def iki_masa(o, s, rapor, kimlik, uzak):
     yama_ortasi(o, s, d, kimlik, uzak)
     git(d, 8, 32.6, 35)
     d.locator('#toolbar [data-tool="line"]').click()
-    ortak.bekle(d, lambda: d.evaluate('() => zorbyStore.tool') == 'line', ne='çizgi aracı / the line tool')
+    ortak.bekle(d, lambda: d.evaluate('() => nomosStore.tool') == 'line', ne='çizgi aracı / the line tool')
     for p in ((520, 330), (580, 380), (650, 350)):
         d.mouse.click(*p)
     ortak.bekle(d, lambda: d.locator('.leaflet-zMeasure-pane .marker-icon:not(.cursor-marker)').count() >= 3, ne='yarım çizgi / half a line')
@@ -224,7 +224,7 @@ def iki_masa(o, s, rapor, kimlik, uzak):
     bant.wait_for()
     ortak.bekle(s, lambda: s.evaluate(NEREDE_JS) != bu, ne='uygulayan masa savaşa gitti / the applying desk went to the battle')
     ortak.bekle(d, lambda: '1/1' in bant.inner_text(), ne='salvo sürüyor / the salvo is playing')
-    simdi, arac = ortak.kararli(d, lambda: d.evaluate(NEREDE_JS), ne='duran harita / settled map'), d.evaluate('() => zorbyStore.tool')
+    simdi, arac = ortak.kararli(d, lambda: d.evaluate(NEREDE_JS), ne='duran harita / settled map'), d.evaluate('() => nomosStore.tool')
     if simdi != once or arac != 'line':
         raise SenaryoHatasi(f'öteki masanın haritası kaydı / the map of the other desk moved: {once} -> {simdi}, {arac}')
     bant.get_by_role('button', name='Show').click()
@@ -247,7 +247,7 @@ def telefon(o, ids, komut, tek):
     c.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
     birakildi(s, sag, son, 'parmakla sürükleme / dragging with a finger')
     # v50: komutanliga bagli birlik parmakla; bag ikonla gider
-    yer = s.evaluate('(id) => zorbyStore.rawItem(id).geometry.coordinates', tek)
+    yer = s.evaluate('(id) => nomosStore.rawItem(id).geometry.coordinates', tek)
     git(s, 6, yer[0], yer[1] - 1.5)
     s.evaluate(SEC_JS, [tek])
     a = ortak.kararli(s, lambda: s.evaluate(BAG_JS, [komut, tek]), ne='seçili ikon / selected icon')['yer'][1]

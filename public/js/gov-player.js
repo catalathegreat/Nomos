@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Kim oynuyor?" satiri (docs/SPEC-v42.md 2.3): ulke kurulumunda ve
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Kim oynuyor?" satiri (docs/SPEC-v42.md 2.3): ulke kurulumunda ve
 // kurulmus ulkenin Durum ekraninda taraf yongalari. Tek dokunus tarafin girislerini ulkenin delegasyonuna yazar (gov:setup, gov:player);
 // altindaki cumle kimin neyi gorecegini soyler. Yalniz Kriz Masasi. Kurallar shared/gov-players.js'te.
 import { store } from './store.js';

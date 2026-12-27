@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Gelismeler sekmesinde "Dunya" bolumu (docs/SPEC-v38.md kisim 2.1): oyunlardaki
+// Nomos: kurgusal Model BM kriz haritasi. Gelismeler sekmesinde "Dunya" bolumu (docs/SPEC-v38.md kisim 2.1): oyunlardaki
 // diplomasi ve dunya ekrani gibi, izleyicinin gorebildigi ulke durumu kartlari karo olarak: ulkenin haritadaki rengi (bayrak),
 // ad, istikrar olceri (renk, yazi ve ok), kasanin yonu (artiyor / azaliyor), GSYIH. Siralama istikrar, kasa ya da ad. Karoya
 // dokununca harita o ulkeye gider ve ulke durumu penceresi (openGovDialog) acilir. Altinda sessiz haber akisi: herkese acik
@@ -27,9 +27,9 @@ const num = (v) => typeof v === 'number' && Number.isFinite(v);
 
 export const WORLD_SORTS = Object.freeze(['stability', 'budget', 'gdp', 'name']);
 export const WORLD_TABS = Object.freeze(['countries', 'fx']);
-const SORT_KEY = 'zorby.worldSort';
-const OPEN_KEY = 'zorby.worldOpen';
-const TAB_KEY = 'zorby.worldTab';
+const SORT_KEY = 'nomos.worldSort';
+const OPEN_KEY = 'nomos.worldOpen';
+const TAB_KEY = 'nomos.worldTab';
 const FIRST = 6; // ilk bakista bu kadar karo; fazlasi "Tümünü göster"
 const NEWS_MAX = 8;
 const DELAY_MS = 200;

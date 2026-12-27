@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catisma penceresindeki "Kabaca güç" onizlemesinin saf kismi
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catisma penceresindeki "Kabaca güç" onizlemesinin saf kismi
 // (docs/SPEC-v36.md 6.6, v50). Kural ve katsayi burada YOK: sayiyi savas motorunun kendisi (shared/combat.js simulateBattle) verir, bu
 // dosya yalniz buyuk secimi kucultur (slimBattle) ve birkac denemeyi tek orana indirir (strengthOf). Onizleme hicbir sey saklamaz.
 import { haversineKm } from '../shared/strike.js';

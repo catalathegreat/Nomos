@@ -1,8 +1,8 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Savas sekmesinde "Bilanco / Tally" bolumu (SPEC-v15 4): masa oyununun
+// Nomos: kurgusal Model BM kriz haritasi. Savas sekmesinde "Bilanco / Tally" bolumu (SPEC-v15 4): masa oyununun
 // uygulanmis catisma raporlarindan taraf (faction) basina kurgusal kayip tablosu. Yalniz tam yetkili Kriz Masasi gorur
 // (war.js render fullAdmin denetler; taraf gozuyle bakarken ve sunumda yok). Hesap istemcide, Kriz Masasinin elindeki
 // store.raw.battles ile (shared/casualty.js); yeni sunucu islemi yok, catisma kayitlari delegeye hic gitmez.
-// Aralik kipi yalniz bu tarayicida (zorby.warTally); tur kimlikleri ve tarihler oturuma ozgudur, saklanmaz.
+// Aralik kipi yalniz bu tarayicida (nomos.warTally); tur kimlikleri ve tarihler oturuma ozgudur, saklanmaz.
 // Yerel denetimler (aralik, "Buyut", "Bultene gonder") sunucuya yazmaz: markLocal, baglanti yokken de calisir.
 import { store } from '../store.js';
 import { op } from '../api.js';
@@ -15,7 +15,7 @@ import { tallyReports, tallyText, UNKNOWN_FACTION } from '/shared/casualty.js';
 import { manualRounds, previousRound } from '../rounds.js';
 import { cleanDateInput, parseGameDate, fmtGameDate, dateErrorText } from '../gamedate.js';
 
-export const LS_TALLY = 'zorby.warTally';
+export const LS_TALLY = 'nomos.warTally';
 export const TALLY_MODES = ['all', 'sinceRound', 'rounds', 'gameDate'];
 const TALLY_ERR_ID = 'war-tally-err';
 

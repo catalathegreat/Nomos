@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ulke durumunun her ekranda gereken kucuk parcalari (SPEC-v44 3.4 ile gov-dialog.js'ten ayrildi):
+// Nomos: kurgusal Model BM kriz haritasi. Ulke durumunun her ekranda gereken kucuk parcalari (SPEC-v44 3.4 ile gov-dialog.js'ten ayrildi):
 // sahibin adi, rengi ve karti, simgeler, derece olceri, pencereyi acma. Pencerenin kendisi (gov-dialog.js ve yardimcilari, yaklasik
 // 150 KB) ancak ilk acilista iner. Zararsiz arayuz kodu.
 import { store } from './store.js';

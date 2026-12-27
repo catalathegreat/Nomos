@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kriz Masasinin baslangic karti (SPEC-v36 6.6, SPEC-v46 AR-13): dort is:
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Kriz Masasinin baslangic karti (SPEC-v36 6.6, SPEC-v46 AR-13): dort is:
 // taraflari ekleyin, ulkeleri kurun, oyun tarihini verin, haritaya birlik koyun. Isaretler komitenin durumundan okunur: yeni tarayicida da,
 // oteki masada da ayni. Gorevler tek yerde (startTasks): bos komitenin ilk acilisinda haritanin ustundeki kart (main-app.js #start-card) da
 // bunlari cizer; o kart varken bu kart beklemede, o kart kapatilinca bu da gelmez. Hepsi tamamken hic gorunmez. Kapatilinca bu tarayicida
@@ -9,7 +9,7 @@ import { svgIcon } from '../map.js';
 import { LS_START } from '../main-common.js'; // haritanin ustundeki kart bu oturumda kapatildi mi
 import { t, getLang } from '/shared/i18n.js';
 
-export const LS_START_TASKS = 'zorby.startTasks.closed';
+export const LS_START_TASKS = 'nomos.startTasks.closed';
 
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -72,7 +72,7 @@ export function startTasks(state) {
       action: t('İşaret aracını seç', 'Pick the marker tool'),
       run: async () => { showMap(); (await import('../draw.js')).requestTool('marker'); },
     },
-  ].map((x) => ({ ...x, run: () => x.run().catch((e) => console.error('[zorby] baslangic karti', e)) })); // dosya inmediyse
+  ].map((x) => ({ ...x, run: () => x.run().catch((e) => console.error('[nomos] baslangic karti', e)) })); // dosya inmediyse
 }
 
 // Acik adim (aciklamasi ve dugmesi gorunen): masanin basligina bastigi, o yoksa ya da bittiyse ilk yapilmamis adim. Iki kart da buradan okur

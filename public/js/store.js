@@ -131,10 +131,10 @@ export function diffViews(prev, next, detail) {
   return out;
 }
 
-// Gizli katman tercihi oturum basina (gece 9 Kas istemci D5). Eski tek liste ('zorby.hiddenLayers') yalniz okunur:
+// Gizli katman tercihi oturum basina (gece 9 Kas istemci D5). Eski tek liste ('nomos.hiddenLayers') yalniz okunur:
 // bir komitenin ilk acilisinda o komitede hala var olan kimlikler yeni anahtara tasinir. Eski anahtar silinmez
 // (baska komitelerin tercihi de orada), bir daha yazilmaz.
-const HIDDEN_LEGACY_KEY = 'zorby.hiddenLayers';
+const HIDDEN_LEGACY_KEY = 'nomos.hiddenLayers';
 export function hiddenLayersKey(sessionId) {
   return sessionId ? `${HIDDEN_LEGACY_KEY}.${sessionId}` : '';
 }
@@ -767,4 +767,4 @@ export const store = {
   },
 };
 
-window.zorbyStore = store; // hata ayiklama icin
+window.nomosStore = store; // hata ayiklama icin

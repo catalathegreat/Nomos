@@ -1,8 +1,8 @@
-// Zorby Map ikon sistemi (docs/SPEC-v2.md C1-C5).
+// Nomos ikon sistemi (docs/SPEC-v2.md C1-C5).
 // Google My Maps semasi korunur: renkli kap (daire varsayilan) + beyaz glif.
 //   mm:<id>  My Maps yeni set glifi, /mymaps/glyph/<id>.png maske olarak fg renginde boyanir
 //   mmo:<id> My Maps eski set gorseli, /mymaps/older/<id>.png oldugu gibi <img>
-//   zm:<ad>  Zorby ozel sembolu: My Maps glif stilinde satir ici SVG (24x24, duz dolgu, sade siluet)
+//   zm:<ad>  Nomos ozel sembolu: My Maps glif stilinde satir ici SVG (24x24, duz dolgu, sade siluet)
 // Cizimde renk: resolveColors(spec, palette). SPEC-v37 2: renk tarafin kimligidir; ikon koyarken kullanici rengi degil
 // tarafi secer (secicide "Taraf" cipleri), ozel renk yalniz "Gelismis: ozel renk" altinda. Dost/dusman renkle kodlanmaz.
 import { asset } from './asset.js';
@@ -123,12 +123,12 @@ const PICK = L('M12 7v15', 1.8) + P('M4.4 6.6C7 4.2 9.4 3 12 3s5 1.2 7.6 3.6l-.9
 // Bulunamayan glifler icin yedek: harita igne glifi
 const FALLBACK_ART = P('M12 1.8a7.4 7.4 0 0 0-7.4 7.4c0 5.4 7.4 13 7.4 13s7.4-7.6 7.4-13A7.4 7.4 0 0 0 12 1.8z') + XC(12, 9.2, 2.7);
 
-// ---------------------------------------------------------------- Zorby ozel sembolleri (C4)
+// ---------------------------------------------------------------- Nomos ozel sembolleri (C4)
 // Z(anahtar, Turkce ad, English name, arama etiketleri, en yakin My Maps kodu, cizim)
 
 const Z = (key, tr, en, tags, mm, art) => ({ key: `zm:${key}`, short: key, kind: 'zm', label: tr, labelEn: en, tags, mm: String(mm), art });
 
-const ZORBY_CATEGORIES = [
+const NOMOS_CATEGORIES = [
   {
     key: 'zm-land', label: 'Kara', labelEn: 'Land', icons: [
       Z('infantry', 'Piyade', 'Infantry', 'asker tüfek soldier rifle', 1588,
@@ -483,7 +483,7 @@ function slug(s) {
 
 export const ICON_CATEGORIES = [];
 
-for (const cat of ZORBY_CATEGORIES) {
+for (const cat of NOMOS_CATEGORIES) {
   const icons = [];
   for (const d of cat.icons) {
     const def = { ...d, category: cat.key, categories: [cat.key], forced: null };
@@ -493,11 +493,11 @@ for (const cat of ZORBY_CATEGORIES) {
   ICON_CATEGORIES.push({ key: cat.key, label: cat.label, labelEn: cat.labelEn, group: 'zm', icons });
 }
 
-// My Maps kategorisinin adi bir Zorby kategorisiyle ayniysa (ornegin iki "Kriz") ikisine de "(My Maps)" eki gelir;
+// My Maps kategorisinin adi bir Nomos kategorisiyle ayniysa (ornegin iki "Kriz") ikisine de "(My Maps)" eki gelir;
 // cakismayanlar "Google My Maps" grup basligi altinda oldugu gibi kalir (D-10).
-const ZORBY_CAT_NAMES = new Set(ZORBY_CATEGORIES.flatMap((c) => [c.label, c.labelEn]).map((s) => String(s).toLocaleLowerCase('tr')));
+const NOMOS_CAT_NAMES = new Set(NOMOS_CATEGORIES.flatMap((c) => [c.label, c.labelEn]).map((s) => String(s).toLocaleLowerCase('tr')));
 function mmCategory(cat) {
-  const clash = [cat.label, cat.labelEn].some((s) => ZORBY_CAT_NAMES.has(String(s).toLocaleLowerCase('tr')));
+  const clash = [cat.label, cat.labelEn].some((s) => NOMOS_CAT_NAMES.has(String(s).toLocaleLowerCase('tr')));
   return clash ? { ...cat, label: `${cat.label} (My Maps)`, labelEn: `${cat.labelEn} (My Maps)` } : cat;
 }
 
@@ -575,8 +575,8 @@ export function echelonShort(key) {
   return getLang() === 'en' ? (e.shortEn || e.short || '') : (e.short || e.shortEn || '');
 }
 
-// Askeri ikon: Zorby'nin Kara / Hava / Deniz kategorilerindeki semboller (ticaret gemisi haric).
-// My Maps ikonlari ve Zorby'nin diger kategorileri askeri sayilmaz: secicide birlik buyuklugu ve
+// Askeri ikon: Nomos'nin Kara / Hava / Deniz kategorilerindeki semboller (ticaret gemisi haric).
+// My Maps ikonlari ve Nomos'nin diger kategorileri askeri sayilmaz: secicide birlik buyuklugu ve
 // karargah bunlarda varsayilan olarak kapali gelir (son-kabul D-8).
 const MILITARY_CATS = new Set(['zm-land', 'zm-air', 'zm-sea']);
 const NON_MILITARY_KEYS = new Set(['zm:cargo_ship']);
@@ -754,7 +754,7 @@ let ownArt = null;
 export function standInArt(id) {
   if (!ownArt) {
     ownArt = new Map();
-    for (const c of ZORBY_CATEGORIES) for (const d of c.icons) ownArt.set(d.mm, ownArt.has(d.mm) ? FALLBACK_ART : d.art);
+    for (const c of NOMOS_CATEGORIES) for (const d of c.icons) ownArt.set(d.mm, ownArt.has(d.mm) ? FALLBACK_ART : d.art);
   }
   return ownArt.get(String(id)) || FALLBACK_ART;
 }
@@ -917,8 +917,8 @@ export function leafletIcon(item, opts = {}) {
 
 // ---------------------------------------------------------------- ikon secici (C5)
 
-const RECENT_KEY = 'zorby.recentIcons';
-const CAT_KEY = 'zorby.iconCategory';
+const RECENT_KEY = 'nomos.recentIcons';
+const CAT_KEY = 'nomos.iconCategory';
 const CHUNK = 160;
 
 function loadRecent() {
@@ -958,8 +958,8 @@ export function partyColorSpec(color) {
 
 // Son secilen taraflar (v38 kisim 2, kesif madde 8): ciplerden ve coklu secimin Taraf menusunden yapilan ONAYLANAN her secimde
 // basa yazilir, en cok 3 (v38 T5: vazgecilen ya da reddedilen secim yazilmaz). Yalniz bu tarayicinin tercihi (kayda yazilmaz).
-// Liste bossa ikon koyma ve panelin ortak son taraf anahtari ('zorby.lastParty') tohumlar.
-const RECENT_PARTIES_KEY = 'zorby.recentParties';
+// Liste bossa ikon koyma ve panelin ortak son taraf anahtari ('nomos.lastParty') tohumlar.
+const RECENT_PARTIES_KEY = 'nomos.recentParties';
 const RECENT_PARTIES_MAX = 3;
 // Bundan cok taraf varsa ciplerin ustunde ad arama kutusu cikar
 export const PARTY_SEARCH_AFTER = 8;
@@ -972,7 +972,7 @@ export function recentParties() {
   } catch { list = []; }
   if (!list.length) {
     let last = '';
-    try { last = localStorage.getItem('zorby.lastParty') || ''; } catch { last = ''; }
+    try { last = localStorage.getItem('nomos.lastParty') || ''; } catch { last = ''; }
     if (last) list = [last];
   }
   return [...new Set(list)].slice(0, RECENT_PARTIES_MAX);
@@ -1322,7 +1322,7 @@ export function openIconPicker(spec, opts = {}) {
   function renderCats() {
     clear(catList);
     let lastGroup = '';
-    const groupTitle = { zm: t('Zorby sembolleri', 'Zorby symbols'), mm: 'Google My Maps', mmo: t('Klasik', 'Classic') };
+    const groupTitle = { zm: t('Nomos sembolleri', 'Nomos symbols'), mm: 'Google My Maps', mmo: t('Klasik', 'Classic') };
     for (const c of ICON_CATEGORIES) {
       if (c.group !== lastGroup) {
         catList.append(el('div.zm-pick-group', {}, groupTitle[c.group] || ''));

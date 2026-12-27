@@ -1,4 +1,4 @@
-// Zorby Map otomatik yedekleri (SPEC-v3 5): data/backups/<sessionId>/<zaman>.json
+// Nomos otomatik yedekleri (SPEC-v3 5): data/backups/<sessionId>/<zaman>.json
 //
 // - Degisiklik olan her oturum icin BACKUP_INTERVAL_MS'de (10 dk) bir yedek alinir; sunucu kapanirken de bir kez.
 // - Saklama: son 24 saat butun yedekler (10 dakikalik), 24 saat - 7 gun arasi her saatin en yenisi, 7 gunden eskiler silinir.
@@ -21,7 +21,7 @@ import { BACKUP_ID_RE } from './ops.js';
 import { headerOnly } from './snapshots.js';
 import { normalizeGameDate, normalizeConditions } from '../shared/schema.js';
 
-export const BACKUP_FORMAT = 'zorby-map-backup';
+export const BACKUP_FORMAT = 'nomos-map-backup';
 export const BACKUP_INTERVAL_MS = 10 * 60 * 1000;
 export const BACKUP_KEEP_ALL_MS = 24 * 60 * 60 * 1000;
 export const BACKUP_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;

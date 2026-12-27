@@ -30,9 +30,9 @@ import { TYPE_LABELS, typeLabel, norm, buildPanelModel, panelNeedsRender, panelG
 // SPEC-v31: katman icinde oge sirasi (saf yardimcilar ayni modelde)
 import { layerOrderIds, placeIds, stepIds, sameOrder } from './layers-model.js';
 
-const LS_COLLAPSED = 'zorby.collapsedLayers';
-const LS_ACTIVE = 'zorby.activeLayer.';
-const LS_COUNTRIES_OPEN = 'zorby.countriesOpen';
+const LS_COLLAPSED = 'nomos.collapsedLayers';
+const LS_ACTIVE = 'nomos.activeLayer.';
+const LS_COUNTRIES_OPEN = 'nomos.countriesOpen';
 
 const statusLabel = (key) => label(STATUSES.find((s) => s.key === key)) || key;
 

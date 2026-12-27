@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ikon koyarken birlik de sorulur (docs/SPEC-v42.md 3.3): ikon
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ikon koyarken birlik de sorulur (docs/SPEC-v42.md 3.3): ikon
 // secicinin alt cubugunda "Birlik" ve "Kac tane?" yongalari; secim ikonla ayni islemde gider (item:create { item, unitType, count }).
 // Yalniz Kriz Masasinin kendi gorunumunde ve savas birligi olan ikonda. Secili gelen: bu tarafin ayni kategorideki son turu, yoksa komitenin
 // baska tarafa ait olmayan ilk turu; o da yoksa hicbiri (masa secer). SPEC-v49 P-9: katalog onerileri komitede tur varken de durur, tarafin

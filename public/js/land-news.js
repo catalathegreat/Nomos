@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Toprak haberleri (docs/SPEC-v46.md 2): il isgal edilince ya da isgal bitince
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Toprak haberleri (docs/SPEC-v46.md 2): il isgal edilince ya da isgal bitince
 // masaya ve iki ulkenin delegasyonuna, il el degistirince haritayi goren delegelere tek bildirim. Eskiden delege yalniz "aylik neti -113 Mn → -669 Mn"
 // okuyor, nedenini bilmiyordu. eco-notify.js (delege) ve held-watch.js (masa) bir fark bulunca iner; izleyicinin gordugunden okur, hicbir sey yazmaz.
 import { toast } from './ui.js';

@@ -54,7 +54,7 @@ export function swatchLabel(hex, index) {
 // ---------------------------------------------------------------- tur ayarlari
 
 const DEFAULT_COLOR = { icon: '#64748b', area: '#dc2626', line: '#f59e0b', label: '#f8fafc' };
-const MORE_KEY = 'zorby.colorMore';
+const MORE_KEY = 'nomos.colorMore';
 
 const KIND_PATTERNS = {
   icon: ['solid', 'split', 'stripe', 'ring'],

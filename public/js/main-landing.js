@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Giris ekrani ve son oturumlar (v19 ile public/js/main.js'ten
+// Nomos: kurgusal Model BM kriz haritasi. Giris ekrani ve son oturumlar (v19 ile public/js/main.js'ten
 // tasindi): komite kur, katil, son oturumlar, proje ice aktar, arsiv, kod gosterimi. Zararsiz kod.
 import { store } from './store.js';
 import { api, saveAuth, loadAuth, loginWithRetry } from './api.js';
@@ -158,12 +158,22 @@ function createCard() {
   setupRow.hidden = true;
   const showSetupKey = () => { setupRow.hidden = false; };
   fetchServerInfo().then((info) => { if (info && info.setupKeyRequired === true) showSetupKey(); });
+  const era = el('select.input', { name: 'era', 'aria-label': t('Dönem', 'Era') },
+    el('option', { value: 'modern' }, t('Modern', 'Modern')),
+    el('option', { value: 'ancient' }, t('Antik', 'Ancient')));
+  era.value = 'modern';
+  const mapSet = el('select.input', { name: 'mapSet', 'aria-label': t('Harita seti', 'Map set') },
+    el('option', { value: '' }, t('Dünya (modern)', 'World (modern)')),
+    el('option', { value: 'carthagerome' }, t('Antik Akdeniz (Kartaca–Roma)', 'Ancient Mediterranean (Carthage–Rome)')));
+  mapSet.value = '';
   const submit = el('button.btn.primary.block.lg', { type: 'submit' }, t('Oturumu oluştur', 'Create session'));
   const form = el('form.card-form', { novalidate: true },
     name.node,
     display.node,
     field(t('Kullanıcı adı', 'Username'), user),
     el('div.field-row', {}, field(t('Şifre', 'Password'), pass), field(t('Şifre (tekrar)', 'Password (again)'), pass2)),
+    field(t('Dönem', 'Era'), era, t('Antik dönemde başlangıç tarihi MÖ 200 olur.', 'Ancient mode starts at 200 BC.')),
+    field(t('Harita seti', 'Map set'), mapSet, t('Komite açılırken seçilen harita; oluşturulduktan sonra değiştirilemez.', 'The map used when the committee is created; cannot be changed afterward.')),
     setupRow,
     el('div.form-actions', {}, submit));
   form.addEventListener('submit', async (e) => {
@@ -176,6 +186,8 @@ function createCard() {
       adminDisplayNameEn: '',
       adminUsername: username,
       adminPassword: pass.value,
+      era: era.value === 'ancient' ? 'ancient' : 'modern',
+      mapSet: mapSet.value,
     };
     if (!body.name) return formError(form, t('Komite adını yazın.', 'Enter the committee name.'), name.input);
     if (!body.adminUsername) return formError(form, t('Bir kullanıcı adı yazın (ör. kriz_masasi).', 'Enter a username (e.g. crisis_staff).'), user);
@@ -488,7 +500,7 @@ export function renderLanding({ prefill = null } = {}) {
   setDocTitle({ inApp: false, count: 0 });
   const hero = el('header.landing-hero', {},
     logo('big'),
-    el('h1.brand-title', {}, 'ZORBY MAP'),
+    el('h1.brand-title', {}, 'NOMOS'),
     el('p.brand-sub', {}, t('Model BM kriz komiteleri için ortak harita', 'A shared map for Model UN crisis committees')),
     el('ul.brand-tags', {},
       el('li', {}, t('Gerçek zamanlı ortak harita', 'Real-time shared map')),
@@ -499,7 +511,7 @@ export function renderLanding({ prefill = null } = {}) {
   const foot = el('footer.landing-foot', {},
     el('div.landing-foot-actions', {},
       el('button.btn.ghost', { type: 'button', onclick: openProjectImport }, svgIcon('upload'),
-        ` ${t('Proje dosyasından aç (.zorby / .json)', 'Open from project file (.zorby / .json)')}`),
+        ` ${t('Proje dosyasından aç (.nomos / .json)', 'Open from project file (.nomos / .json)')}`),
       el('button.btn.ghost', { type: 'button', onclick: openArchivedDialog }, svgIcon('restore'),
         ` ${t('Arşivdeki komiteyi aç', 'Open an archived committee')}`)),
     el('p.landing-note', {}, t('Model BM kriz komiteleri için eğitsel bir simülasyon aracı. Haritadaki tüm içerik kurgusaldır.',
@@ -549,7 +561,7 @@ export function joinAddressBlock(code, { onReady, withQr = true } = {}) {
 }
 
 export function joinCopyText(code, url) {
-  return t('Zorby Map oturum kodu: {code}\nAdres: {url}', 'Zorby Map session code: {code}\nAddress: {url}', { code, url });
+  return t('Nomos oturum kodu: {code}\nAdres: {url}', 'Nomos session code: {code}\nAddress: {url}', { code, url });
 }
 
 function showCodeReveal(res, fallbackName) {

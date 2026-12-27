@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Il aktarma hesabinin isci istemcisi (v34).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Il aktarma hesabinin isci istemcisi (v34).
 // En agir il aktarimi (Nunavut -> Gronland) ~0,6-0,9 sn surer; hesap modul iscisinde (province-transfer-worker.js) yapilir,
 // sayfa bu sirada tepki verir. Sunucu bu hesabi yapmaz: yalniz Kriz Masasi'nin tarayicisi oder.
 //

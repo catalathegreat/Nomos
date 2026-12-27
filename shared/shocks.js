@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkenin gecici sarsintilari (docs/SPEC-v41.md 2, 4.4, 5.3):
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkenin gecici sarsintilari (docs/SPEC-v41.md 2, 4.4, 5.3):
 //   card.shocks = { war?: { v, at? }, crisis?: { v, at?, src? } }     src: son sarsintinin kaynagi ('election' | 'fell' | 'land' | 'coup')
 // war.v 100 bin kisi basina agirlikli kayiptir (shared/army.js warLoad), crisis.v 0-100 puan (toprak kaybi, secim, hukumetin dusmesi).
 // at: degerin yazildigi oyun tarihi. Deger 180 oyun gununde yariya iner; sonum hesaplanir, karta yazilmaz; tarih yoksa sonmez. Butun

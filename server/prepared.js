@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Hazir kriz guncellemeleri (SPEC-v16 6, kol D): prepared:save,
+// Nomos: kurgusal Model BM kriz haritasi. Hazir kriz guncellemeleri (SPEC-v16 6, kol D): prepared:save,
 // prepared:update, prepared:move, prepared:delete, prepared:publish. Hepsi yalniz Kriz Masasi (admin: true), geri al
 // sinifi 'no'. Zararsiz kod.
 // Liste session.prepared'da durur ve yalniz Kriz Masasina gider (sessionMeta admin dali, filterStateFor siler,

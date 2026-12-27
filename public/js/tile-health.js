@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz arayuz kodu.
+// Nomos: kurgusal Model BM kriz haritasi. Zararsiz arayuz kodu.
 // SPEC-v17 6 (kol D): doseme sagligi. Saf modul: DOM ve Leaflet yok, zaman disaridan verilir (Node'da sinanir).
 // Gecis kurali iki yoldan biri:
 //   errors: son windowSize sonucta (yalniz load ve error girer) en az minErrors hata VE oran en az errorRatio

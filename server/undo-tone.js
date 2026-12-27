@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Geri al / ileri al ve tarafin rengi (v50 kol A). Taraf renk degistirince
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Geri al / ileri al ve tarafin rengi (v50 kol A). Taraf renk degistirince
 // cipi onu gosteren her sey izler (shared/party-paint.js partyRecolor). Gecmis bu yuzden rengi degil, rengin NEREDEN geldigini tutar:
 //   * Tarafin her renk degisikligi bir SURUMDUR: { c: renk, up: onceki surum, on: uygulanmis mi }. Geri alma surumu kapatir, yineleme acar.
 //   * Kayittaki renk ya bir surume baglidir ya da elle secilmistir ('#rrggbb'). Bagli rengin degeri surumden okunur; surum kapaliysa oncekinden.

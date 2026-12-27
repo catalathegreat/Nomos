@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s39: ulke kurulumu, para birimi, kur tahtasi,
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s39: ulke kurulumu, para birimi, kur tahtasi,
 # dovizli borc ve bagli ekonomi (SPEC-v39 4.8, 6, 7, 10, 15; ana oturum kararlari K-A, K-B). Uc baglam: masa, Turkiye delegasyonu ve
 # 375 px telefonda Kriz Masasi. Butun kurlar ve tutarlar komitenin kurgusudur. Olcut:
 #  - kurulum arayuzden: sahip ulkenin parasi (TRY) kendiliginden onerilir, "Orta gelirli" x "Orta", "Bitti"; yazi kutusu yoktur; kart
@@ -26,14 +26,14 @@ PENCERE = '#modal-root .modal.gov-modal'
 BORC_PENCERE = '#modal-root .modal.gov-loan-modal'
 NEDEN = '#modal-root .modal.gov-why-modal'
 TAHTA = '#panel-updates .fx-board'
-GOV_JS = "(id) => { const g = window.zorbyStore.raw.govs && window.zorbyStore.raw.govs[id]; return g ? JSON.parse(JSON.stringify(g)) : null; }"
-FX_JS = "() => { const s = window.zorbyStore.raw.session && window.zorbyStore.raw.session.settings; return s && s.fx ? JSON.parse(JSON.stringify(s.fx)) : null; }"
-TARIH_JS = "() => (window.zorbyStore.raw.session && window.zorbyStore.raw.session.settings && window.zorbyStore.raw.session.settings.gameDate) || null"
-SEC_JS = "(id) => window.zorbyStore.select({ kind: 'country', id })"
+GOV_JS = "(id) => { const g = window.nomosStore.raw.govs && window.nomosStore.raw.govs[id]; return g ? JSON.parse(JSON.stringify(g)) : null; }"
+FX_JS = "() => { const s = window.nomosStore.raw.session && window.nomosStore.raw.session.settings; return s && s.fx ? JSON.parse(JSON.stringify(s.fx)) : null; }"
+TARIH_JS = "() => (window.nomosStore.raw.session && window.nomosStore.raw.session.settings && window.nomosStore.raw.session.settings.gameDate) || null"
+SEC_JS = "(id) => window.nomosStore.select({ kind: 'country', id })"
 # Gosterimdeki hesap (istemci ayni saf modulu kullanir) ve ekrandaki yazim: son kalemin yerel karsiligi ve aylik faizi (ilk kalem kurulumun
 # dolar borcudur, SPEC-v42 2.5)
 HESAP_JS = """async (id) => { const m = await import('/shared/econ-link.js'); const G = await import('/js/gov-model.js');
-  const s = window.zorbyStore.raw; const g = s.govs && s.govs[id]; if (!g || !g.loans || !g.loans.length) return null;
+  const s = window.nomosStore.raw; const g = s.govs && s.govs[id]; if (!g || !g.loans || !g.loans.length) return null;
   const st = s.session.settings; const v = m.econView(g, { fx: st.fx, gameDate: st.gameDate, state: s }); const u = G.currencyUnit(g.currency, st.fx);
   const bag = m.LINKS.find((l) => l.from.includes('fx') && l.to.includes('econ.inflation')).id;
   const satir = ((v.why['econ.inflation'] || {}).links || []).find((l) => l.id === bag);
@@ -316,7 +316,7 @@ def kos(o):
     dn.wait_for(state='detached')
     dost.keyboard.press('Escape')
     dp.wait_for(state='detached')
-    dost.evaluate("() => window.zorbyStore.emit('openFx', 'TRY')")
+    dost.evaluate("() => window.nomosStore.emit('openFx', 'TRY')")
     dt = dost.locator(TAHTA)
     dt.wait_for()
     dt.locator(ALAN.format('fx.row.TRY')).wait_for()

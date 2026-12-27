@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s44: hazir olaylar (SPEC-v42 1.6, 1.8). Yari dolu eski
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s44: hazir olaylar (SPEC-v42 1.6, 1.8). Yari dolu eski
 # bir komite: delegasyonlu ve petrol tesisli Turkiye, tam Irak ve Suriye, yalniz GSYIH'si yazili (bagli ekonomisi kapali) Lubnan. Olcut:
 #  - Dunya bolumunde olay yokken tek dugme; "Petrol şoku" secilince onizleme oklarla yazar, "Başlat" tek islem, kart ve bildirim cikar
 #  - "Bülten yaz" metni bulten kutusuna koyar, gondermez; ulke durumunda serit ve "Neden?" satirinda "Petrol şoku"
@@ -16,7 +16,7 @@ from senaryolar.s43_siyaset import ulke, ac, DUNYA_JS
 SIFRE = 'Duman-44-Deneme'
 OLAY = '#modal-root .modal.cr-modal'
 HAZIR = 'Duman 44: petrol sahalarında grev sürüyor.'
-LISTE_JS = "() => (window.zorbyStore.raw.session.settings.crises || []).map((c) => c.kind + ':' + c.size + ':' + c.targets.join('+')).join()"
+LISTE_JS = "() => (window.nomosStore.raw.session.settings.crises || []).map((c) => c.kind + ':' + c.size + ':' + c.targets.join('+')).join()"
 # Pencerenin govdesi kaydirilmadan gorunen alan: olay kartlari, agirlik, ulke yongalari ve "Başlat"
 GORUNUR_JS = """(kap) => { const m = document.querySelector(kap); const g = m.querySelector('.modal-body'); const alt = m.querySelector('.modal-foot').getBoundingClientRect();
   const son = (s) => Math.round([...m.querySelectorAll(s)].pop().getBoundingClientRect().bottom);
@@ -100,7 +100,7 @@ def kos(o):
     ortak.bekle(masa, lambda: 'Petrol fiyatları sıçradı' in masa.locator(S['bulten_metni']).input_value(), ne='bülten kutusunda hazır metin / ready text in the bulletin box')
     ortak.bekle(masa, lambda: masa.evaluate("() => document.activeElement.tagName") == 'TEXTAREA', ne='odak bülten kutusunda / focus in the bulletin box')
     o.ekran(masa, '06-bulten')
-    if masa.evaluate("() => window.zorbyStore.raw.bulletins.some((x) => /Petrol fiyat/.test(x.text))"):
+    if masa.evaluate("() => window.nomosStore.raw.bulletins.some((x) => /Petrol fiyat/.test(x.text))"):
         raise SenaryoHatasi('bülten kendiliğinden gitti / the bulletin was sent on its own')
     masa.locator(S['bulten_metni']).fill('')
 
@@ -193,7 +193,7 @@ def kos(o):
     dost.locator('.wld-card').first.wait_for()
     if dost.locator('.cr-world, .cr-start, .cr-card').count():
         raise SenaryoHatasi('delegede olay kartı ya da düğmesi var / the delegate has event cards or buttons')
-    if any('"crises"' in c or 'cr_' in c and '"strike"' in c for c in dk.cerceve) or dost.evaluate("() => JSON.stringify(window.zorbyStore.raw).includes('\"crises\"')"):
+    if any('"crises"' in c or 'cr_' in c and '"strike"' in c for c in dk.cerceve) or dost.evaluate("() => JSON.stringify(window.nomosStore.raw).includes('\"crises\"')"):
         raise SenaryoHatasi('olay listesi delegeye gitti / the event list reached the delegate')
     o.ekran(dost, '16-delege-dunya')
     dp = ac(dost)
@@ -239,7 +239,7 @@ def telefon(o):
     o.ekran(tel, '22-telefon-sonra')
     gov.get_by_role('button', name='Kapat').last.tap()
     gov.wait_for(state='detached')
-    tel.evaluate("() => { window.zorbyStore.select(null); window.zorbyStore.emit('openFx', 'TRY'); }")
+    tel.evaluate("() => { window.nomosStore.select(null); window.nomosStore.emit('openFx', 'TRY'); }")
     tel.locator(ALAN.format('world.tab.countries')).tap()
     tel.locator('.cr-world .cr-card').first.wait_for()
     ortak.kararli(tel, lambda: tel.locator('.wld-section').evaluate('(n) => `${Math.round(n.getBoundingClientRect().left)}`'), ne='çekmece yerleşti / the drawer settled')

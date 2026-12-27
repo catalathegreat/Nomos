@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. Kara komsulugu (docs/SPEC-v41.md 5.4: multeci gecisi).
+// Nomos: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. Kara komsulugu (docs/SPEC-v41.md 5.4: multeci gecisi).
 // URETILMIS DOSYA, elle degistirilmez: node tools/komsular.mjs (kaynak: gomulu ulke sinirlari). Komsusu olmayan ada ulkesi tabloda yok.
 const ROWS = Object.freeze({
   AFG: 'CHN IRN PAK TJK TKM UZB',

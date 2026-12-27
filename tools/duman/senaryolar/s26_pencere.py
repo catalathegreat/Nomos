@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s26: taraf penceresi klavyede ve yavas
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s26: taraf penceresi klavyede ve yavas
 # baglantida (v24 duzeltme 1. gecis: K1, K2, K4, K7, G-2, G-3, G-8; dogrulama: V-1, V-2). Tab ile her denetime ulasilir (iliskiler ve Gelismis acik);
 # sunucunun yaniti tutulurken Enter'la girilen adlar karismaz; hesap menusu ve Renkler listesi ekrana sigar.
 import ortak

@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s19: telefonda giris formu ve
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s19: telefonda giris formu ve
 # Kriz Masasi (v19 1. gecis U-1, U-2). 390x844 dokunmatik baglam.
 #  - U-2: dokunmatik ekranda (pointer: coarse) giris formundaki gorunur yazi alanlari en az 16 px (iOS 16 px altindaki
 #    alana odaklaninca sayfayi yakinlastirir). Motor dokunmatigi bildirmiyorsa olcum "olculemedi" yazar.
@@ -56,7 +56,7 @@ def kos(o):
                 for i in range(12)]
     son = o.hazirla('islemler', {'islemler': islemler})[-1]
     son_id = son['item']['id'] if 'item' in son else son['id']
-    ortak.bekle(tel, lambda: tel.evaluate('(id) => window.zorbyStore.raw.items.some((i) => i.id === id)', son_id), ms=8000,
+    ortak.bekle(tel, lambda: tel.evaluate('(id) => window.nomosStore.raw.items.some((i) => i.id === id)', son_id), ms=8000,
                 ne='son yama geldi / last patch arrived')
     tel.evaluate('() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 300))))')
     kok = tel.evaluate('() => window.__dumanKok')

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkeler arasi baglar (docs/SPEC-v41.md 5.4), komite geneli:
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ulkeler arasi baglar (docs/SPEC-v41.md 5.4), komite geneli:
 //   settings.ties: [{ a, b, kind: 'sanction' | 'trade', at?, w? }]
 // sanction: a, b'ye uygular. trade: iki yonlu (a < b sirasiyla saklanir). at: baslangic tarihi (yalniz gosterim). w: a'nin ekonomik
 // buyuklugunun ikisinin toplamindaki payi (0-1); ay baslarinda sunucu yeniler, yoksa kartlardan hesaplanir. w yalniz Kriz Masasina gider.

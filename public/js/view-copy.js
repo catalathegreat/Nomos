@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v30 kol B: haritadaki ogeler (isaret, birlik,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v30 kol B: haritadaki ogeler (isaret, birlik,
 // metin, alan, cizgi, ok, cember ve ekleri, etiketler, komutanlik baglari, hayaletler, catisma cizimi, olcum, bulten ve
 // son konum isaretleri) gorunum merkezine en yakin dunya kopyasinda cizilir. Kural ulke katmaniyla ayni
 // (world-seam.js viewShift): kaydirma = round((merkezBoylam - ogeMerkezBoylam) / 360) * 360, oge basina tek kaydirma

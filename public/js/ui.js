@@ -116,7 +116,7 @@ export function errorMessage(e) {
   }
   const isDom = typeof DOMException !== 'undefined' && e instanceof DOMException;
   if (!msg || PROGRAM_ERRORS.has(name) || isDom) {
-    try { console.error('[zorby] beklenmeyen hata', e); } catch { /* konsol yok */ }
+    try { console.error('[nomos] beklenmeyen hata', e); } catch { /* konsol yok */ }
     return t('Beklenmeyen bir hata oluştu. Ayrıntı tarayıcı konsolunda; sayfayı yenileyip yeniden deneyin.',
       'An unexpected error occurred. Details are in the browser console; reload the page and try again.');
   }

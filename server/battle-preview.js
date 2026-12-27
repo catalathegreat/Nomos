@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catisma penceresindeki "Kabaca güç" cubugunun sunucu yani (v50).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catisma penceresindeki "Kabaca güç" cubugunun sunucu yani (v50).
 // Motor girdisi "Simüle et" ile AYNI yoldan kurulur (battleSides, yol denetimi, terrainForBattle, battleInput): durus, arazi, tahkimat,
 // cephane, ikmal, tecrube, sorti, ihtiyat, saat ve hava ayrica yazilmaz. Motor kalici bir iscide birkac sabit tohumla denenir; sonuc yalniz
 // iki yanin oranidir. Hicbir sey saklanmaz, catismanin kendisine (server/war-runner.js prepare) dokunulmaz.
