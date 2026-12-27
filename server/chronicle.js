@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v17 C: komite kronolojisi (tek HTML dosyasi) ucu.
+// Nomos: kurgusal Model BM kriz haritasi. SPEC-v17 C: komite kronolojisi (tek HTML dosyasi) ucu.
 // GET /sessions/:sid/chronicle?scope=public|all&media=1|0&lang=tr|en&tz=
 // - Yalniz o komitenin Kriz Masasi. Rol denetimi her seyden once: delege ve gozlemci her kimlikte (scope=public dahil)
 //   ayni 403'u alir; jetonsuz 401. Hata govdesi iki dilli { error, errorEn } (routes.js hata isleyicisi).

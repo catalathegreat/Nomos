@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Savas motorunun guc hesabi (shared/combat.js'ten tasindi, v19): tohumlu
+// Nomos: kurgusal Model BM kriz haritasi. Savas motorunun guc hesabi (shared/combat.js'ten tasindi, v19): tohumlu
 // rastgelelik, kesif ve ates carpanlari, kosullar, satir, ikon cifti gorusu ve yan kurma. Zararsiz kod.
 import { unitCategory, MIN_ROUNDS, MAX_ROUNDS, DEFAULT_ROUNDS } from './units.js';
 import { standoffHit, normalizeBalance, haversineKm } from './strike.js';

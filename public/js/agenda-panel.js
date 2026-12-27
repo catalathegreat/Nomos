@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Yaklaşan işler" (docs/SPEC-v44.md 2.2), yalniz Kriz Masasi (modul
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Yaklaşan işler" (docs/SPEC-v44.md 2.2), yalniz Kriz Masasi (modul
 // oteki girislerde yuklenmez): Gelismeler sekmesindeki liste, gunu gelince bildirim, "Tarihi ilerlet" kutusundaki ozet (gamedate.js), elle
 // hatirlatma ve ikonun "Şuraya kaç günde varır?" secimi. Liste her seferinde durumdan toplanir (shared/agenda.js); hicbir is kendiliginden
 // yapilmaz, satirdaki dugmeye masa basar. Gun ve yol oyun olcusudur.

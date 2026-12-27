@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Isgal altindaki iller (docs/SPEC-v46.md 2 "İşgal"). Bir ilin, ulkenin
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Isgal altindaki iller (docs/SPEC-v46.md 2 "İşgal"). Bir ilin, ulkenin
 // elindeki topraginda duran dusman kara gucu, ulkenin ve muttefiklerinin oradaki gucunden buyukse il isgal altindadir. Guc, iliski ve gizlilik
 // tesis isgalinin kuralidir (shared/world-inputs.js siegeOf, sidesOf); birlik gidince biter. Sinir degismez, hicbir yere yazilmaz. Sonucu
 // shared/world-inputs.js landHeld okur; GET gov-held Kriz Masasinin ekranina verir. Butun sayilar oyun verisidir.

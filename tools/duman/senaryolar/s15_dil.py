@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s15: dil.
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s15: dil.
 # Giris ekraninda (koyu tema) ve uygulamada (acik tema) TR -> EN -> TR. Olcut: kabuk metinleri (giris karti, sol
 # sekmeler, arac cubugu) EN'de Ingilizce; dil tercihi sayfa yenilenince kalir; html lang ozniteligi dile uyar.
 import ortak
@@ -58,7 +58,7 @@ def kos(o):
     m.locator(sec('dil_dugmesi', dil='en')).first.click()
     ortak.bekle(m, lambda: sorular == ['beforeunload'], ne='çıkış sorusu / leave question')
     sekme.click()
-    ortak.bekle(m, lambda: m.evaluate("() => [document.documentElement.lang, localStorage.getItem('zorby.lang'), window.__zorbyLeaving === true]") == ['tr', 'tr', False],
+    ortak.bekle(m, lambda: m.evaluate("() => [document.documentElement.lang, localStorage.getItem('nomos.lang'), window.__nomosLeaving === true]") == ['tr', 'tr', False],
                 ne='dil geri alındı / language restored')
     if not kabuk('tr'):
         raise SenaryoHatasi('iptal edilen dil değişimi ekranı karıştırdı / a cancelled language change mixed the screen')

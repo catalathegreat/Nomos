@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Isgal ve abluka isaretinin cizimi (docs/SPEC-v41.md 4.5):
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Isgal ve abluka isaretinin cizimi (docs/SPEC-v41.md 4.5):
 // harita rozeti (render.js), ikon paneli ve ulke penceresi (siege-ui.js) ayni isareti kullanir.
 // Kucuk isaretler (renk anlam tasimaz): isgal bayrakli kale, abluka capa uzerinde yasak cizgisi
 export const SIEGE_SVG = Object.freeze({

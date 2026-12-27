@@ -1,5 +1,5 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s23: bu bilgisayardaki ikinci
-# yedek (SPEC-v23). Sunucu yedegi gecici zorby-duman- klasorune yazar (gercek ev klasorune hic dokunulmaz).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s23: bu bilgisayardaki ikinci
+# yedek (SPEC-v23). Sunucu yedegi gecici nomos-duman- klasorune yazar (gercek ev klasorune hic dokunulmaz).
 #  - sunucu yedegi kendiliginden alir; Kriz Masasi "Kaydedildi" ayrintisinda "Bu bilgisayardaki son yedek: SS:DD" ve
 #    klasor yolunu gorur; EN'de ayni satirlar Ingilizce; 375 px'te kutu ve uzun yol pencereye sigar
 #  - uzaktan (tunel basligiyla) giren Kriz Masasi "Sunucu bilgisayarındaki son yedek" der ve klasor yolunu gormez
@@ -26,7 +26,7 @@ SIG_JS = """() => { const b = document.querySelector('.save-info'); if (!b) retu
 
 def yedekler(o):
     try:
-        return sorted(n for n in os.listdir(o.sunucu.yedek) if n.startswith('Zorby Map ') and n.endswith('.zip'))
+        return sorted(n for n in os.listdir(o.sunucu.yedek) if n.startswith('Nomos ') and n.endswith('.zip'))
     except (FileNotFoundError, NotADirectoryError):
         return []
 
@@ -104,7 +104,7 @@ def kos(o):
     ortak.bekle(masa, lambda: ad('yedek_alinamadi') in masa.locator(S['bildirim']).inner_text(), ms=20000, ne='yedek alınamadı bildirimi')
     ortak.bekle(uzak, lambda: ad('yedek_alinamadi', 'en') in uzak.locator(S['bildirim']).inner_text(), ms=20000, ne='İngilizce bildirim')
     uyari = ayrinti(masa, lambda s: len(s) >= 2 and ad('ikinci_yedek_alinamiyor') in s[0], 'ayrıntıda uyarı')
-    if 'zorby-duman-' in uyari[0]:
+    if 'nomos-duman-' in uyari[0]:
         raise SenaryoHatasi(f'uyarı yol taşıyor / the warning carries a path: {uyari}')
     kapat(masa)
     n = sum('localBackupFailed' in c for c in mk.cerceve)
@@ -123,11 +123,11 @@ def kos(o):
     delege.locator(S['kayit_kutusu']).wait_for()
     if delege.locator(S['ikinci_yedek']).count():
         raise SenaryoHatasi('delege yedek satırı görüyor / the delegate sees the backup line')
-    r = denetim.gizli_tara(dk, delege, ('localBackup', 'zorby-duman-', 'Zorby Map 20', ad('son_yedek'), ad('son_yedek_uzak'), ad('yedek_alinamadi')))
+    r = denetim.gizli_tara(dk, delege, ('localBackup', 'nomos-duman-', 'Nomos 20', ad('son_yedek'), ad('son_yedek_uzak'), ad('yedek_alinamadi')))
     if not denetim.gizli_yok_mu(r):
         raise SenaryoHatasi(f'yedek bilgisi delegede / backup details reached the delegate: {r}')
     kapat(delege)
-    if any('zorby-duman-' in c for c in mk.cerceve + uk.cerceve):
+    if any('nomos-duman-' in c for c in mk.cerceve + uk.cerceve):
         raise SenaryoHatasi('klasör yolu soket çerçevesinde / the folder path is in a socket frame')
 
 

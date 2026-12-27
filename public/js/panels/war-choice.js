@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Denge ayarinda sayi yerine yazili secenekler (docs/SPEC-v41.md 0,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Denge ayarinda sayi yerine yazili secenekler (docs/SPEC-v41.md 0,
 // "Savaşın ülkelere etkisi"). Secili olan cerceve ve kalin yaziyla ayrilir; renk yok (party-relation.js ile ayni gorunum).
 import { el } from '../ui.js';
 import { markWrite } from '../offline.js';

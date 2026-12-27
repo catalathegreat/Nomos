@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi; zararsiz arayuz kodu. Sayfa kapaniyor ya da yenileniyor mu
+// Nomos: kurgusal Model BM kriz haritasi; zararsiz arayuz kodu. Sayfa kapaniyor ya da yenileniyor mu
 // (1. gecis U-5). Dil degisimi sayfayi yeniler; o sirada inen bir dosyanin okumasini WebKit "Load failed" ile reddeder
 // ve yukleyici bunu "yuklenemedi" hatasi ve hata balonu olarak basiyordu (Chromium yikilan sayfada geri cagriyi hic
 // calistirmaz). Yukleyiciler hata basmadan once pageLeaving() sorar. Isaret: pagehide, uygulamanin kendi yenilemeleri
@@ -6,7 +6,7 @@
 // Firefox indirmeyi gezinmenin basinda keser (pagehide'dan once): bu yuzden beforeunload da isaret koyar. Gezinme
 // iptal edilirse (kaydedilmemis degisiklik sorusu) isaret LEAVE_GRACE_MS sonra kendiliginden kalkar.
 // DOM'a dokunmaz; Node'da da yuklenir.
-const FLAG = '__zorbyLeaving';
+const FLAG = '__nomosLeaving';
 export const LEAVE_GRACE_MS = 10000;
 let graceTimer = null;
 

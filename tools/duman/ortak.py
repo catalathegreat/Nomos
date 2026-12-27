@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman takiminin ortak ortami (SPEC-v18 3).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman takiminin ortak ortami (SPEC-v18 3).
 # Gecici klasor, sunucu sureci, demo komitesi, hesaplar, tarayici baglami, kayit ve kanit burada.
 # Kurallar: Python uyku cagrisi yok (route kuruluyken butun istekleri askida tutar); her bekleme bir kosula bagli. Sifreler hicbir
 # ciktiya, dosya adina ya da kanita yazilmaz (K-12). Playwright izi kullanilmaz. Yalniz kendi baslattigimiz PID durdurulur.
@@ -16,8 +16,8 @@ from pathlib import Path
 
 DEPO = Path(__file__).resolve().parents[2]
 BURASI = Path(__file__).resolve().parent
-ONEK = 'zorby-duman-'
-KANIT_ONEK = 'zorby-kanit-'
+ONEK = 'nomos-duman-'
+KANIT_ONEK = 'nomos-kanit-'
 YASAK_PORTLAR = (3077, 3215, 3216, 3217)
 CIKIS = {'tamam': 0, 'dustu': 1, 'ortam': 2, 'kullanim': 3, 'guvenlik': 4}
 KILIT = '.lock'
@@ -29,7 +29,7 @@ HESAP_SATIRI = re.compile(r'^//\s+([A-Za-z0-9_.-]+) / (\S+)\s+\((.+)\)$')
 def yavas_carpani(ortam=None):
     ortam = os.environ if ortam is None else ortam
     try:
-        v = float(ortam.get('ZORBY_DUMAN_YAVAS') or 1)
+        v = float(ortam.get('NOMOS_DUMAN_YAVAS') or 1)
     except ValueError:
         v = 1.0
     return v if v >= 1 else 1.0
@@ -149,13 +149,13 @@ def yasak_kokler(ortam=None, platform=None):
     j = (ntpath if (platform or sys.platform) == 'win32' else posixpath).join
     out = []
     if ortam.get('LOCALAPPDATA'):
-        out.append(j(ortam['LOCALAPPDATA'], 'ZorbyMap'))
+        out.append(j(ortam['LOCALAPPDATA'], 'NomosMap'))
     if ortam.get('XDG_DATA_HOME'):
-        out.append(j(ortam['XDG_DATA_HOME'], 'zorby-map'))
+        out.append(j(ortam['XDG_DATA_HOME'], 'nomos-map'))
     if ortam.get('HOME'):
-        out.append(j(ortam['HOME'], '.local', 'share', 'zorby-map'))
+        out.append(j(ortam['HOME'], '.local', 'share', 'nomos-map'))
     if ortam.get('USERPROFILE'):
-        out.append(j(ortam['USERPROFILE'], 'AppData', 'Local', 'ZorbyMap'))
+        out.append(j(ortam['USERPROFILE'], 'AppData', 'Local', 'NomosMap'))
     return out
 
 
@@ -177,7 +177,7 @@ def yol_guvenli_mi(yol, depo=DEPO, ortam=None, platform=None, disk=True):
         return False, iki('veri klasörü deponun içinde', 'the data folder is inside the repository')
     for k in yasak_kokler(ortam, platform):
         if _icinde(yol, k, platform):
-            return False, iki('veri klasörü kullanıcının yerel Zorby Map klasörü', "the data folder is the user's local Zorby Map folder")
+            return False, iki('veri klasörü kullanıcının yerel Nomos klasörü', "the data folder is the user's local Nomos folder")
     if not disk:
         return True, ''
     if not os.path.isdir(yol):
@@ -198,10 +198,10 @@ def ayni_yol(a, b):
 
 
 def temiz_ortam(ortam=None):
-    """K-11: ZORBY_ ile baslayan butun degiskenler (ve PORT, HOST) silinmis ortam."""
+    """K-11: NOMOS_ ile baslayan butun degiskenler (ve PORT, HOST) silinmis ortam."""
     ortam = dict(os.environ if ortam is None else ortam)
     for k in list(ortam):
-        if k.upper().startswith('ZORBY_') or k.upper() in ('PORT', 'HOST'):
+        if k.upper().startswith('NOMOS_') or k.upper() in ('PORT', 'HOST'):
             del ortam[k]
     return ortam
 
@@ -254,7 +254,7 @@ def surec_yasiyor_mu(pid):
 
 
 def artik_mi(klasor, yasiyor=surec_yasiyor_mu):
-    """Temizlenebilir mi: adi zorby-duman- ile baslar, icinde veri kilidi var ve kilidin sahibi yasamiyor (K-10)."""
+    """Temizlenebilir mi: adi nomos-duman- ile baslar, icinde veri kilidi var ve kilidin sahibi yasamiyor (K-10)."""
     klasor = Path(klasor)
     if not klasor.is_dir() or not klasor.name.startswith(ONEK):
         return False
@@ -269,7 +269,7 @@ def artik_mi(klasor, yasiyor=surec_yasiyor_mu):
 
 
 def artiklari_temizle(kok=None, yasiyor=surec_yasiyor_mu):
-    """Onceki coken kosunun zorby-duman- klasorleri; zorby-kanit- klasorlerine dokunulmaz."""
+    """Onceki coken kosunun nomos-duman- klasorleri; nomos-kanit- klasorlerine dokunulmaz."""
     kok = Path(kok or tempfile.gettempdir())
     silinen = []
     try:
@@ -330,7 +330,7 @@ class Sunucu:
 
     def __init__(self, yedek=False):
         self.klasor = None
-        self.yedek = None  # SPEC-v23: ikinci yedek klasoru (yalniz istenirse; o da zorby-duman- gecici klasoru)
+        self.yedek = None  # SPEC-v23: ikinci yedek klasoru (yalniz istenirse; o da nomos-duman- gecici klasoru)
         self.yedek_istendi = yedek
         self.proc = None
         self.port = None

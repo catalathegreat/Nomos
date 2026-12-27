@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Gelismeler panelinde "Hazir guncellemeler" bolumu (SPEC-v16 6, kol D).
+// Nomos: kurgusal Model BM kriz haritasi. Gelismeler panelinde "Hazir guncellemeler" bolumu (SPEC-v16 6, kol D).
 // Zararsiz arayuz kodu. panels/updates.js rebuild() Bulten bolumunden sonra buildPreparedSection() cagirir; null
 // donerse hicbir sey eklenmez. Bolum yalniz Kriz Masasinda (taraf gozunde, sunumda ve delegede null; D-1).
 //
@@ -22,7 +22,7 @@ import {
 } from '/shared/prepared.js';
 import { crisisKind, CRISIS_START_MAX } from '/shared/crises.js';
 
-const OPEN_KEY = 'zorby.preparedOpen';
+const OPEN_KEY = 'nomos.preparedOpen';
 const NOTE_CHARS = 300;
 
 let section = null; // son kurulan bolum (rebuild her seferinde yenisini ister)

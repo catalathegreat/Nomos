@@ -72,7 +72,7 @@ export function whoAmI(raw) {
 // kez: tercih localStorage'da. Depolama kapaliysa (gizli pencere, engelli site verisi) sessionStorage yedegi her
 // yenilemede yeniden acilmasini onler; ikisi de yoksa sayfa bellegi en azindan ayni sayfada ikinci kez acmaz.
 // Kriz Masasinda (admin) hic acilmaz. Okuma ve yazma try/catch icinde; depolama hatasi akisi durdurmaz.
-export const WHOAMI_SEEN_PREFIX = 'zorby.whoamiSeen.';
+export const WHOAMI_SEEN_PREFIX = 'nomos.whoamiSeen.';
 const whoAmISeenMemory = new Set();
 
 export function whoAmISeenKey(sessionId, profileId) {
@@ -172,7 +172,7 @@ export function kickedText(info, unsent = 0) {
 }
 
 // Giris ekranina donunce neden yazilsin (v24 duzeltme K11): yalniz bu sekmede, bir kez
-const CLOSED_KEY = 'zorby.closed';
+const CLOSED_KEY = 'nomos.closed';
 export function keepClosedReason(info) {
   try {
     const x = info && info.reason ? { reason: String(info.reason).slice(0, 300), reasonEn: String(info.reasonEn || info.reason).slice(0, 300) } : {};
@@ -191,7 +191,7 @@ export function takeClosedReason() {
 // v49 H-1: sunum sayfa yenilenince surer (yoksa projeksiyonda masanin gizli haritasi acilirdi). Yalniz bu sekmede ve bu komitede:
 // hesap menusunden baslatilinca yazilir, sunumdan cikinca ve oturum kapaninca (api.js clearAuth) silinir. Yazdirmanin gecici
 // sunumu (printmap.js) yazmaz.
-export const PRESENTING_KEY = 'zorby.presenting';
+export const PRESENTING_KEY = 'nomos.presenting';
 export function keepPresenting(sessionId) {
   try { if (sessionId) sessionStorage.setItem(PRESENTING_KEY, sessionId); else sessionStorage.removeItem(PRESENTING_KEY); } catch { /* gizli pencere */ }
 }

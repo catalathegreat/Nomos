@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz arayuz kodu.
+// Nomos: kurgusal Model BM kriz haritasi. Zararsiz arayuz kodu.
 // SPEC-v17 6 (kol D): cevrimdisi sade altlik. Doseme katmani kurmaz: deniz harita kabinin duz zeminidir
 // (offline-base.css), kara ayri bir bolmede (zLand, z 250, etkilesimsiz) tek bir duz L.polygon (U-19): cizgisiz,
 // kendi L.canvas({ pane: 'zLand' }) ciziciyle, nonzero dolgu (butun dis halkalar ayni yonde; komsu ulkeler arasinda

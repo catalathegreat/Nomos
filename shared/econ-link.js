@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Bagli ulke ekonomisi: anlik katman ve derece kurallari
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Bagli ulke ekonomisi: anlik katman ve derece kurallari
 // (docs/SPEC-v39.md 4.1-4.5, 5). Butun katsayilar ve ornekler komitenin kurgusudur; hicbir gercek ulkenin verisi ya da tahmini degildir.
 // Saf modul: DOM, ag ve disk bilmez. econView(card, ctx) karti degistirmez; etkin kopyayi, "Neden?" dokumunu, hesaplanan
 // gostergeleri, derece hedeflerini ve aylik net dokumunu dondurur. Hesaplanan hicbir sey karta yazilmaz (v36 etki kalibi).

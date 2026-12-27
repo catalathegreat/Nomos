@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catisma raporunun "Geri çekilme" bolumu (docs/SPEC-v44.md 1.2):
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catisma raporunun "Geri çekilme" bolumu (docs/SPEC-v44.md 1.2):
 // kirilan birliklerin gidecegi yer raporda hazirdir (server/retreat.js); kutu isaretliyse "uygula" onlari oraya tasir. Haritada ok ile
 // onizlenir. Yalniz Kriz Masasi.
 import { store } from './store.js';

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catismanin arazi on adimi (SPEC-v25 12 ile
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catismanin arazi on adimi (SPEC-v25 12 ile
 // server/realtime.js'ten tasindi; realtime.js ayni adlari yeniden disa aktarir). SPEC-v25 6.2: yakin / uzak cift ayrimi burada.
 import { haversineKm } from '../shared/combat.js';
 import { CONTACT_KM } from '../shared/combat-tables.js';

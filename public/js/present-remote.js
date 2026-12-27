@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Sunum ekranini uzaktan yonetme (SPEC-v16 4, kol B).
+// Nomos: kurgusal Model BM kriz haritasi. Sunum ekranini uzaktan yonetme (SPEC-v16 4, kol B).
 // Olaylar api.js staffRequest / store 'present:*'. Zararsiz arayuz kodu. Yalniz Kriz Masasinda kurulur.
 //
 // Iki taraf ayni modulde:

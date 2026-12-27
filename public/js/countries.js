@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Natural Earth ulke katmani, il katmani ve Kriz Masasi degisiklikleri
+// Nomos: kurgusal Model BM kriz haritasi. Natural Earth ulke katmani, il katmani ve Kriz Masasi degisiklikleri
 // (ad, stil, sinir, gizleme, bolme, birlestirme, toprak aktarma, baskent). Zararsiz arayuz kodu.
 // v19: dosya bolundu; kod public/js/countries-*.js modullerindedir. Bu giris dosyasi ozgun disa aktarimlari ayni
 // adla yeniden disa aktarir, ice aktaranlar (main.js, draw.js, paneller ...) degismeden calisir. Ilk satir

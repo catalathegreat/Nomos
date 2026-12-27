@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ulke durumunun "Neden?" sayfasi (docs/SPEC-v39.md 6.1, 7.2, 7.7): bir degerin dokumu
+// Nomos: kurgusal Model BM kriz haritasi. Ulke durumunun "Neden?" sayfasi (docs/SPEC-v39.md 6.1, 7.2, 7.7): bir degerin dokumu
 // (Kriz Masasi tabani, tesis etkisi, bag paylari, toplam tavan, zamanla kayma, sinira kirpma) ve satirlarin toplami ekrandaki degerdir.
 // Satirlar shared/econ-link.js LINKS tablosundaki iki dilli cumlelerden uretilir; "Neyi etkiler / neyden etkilenir" ayni tablodan
 // okunur (ayri bag haritasi cizilmez). Kriz Masasi "Sabitle" ve "Yeni denge" der; delegasyon sunucunun gonderdigi dokumu salt okunur

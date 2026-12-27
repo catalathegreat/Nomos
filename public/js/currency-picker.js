@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Para birimi secici (docs/SPEC-v39.md 2.1, 7.5): gomulu ISO listesinden (shared/currencies.js)
+// Nomos: kurgusal Model BM kriz haritasi. Para birimi secici (docs/SPEC-v39.md 2.1, 7.5): gomulu ISO listesinden (shared/currencies.js)
 // kod, Turkce ve Ingilizce ad, simge, takma ad ya da ulke adiyla arama. Gruplar: Onerilen (sahip ulkenin parasi), Komitede kullanilanlar
 // (kuru yaninda), bolgeler. Her satirda kod cipi, simge, ad, ulke kodu cipleri ve kur ya da "kur yok" rozeti (bayrak gorseli yok).
 // Eski serbest ad icin "listeden sec" onerisi; "Kurgusal para olustur" (ad, simge, kod, "1 $ = x" adimlayicisi). Arama kutusundaki

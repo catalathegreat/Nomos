@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz arayuz kodu). SPEC-v44 3.4: kod ve stil dosyalari yorumsuz ve girintisiz gider.
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz arayuz kodu). SPEC-v44 3.4: kod ve stil dosyalari yorumsuz ve girintisiz gider.
 // Yorumlar inen kodun dortte biriydi. Diskteki dosya degismez; satir sayisi korunur (konsoldaki satir numarasi kaynakla ayni).
 // Kucuk bir sozcuk ayirici: dize, sablon ve duzenli ifadeyi taniyip yalniz yorumu atar. Emin olamadigi dosyaya dokunmaz.
 const SPACE = /\s+/y;

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Savasta tesislere otomatik hasar (docs/SPEC-v36.md 4). Saf modul: DOM, ag, disk,
+// Nomos: kurgusal Model BM kriz haritasi. Savasta tesislere otomatik hasar (docs/SPEC-v36.md 4). Saf modul: DOM, ag, disk,
 // saat ya da Math.random yok. Rakamlar oyun dengesidir, gercek bir yikim modeli degildir. Zararsiz kod.
 //
 // Iki yol ayni rapor alanina yazar (report.facilities, en cok FACILITY_ROWS_MAX satir):
@@ -49,7 +49,7 @@ const hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 // Haritadaki tesis: ekonomisi olan ikon (birlik ikonu da olabilir)
 export const isFacility = (it) => !!it && it.type === 'marker' && isObj(it.economy);
 
-// SPEC-v44 1.3 (U14): birliksiz yerlesim ikonu (baskent, sehir, sehir merkezi, ev; My Maps ve Zorby glifleri) da uzaktan vurusun hedefidir.
+// SPEC-v44 1.3 (U14): birliksiz yerlesim ikonu (baskent, sehir, sehir merkezi, ev; My Maps ve Nomos glifleri) da uzaktan vurusun hedefidir.
 // Kendisi hasar almaz; yalniz sivil kayip ve cevredeki tesisler hesaplanir. Tesis olan yerlesim (economy) tesistir
 const SETTLEMENT_ICONS = new Set(['zm:capital', 'mm:1546', 'mm:1547', 'mm:1603', 'mmo:223', 'mmo:225', 'mmo:227', 'mmo:229', 'mmo:835', 'mmo:1037']);
 export const isSettlement = (it) => !!it && it.type === 'marker' && !isFacility(it) && !isObj(it.command) && isObj(it.icon) && SETTLEMENT_ICONS.has(it.icon.key);

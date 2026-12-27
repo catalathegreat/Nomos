@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Haritadan gorunum okuma ve gorunume gitme (SPEC-v15 2).
+// Nomos: kurgusal Model BM kriz haritasi. Haritadan gorunum okuma ve gorunume gitme (SPEC-v15 2).
 // "Benim bolgem", kayitli gorunumler ve bultenin "Haritada goster" dugmesi ayni iki yardimciyi kullanir: ham
 // map.getZoom() (7.5, 20.5 gibi) dogrudan sunucuya gitmez, ucuslar hareket azaltma tercihine uyar.
 

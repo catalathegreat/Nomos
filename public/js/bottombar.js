@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Telefonda alt sekme cubugu (SPEC-v15 7). E kolu doldurur.
+// Nomos: kurgusal Model BM kriz haritasi. Telefonda alt sekme cubugu (SPEC-v15 7). E kolu doldurur.
 // Delege ve gozlemci icin 720 pikselden dar ekranda altta iki buyuk sekme: Harita ve Gelismeler. Zararsiz arayuz kodu.
 //
 // Cubuk #screen-app izgarasinin 8. satiridir (bottombar.css), sabit konumlu degildir: #map-wrap icindeki her sey

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Cephe arazi iscisi (SPEC-v26 4.3, SPEC-v27 2.3). Buyuk
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Cephe arazi iscisi (SPEC-v26 4.3, SPEC-v27 2.3). Buyuk
 // catismanin yakin ciftlerinin gorus hatti hesabi ana is parcacigini tutmasin ve cekirdekler arasinda bolunsun diye burada kosar.
 // workerData { zoom, cities: [{ lat, lng }], countries: { flat } (paylasilan bellekte duz ulke dizileri) | { path } (isci dosyayi
 // kendisi okur) | null (veri yok) }. Ilk mesaj dosemeler: { tiles: [[anahtar, width, height, SharedArrayBuffer]], missing: [anahtar] }

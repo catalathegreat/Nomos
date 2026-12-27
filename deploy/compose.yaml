@@ -1,8 +1,8 @@
-# Zorby Map yayin kurulumu: uygulama + Caddy (otomatik HTTPS). Ayrintili rehber: docs/YAYIN.md
+# Nomos yayin kurulumu: uygulama + Caddy (otomatik HTTPS). Ayrintili rehber: docs/YAYIN.md
 # Kullanim (sunucuda, bu klasorde): cp ornek.env .env ; .env'i duzenle ; docker compose up -d --build
 # Uygulama portu disariya ACILMAZ (ports yok): yalniz Caddy 80/443 dinler. Bu yuzden TRUST_PROXY=1 guvenlidir.
-# Proje adi sabit: birim adlari zorby_zorby-data, zorby_caddy-data (yedek betigi ve rehber bu adlari kullanir)
-name: zorby
+# Proje adi sabit: birim adlari nomos_nomos-data, nomos_caddy-data (yedek betigi ve rehber bu adlari kullanir)
+name: nomos
 
 services:
   app:
@@ -12,15 +12,15 @@ services:
     restart: unless-stopped
     environment:
       TRUST_PROXY: "1"
-      ZORBY_PUBLIC_URL: "https://${ZORBY_DOMAIN:?ZORBY_DOMAIN .env dosyasinda yazili olmali}"
-      ZORBY_SETUP_KEY: "${ZORBY_SETUP_KEY:?ZORBY_SETUP_KEY .env dosyasinda yazili olmali}"
-      ZORBY_WAR_HEAP_MB: "${ZORBY_WAR_HEAP_MB:-512}"
-      ZORBY_TERRAIN_CACHE_MB: "${ZORBY_TERRAIN_CACHE_MB:-512}"
-      ZORBY_SOCKET_MAX_MB: "${ZORBY_SOCKET_MAX_MB:-25}"
+      NOMOS_PUBLIC_URL: "https://${NOMOS_DOMAIN:?NOMOS_DOMAIN .env dosyasinda yazili olmali}"
+      NOMOS_SETUP_KEY: "${NOMOS_SETUP_KEY:?NOMOS_SETUP_KEY .env dosyasinda yazili olmali}"
+      NOMOS_WAR_HEAP_MB: "${NOMOS_WAR_HEAP_MB:-512}"
+      NOMOS_TERRAIN_CACHE_MB: "${NOMOS_TERRAIN_CACHE_MB:-512}"
+      NOMOS_SOCKET_MAX_MB: "${NOMOS_SOCKET_MAX_MB:-25}"
       # Bostaki komite 30 dk sonra bellekten cikar, ilk erisimde diskten yuklenir (0 = kapali; docs/YAYIN.md 8)
-      ZORBY_IDLE_UNLOAD_MIN: "${ZORBY_IDLE_UNLOAD_MIN:-30}"
+      NOMOS_IDLE_UNLOAD_MIN: "${NOMOS_IDLE_UNLOAD_MIN:-30}"
     volumes:
-      - zorby-data:/data
+      - nomos-data:/data
     # Kapanista son kayit ve yedek yazilir; Docker'in 10 sn'lik varsayilani kisa kalabilir
     stop_grace_period: 30s
     logging:
@@ -39,7 +39,7 @@ services:
       - "443:443"
       - "443:443/udp"
     environment:
-      ZORBY_DOMAIN: "${ZORBY_DOMAIN}"
+      NOMOS_DOMAIN: "${NOMOS_DOMAIN}"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
@@ -51,6 +51,6 @@ services:
         max-file: "3"
 
 volumes:
-  zorby-data:
+  nomos-data:
   caddy-data:
   caddy-config:

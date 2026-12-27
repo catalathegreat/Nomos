@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24: iki tarafin iliskisi dort yazili dugmedir
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24: iki tarafin iliskisi dort yazili dugmedir
 // (docs/tasarim-v24/taraf-tasarim.md 7). Ayni parca pencere, kart ayrintisi ve Savas > Taraflar ve iliskileri icindir.
 // Hicbir iliskinin rengi yoktur; secili olan cerceve ve kalin yaziyla ayrilir.
 import { el } from '../ui.js';

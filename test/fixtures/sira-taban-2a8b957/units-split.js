@@ -1,6 +1,6 @@
 // SPEC-v27 1.3 bekcisi: 2a8b957'deki shared/units-split.js dosyasinin donmus kopyasi; yalniz ice aktarma yollari degisti (sira kurali
 // disindaki moduller ../../../shared'den). Eslestirilmis testler v26 sonucunu ayni islemlerle bu kopyadan alir. Degistirme.
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlik bolme (docs/SPEC-v25.md 2.2, 2.5, 3).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlik bolme (docs/SPEC-v25.md 2.2, 2.5, 3).
 // Onizleme (istemci) ve sunucu ayni islevleri kullanir. Saf kod; hicbir islev firlatmaz. Sayilar oyun puanidir.
 import { CREATE_MANY_MAX, fnv1a32, round6 } from '../../../shared/move.js';
 import { ECHELONS, LIMITS, normalizeVisibility } from '../../../shared/schema.js';

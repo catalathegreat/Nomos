@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Ülkeleri kur" penceresi (docs/SPEC-v42.md 2.1): komitenin ulkeleri
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Ülkeleri kur" penceresi (docs/SPEC-v42.md 2.1): komitenin ulkeleri
 // tek pencerede, tek islemle (gov:setup) kurulur. Adaylar haritadan kendiliginden gelir: adi bir ulkeyle ayni olan taraf, birlik ya da tesis olan
 // ulke, il ya da sinir degisikligi, devlet ogesi; aramayla her ulke eklenir. Her ulke bir karo; tip, buyukluk ve oynayan taraf dokununca
 // degisir. SPEC-v43 2.1: resmi verisi olan ulke "Gerçek veri" secili gelir (nufusu ve GSYIH'si karoda yazar), otekilerde hazir secim aynidir:

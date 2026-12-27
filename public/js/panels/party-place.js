@@ -1,9 +1,9 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24 "Birlik koy" (docs/tasarim-v24/akis.md 4.7):
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24 "Birlik koy" (docs/tasarim-v24/akis.md 4.7):
 // kart dugmesi isaret aracini taraf baglamiyla acar; konan ikon tarafin renginde, factionId ile ve yalniz o tarafin
 // girislerine acik dogar. Baglam haritada yazili cipte durur (kim gorecek secilir, × cikar) ve arac birakilinca biter.
 // Yalniz Kriz Masasinin kendi gorunumunde. Kimlikler konma aninda guncel karttan okunur (shared/party.js partyCards).
 // SPEC-v37 2: her isaret koyusta (arac cubugu, sag tik, Shift+tik) taraf sorulur, renk sorulmaz. Secicide ordulu taraflarin
-// cipleri ve "Tarafsiz"; son secilen taraf 'zorby.lastParty'. Secilen tarafla ikon factionId ve tarafin rengiyle dogar,
+// cipleri ve "Tarafsiz"; son secilen taraf 'nomos.lastParty'. Secilen tarafla ikon factionId ve tarafin rengiyle dogar,
 // gorunurluk olagan aracta katmandan (bugunku gibi; secicinin "Kimler görebilir?" satirindan degisir), "Birlik koy"da "Yalniz bu taraf". Tarafsiz ikon notr gri. Delegeye
 // hicbir sey sorulmaz: ikonun rengi kendi rengi (me.color), factionId yok.
 import { el } from '../ui.js';
@@ -22,7 +22,7 @@ let choice = null;
 // SPEC-v49 P-3: olagan aracta "Yalniz bu taraf" denen taraflar (bu sekmede; secicideki satirda hep yazar). Hazir hal katman gibi (SPEC-v37 2.4)
 const onlyOwn = new Set();
 const visOf = (fid) => (placing ? placing.vis : onlyOwn.has(fid) ? 'party' : 'layer');
-const LAST_PARTY_KEY = 'zorby.lastParty';
+const LAST_PARTY_KEY = 'nomos.lastParty';
 // Tarafsiz ikonun notr grisi (icons.js NEUTRAL_PARTY_COLOR ile ayni; ikon modulunu burada yuklememek icin kopya)
 const NEUTRAL_PARTY_COLOR = '#64748b';
 const HEX6 = /^#[0-9a-fA-F]{6}$/;

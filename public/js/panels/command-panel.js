@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ozellikler panelindeki "Komutanlik" bolumu
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Ozellikler panelindeki "Komutanlik" bolumu
 // (docs/SPEC-v25.md 5.3e, 5.5, 5.13, 5.14). Bolumun butun icerigi panelData'dan kurulur; inspector.js yeniden cizim imzasini
 // commandSig ile ayni veriden alir. Masada duzenlenir; delegede, "Gozuyle bak"ta ve kayit onizlemesinde salt okunur.
 import { store } from '../store.js';
