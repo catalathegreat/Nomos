@@ -7,17 +7,17 @@ research_question: ""
 current_stage: experiments
 last_updated: "2026-12-27"
 
-app_root: nomos-map
+app_root: .   # plain JS app lives at repo root (manifest's old nomos-map/ prefix was stale)
 runtime:
   node: "^22.15.0 || >=23.5.0"
   package_manager: npm
   type: module
-  main: nomos-map/server/index.js
+  main: server/index.js
 
 scripts:
   start: node server/index.js
-  test: "node --import ./test/ortam-temiz.mjs --test \"test/*.test.js\" && node --import ./test/ortam-temiz.mjs --test --test-concurrency=1 \"test/basarim/*.test.js\""
-  paketle: node tools/paketle.mjs
+  test: "node --import ./test/yardimcilar/ortam-temiz.mjs --test \"test/v03-v10/*.test.js\" --test \"test/v11-v20/*.test.js\" --test \"test/v21-v30/*.test.js\" --test \"test/v31-v40/*.test.js\" --test \"test/v41-v50/*.test.js\" --test \"test/diger/*.test.js\" && node --import ./test/yardimcilar/ortam-temiz.mjs --test --test-concurrency=1 \"test/basarim/*.test.js\""
+  paketle: node tools/uretim/paketle.mjs
   duman: node tools/duman/kos.mjs
 
 dependencies:
@@ -30,13 +30,13 @@ dev_dependencies:
   - socket.io-client
 
 entrypoints:
-  - nomos-map/server/index.js        # server entry (http + socket.io)
-  - nomos-map/shared/schema.js       # shared data schema + normalization (server + browser)
-  - nomos-map/shared/era.js          # era switch + BC date conversion
-  - nomos-map/tools/import-mapset.mjs # custom map set importer
-  - nomos-map/tools/katalog_uret.mjs  # unit catalogue generator
-  - nomos-map/tools/komsular.mjs      # land neighbours generator
-  - nomos-map/tools/il-payi.mjs       # province share generator
+  - server/index.js        # server entry (http + socket.io)
+  - shared/schema.js       # shared data schema + normalization (server + browser)
+  - shared/era.js          # era switch + BC date conversion
+  - tools/veri/import-mapset.mjs # custom map set importer
+  - tools/uretim/katalog_uret.mjs  # unit catalogue generator
+  - tools/uretim/komsular.mjs      # land neighbours generator
+  - tools/veri/il-payi.mjs       # province share generator
 
 key_modules:
   shared/era.js: Era switch (modern/ancient). Stored-year offset for BC dates: stored = 2401 - BC year (200 BC = 2201). Never apply offset to real clock timestamps.
