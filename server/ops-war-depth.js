@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Savas derinlestirme islemleri (SPEC-v6 3; SPEC-v18 7 ile server/ops.js'ten
+// Nomos: kurgusal Model BM kriz haritasi. Savas derinlestirme islemleri (SPEC-v6 3; SPEC-v18 7 ile server/ops.js'ten
 // tasindi): onarim, iyilesme, ikmal, denge, istihbarat acma, kapama ve tarama. Hepsi yalniz Kriz Masasi. Zararsiz kod.
 import {
   normalizeVisibility, LIMITS, normalizeBalance, storedBalance, NEW_SESSION_BALANCE, normalizeGameDate, normalizeParties, normalizeForces,

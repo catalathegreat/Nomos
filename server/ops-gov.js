@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi. Hukumet karti islemleri (docs/SPEC-v35.md 1.6, 3):
+// Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi. Hukumet karti islemleri (docs/SPEC-v35.md 1.6, 3):
 // gov:update, gov:reset, gov:settle, gov:fromHere, gov:ledger. Hepsi yalniz Kriz Masasi (delegeler emir veremez; kart ve kasa Kriz Masasinin).
 // SPEC-v36 5: kasa kendiliginden islenir. Kart oyun tarihi varken dogarsa o gunden baslar; oyun tarihi ileri alininca (session:update)
 // ayni islemde butun kartlar yeni tarihe kadar islenir (planSettleOnDate, commitSettleOnDate). Elle gov:settle yedek olarak kalir.

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Komutanlik agacinin istemci modeli (docs/SPEC-v25.md 5.4d,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Komutanlik agacinin istemci modeli (docs/SPEC-v25.md 5.4d,
 // 5.5, 5.8, 5.13, 5.14): masada (kayit onizlemesinde o kaydin) ham ogelerinden, delegede ve "Gozuyle bak"ta yalniz
 // store.view().commands listesinden. Cizim yok; agac, panel, cizgiler ve eylemler ayni modeli okur. Veri degistirmez.
 import { store } from './store.js';

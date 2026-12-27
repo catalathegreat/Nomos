@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s06: kayit noktasi ve oynatici.
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s06: kayit noktasi ve oynatici.
 # Kriz Masasi Gecmis sekmesinden iki kayit noktasi alir (arada haritada bir degisiklik), "Kayitlari oynat" ile
 # oynaticiyi acar. Olcut: serit "(1/2)"; onizlemede yazma araclari pasif; "Sonraki" ile "(2/2)", sonra "Simdi"; "Cik"
 # ile oynatici kapanir ve yazma araclari geri gelir. Sonra ilk kayda donulur: o an bagli olmayan delege ve oteki masa sonraki
@@ -94,7 +94,7 @@ def donus_haberi(o, masa):
     ozet = lambda gun: s.locator('.toast', has_text=re.compile(f'^{gun}: ')).filter(has=s.locator('.toast-action'))
     masa.evaluate("""() => Promise.all([import('/js/api.js'), import('/js/gov-model.js')]).then(([a, M]) =>
       a.op('gov:update', { id: 'BWA', patch: M.setupPatch({ kind: 'middle', size: 'm', currency: 'USD' }) }))""")
-    s.wait_for_function("() => window.zorbyStore.raw.govs.BWA")
+    s.wait_for_function("() => window.nomosStore.raw.govs.BWA")
     ortak.bekle(s, lambda: not s.evaluate("() => import('/js/eco-notify.js').then((m) => m.ecoNotifyBusy())"), ne='toplama penceresi kapandı / the collecting window closed')
     ilerle('2032-01-01')
     kayit = masa.evaluate("() => import('/js/api.js').then((m) => m.op('snapshot:create', { name: 'Ocak' })).then((r) => r.snapshot.id)")

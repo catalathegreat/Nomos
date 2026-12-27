@@ -1,4 +1,4 @@
-/* Zorby Map: kurgusal Model BM kriz haritasi. Gelismeler sekmesinde "Dunya" bolumu (docs/SPEC-v38.md kisim 2.1,
+/* Nomos: kurgusal Model BM kriz haritasi. Gelismeler sekmesinde "Dunya" bolumu (docs/SPEC-v38.md kisim 2.1,
    public/js/world-panel.js): ulke durumu karolari (tablo degil), siralama dugmeleri ve sessiz haber akisi. Karonun sol kenari ve
    bayragi ulkenin haritadaki rengidir (sistemden gelir, sorulmaz); istikrarin iyi/kotu yonu yesil/sari/kirmizi, her zaman yazi ve
    okla (gov.css belirtecleri). SPEC-v39 7.6: bolumun "Ülkeler / Kurlar" sekmeleri, kur tahtasi (public/js/fx-panel.js: satirlar, "Kuru

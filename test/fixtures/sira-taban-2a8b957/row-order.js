@@ -1,6 +1,6 @@
 // SPEC-v27 1.6 bekcisi: 2a8b957'deki shared/row-order.js dosyasinin donmus kopyasi (degisiklik yok). v26 bolmesinin sira kaydini
 // (komutanligin command.order'i) testte birebir uretmek icin (test/v27-satir-sirasi.test.js, v26 parcalari). Degistirme.
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlik satirlarinin sirasi (docs/SPEC-v26.md 3).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlik satirlarinin sirasi (docs/SPEC-v26.md 3).
 // Bolme ve birlestirme ayni islevleri kullanir; onizleme (istemci) ve sunucu ayni sonucu verir. Saf kod; hicbir islev firlatmaz,
 // hicbir modulu ice aktarmaz. Sayilar oyun puanidir.
 //

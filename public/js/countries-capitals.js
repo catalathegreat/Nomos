@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Baskent kurali, baskent secici ve haritada nokta secimi
+// Nomos: kurgusal Model BM kriz haritasi. Baskent kurali, baskent secici ve haritada nokta secimi
 // (v19: public/js/countries.js'ten tasindi). Zararsiz arayuz kodu.
 import { t, pick, getLang } from '/shared/i18n.js';
 import { getPlaces } from './map.js';

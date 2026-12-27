@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Rota modullerinin ortak yardimcilari (SPEC-v17 2.1, U-10, U-11).
+// Nomos: kurgusal Model BM kriz haritasi. Rota modullerinin ortak yardimcilari (SPEC-v17 2.1, U-10, U-11).
 // Yeni sunucu modulleri (server/template.js, server/round-read.js, server/chronicle.js) routes.js'i ice aktarmaz;
 // ihtiyaclarini createRoutes kapanisindaki deps nesnesinden alir. Bu dosya da routes.js'i ice aktarmaz: HttpError
 // cagirandan gelir (dongu olmasin).

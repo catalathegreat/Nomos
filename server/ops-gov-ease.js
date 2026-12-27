@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Borcu yapilandirma (docs/SPEC-v46.md, Y9): gov:ease { id }. Yalniz Kriz Masasi,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Borcu yapilandirma (docs/SPEC-v46.md, Y9): gov:ease { id }. Yalniz Kriz Masasi,
 // yalniz borcunu odeyemeyen ulkede; tek islem, tek geri al. Dis kalemlerin faizi yariya iner ve vadesi EASE_YEARS uzar (alacakli ulkenin alacagi ayni
 // kalemdir: onun aylik faizi de yariya iner), eksi kasa faizi yariya inen ic borca yazilir, ulke o gun yeniden oder sayilir. Butun rakamlar oyun verisidir.
 import { normalizeGameDate } from '../shared/schema.js';

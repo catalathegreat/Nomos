@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Gorunum islemleri (SPEC-v15 5).
+// Nomos: kurgusal Model BM kriz haritasi. Gorunum islemleri (SPEC-v15 5).
 // profile:homeView (tarafin acilis gorunumu) ve view:save / view:update / view:delete (Kriz Masasinin kayitli
 // gorunumleri). Hepsi yalniz Kriz Masasi (admin: true), geri al sinifi 'no' (server/undo.js).
 //

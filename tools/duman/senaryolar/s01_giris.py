@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s01: giris.
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s01: giris.
 # Giris ekraninda "Yeni oturum olustur" kartindan komite acilir, kod ekrani, "Haritayi ac"; ayri baglamda demo koduyla
 # delege katilir. Olcut: kod 8 karakter (22 Kasim 2026, R-3), uygulama kabugu gorunur, giris 3 sn altinda.
 import re

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Hesap menusu (v19 ile public/js/main.js'ten tasindi): disa aktarma,
+// Nomos: kurgusal Model BM kriz haritasi. Hesap menusu (v19 ile public/js/main.js'ten tasindi): disa aktarma,
 // ikon onbellegi, komiteyi arsivle/sil, kisayol listesi. Zararsiz kod.
 import { store } from './store.js';
 import { op, loadAuth } from './api.js';
@@ -18,8 +18,8 @@ let prefetchRunning = false;
 
 function slug(s) {
   const map = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', Ç: 'c', Ğ: 'g', İ: 'i', Ö: 'o', Ş: 's', Ü: 'u' };
-  return String(s || 'zorby-map').replace(/[çğıöşüÇĞİÖŞÜ]/g, (c) => map[c]).toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'zorby-map';
+  return String(s || 'nomos-map').replace(/[çğıöşüÇĞİÖŞÜ]/g, (c) => map[c]).toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'nomos-map';
 }
 
 function stamp() {
@@ -427,7 +427,7 @@ export function renderUserMenu() {
       // gorunur, otekiler "Oteki dosya islemleri" altinda; kollarin 'file' satirlari (sablon, kronoloji) da oradadir
       { section: t('Dosya · My Maps uyumlu', 'File · My Maps compatible'), group: true },
       admin && {
-        label: t('Proje dosyasını indir (.zorby)…', 'Download project file (.zorby)…'), icon: 'save', hint: t('tam yedek', 'full backup'),
+        label: t('Proje dosyasını indir (.nomos)…', 'Download project file (.nomos)…'), icon: 'save', hint: t('tam yedek', 'full backup'),
         onClick: exportProject,
       },
       // SPEC-v14 6: herkes yazdirir (delege, gozlemci, Kriz Masasi); gorunen ne ise o basilir. Baglanti yokken de acik.

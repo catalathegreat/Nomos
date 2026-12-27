@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. Basarim asamasinin (test/basarim/, npm test'in
+// Nomos: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. Basarim asamasinin (test/basarim/, npm test'in
 // ikinci, seri asamasi) ortak yardimcilari. Bu dosya test degildir: "test/basarim/*.test.js" glob'una girmez.
 //
 // Basarim testlerinin sozlesmesi "makine bosken duvar saati" (SPEC-v26 4.4, SPEC-v27 2.5, SPEC-v29 kabul 12). Paralel

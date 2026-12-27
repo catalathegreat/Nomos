@@ -1802,7 +1802,7 @@ export function highlightOnAttach(type, lit, wasLit) {
   return !!(lit || wasLit);
 }
 
-// K-14: grup surukleme suruyor mu (multisel-drag.js'in disa acik durumu: window.zorbyMultiDrag.state). Birakistan
+// K-14: grup surukleme suruyor mu (multisel-drag.js'in disa acik durumu: window.nomosMultiDrag.state). Birakistan
 // sonra (yanit beklenirken) durum bostur: yeni yerinde cizilen ogeler soluk dogmaz.
 export function groupDragFades(state) {
   return !!(state && state.kind === 'drag' && state.active && !state.blocked && !state.cancelled);
@@ -1836,7 +1836,7 @@ function attachEntry(entry) {
   const lit = isSelected(id);
   if (highlightOnAttach(entry.item.type, lit, entry.lit)) setHighlight(entry, lit);
   applyCollideState(entry); // SPEC-v33 3.6: yeniden eklenen ad ve rozet son sonucla (boyamadan once)
-  if (lit && store.isInMulti(id) && groupDragFades(window.zorbyMultiDrag && window.zorbyMultiDrag.state)) fadeLate(itemNodes(id));
+  if (lit && store.isInMulti(id) && groupDragFades(window.nomosMultiDrag && window.nomosMultiDrag.state)) fadeLate(itemNodes(id));
 }
 
 function detachEntry(entry) {

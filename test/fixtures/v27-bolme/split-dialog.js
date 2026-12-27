@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Birligi bol" penceresi (docs/SPEC-v25.md 3, 7.5).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Birligi bol" penceresi (docs/SPEC-v25.md 3, 7.5).
 // Onizleme sunucuyla ayni islevden gelir (shared/units-split.js splitItem); istek plani ve damgayi (expect) tasir, sayilari tasimaz.
 // Sayilar oyun puanidir. Saf islevler (satirlar, kaliplar, hazir boyutlar, uyarilar) Node testinde dogrudan sinanir.
 import { store } from './store.js';
@@ -20,7 +20,7 @@ import { SPLIT_MAX, SPLIT_ROWS_MAX, openNames, planSizes, splitItem, spotsStamp,
 // 3.10: parcalar arasi onerilen aralik (ekranda). K2 (gecis 2): 44 px'te 36 px ikonun ustundeki rozet komsu ikona biniyordu;
 // 60 px altigen dizilimde dikey komsuyu 52 px uzakta tutar (ikon + rozet + pay)
 export const SPREAD_PX = 60;
-const SIZES_KEY = 'zorby.splitSizes';
+const SIZES_KEY = 'nomos.splitSizes';
 // Hazir boyutlar (duzenlenebilir), buyukten kucuge. Anahtar hem rozet (ECHELONS) hem komutanlik seviyesidir
 export const SIZE_DEFAULTS = Object.freeze({ corps: 30000, division: 10000, brigade: 3000, regiment: 1000, battalion: 500, platoon: 300 });
 const SIZE_KEYS = Object.keys(SIZE_DEFAULTS);

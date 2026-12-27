@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlik eylemleri kaydi (docs/SPEC-v25.md 7.2, 7.3, 12.2).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlik eylemleri kaydi (docs/SPEC-v25.md 7.2, 7.3, 12.2).
 // Yaprak modul (ice aktarmasi yok): panels/forces.js de okur. Kollar registerUnitAction'i unit-actions.js'ten alir.
 
 const actions = new Map(); // id -> { id, order, build }

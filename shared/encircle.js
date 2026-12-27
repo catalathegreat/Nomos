@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Cevrilen birlikler (docs/SPEC-v46.md, O11): haritadan hesaplanir,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Cevrilen birlikler (docs/SPEC-v46.md, O11): haritadan hesaplanir,
 // hicbir sey yazmaz; ikmali kesmek Kriz Masasinin dugmesidir. Yalniz masada calisir (gizli dusman da sayilir). Saf modul.
 // Kural: 30 km icinde dort yonun en az ucunde dusman kara birligi var, dusmanin gucu cevredeki dostlarinkinden buyuk ve disariyla bagi yok:
 // cevrilmemis bir dost birlik yakindaysa yol aciktir. Birlikte cevrilen dostlar (cep) birbirini kurtarmaz.

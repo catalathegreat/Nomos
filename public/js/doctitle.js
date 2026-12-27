@@ -1,7 +1,7 @@
-// Sekme basligi (SPEC-v14 4.2): "(2) Komite adi · Zorby Map". Kurgusal Model BM kriz haritasi; zararsiz arayuz kodu.
+// Sekme basligi (SPEC-v14 4.2): "(2) Komite adi · Nomos". Kurgusal Model BM kriz haritasi; zararsiz arayuz kodu.
 // document.title'a yalniz bu dosya yazar. Sayinin tek kaynagi sol sekme rozetidir: Gelismeler paneli paintBadge
 // sonunda store.emit('unreadCount', n) yayar, burada dinlenir; baslik ayri hesap yapmaz. Sunum kipinde sayi yok
-// (projeksiyonda sekme gorunurse "okunmamis" salona anlam tasimaz). Giris ekraninda yalniz "Zorby Map".
+// (projeksiyonda sekme gorunurse "okunmamis" salona anlam tasimaz). Giris ekraninda yalniz "Nomos".
 import { APP_NAME } from '/shared/schema.js';
 import { store } from './store.js';
 

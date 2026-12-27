@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24: toplu taraf ekleme onizlemesi (docs/
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24: toplu taraf ekleme onizlemesi (docs/
 // tasarim-v24/taraf-tasarim.md 10) ve girissiz ordulara toplu giris (11, sablondan gelen komite). Satir kurali shared/
 // party.js bulkRows ve armyRows'ta. Satir basina bir party:create, sonra tek faction:relations. Hatali satir otekileri
 // durdurmaz ve kutuda kalir; birikmis girisler pencere hangi yoldan kapanirsa kapansin cagirana doner (sifre kaybolmaz).

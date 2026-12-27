@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v17 B: tur oynaticisinin saf cekirdegi (DOM yok, store yok).
+// Nomos: kurgusal Model BM kriz haritasi. SPEC-v17 B: tur oynaticisinin saf cekirdegi (DOM yok, store yok).
 // Node testinde dogrudan sinanir. Icerik:
 // - composeRoundState(raw, data): canli durum + turun harita verisi (onizleme gorunumunun tabani). raw degismez.
 // - publicRoundView(raw, data): sunumdaki onizleme (K-4). Turda herkese acik VE canlida ayni kimlik varsa canlida da

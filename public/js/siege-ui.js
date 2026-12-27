@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Isgal ve abluka ekran parcalari (docs/SPEC-v41.md 4.5, 4.6):
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Isgal ve abluka ekran parcalari (docs/SPEC-v41.md 4.5, 4.6):
 // ikon panelindeki durum kutusu ("Isgal altinda", nedeni, gelire etkisi, "Isgal edildi say", "Çevredeki birlikler etkilesin") ve ulke
 // penceresindeki ozet serit. Yazim panelden gelen write ile (writeEconomy: butun economy alani, nearby korunur). Delege yalniz kendi
 // kopyasinda yazani okur: birlik adi ve oneri yalniz Kriz Masasinda.

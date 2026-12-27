@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s30: klavye kisayollari (SPEC-v25 8).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s30: klavye kisayollari (SPEC-v25 8).
 # Kriz Masasi: arac cubugunda Olc'ten sonra "Coklu sec" (Q ile acilir); 6 haritayi uzaklastirmaz, + yakinlastirir; iki birlik secilir,
 # Ctrl+3 ile gruba atanir, secim temizlenince 3 grubu geri secer; ok secimi kaydirir, Ctrl+Z geri alir; hesap menusu acikken M araci
 # degistirmez; sol sekmeye odakliyken F hedef secme kipini acar, Esc kapatir ve secim kalir; / arama kutusuna gider, Esc haritaya
@@ -10,7 +10,7 @@ from ortak import SenaryoHatasi
 
 KUR_JS = """async () => {
   const { op } = await import('/js/api.js');
-  const s = window.zorbyStore;
+  const s = window.nomosStore;
   const layer = s.raw.layers.find((l) => !l.locked).id;
   const T = s.raw.unitTypes.find((u) => u.category === 'infantry').id;
   const f = s.raw.factions[0];
@@ -31,8 +31,8 @@ NOKTA_JS = """(baslik) => {
   const r = n.getBoundingClientRect();
   return [r.left + r.width / 2, r.top - 14];
 }"""
-SECIM_JS = 'zorbyStore.selectedItemIds().length'
-KONUM_JS = '(id) => zorbyStore.rawItem(id).geometry.coordinates[0]'
+SECIM_JS = 'nomosStore.selectedItemIds().length'
+KONUM_JS = '(id) => nomosStore.rawItem(id).geometry.coordinates[0]'
 
 
 def nokta(sayfa, baslik):
@@ -97,11 +97,11 @@ def kos(o):
 
     # v49 H-5, H-10: yarim cizimde Ctrl+Z ve Backspace son noktayi alir; haritaya ve secili ogeye dokunmaz
     nokta_say = "document.querySelectorAll('.leaflet-zMeasure-pane .marker-icon:not(.cursor-marker)').length"
-    oge = masa.evaluate('zorbyStore.raw.items.length')
-    adim = masa.evaluate('zorbyStore.history.undo')
+    oge = masa.evaluate('nomosStore.raw.items.length')
+    adim = masa.evaluate('nomosStore.history.undo')
     harita.focus()
     masa.keyboard.press('l')
-    ortak.bekle(masa, lambda: masa.evaluate('zorbyStore.tool') == 'line', ne='L çizgi aracı')
+    ortak.bekle(masa, lambda: masa.evaluate('nomosStore.tool') == 'line', ne='L çizgi aracı')
     kutu = harita.bounding_box()
     for i, (dx, dy) in enumerate(((0.12, 0.35), (0.2, 0.45), (0.28, 0.35)), 1):
         masa.mouse.click(kutu['x'] + kutu['width'] * dx, kutu['y'] + kutu['height'] * dy)
@@ -111,27 +111,27 @@ def kos(o):
     ortak.bekle(masa, lambda: masa.evaluate(nokta_say) == 1, ne='son iki nokta geri alındı / two points taken back')
     masa.keyboard.press('Control+z')
     ortak.bekle(masa, lambda: masa.evaluate(nokta_say) == 0, ne='nokta kalmadı / no points left')
-    esit('araç açık / tool still on', masa.evaluate('zorbyStore.tool'), 'line')
-    esit('harita değişmedi / map unchanged', [masa.evaluate('zorbyStore.raw.items.length'), masa.evaluate('zorbyStore.history.undo')], [oge, adim])
+    esit('araç açık / tool still on', masa.evaluate('nomosStore.tool'), 'line')
+    esit('harita değişmedi / map unchanged', [masa.evaluate('nomosStore.raw.items.length'), masa.evaluate('nomosStore.history.undo')], [oge, adim])
     masa.keyboard.press('Escape')
     # araç seçimi bıraktı; "3" az önceki basışa yakın olduğundan odaklama sayılabilir, seçim doğrudan kurulur
-    masa.evaluate('(ids) => zorbyStore.selectMany(ids)', ids[:2])
+    masa.evaluate('(ids) => nomosStore.selectMany(ids)', ids[:2])
     ortak.bekle(masa, lambda: masa.evaluate(SECIM_JS) == 2, ne='iki birlik yine seçili / two units selected again')
 
     # 8.2a: hesap menusu acikken M araci degistirmez
     masa.locator('#user-menu .user-btn').click()
     masa.locator('div.menu-pop[role=menu]').wait_for()
     masa.keyboard.press('m')
-    esit('menüde M / M in the menu', masa.evaluate('zorbyStore.tool'), 'select')
+    esit('menüde M / M in the menu', masa.evaluate('nomosStore.tool'), 'select')
     masa.keyboard.press('Escape')
 
     # 8.2b: sol sekmeye odakliyken F; Esc kipi kapatir, secim kalir
     masa.locator('#left-tabs [data-tab="layers"]').click()
     masa.keyboard.press('f')
-    ortak.bekle(masa, lambda: masa.evaluate("zorbyStore.pick && zorbyStore.pick.mode") == 'attack', ne='F hedef seçme kipi')
+    ortak.bekle(masa, lambda: masa.evaluate("nomosStore.pick && nomosStore.pick.mode") == 'attack', ne='F hedef seçme kipi')
     masa.locator('.zm-pickbar:not([hidden])').wait_for()
     masa.keyboard.press('Escape')
-    ortak.bekle(masa, lambda: masa.evaluate('zorbyStore.pick') is None, ne='Esc kipi kapattı')
+    ortak.bekle(masa, lambda: masa.evaluate('nomosStore.pick') is None, ne='Esc kipi kapattı')
     esit('seçim kaldı / selection kept', masa.evaluate(SECIM_JS), 2)
 
     # 8.4 /: arama; Esc haritaya

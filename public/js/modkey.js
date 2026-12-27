@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Degistirici tusun gorunen adi (docs/SPEC-v25.md 8.4,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Degistirici tusun gorunen adi (docs/SPEC-v25.md 8.4,
 // 8.5): butun ipuclari ve bildirimler bunu kullanir. Yaprak modul (ice aktarmasi yok); shortcuts.js yeniden disa aktarir.
 
 export function isMac() {
@@ -12,7 +12,7 @@ export function modLabel() {
 }
 
 // SPEC-v25 8.3 "Tek tuslu kisayollar": tarayici basina; kapaliyken harf, rakam, / + - ? ve okla kaydirma calismaz (WCAG 2.1.4)
-const SINGLE_KEY = 'zorby.singleKeys';
+const SINGLE_KEY = 'nomos.singleKeys';
 export function singleKeysOn() {
   try { return localStorage.getItem(SINGLE_KEY) !== 'off'; } catch { return true; }
 }

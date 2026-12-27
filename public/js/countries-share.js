@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Toprak aktar, Il aktar ve Bol pencerelerindeki "Ulke durumu da
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Toprak aktar, Il aktar ve Bol pencerelerindeki "Ulke durumu da
 // paylasilsin" bolumu ve kaydi (docs/SPEC-v41.md 4, SPEC-v46.md 2). Payi sunucu haritadan bulur: pencere ayni hesabi sorar (gov:land), tutarlari
 // sunucuyla ayni saf islevle gosterir (shared/gov-share.js; para listesini de getirdigi icin yalniz pencere acilinca yuklenir). Kayda payin kendisi
 // yazilmaz; yalniz masanin elle degistirdigi (kaydirici, kapali kutu, sarsinti) not olarak gider. Delegelere acik ulkede not ulkenin

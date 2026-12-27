@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s55: topragim (SPEC-v46 2, 3)
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s55: topragim (SPEC-v46 2, 3)
 #  - isgal: Suriye tumeni Hatay'da: il uc girisin haritasinda taranir; il paneli kimin tuttugunu ve alinamayan vergiyi soyler; iki ulkenin
 #    penceresinde serit ve dokum satiri. Delegasyonun gormedigi birlik onun haritasinda ve parasinda gorunmez. Bir ay gecince kasaya yansir
 #  - il panelindeki "İli aktar → Suriye" pencereyi hazir aliciyla acar; yayinda nufus ve ekonomi toprakla gecer, tarama kalkar; tek Geri al
@@ -15,19 +15,19 @@ from secici import S, sec
 SIFRE = 'Duman-55-Deneme'
 HATAY = 'TUR-2289'
 ALAN = '[data-field="{}"]'
-NUFUS_JS = "() => Object.fromEntries(Object.entries(window.zorbyStore.raw.govs || {}).map(([k, g]) => [k, (g.econ && g.econ.population) || 0]))"
-KASA_JS = "(id) => window.zorbyStore.raw.govs[id].econ.budget"
-TASLAK_JS = "() => Object.values(window.zorbyStore.raw.countries || {}).some((c) => c.pending)"
+NUFUS_JS = "() => Object.fromEntries(Object.entries(window.nomosStore.raw.govs || {}).map(([k, g]) => [k, (g.econ && g.econ.population) || 0]))"
+KASA_JS = "(id) => window.nomosStore.raw.govs[id].econ.budget"
+TASLAK_JS = "() => Object.values(window.nomosStore.raw.countries || {}).some((c) => c.pending)"
 TARAMA_JS = "() => document.querySelectorAll('path.zm-held').length"
 GORUNUM_JS = "([lat, lng, z]) => import('/js/map.js').then((m) => { m.getMap().setView([lat, lng], z, { animate: false }); })"
 TABAN_JS = "() => import('/js/countries-core.js').then((m) => m.loadedBorderBase())"
-SEC_JS = "(id) => window.zorbyStore.select({ kind: 'country', id })"
+SEC_JS = "(id) => window.nomosStore.select({ kind: 'country', id })"
 DURUM_AC = "(id) => import('/js/gov-dialog.js').then((m) => { m.openGovDialog(id); })"
 DOGU_JS = "() => import('/js/countries-core.js').then(async (m) => { await m.ensureAdmin1('TUR'); return m.allLoadedProvinces().filter((f) => ['Van', 'Hakkari', 'Hakkâri', 'Bitlis'].includes(f.properties.name) || ['Van', 'Hakkari', 'Hakkâri', 'Bitlis'].includes(f.properties.nameTr)).map((f) => f.id); })"
 
 
 def resim(sayfa, ad):
-    klasor = os.environ.get('ZORBY_T_RESIM')
+    klasor = os.environ.get('NOMOS_T_RESIM')
     if klasor:
         sayfa.screenshot(path=os.path.join(klasor, f'{ad}.png'))
 
@@ -106,7 +106,7 @@ def kos(o):
     o.hazirla('islemler', {'islemler': [{'kind': 'item:update', 'id': tumen, 'patch': {'visibility': {'mode': 'custom', 'allowedProfiles': [suriyeli], 'allowedGroups': []}}}]})
     tarama(tur, 0, 'gizli birlik / hidden unit')
     ortak.bekle(masa, lambda: 'görmüyor: kaybı işlenmiyor' in kutu.inner_text(), ms=15000, ne='masa nedenini okur / the desk reads why')
-    if tur.evaluate("() => JSON.stringify(window.zorbyStore.raw.govs.TUR)").count('"held"') or sur.evaluate(TARAMA_JS) != 1:
+    if tur.evaluate("() => JSON.stringify(window.nomosStore.raw.govs.TUR)").count('"held"') or sur.evaluate(TARAMA_JS) != 1:
         raise SenaryoHatasi('gizli işgal sızdı ya da tutan görmüyor / the hidden occupation leaked or its holder cannot see it')
     o.hazirla('islemler', {'islemler': [{'kind': 'item:update', 'id': tumen, 'patch': {'visibility': {'mode': 'public'}}}]})
     tarama(tur, 1, 'yeniden açık / public again')
@@ -155,9 +155,9 @@ def kos(o):
     ortak.bekle(masa, lambda: '3 il → Van Cumhuriyeti 55' in p.locator(S['pencere_birincil']).inner_text() and not p.locator(S['pencere_birincil']).is_disabled(), ms=25000, ne='üç ilden yeni ülke / a new country from three provinces')
     p.locator(S['pencere_birincil']).click()
     p.wait_for(state='detached', timeout=20000)
-    yeni = ortak.bekle(masa, lambda: masa.evaluate("() => (window.zorbyStore.raw.items.find((i) => i.title === 'Van Cumhuriyeti 55') || {}).id || null"), ms=15000, ne='yeni ülke / new country')
+    yeni = ortak.bekle(masa, lambda: masa.evaluate("() => (window.nomosStore.raw.items.find((i) => i.title === 'Van Cumhuriyeti 55') || {}).id || null"), ms=15000, ne='yeni ülke / new country')
     yayinla(masa)
-    ortak.bekle(tur, lambda: yeni in tur.evaluate(NUFUS_JS) or tur.evaluate("(i) => window.zorbyStore.raw.items.some((x) => x.id === i)", yeni), ms=20000, ne='delege yeni ülkeyi görür / the delegate sees the new country')
+    ortak.bekle(tur, lambda: yeni in tur.evaluate(NUFUS_JS) or tur.evaluate("(i) => window.nomosStore.raw.items.some((x) => x.id === i)", yeni), ms=20000, ne='delege yeni ülkeyi görür / the delegate sees the new country')
     ortak.bekle(sur, lambda: 'Haritada yeni bir ülke: Van Cumhuriyeti 55' in sur.locator(S['bildirim']).inner_text(), ms=15000, ne='yeni ülke bildirimi / the new country notice')
     simdi = ortak.bekle(masa, lambda: (lambda x: x if x.get(yeni) else None)(masa.evaluate(NUFUS_JS)), ms=20000, ne='kartıyla doğdu / born with its card')
     if simdi['TUR'] + simdi[yeni] != once['TUR'] or not 500000 < simdi[yeni] < 5000000:

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Haritada coklu secim (SPEC-v16 3.1, kol A1). Zararsiz arayuz kodu.
+// Nomos: kurgusal Model BM kriz haritasi. Haritada coklu secim (SPEC-v16 3.1, kol A1). Zararsiz arayuz kodu.
 // Shift+tik (render.js 'multi:toggle' yayar), sag tik "Secime ekle / Secimden cikar" (registerMenuRows; dokunmatikte
 // uzun basma ayni menuyu acar, contextmenu.js kendi zamanlayicisiyla), klavye (Delete onayli, Ctrl+C, Ctrl+X; Esc
 // draw.js'te) ve toplu eylemler (kaydir, sil, kes, kopyala, katmana tasi). Secim kumesi store.js'tedir (selectMany,

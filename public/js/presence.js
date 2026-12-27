@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Kriz ekibinde "kim duzenliyor" (SPEC-v16 5, kol C).
+// Nomos: kurgusal Model BM kriz haritasi. Kriz ekibinde "kim duzenliyor" (SPEC-v16 5, kol C).
 // Yalniz haber verir; yazma kilidi yok. Olaylar api.js staffEmit / store 'presence:*'. Zararsiz arayuz kodu.
 //
 // Gonderme: store.selectedItemIds() (tek ogede [id], cokluda kume) 250 ms geciktirilip presence:select ile gider;

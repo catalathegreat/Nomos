@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Tarafin ulkesi (docs/SPEC-v41.md 1). Saf modul: DOM, ag ve
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Tarafin ulkesi (docs/SPEC-v41.md 1). Saf modul: DOM, ag ve
 // disk bilmez; sunucu ve Kriz Masasinin istemcisi ayni islevi kullanir. Bu bag yalniz Kriz Masasinindir: taraf listesi (factions)
 // delegeye hic gitmez.
 //   1. faction.country elle secim: ulke kodu ya da devlet ogesi; '-' "Ülkesi yok" (milis gibi)

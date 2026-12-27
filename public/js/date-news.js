@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz arayuz kodu). Tarih ilerleyince "Bültene yaz" (docs/SPEC-v44.md 3.2, D-24): ayin
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz arayuz kodu). Tarih ilerleyince "Bültene yaz" (docs/SPEC-v44.md 3.2, D-24): ayin
 // haberlerinden iki dilli taslak bulten kutusuna konur; masa duzenler, kimin gorecegini secer ve kendi gonderir. Yalniz Kriz Masasi.
 // Once ve sonra masanin elindeki durumdur, metin ise herkese acik gozden kurulur (shared/gov-news.js). Gun gun ilerleyen masada taslak bir
 // aya kadar birikir: pencere, son adim baslangicindan en az bir ay sonra basladiysa yenilenir.

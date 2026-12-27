@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz masa oyunu). Uygulamanin kendi verdigi adlar iki dilde okunur (SPEC-v48 A2).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz masa oyunu). Uygulamanin kendi verdigi adlar iki dilde okunur (SPEC-v48 A2).
 // Kural: kullanicinin yazdigi ad tek kutudur, cevrilmez (SPEC-v3 1). Adi uygulama verdiyse kayda cift yazilir (title ve titleEn; birlik
 // turunde name ve nameEn), pick() izleyicinin dilini okur. Yeniden adlandirma titleEn'i bosaltir.
 // Eski kayitta ad tek dildedir: kayda dokunulmaz, istemci durumu alirken (public/js/store.js) tamamlar. Yalniz TAM eslesme: ad, ogenin kendi

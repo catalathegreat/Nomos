@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Son bilinen konum isaretleri (v19, 22 Kasim 2026 karari; shared/lastseen.js).
+// Nomos: kurgusal Model BM kriz haritasi. Son bilinen konum isaretleri (v19, 22 Kasim 2026 karari; shared/lastseen.js).
 // Istihbarat acilisi geri alinirken Kriz Masasi "Son bilinen konumu birak" sectiyse, ikonu artik goremeyen taraf o ana
 // kadar gordugu konumu ve gorunumu soluk, hareketsiz bir isaret olarak gorur. Isaret store.view().lastSeen'den cizilir:
 // delege yalniz kendi isaretlerini alir (sunucu suzer), Kriz Masasi hepsini gorur, kimin icin oldugunu okur ve

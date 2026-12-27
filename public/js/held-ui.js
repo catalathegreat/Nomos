@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Isgal altindaki illerin ekran parcalari (docs/SPEC-v46.md 2): il panelindeki
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Isgal altindaki illerin ekran parcalari (docs/SPEC-v46.md 2): il panelindeki
 // kutu ve "İli aktar" dugmesi, ulke penceresindeki serit, aylik dokumun sayilari. Kriz Masasi sunucunun listesini (held-watch.js), oteki izleyici
 // yalniz kendi kopyasini (card.held) okur: birlik adini gormez, tarafi yalniz gordugu ikonun renk etiketinden bilir.
 import { store } from './store.js';

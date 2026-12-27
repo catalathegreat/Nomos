@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Bolunmus birliklerin ortak tahmin tohumu (docs/SPEC-v25.md 3.13). Saf, zararsiz kod.
+// Nomos: kurgusal Model BM kriz haritasi. Bolunmus birliklerin ortak tahmin tohumu (docs/SPEC-v25.md 3.13). Saf, zararsiz kod.
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const list = (v) => (Array.isArray(v) ? v : []);
 

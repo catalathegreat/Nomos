@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Isgal altindaki ilin haritadaki isareti (docs/SPEC-v46.md 2): egik
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Isgal altindaki ilin haritadaki isareti (docs/SPEC-v46.md 2): egik
 // tarama ve tesislerdeki isgal bayragi (siege-mark.js). Renk anlam tasimaz; isaret tiklanmaz, altindaki il secilir. Yalniz cizer.
 import { labelPoint } from './render.js';
 import { ensureAdmin1, provinceFeature } from './countries-core.js';

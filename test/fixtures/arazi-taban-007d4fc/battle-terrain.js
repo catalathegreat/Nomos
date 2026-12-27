@@ -1,6 +1,6 @@
 // SPEC-v26 4 bekcisi: 007d4fc'deki server/battle-terrain.js dosyasinin donmus kopyasi (yalniz import yollari degisti). Yeni kod bununla
 // bayt bayt ayni sonucu vermeli (test/v26-cephe-hiz.test.js, tools/cephe-esdeger.mjs). Degistirme.
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catismanin arazi on adimi (SPEC-v25 12 ile
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catismanin arazi on adimi (SPEC-v25 12 ile
 // server/realtime.js'ten tasindi; realtime.js ayni adlari yeniden disa aktarir). SPEC-v25 6.2: yakin / uzak cift ayrimi burada.
 import { haversineKm } from '../../../shared/combat.js';
 import { CONTACT_KM } from '../../../shared/combat-tables.js';

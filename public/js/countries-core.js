@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ulke katmaninin cekirdegi (v19: countries.js bolundu): durum, cizim,
+// Nomos: kurgusal Model BM kriz haritasi. Ulke katmaninin cekirdegi (v19: countries.js bolundu): durum, cizim,
 // il katmani baglantisi, secim parlamasi, tiklama, odaklama ve acilis. Zararsiz arayuz kodu.
 // Natural Earth ulke katmani + Kriz Masasi degisiklikleri (ad, stil, sinir, gizleme)
 // + sinir duzenleme, bolme ve birlestirme.
@@ -13,7 +13,7 @@ import { isProvinceCode, provinceCountry, admin1CountriesToLoad, provinceShown, 
 import {
   loadAdmin1Country, loadAdmin1Index, admin1CountOf, provinceBaseStyle, provinceOriginalName, provinceTypeName, admin1ModeOf, admin1Patch,
 } from './admin1.js';
-import { borderBaseOf, BORDER_BASE_FILES } from '/shared/border-base.js';
+import { borderBaseOf, BORDER_BASE_FILES, mapSetOf, MAP_SET_FILES, MAP_SET_CARTHAGEROME } from '/shared/border-base.js';
 import { unpackCollection } from '/shared/ring-pack.js';
 import { asset } from './asset.js';
 import { seamPieces, nextShiftCode, shiftsOfCode, viewFrameOf, wrapLng, seamStats } from './world-seam.js';
@@ -541,7 +541,8 @@ function requestAdmin1(adm0) {
   if (!adm0 || provByCountry.has(adm0) || admin1Loading.has(adm0)) return;
   admin1Loading.add(adm0);
   const t0 = performance.now();
-  loadAdmin1Country(adm0).then((list) => {
+  const s = store && store.raw && store.raw.session ? store.raw.session.settings : null;
+  loadAdmin1Country(adm0, globalThis.fetch, s).then((list) => {
     const t1 = performance.now();
     provByCountry.set(adm0, list.map((f) => f.id));
     for (const f of list) provFeatures.set(f.id, f);
@@ -558,9 +559,10 @@ function requestAdmin1(adm0) {
 // yuklenince 'admin1Loaded' yayinlanir)
 export function admin1Count(code) {
   if (isProvinceCode(code)) return 0;
-  const n = admin1CountOf(code);
+  const s = store && store.raw && store.raw.session ? store.raw.session.settings : null;
+  const n = admin1CountOf(code, s);
   if (n === null) {
-    loadAdmin1Index().then(() => store.emit('admin1Loaded', '')).catch((e) => console.warn('[countries] il dizini', e));
+    loadAdmin1Index(globalThis.fetch, s).then(() => store.emit('admin1Loaded', '')).catch((e) => console.warn('[countries] il dizini', e));
     return n;
   }
   return n + ownedProvinceShift(code);
@@ -854,14 +856,15 @@ let baseLoading = null; // indirilmekte olan taban
 let baseStats = null; // { base, fetchMs, applyMs, features, points } (olcum ve testler icin)
 
 function wantedBorderBase() {
-  return borderBaseOf(store && store.raw && store.raw.session ? store.raw.session.settings : null);
+  const s = store && store.raw && store.raw.session ? store.raw.session.settings : null;
+  return mapSetOf(s) || borderBaseOf(s);
 }
 
 async function fetchBorderBase(base) {
   let res;
   try {
     // Once kisa hali (yari boyut, ayni sayilar); verilmezse dosyanin kendisi
-    const url = BORDER_BASE_FILES[base];
+    const url = MAP_SET_FILES[base] ?? BORDER_BASE_FILES[base];
     for (const u of [url.replace(/\.geojson$/, '.pack.json'), url]) {
       res = await fetch(asset(u));
       if (res.ok) break;
@@ -874,8 +877,11 @@ async function fetchBorderBase(base) {
   const data = await res.json();
   const gj = data.scale ? unpackCollection(data) : data;
   const out = new Map();
+  let synth = 0;
   for (const f of gj.features || []) {
-    const code = f.id || (f.properties && f.properties.code);
+    // co/50m files carry id/code; owner sets such as carthagerome only carry name, so derive a
+    // stable code from feature order (static file, stable across reloads)
+    const code = f.id || (f.properties && f.properties.code) || (base && `${base}-${++synth}`);
     if (!code || !f.geometry) continue;
     out.set(code, f);
   }

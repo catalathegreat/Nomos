@@ -1,4 +1,4 @@
-// Zorby Map oturum kaliciligi: data/sessions/<id>.json
+// Nomos oturum kaliciligi: data/sessions/<id>.json
 // Bellekte Map; her degisiklikten sonra 300 ms debounce ile atomik yazim (gecici dosya + rename).
 // Yuklemede eski surum dosyalar bugunku semaya tazelenir (upgradeSession: normalize, bos palet).
 // Her basarili yazimda session.savedAt guncellenir ve onSaved(id, savedAt) cagrilir (SPEC-v3 5: kayit durumu).
@@ -22,7 +22,7 @@
 // okunur (readArchivedAsync). Ozeti olmayan eski arsivde ozetler ilk denemede bir kez buyuk dosyadan cikarilip yazilir.
 // Arsiv kodlari ilk aramada bir kez taranip bellekte tutulur (her istekte klasor taranmaz).
 //
-// SPEC-v9 3: bostaki komiteyi bellekten cikarma (idleUnloadMin > 0, ZORBY_IDLE_UNLOAD_MIN; 0 = kapali, bugunku davranis).
+// SPEC-v9 3: bostaki komiteyi bellekten cikarma (idleUnloadMin > 0, NOMOS_IDLE_UNLOAD_MIN; 0 = kapali, bugunku davranis).
 // Odasinda soket yok (setUnloadGuard), bekleyen ya da suren kayit yok, tasinmiyor/geri getirilmiyor, kriz turu yazimi
 // yok ve son erisim (jeton cozumu, kodla arama, kayit, yukleme) N dakikadan eski komite once son haliyle diske yazilir
 // (yazilamazsa bellekte kalir), degistiyse yedegi alinir (beforeUnload), await'ler sirasinda erisim olmadiysa bellekten
@@ -77,7 +77,7 @@ export const UNREAD_RETRY_MS = [2000, 5000, 10000];
 export const BACKUP_WAIT_TRIES = 6;
 // Ortam degiskeni: bos ya da 0 kapali; gecersiz ya da negatif kapali; 1-4 -> 5, 1440 ustu -> 1440 (index.js uyarir)
 export function idleUnloadMinFromEnv(env = process.env) {
-  const raw = String(env.ZORBY_IDLE_UNLOAD_MIN ?? '').trim();
+  const raw = String(env.NOMOS_IDLE_UNLOAD_MIN ?? '').trim();
   if (!raw) return IDLE_UNLOAD_MIN_DEFAULT;
   const n = Number(raw);
   if (!Number.isFinite(n) || n <= 0) return 0;
@@ -170,7 +170,7 @@ function newestBackup(backupsDir, id) {
     try { text = readTextRetrySync(path.join(backupsDir, id, n)); } catch (e) { if (!missing(e)) blocked = true; continue; }
     try {
       const raw = JSON.parse(text);
-      if (!raw || raw.format !== 'zorby-map-backup' || raw.sessionId !== id) continue;
+      if (!raw || raw.format !== 'nomos-map-backup' || raw.sessionId !== id) continue;
       if (!raw.session || typeof raw.session !== 'object' || !raw.data || typeof raw.data !== 'object') continue;
       if (!Array.isArray(raw.session.profiles) || !raw.session.profiles.length) continue;
       return { found: { id: n.slice(0, -5), doc: raw }, blocked };
@@ -320,7 +320,7 @@ export function recoveryNoticeBak({ at, backupAt, lostMinutes, aside }) {
 // idleUnloadMin: SPEC-v9 3, bostaki komite kac dakika sonra bellekten cikar (0 kapali; startIdleUnload zamanlayiciyi kurar)
 // retryDelaysMs, saveDelayMs: SPEC-v13 I-2 yeniden deneme araliklari ve kayit beklemesi (testler kisaltir).
 // faults.sessionWrite Promise donebilir (yavas dusen disk benzetimi); beklenir.
-export function createDb(dataDir = process.env.ZORBY_DATA_DIR || DEFAULT_DATA_DIR, {
+export function createDb(dataDir = process.env.NOMOS_DATA_DIR || DEFAULT_DATA_DIR, {
   canWrite = null, faults = null, idleUnloadMin = 0, retryDelaysMs = SAVE_RETRY_MS, saveDelayMs = SAVE_DELAY, unreadRetryMs = UNREAD_RETRY_MS,
 } = {}) {
   const retryDelays = Array.isArray(retryDelaysMs) && retryDelaysMs.length && retryDelaysMs.every((n) => Number.isFinite(n) && n >= 0)
@@ -352,7 +352,7 @@ export function createDb(dataDir = process.env.ZORBY_DATA_DIR || DEFAULT_DATA_DI
   let historySource = null; // v19: (oturum) => null | { text, done } (server/undo.js dump)
   let blockedNoted = false;
   let writeFailures = 0; // ust uste dusen kayit sayisi (saglik ucu, gece denetimi 8); basarili kayit sifirlar
-  let stored = 0; // archive/ ve trash/ altindaki komite klasorleri (gece denetimi 5: ZORBY_MAX_STORED)
+  let stored = 0; // archive/ ve trash/ altindaki komite klasorleri (gece denetimi 5: NOMOS_MAX_STORED)
   let archivedIndex = null; // KOD -> arsivdeki oturum kimligi (ilk findArchived'da kurulur)
   const adminsPending = new Map(); // id -> eski arsivden ozet cikarma Promise'i
   // SPEC-v9 3: bostaki komiteyi bellekten cikarma
@@ -1292,12 +1292,12 @@ export function createDb(dataDir = process.env.ZORBY_DATA_DIR || DEFAULT_DATA_DI
     return p;
   }
 
-  // Arsivdeki oturum dosyasinin metni; yoksa ''. O an okunamiyorsa iki dilli hata (code ZORBY_UNREADABLE): "sifre hatali" denmesin
+  // Arsivdeki oturum dosyasinin metni; yoksa ''. O an okunamiyorsa iki dilli hata (code NOMOS_UNREADABLE): "sifre hatali" denmesin
   async function readArchiveText(id) {
     try { return await readTextRetry(path.join(archiveDir, id, `${id}.json`)); } catch (e) {
       if (missing(e)) return '';
       throw Object.assign(bilingualError('Arşivdeki komitenin dosyası şu an okunamıyor; şifreniz yanlış değil. Başka bir program dosyayı kilitlemiş olabilir (yedekleme, virüs taraması). Biraz sonra yeniden deneyin.',
-        'The file of the archived committee cannot be read right now; your password is not wrong. Another program may be holding the file (a backup or a virus scan). Try again shortly.'), { code: 'ZORBY_UNREADABLE' });
+        'The file of the archived committee cannot be read right now; your password is not wrong. Another program may be holding the file (a backup or a virus scan). Try again shortly.'), { code: 'NOMOS_UNREADABLE' });
     }
   }
 

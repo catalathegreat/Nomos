@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlik birlestirme (docs/SPEC-v25.md 2.3, 4).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Birlik birlestirme (docs/SPEC-v25.md 2.3, 4).
 // Onizleme (istemci) ve sunucu ayni islevleri kullanir. Saf kod; hicbir islev firlatmaz. Sayilar oyun puanidir.
 import { MULTI_MAX, fnv1a32 } from './move.js';
 import { FORT_KINDS, LIMITS, PARTY_IDS_MAX, normalizeParties, normalizeVisibility } from './schema.js';
