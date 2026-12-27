@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s03: oge ve delege gorunumu.
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s03: oge ve delege gorunumu.
 # Kriz Masasi yeni bir katman acar (once yalniz Kriz Masasi gorur), isaret araciyla (data-tool=marker) haritaya oge
 # koyar, basligini yazar, ogeyi herkese acar; Kabine A delegesinin baglami acik. Olcut: katman gizliyken oge delegeye
 # gitmez; acilinca delegede 2 sn icinde gorunur (gecikme olculur ve yazilir).

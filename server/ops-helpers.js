@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Op yardimcilari (SPEC-v18 7 ile server/ops.js'ten tasindi): sabitler,
+// Nomos: kurgusal Model BM kriz haritasi. Op yardimcilari (SPEC-v18 7 ile server/ops.js'ten tasindi): sabitler,
 // OpError, metin denetimi, oturum ve kayit noktasi yardimcilari, savas alanlari listesi ve delege karsilastirmasi. Zararsiz kod.
 import crypto from 'node:crypto';
 import {

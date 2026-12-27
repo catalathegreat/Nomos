@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s17 (yalniz --basarim ya da adiyla):
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s17 (yalniz --basarim ya da adiyla):
 # buyuk komitede harita paneli (SPEC-v18 5, K3). Demo komitesine 20 katman ve 2000 oge eklenir; Kriz Masasi 1440x900
 # baglaminda panelin ilk cizimi, yakin gorunumde ilgisiz yamalarda uzun gorev, 500 ekran disi oge seciliyken ayni yamalar,
 # secimin cizili oge sayisina etkisi ve klavye odaginin yamadan sonra yerinde kalmasi olculur.
@@ -23,7 +23,7 @@ CIZILI_JS = "async () => (await import('/js/render.js')).cullStats().onMap"
 SIFIRLA_JS = "() => { window.__dumanLt.length = 0; window.__dumanMs.length = 0; }"
 OKU_JS = "() => ({ lt: window.__dumanLt.slice(), ms: window.__dumanMs.slice() })"
 
-SEC_JS = """async () => { const s = window.zorbyStore; const m = (await import('/js/map.js')).getMap(); const b = m.getBounds().pad(1.5);
+SEC_JS = """async () => { const s = window.nomosStore; const m = (await import('/js/map.js')).getMap(); const b = m.getBounds().pad(1.5);
   const ids = s.raw.items.filter((i) => i.type === 'marker' && i.geometry && i.geometry.type === 'Point'
     && !b.contains([i.geometry.coordinates[1], i.geometry.coordinates[0]])).slice(0, 500).map((i) => i.id);
   const t0 = performance.now(); s.selectMany(ids); return { n: s.multi.length, ms: performance.now() - t0 }; }"""
@@ -33,7 +33,7 @@ ODAK_JS = """() => { const r = document.querySelector('#layers-host .item-row[da
 
 
 # Son yamanin tarayiciya ulastigi an (hazirla.mjs ilgisizYamalar: son oge son olarak tasinir); sabit bekleme yerine (D-5)
-SON_YAMA_JS = """([id, x, y]) => { const it = window.zorbyStore.raw.items.find((i) => i.id === id);
+SON_YAMA_JS = """([id, x, y]) => { const it = window.nomosStore.raw.items.find((i) => i.id === id);
   const c = it && it.geometry && it.geometry.coordinates; return !!c && Math.abs(c[0] - x) < 1e-9 && Math.abs(c[1] - y) < 1e-9; }"""
 
 
@@ -72,7 +72,7 @@ def kos(o):
     ctx, masa, _ = o.baglam('masa')
     ctx.add_init_script(GOZLEM_JS)
     o.giris(masa, 'kriz_masasi', hedef=10000)
-    ortak.bekle(masa, lambda: masa.evaluate('() => window.zorbyStore.raw.items.length') >= OGE, ms=15000, ne=f'{OGE} öğe yüklendi')
+    ortak.bekle(masa, lambda: masa.evaluate('() => window.nomosStore.raw.items.length') >= OGE, ms=15000, ne=f'{OGE} öğe yüklendi')
     ortak.bekle(masa, lambda: masa.evaluate('() => document.querySelectorAll("#layers-host .item-row").length') > 0, ne='panel satırları')
     ilk = masa.evaluate(OKU_JS)
     o.olc('panel_ilk_cizim', max(ilk['ms'] or [0]), hedef=390)
@@ -96,7 +96,7 @@ def kos(o):
 
     yamalar(o, masa, son_katman, 'secili500')
 
-    masa.evaluate('() => { window.zorbyStore.select(null); return true; }')
+    masa.evaluate('() => { window.nomosStore.select(null); return true; }')
     if not masa.evaluate(ODAK_JS):
         raise SenaryoHatasi(ortak.iki('panel satırı odaklanamadı', 'could not focus a panel row'))
     r = o.hazirla('ilgisizYamalar', {'katman': son_katman, 'adet': 1, 'araMs': 200, 'nokta': [38.9, 34.9]})

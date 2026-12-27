@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v17 B: tur oynaticisinin giris kayitlari (istemci girisi).
+// Nomos: kurgusal Model BM kriz haritasi. SPEC-v17 B: tur oynaticisinin giris kayitlari (istemci girisi).
 // Gecmis panelindeki "Kriz turlari" basligina "Turlari oynat" ve her tur satirina "Onizle" (round-actions.js
 // registerRoundsHeaderAction, registerRoundRowAction). Onizleme surerken setRoundWriteLock(true): Gecmis panelinin yazma
 // dugmeleri pasif. Agir oynatici kodu (roundplay.js) yalniz bir dugmeye basilinca import() ile tembel yuklenir; delege

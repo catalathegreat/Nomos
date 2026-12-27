@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz masa oyunu). Iki dilli adlar metin ureten kurallara nasil girer (SPEC-v48 A2).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz masa oyunu). Iki dilli adlar metin ureten kurallara nasil girer (SPEC-v48 A2).
 // Savas motoru ve ilerleme notlari her cumleyi { tr, en } olarak ayni u.title ve u.name ile kurar. Adin Ingilizcesi ayriysa kurala ad yerine
 // kisa bir isaret verilir, sonucta isaret metnin diline gore aciliyor: Turkce metinde Turkce ad, Ingilizce metinde Ingilizce ad. Alan adi "en"
 // ya da "...En" ile biten metin Ingilizcedir. Tek basina duran ad alanlarinin (title, name, label) yanina "...En" alani eklenir. Iki dilli ad

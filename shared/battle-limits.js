@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catismanin yan tavanlari (docs/SPEC-v25.md 2.4, 6.1).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Catismanin yan tavanlari (docs/SPEC-v25.md 2.4, 6.1).
 // Sunucu (ops-war.js) ve istemci (battle.js, attack.js) ayni sayilari kullanir. Saf kod.
 // 40 ve alti ogede yalniz oge tavani gecerlidir (v24'te gecerli her catisma gecerli kalir); ustunde satir tavani da sorulur.
 import { isCarrierType } from './airwing.js';

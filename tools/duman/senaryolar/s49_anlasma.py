@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s49: anlasmalar ve kararlar, yaklasan isler, varis
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s49: anlasmalar ve kararlar, yaklasan isler, varis
 # gunu (SPEC-v44 2.1, 2.2). Butun sayilar oyun verisidir. Yari dolu eski bir komite: iki girisli taraf (biri Dusman), girissiz milis, uc ulke
 # karti, onarimda araci olan bir birlik. Olcut:
 #  - ateskes uc dokunusta secilir; "Ne değişecek?" iliskiyi yazar; imza iliskiyi ve kaydi tek islemde yazar, Ctrl+Z ikisini dondurur
@@ -19,12 +19,12 @@ PENCERE = '#modal-root .modal.cr-modal'
 KUCUK = '#modal-root .modal.ag-modal'
 BOLUM = '.pact-section'
 ISLER = '.agenda-section'
-KAYIT_JS = "() => (window.zorbyStore.raw.session.settings.pacts || []).map((p) => p.kind + (p.over ? '!' : '')).join()"
-ILISKI_JS = "([a, b]) => { const r = window.zorbyStore.raw.relations; return r[a < b ? a + '|' + b : b + '|' + a] || 'neutral'; }"
-BAG_JS = "() => (window.zorbyStore.raw.session.settings.ties || []).map((t) => `${t.kind}:${t.a}:${t.b}`).sort().join()"
-YER_JS = "(id) => window.zorbyStore.raw.items.find((i) => i.id === id).geometry.coordinates.map((x) => Math.round(x * 10) / 10).join()"
-SEC_JS = "(id) => window.zorbyStore.select({ kind: 'item', id })"
-NOKTA_JS = """([lat, lng]) => { const el = document.querySelector('#map'); const m = window.zorbyMap || (window.zorbyCtx && window.zorbyCtx.map); const p = m.latLngToContainerPoint([lat, lng]); const r = el.getBoundingClientRect(); return [r.left + p.x, r.top + p.y]; }"""
+KAYIT_JS = "() => (window.nomosStore.raw.session.settings.pacts || []).map((p) => p.kind + (p.over ? '!' : '')).join()"
+ILISKI_JS = "([a, b]) => { const r = window.nomosStore.raw.relations; return r[a < b ? a + '|' + b : b + '|' + a] || 'neutral'; }"
+BAG_JS = "() => (window.nomosStore.raw.session.settings.ties || []).map((t) => `${t.kind}:${t.a}:${t.b}`).sort().join()"
+YER_JS = "(id) => window.nomosStore.raw.items.find((i) => i.id === id).geometry.coordinates.map((x) => Math.round(x * 10) / 10).join()"
+SEC_JS = "(id) => window.nomosStore.select({ kind: 'item', id })"
+NOKTA_JS = """([lat, lng]) => { const el = document.querySelector('#map'); const m = window.nomosMap || (window.nomosCtx && window.nomosCtx.map); const p = m.latLngToContainerPoint([lat, lng]); const r = el.getBoundingClientRect(); return [r.left + p.x, r.top + p.y]; }"""
 
 
 def kur(o):
@@ -102,7 +102,7 @@ def kos(o):
     o.ekran(masa, '04-kart')
     masa.locator('.toast', has_text='Ateşkes yürürlükte').locator('.toast-action').click()
     ortak.bekle(masa, lambda: all(x in masa.locator(S['bulten_metni']).input_value() for x in ('Ateşkes ilan edildi: Türkiye, Suriye.', '\n\nA ceasefire has been declared: ', '\n\nCenevre')), ne='bülten kutusunda metin / text in the bulletin box')
-    if masa.evaluate("() => (window.zorbyStore.raw.bulletins || []).some((x) => /Ateşkes ilan/.test(x.text))"):
+    if masa.evaluate("() => (window.nomosStore.raw.bulletins || []).some((x) => /Ateşkes ilan/.test(x.text))"):
         raise SenaryoHatasi('bülten kendiliğinden gitti / the bulletin was sent on its own')
     ortak.bekle(masa, lambda: masa.evaluate("() => document.activeElement.tagName") == 'TEXTAREA', ne='odak bülten kutusunda / focus in the bulletin box')
     masa.locator(S['bulten_metni']).fill('')
@@ -210,7 +210,7 @@ def kos(o):
     isler.locator('[data-kind="move"] .btn.primary').click()
     ortak.bekle(masa, lambda: masa.evaluate(YER_JS, k['birlik']) != yer, ne='birlik taşındı / the unit moved')
     isler.locator('[data-kind="repair"] .btn.primary').click()
-    ortak.bekle(masa, lambda: masa.evaluate("(id) => window.zorbyStore.raw.items.find((i) => i.id === id).forces[0].count", k['birlik']) == 34, ne='araçlar döndü / the vehicles are back')
+    ortak.bekle(masa, lambda: masa.evaluate("(id) => window.nomosStore.raw.items.find((i) => i.id === id).forces[0].count", k['birlik']) == 34, ne='araçlar döndü / the vehicles are back')
     isler.locator('[data-kind="note"] .btn.primary').click()
     ortak.bekle(masa, lambda: isler.locator('.ag-row').count() == 1, ne='yalnız ateşkes kaldı / only the ceasefire is left')
 
@@ -247,7 +247,7 @@ def kos(o):
     b.locator('.pact-card.over').wait_for()
     o.ekran(masa, '17-sona-erenler')
     ortak.bekle(tr, lambda: 'Sona erenler (1)' in db.text_content(), ne='delege bittiğini görür / the delegate sees it ended')
-    if any('"agenda"' in c or '"kind":"sanction","sides"' in c for c in trk.cerceve) or tr.evaluate("() => JSON.stringify(window.zorbyStore.raw).includes('\"agenda\"')"):
+    if any('"agenda"' in c or '"kind":"sanction","sides"' in c for c in trk.cerceve) or tr.evaluate("() => JSON.stringify(window.nomosStore.raw).includes('\"agenda\"')"):
         raise SenaryoHatasi('masanın listesi delegeye gitti / the desk list reached the delegate')
 
     haber(o, k, masa, tr)
@@ -275,14 +275,14 @@ def haber(o, k, masa, tr):
     for s, ne in ((masa, 'masa / desk'), (tr, 'delege / delegate')):
         s.locator('.upd-src.src-press', has_text='Gazete haberi').wait_for()
     masa.evaluate("() => document.querySelectorAll('#toast-root .toast').forEach((n) => n.remove())")
-    masa.evaluate("() => { window.zorbyStore.setPresenting(true); }")
+    masa.evaluate("() => { window.nomosStore.setPresenting(true); }")
     ortak.bekle(masa, lambda: masa.evaluate(BASLIK_JS) == 'Gazete haberi', ne='sunum kartının başlığı / title of the presentation card')
     o.ekran(masa, '18b-sunum')
-    masa.evaluate("() => { window.zorbyStore.setPresenting(false); }")
+    masa.evaluate("() => { window.nomosStore.setPresenting(false); }")
     # gozuyle bak: ayni suzgec (ulke kartli komitede gorunum kurulurken dongu olmamali)
-    masa.evaluate("() => { const s = window.zorbyStore; s.setViewAs(s.raw.profiles.find((p) => p.username === 'turkiye49').id); }")
+    masa.evaluate("() => { const s = window.nomosStore; s.setViewAs(s.raw.profiles.find((p) => p.username === 'turkiye49').id); }")
     masa.locator('.upd-src.src-press').wait_for()
-    masa.evaluate("() => { window.zorbyStore.setViewAs(null); }")
+    masa.evaluate("() => { window.nomosStore.setViewAs(null); }")
 
     # catisma haberi: savunanin yeri herkese acik degil, yer adi metne girmez; masa dugmeyle ekler
     d = o.hazirla('islemler', {'islemler': [
@@ -309,7 +309,7 @@ def haber(o, k, masa, tr):
         {'kind': 'gov:politics', 'id': 'TUR', 'event': 'election'},
         {'kind': 'gov:crisis', 'start': [{'kind': 'oil', 'size': 2, 'targets': ['GRC']}]},
         {'kind': 'country:batch', 'title': 'Sınır', 'steps': [{'kind': 'country:update', 'code': 'SYR', 'patch': {'visibility': {'mode': 'public'}, 'geometry': {'type': 'Polygon', 'coordinates': [[[36, 33], [41, 33], [41, 36.9], [36, 36.9], [36, 33]]]}}}]}]})
-    cek = lambda kip: masa.evaluate("(kip) => import('/js/api.js').then((m) => fetch(`/api/sessions/${window.zorbyStore.raw.session.id}/chronicle?scope=${kip}&media=0&lang=tr`, { headers: { Authorization: `Bearer ${m.loadAuth().token}` } }).then((r) => r.text()))", kip)
+    cek = lambda kip: masa.evaluate("(kip) => import('/js/api.js').then((m) => fetch(`/api/sessions/${window.nomosStore.raw.session.id}/chronicle?scope=${kip}&media=0&lang=tr`, { headers: { Authorization: `Bearer ${m.loadAuth().token}` } }).then((r) => r.text()))", kip)
     acik, arsiv = cek('public'), cek('all')
     for parca in ('Ateşkes', 'Yaptırım', 'Petrol şoku', 'Seçim: hükümette Gül Partisi', 'Sınırlar değişti', 'Sona erdi: ', 'Gazete haberi'):
         if parca not in arsiv:
@@ -359,7 +359,7 @@ def yardim(o, k, masa, tr):
         {'kind': 'item:create', 'item': {'type': 'marker', 'layerId': k['kat'], 'title': 'Milis Noktası', 'icon': {'key': 'zm:infantry', 'color': '#b45309'}, 'geometry': {'type': 'Point', 'coordinates': [36.2, 36.2]}, 'factionId': k['mil']}}]})
     milis = d[0]['item']['id']
     panel = tr.locator('#inspector')
-    ortak.bekle(tr, lambda: tr.evaluate("(id) => window.zorbyStore.raw.items.some((i) => i.id === id)", milis), ne='milis delegede görünür / the militia is visible')
+    ortak.bekle(tr, lambda: tr.evaluate("(id) => window.nomosStore.raw.items.some((i) => i.id === id)", milis), ne='milis delegede görünür / the militia is visible')
     tr.evaluate(SEC_JS, k['birlik'])
     ortak.bekle(tr, lambda: 'Türkiye (siz)' in panel.inner_text(), ne='kendi birliğinde taraf adı / own party name on the unit')
     o.ekran(tr, '19c-kendi-birligi')
@@ -406,7 +406,7 @@ def telefon(o, k):
         {'kind': 'pact:sign', 'type': 'resolution', 'sides': [], 'text': 'Karar 2026/1: görüşmeler 48 saat içinde başlar.', 'visibility': {'mode': 'admin'}, 'end': '2026-05-01'}]})
     _, tel, _ = o.baglam('telefon-masa', kip='telefon', tema='light', boyut=(375, 812))
     o.giris(tel, 'kriz_masasi')
-    tel.evaluate("() => window.zorbyStore.emit('openLeftTab', 'updates')")
+    tel.evaluate("() => window.nomosStore.emit('openLeftTab', 'updates')")
     b = ac(tel, BOLUM, dokun=True)
     isler = ac(tel, ISLER, dokun=True)
     ortak.kararli(tel, lambda: b.evaluate('(n) => `${Math.round(n.getBoundingClientRect().left)}`'), ne='çekmece yerleşti / the drawer settled')

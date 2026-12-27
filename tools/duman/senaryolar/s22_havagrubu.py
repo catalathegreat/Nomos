@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s22: ucak gemisinin hava grubu
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s22: ucak gemisinin hava grubu
 # (SPEC-v22 3). Puanlar ve sayilar soyut oyun degeridir. Kriz Masasi 1280 px'te:
 #  - Savas sekmesinde "Kategoriden baslat" ile ucak gemisi, savas ucagi ve helikopter turleri olusturur; tur kartinda adlari
 #    (F/A-18E, MH-60R) ve geminin kapasitesini (gemi basina en cok 20 hava araci) yazar
@@ -24,17 +24,17 @@ import ortak
 from ortak import SenaryoHatasi
 from secici import S, ad, ad_kalip, sec
 
-TURLER_JS = "() => (window.zorbyStore.raw.unitTypes || []).map((u) => ({ id: u.id, category: u.category, name: u.name, airWingMax: u.airWingMax ?? null }))"
-OGE_JS = """(baslik) => { const it = (window.zorbyStore.raw.items || []).find((i) => i.title === baslik);
+TURLER_JS = "() => (window.nomosStore.raw.unitTypes || []).map((u) => ({ id: u.id, category: u.category, name: u.name, airWingMax: u.airWingMax ?? null }))"
+OGE_JS = """(baslik) => { const it = (window.nomosStore.raw.items || []).find((i) => i.title === baslik);
   return it ? { id: it.id, layerId: it.layerId, factionId: it.factionId || null,
     forces: (it.forces || []).map((f) => ({ typeId: f.typeId, count: f.count })) } : null; }"""
-HAVA_JS = """([baslik, gemi]) => { const it = (window.zorbyStore.raw.items || []).find((i) => i.title === baslik);
+HAVA_JS = """([baslik, gemi]) => { const it = (window.nomosStore.raw.items || []).find((i) => i.title === baslik);
   const f = it && (it.forces || []).find((x) => x.typeId === gemi);
   return f && Array.isArray(f.embarked) ? Object.fromEntries(f.embarked.map((e) => [e.typeId, e.count])) : null; }"""
-SIRA_JS = """([baslik, gemi]) => { const it = (window.zorbyStore.raw.items || []).find((i) => i.title === baslik);
+SIRA_JS = """([baslik, gemi]) => { const it = (window.nomosStore.raw.items || []).find((i) => i.title === baslik);
   const f = it && (it.forces || []).find((x) => x.typeId === gemi);
   return f && Array.isArray(f.embarked) ? f.embarked.map((e) => ({ typeId: e.typeId, count: e.count })) : []; }"""
-SON_RAPOR_JS = """() => { const b = window.zorbyStore.raw.battles || []; const x = b[b.length - 1];
+SON_RAPOR_JS = """() => { const b = window.nomosStore.raw.battles || []; const x = b[b.length - 1];
   return x ? { id: x.id, applied: !!x.applied } : null; }"""
 # 375 px: bolumun her kutusu pencerede, belge yana kaymaz
 SIG_JS = """(sec) => { const b = document.querySelector(sec); if (!b) return 'bölüm yok / no section';
@@ -57,7 +57,7 @@ KATALOG_GEMI_JS = """async (id) => { const k = await (await fetch('/data/katalog
   const r = k.records.find((x) => x.id === id);
   return r ? { airWingMax: r.airWingMax, suggestedWing: r.suggestedWing,
     kategori: Object.fromEntries((r.suggestedWing || []).map((w) => [w.catalogId, (k.records.find((x) => x.id === w.catalogId) || {}).category])) } : null; }"""
-BAGLI_JS = "() => (window.zorbyStore.raw.unitTypes || []).filter((u) => u.catalogId).map((u) => ({ id: u.id, catalogId: u.catalogId, category: u.category }))"
+BAGLI_JS = "() => (window.nomosStore.raw.unitTypes || []).filter((u) => u.catalogId).map((u) => ({ id: u.id, catalogId: u.catalogId, category: u.category }))"
 KATALOG_GEMI = 'carrier-nimitz'
 KAPASITE = 20
 JET = 12

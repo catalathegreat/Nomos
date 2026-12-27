@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ulke durumu (eski adi hukumet karti) arayuzunun saf yardimcilari (docs/SPEC-v35.md
+// Nomos: kurgusal Model BM kriz haritasi. Ulke durumu (eski adi hukumet karti) arayuzunun saf yardimcilari (docs/SPEC-v35.md
 // 4.1, 4.2; SPEC-v37 3): kutu metnini sayiya cevirme, gosterim bicimi, ozet degerleri, alan yonu (yuksek iyi / yuksek kotu),
 // manset kadranlari, uyarilar, grup karolari, egilim oku, adimlayici, bolum ve liste yamasinin kurulmasi. Butun rakamlar komitenin kendi
 // senaryosudur; hicbir gercek ulke verisi hesaplanmaz. DOM ve ag bilmez; yan panel (panels/gov-card.js) ve pencere

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Il aktar" penceresi ve kaydi (docs/SPEC-v29.md 4).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). "Il aktar" penceresi ve kaydi (docs/SPEC-v29.md 4).
 // Bir ya da birden cok il tek aliciya, tek country:batch ile: her verenin yeni geometrisi (ya da tamami gittiyse
 // gizleme), alicinin yeni geometrisi (ya da yeni devlet ogesi), her ilin `owner`'i, baglar. Taslak ve yayin bugunku
 // Toprak aktar ile ayni kural (planCountryChange). Geometri saf modulde (province-transfer.js) hesaplanir ve denetlenir;

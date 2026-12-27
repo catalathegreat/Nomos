@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Coklu secim ve toplu tasima cekirdegi (SPEC-v16 2.1, 3). Zararsiz kod.
+// Nomos: kurgusal Model BM kriz haritasi. Coklu secim ve toplu tasima cekirdegi (SPEC-v16 2.1, 3). Zararsiz kod.
 // Sabitler iskeletten; tasima ve kutu secimi islevleri kol A1'in (SPEC-v16 3.1). Hepsi saf islev, DOM ve Leaflet yok.
 // Istemci (public/js/store.js, multisel*.js) ve sunucu (server/items-multi.js, server/undo.js) ayni kodu kullanir.
 

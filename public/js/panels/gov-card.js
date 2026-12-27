@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Ulke ve devlet panelindeki "Ülke durumu" ozeti (docs/SPEC-v35.md 4.1, SPEC-v36 6.3,
+// Nomos: kurgusal Model BM kriz haritasi. Ulke ve devlet panelindeki "Ülke durumu" ozeti (docs/SPEC-v35.md 4.1, SPEC-v36 6.3,
 // SPEC-v37 3.8): pencereyle ayni dil: harita rengi serit, dort manset kadrani (Kasa ve aylik net, Istikrar, GSYIH, Issizlik orani ya
 // da Enflasyon), en cok uc uyari, hemen altinda "Ülke durumunu aç", "Bu ulkeyi etkileyenler" listesi (tiklayinca haritada gosterir,
 // pencere acilmaz). Kasa SPEC-v36 5'ten beri tarihle kendiliginden islenir; elle isleme "..." altinda yedektir. Kart yoksa Kriz

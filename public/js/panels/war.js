@@ -43,8 +43,8 @@ import { countBox, withEcho } from '../num-echo.js';
 import { parseCount, parseNumber, inputText } from '../gov-model.js';
 import { markTitle, ownerNames, seenText, removeMarks, flyToMark, offersLastSeen } from '../lastseen.js';
 
-const LS_SECTIONS = 'zorby.warSections';
-const LS_SCORE_MEMO = 'zorby.warScoreMemo';
+const LS_SECTIONS = 'nomos.warSections';
+const LS_SCORE_MEMO = 'nomos.warScoreMemo';
 const PAIR_FOLD_FROM = 4; // bu kadar taraftan sonra tarafsiz ciftler kapali katta, tek taraf secilerek durur (SPEC-v46 AR-15)
 // Sinirlar semadan (sunucu ayni tabloyla dogrular)
 const MAX_FACTIONS = LIMITS.factions;
@@ -66,7 +66,7 @@ const openPrisoners = new Set(); // esir defteri acik factionlar (SPEC-v8 2. asa
 const scoreDrafts = new Map(); // birlik turu id -> gonderilmeyi bekleyen puanlar
 const pending = new Map();
 // SPEC-v10 BM-1: sekme acilinca once catismalar ve factionlar; kurulum ve ayar bolumleri kapali gelir. Kayitli tercih
-// (zorby.warSections) varsa o kazanir, yalniz ilk acilis degisir
+// (nomos.warSections) varsa o kazanir, yalniz ilk acilis degisir
 const SECTION_DEFAULTS = { battles: true, factions: true, intel: false, conditions: false, catalog: false, balance: false };
 SECTION_DEFAULTS.tally = false; // SPEC-v15 4: Bilanco bolumu kapali gelir (war-tally.js)
 // Bolum simgeleri (v24); anahtarlar SECTION_DEFAULTS ile ayni
@@ -486,9 +486,9 @@ function conditionsSection() {
 
 // ---------------------------------------------------------------- istihbarat (SPEC-v6 4, SPEC-v11 karar 5-7)
 
-const LS_SCAN = 'zorby.warScan';
+const LS_SCAN = 'nomos.warScan';
 // Tarama secenekleri (SPEC-v11 karar 5): temas, gozle kesif ve catisma kurallari acik; muttefik ve tarafsiz kapali gelir.
-// Tercih yalniz bu tarayicida durur (zorby.warScan), oturuma alan yazilmaz
+// Tercih yalniz bu tarayicida durur (nomos.warScan), oturuma alan yazilmaz
 const SCAN_BOXES = [
   { key: 'contact', tr: 'Temas keşfi: 15 km içindeki ikonlar birbirini görür', en: 'Contact: icons within 15 km see each other' },
   { key: 'visual', tr: 'Gözle keşif: MANPADS ve uçaksavar kendi menzilinde görür', en: 'Visual: MANPADS and AA guns see within their own range' },

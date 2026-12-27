@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Gomulu para birimi listesi (docs/SPEC-v39.md 2.2).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Gomulu para birimi listesi (docs/SPEC-v39.md 2.2).
 // Kapsam: ISO 4217 List One'daki dolasimdaki ulusal ve bolgesel paralar + XDR (IMF kredisi kalemleri icin). Cikarilanlar: fon ve
 // hesap birimleri (BOV, CHE, CHW, CLF, COU, MXV, USN, UYI, UYW, XUA, XSU, XBA-XBD), test ve "birim yok" kodlari (XTS, XXX), degerli
 // metaller (XAU, XAG, XPD, XPT), dolasimdan cekilmis ya da fiilen kullanilmayan kodlar (ANG -> XCG, ZWL -> ZWG, SLL -> SLE, HRK ve

@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v49 D-10: dokunmatik ekranda geri tusu (ya da kenardan kaydirma) acik
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v49 D-10: dokunmatik ekranda geri tusu (ya da kenardan kaydirma) acik
 // pencereyi kapatir, siteden cikarmaz. ui.js modal() yalniz dokunmatikte yukler. Yalniz pencereler: alt cubuk ve paneller icin geri tusuna
 // dokunulmaz (Kasim karari).
 // Her acik pencereye gecmiste bir adim duser; adimin kacinci oldugu history.state'te durur (adres degismez). Pencere baska yolla kapaninca

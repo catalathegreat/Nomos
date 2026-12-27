@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s32: katman icinde oge sirasi (SPEC-v31).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s32: katman icinde oge sirasi (SPEC-v31).
 # Kriz Masasi herkese acik bir katmana dort acik (S1-S4) ve bir yalniz Kriz Masasi (SG) oge koyar. Paneldeki S1 satirini S4'un alt
 # yarisina surukler: sira S2 S3 S4 S1 (yerlestirme cizgisi birakmadan once gorunur); sag tik menusunun ilk satiri (Yukari tasi) S1'i
 # bir yukari alir; Ctrl+Z menudeki adimi geri alir, Ctrl+Y yeniden uygular; odakli satirda Alt+Yukari bir adim tasir. Delege
@@ -25,7 +25,7 @@ KUR_JS = """async () => {
 SIRA_JS = """(lid) => [...document.querySelectorAll(`#layers-host .layer[data-layer="${lid}"] .item-row[data-id]`)]
   .map((r) => r.querySelector('.item-title').textContent.trim())"""
 # Delegenin deposundaki ham listOrder degerleri (katman), panel sirasiyla
-DELEGE_JS = """(lid) => zorbyStore.raw.items.filter((i) => i.layerId === lid).map((i) => [i.title, i.listOrder])"""
+DELEGE_JS = """(lid) => nomosStore.raw.items.filter((i) => i.layerId === lid).map((i) => [i.title, i.listOrder])"""
 
 
 def esit(ad, deger, beklenen):

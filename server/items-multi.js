@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Coklu secim islemleri (SPEC-v16 3, kol A): items:move, items:delete
+// Nomos: kurgusal Model BM kriz haritasi. Coklu secim islemleri (SPEC-v16 3, kol A): items:move, items:delete
 // (kol A1); items:createMany (kol A3). Hepsi yalniz Kriz Masasi (admin: true). Zararsiz kod.
 // Kural: once butun girdiler dogrulanir, en sonda yazilir (reddedilen istek yarim degisiklik birakmaz). Varlik yerinde
 // degistirilmez, yenisi konur (geri al nesne kimligiyle karsilastirir, server/undo.js chains).

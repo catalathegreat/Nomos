@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; SPEC-v22 3: ucak gemisinin hava grubu arayuzunun saf
+// Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; SPEC-v22 3: ucak gemisinin hava grubu arayuzunun saf
 // islevleri. DOM istemez, Node testinde sinanir (test/v22-hava-grubu-arayuz.test.js). Kurallar shared/airwing.js'ten gelir
 // (sunucu ve motor ayni kodu kullanir); burada yalniz arayuzun yama, gosterge, oneri, sorti secimi ve rapor satiri isleri var.
 // Sayilar ve kapasiteler oyun degeridir, gercek teknik veri degildir.

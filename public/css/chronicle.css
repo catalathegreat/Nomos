@@ -1,4 +1,4 @@
-/* Zorby Map: kurgusal Model BM kriz haritasi. SPEC-v17 C: kronoloji penceresi stilleri (onek .zm-chron-*). Renk anlam
+/* Nomos: kurgusal Model BM kriz haritasi. SPEC-v17 C: kronoloji penceresi stilleri (onek .zm-chron-*). Renk anlam
    tasimaz: arsiv uyarisi kalin metin ve cerceveyle ayrilir. Yalniz var olan belirtecler. */
 .zm-chron-dialog fieldset { border: 1px solid var(--border, #8884); border-radius: 6px; padding: 8px 12px 10px; margin: 0; min-width: 0; }
 .zm-chron-dialog legend { padding: 0 4px; font-weight: 600; }

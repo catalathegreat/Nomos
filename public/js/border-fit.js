@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi; zararsiz arayuz kodu. SPEC-v29 2.3: eski komiteyi yeni sinir tabanina
+// Nomos: kurgusal Model BM kriz haritasi; zararsiz arayuz kodu. SPEC-v29 2.3: eski komiteyi yeni sinir tabanina
 // gecirme. Hesap menusu > Komite > "Sinirlari illere oturt..." (registerAccountMenuRows('committee')), yalniz masada (taraf
 // gozuyle bakarken degil) ve yalniz eski tabanda (settings.borderBase yok). Komitede geometrisi degismis ulke kaydi ya da
 // devlet ogesi (kind 'state') varsa satir sonuk ve nedeni yazili (shared/border-base.js borderFitBlockers); elle cizilmis

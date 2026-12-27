@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v33 3.8 (ilk iki madde): harita
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). SPEC-v33 3.8 (ilk iki madde): harita
 // suruklenirken DOM'a gereksiz yazim olmasin.
 // - Harita suruklenirken oge ipuclari acilmaz; surukleme basladiginda acik ipucu kapanir. Leaflet kendisi de imlec
 //   suruklemede bir katmanin ustune gelirse ipucunu moveend'e erteler; ama surukleme esigi gecilmeden gelen

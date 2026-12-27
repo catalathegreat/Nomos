@@ -1,4 +1,4 @@
-// Zorby Map REST uclari (SPEC 3 + SPEC-v2). Hepsi JSON; hata: HTTP 4xx/5xx + { error, errorEn } (iki dilli).
+// Nomos REST uclari (SPEC 3 + SPEC-v2). Hepsi JSON; hata: HTTP 4xx/5xx + { error, errorEn } (iki dilli).
 import os from 'node:os';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
@@ -49,7 +49,7 @@ import { normalizeGov } from '../shared/gov.js';
 import { monoNow } from './clock.js';
 import { normalizeEra } from '../shared/era.js';
 
-export const PROJECT_FORMAT = 'zorby-map-project';
+export const PROJECT_FORMAT = 'nomos-map-project';
 export const PROJECT_VERSION = 1;
 
 // Iki dilli HTTP hatasi
@@ -95,7 +95,7 @@ export function sessionFromProject(project, onSkip = null) {
   if (!isObj(project)) throw new HttpError(400, 'Proje dosyası geçersiz', 'The project file is invalid');
   if (project.encrypted) throw new HttpError(400, 'Şifreli proje önce çözülmeli', 'An encrypted project must be decrypted first');
   if (project.format !== PROJECT_FORMAT) {
-    throw new HttpError(400, 'Bu bir Zorby Map proje dosyası değil', 'This is not a Zorby Map project file');
+    throw new HttpError(400, 'Bu bir Nomos proje dosyası değil', 'This is not a Nomos project file');
   }
   if (project.version !== PROJECT_VERSION) {
     const v = String(project.version).slice(0, 10);
@@ -271,9 +271,9 @@ export function lanUrls(bindHost, port) {
   return [...new Set(list)].map((a) => `http://${a}:${port}`);
 }
 
-// Yayin kurulumunda (Docker, VPS) yerel ag adresi onerilmez: ZORBY_NO_LAN=1 (gece denetimi 9 / yayin D-3)
+// Yayin kurulumunda (Docker, VPS) yerel ag adresi onerilmez: NOMOS_NO_LAN=1 (gece denetimi 9 / yayin D-3)
 export function noLanFromEnv(env = process.env) {
-  return /^(1|true|yes|evet)$/i.test(String(env.ZORBY_NO_LAN || '').trim());
+  return /^(1|true|yes|evet)$/i.test(String(env.NOMOS_NO_LAN || '').trim());
 }
 
 // Yonlendirme basliklari: tunel (cloudflared) ve ters vekil de 127.0.0.1'den baglanir ama bunlardan birini ekler.
@@ -298,10 +298,10 @@ export function isLocalRequest(req) {
 
 // Kurulum anahtarinin yerel muafiyeti acik mi? (gece dogrulamasi O-3) Basliksiz ileten bir aracida (nginx'in varsayilan
 // proxy_pass'i, ssh -R, socat, TCP tunelleri) internetten gelen istek de loopback ve basliksiz gorunur. Bu yuzden
-// NODE_ENV=production iken (Docker imaji) muafiyet hic yoktur; ZORBY_SETUP_KEY_LOCAL=0 baska kurulumda da kapatir.
+// NODE_ENV=production iken (Docker imaji) muafiyet hic yoktur; NOMOS_SETUP_KEY_LOCAL=0 baska kurulumda da kapatir.
 export function setupKeyLocalAllowed(env = process.env) {
   if (String(env.NODE_ENV || '').trim() === 'production') return false;
-  return !/^(0|false|no|hayir|off)$/i.test(String(env.ZORBY_SETUP_KEY_LOCAL ?? '').trim());
+  return !/^(0|false|no|hayir|off)$/i.test(String(env.NOMOS_SETUP_KEY_LOCAL ?? '').trim());
 }
 
 // deploy/ornek.env'deki ornek anahtar: aynisi verilirse sunucu acilmaz (gece dogrulamasi D-4). Belgelerdeki iki Fly
@@ -321,9 +321,9 @@ export function setupKeyMatches(given, expected) {
   return crypto.timingSafeEqual(a, b);
 }
 
-// Tunel adresi (baslat.mjs ZORBY_PUBLIC_URL'e yazar). Yalniz http(s) kabul edilir, sondaki / atilir.
+// Tunel adresi (baslat.mjs NOMOS_PUBLIC_URL'e yazar). Yalniz http(s) kabul edilir, sondaki / atilir.
 export function publicUrlFromEnv(env = process.env) {
-  const v = typeof env.ZORBY_PUBLIC_URL === 'string' ? env.ZORBY_PUBLIC_URL.trim() : '';
+  const v = typeof env.NOMOS_PUBLIC_URL === 'string' ? env.NOMOS_PUBLIC_URL.trim() : '';
   if (!/^https?:\/\/[^\s/?#]+/i.test(v) || v.length > 500) return '';
   return v.replace(/\/+$/, '');
 }
@@ -389,7 +389,7 @@ export const IMPORT_PARALLEL = 1;
 export const IMPORT_IP_BYTES_PER_HOUR = 120 * 1024 * 1024;
 export const IMPORT_TOTAL_BYTES_PER_HOUR = 400 * 1024 * 1024;
 // Disk (gece denetimi 5): komite acma ve ice aktarma oncesi bos yer en az MIN_FREE_BYTES; arsiv + cop toplami en cok
-// MAX_STORED (ZORBY_MAX_STORED). Sunucu hicbir seyi silmez; tavan yalniz yeni komiteyi durdurur.
+// MAX_STORED (NOMOS_MAX_STORED). Sunucu hicbir seyi silmez; tavan yalniz yeni komiteyi durdurur.
 export const MIN_FREE_BYTES = 512 * 1024 * 1024;
 export const MAX_STORED = 1000;
 // Kayitta ust uste hata sayisi: bu kadar kayit art arda duserse saglik ucu 503 doner (gece denetimi 8)
@@ -403,7 +403,7 @@ export const EXPORT_IDLE_MS = 60 * 1000;
 const EXPORT_SLICE = 64 * 1024;
 
 export function maxStoredFromEnv(env = process.env) {
-  const raw = String(env.ZORBY_MAX_STORED ?? '').trim();
+  const raw = String(env.NOMOS_MAX_STORED ?? '').trim();
   const n = Number(raw);
   return raw && Number.isInteger(n) && n >= 1 ? n : MAX_STORED; // 0 sinirsiz sanilip butun komite acmayi durdurmasin (dogrulama D-9)
 }
@@ -415,7 +415,7 @@ function sizeText(bytes) {
   return `${mb < 10 ? String(Math.round(mb * 10) / 10).replace('.', ',') : Math.round(mb)} MB`;
 }
 
-// setupKey: kurulum anahtari; verilmezse (undefined) her istekte ZORBY_SETUP_KEY okunur (baslat.mjs tuneli acarken
+// setupKey: kurulum anahtari; verilmezse (undefined) her istekte NOMOS_SETUP_KEY okunur (baslat.mjs tuneli acarken
 // sonradan yazar). setupKeyLocal: yerel muafiyet (verilmezse her istekte setupKeyLocalAllowed()). lock: veri klasoru
 // kilidi (saglik ucu kaybi gorur). buildId: yapi kimligi (/api/info). loginLog: giris uyari satirinin yazildigi yer
 // (verilmezse console.warn; testler toplar). Doner: router; router.loginQueue dogrulama kuyrugudur (stats()).
@@ -436,7 +436,7 @@ export function createRoutes({
     exportParallel: EXPORT_PARALLEL,
     exportIdleMs: EXPORT_IDLE_MS,
     // SPEC-v11 karar 11: bulten gorselleri (server/media.js). mediaBytes ve mediaTotalBytes ortam degiskeninden
-    // (ZORBY_MEDIA_MAX_MB, ZORBY_MEDIA_TOTAL_MB); mediaFiles komite basina dosya tavani (cok sayida kucuk dosya)
+    // (NOMOS_MEDIA_MAX_MB, NOMOS_MEDIA_TOTAL_MB); mediaFiles komite basina dosya tavani (cok sayida kucuk dosya)
     ...mediaLimitsFromEnv(),
     mediaPreviewBytes: MEDIA_PREVIEW_MAX_BYTES,
     mediaIpBytesPerHour: MEDIA_IP_BYTES_PER_HOUR,
@@ -465,7 +465,7 @@ export function createRoutes({
     ...(isObj(limits) ? limits : {}),
   };
   const currentSetupKey = () => {
-    const v = setupKey !== undefined ? setupKey : process.env.ZORBY_SETUP_KEY;
+    const v = setupKey !== undefined ? setupKey : process.env.NOMOS_SETUP_KEY;
     return typeof v === 'string' ? v.trim() : '';
   };
   // Bu istek icin komite acma / ice aktarma kurulum anahtari istiyor mu? (yerel istek muaf; yayinda muafiyet yok)
@@ -596,12 +596,12 @@ export function createRoutes({
     return key;
   }
 
-  // Kurulum anahtari (gece denetimi Y-1): ZORBY_SETUP_KEY verilmisse yerel olmayan komite acma ve ice aktarma ister.
-  // Anahtar X-Zorby-Setup-Key basliginda ya da (komite acmada) govdede setupKey. Yanlis ya da eksik anahtar olusturma
+  // Kurulum anahtari (gece denetimi Y-1): NOMOS_SETUP_KEY verilmisse yerel olmayan komite acma ve ice aktarma ister.
+  // Anahtar X-Nomos-Setup-Key basliginda ya da (komite acmada) govdede setupKey. Yanlis ya da eksik anahtar olusturma
   // sinirlayicisina sayilir; ice aktarmada govde ayristirilmadan once (yalniz baslik) denetlenir.
   function guardSetupKey(req, ip, bodyKey) {
     if (!setupKeyRequired(req)) return;
-    const header = req.get('x-zorby-setup-key');
+    const header = req.get('x-nomos-setup-key');
     const given = typeof header === 'string' && header ? header : (typeof bodyKey === 'string' ? bodyKey : '');
     if (setupKeyMatches(given, currentSetupKey())) return;
     createLimiter.hit(ip);
@@ -911,7 +911,7 @@ export function createRoutes({
     } catch (e) {
       if (e && e.code === 'busy') noteServer('busy');
       if (e && (e.code === 'busy' || e.code === 'aborted')) throw verifyBusy();
-      if (e && e.code === 'ZORBY_UNREADABLE') throw new HttpError(423, e.message, e.messageEn);
+      if (e && e.code === 'NOMOS_UNREADABLE') throw new HttpError(423, e.message, e.messageEn);
       throw e;
     } finally {
       if (res) res.removeListener('close', onClose);
@@ -963,7 +963,7 @@ export function createRoutes({
       return admins ? { profiles: admins } : null;
     }, (p) => p.role === 'admin');
     guardSessionCap();
-    const session = await db.readArchivedAsync(found.id).catch((e) => { throw e.code === 'ZORBY_UNREADABLE' ? new HttpError(423, e.message, e.messageEn) : e; });
+    const session = await db.readArchivedAsync(found.id).catch((e) => { throw e.code === 'NOMOS_UNREADABLE' ? new HttpError(423, e.message, e.messageEn) : e; });
     // Ozet meta.json ile dosya arasinda farkliysa (elle degistirilmis arsiv) dosyadaki profil esas alinir
     const profile = session ? findProfileByUsername(session, checked.username) : null;
     if (!session || !profile || profile.role !== 'admin' || profile.passHash !== checked.passHash) {
@@ -1207,9 +1207,9 @@ export function createRoutes({
   // bultende yalniz kucuk ust bilgi durur. Kimlik her zaman Authorization basligindadir: jeton adrese yazilmaz, bu
   // yuzden istemci gorseli <img src> ile degil fetch + blob ile alir (GR-2).
   //   POST   /sessions/:sid/media        ham govde (Content-Type dort gorsel turunden biri). Yalniz Kriz Masasi.
-  //          X-Zorby-Media-Name: yuzde kodlu ozgun ad   X-Zorby-Media-Size: "genislik,yukseklik"
-  //          X-Zorby-Media-Of: <gorselId>  -> govde o gorselin kucuk gorunumudur (yukleyen tarayici uretir)
-  //          X-Zorby-Media-Clean: 1        -> tarayici konum ve cihaz bilgisini sildi (SPEC-v12 madde 8; sunucu dogrular)
+  //          X-Nomos-Media-Name: yuzde kodlu ozgun ad   X-Nomos-Media-Size: "genislik,yukseklik"
+  //          X-Nomos-Media-Of: <gorselId>  -> govde o gorselin kucuk gorunumudur (yukleyen tarayici uretir)
+  //          X-Nomos-Media-Clean: 1        -> tarayici konum ve cihaz bilgisini sildi (SPEC-v12 madde 8; sunucu dogrular)
   //   GET    /sessions/:sid/media/:mid   ?v=p kucuk gorunum (yoksa orijinal), ?dl=1 indirme (her zaman orijinal)
   //   DELETE /sessions/:sid/media/:mid   yalniz hicbir bultene bagli olmayan dosya (vazgecilen yukleme)
   const media = db.media || null;
@@ -1277,7 +1277,7 @@ export function createRoutes({
         throw new HttpError(415, 'Sıkıştırılmış gövde kabul edilmez; görseli olduğu gibi gönderin',
           'A compressed body is not accepted; send the image as it is');
       }
-      const of = String(req.get('x-zorby-media-of') || '').trim();
+      const of = String(req.get('x-nomos-media-of') || '').trim();
       if (of && !MEDIA_ID_RE.test(of)) throw mediaNotFound();
       const max = of ? lim.mediaPreviewBytes : lim.mediaBytes;
       const lenRaw = String(req.headers['content-length'] ?? '');
@@ -1378,16 +1378,16 @@ export function createRoutes({
         return;
       }
       let name = '';
-      try { name = decodeURIComponent(String(req.get('x-zorby-media-name') || '').slice(0, 1200)); } catch { name = ''; }
-      const dim = /^(\d{1,5}),(\d{1,5})$/.exec(String(req.get('x-zorby-media-size') || '').trim());
+      try { name = decodeURIComponent(String(req.get('x-nomos-media-name') || '').slice(0, 1200)); } catch { name = ''; }
+      const dim = /^(\d{1,5}),(\d{1,5})$/.exec(String(req.get('x-nomos-media-size') || '').trim());
       // SPEC-v12 madde 8: yukleyen tarayici konum ve cihaz bilgisini sildiyse soyler; depo dosyayi yeniden tarar
-      const clean = String(req.get('x-zorby-media-clean') || '').trim() === '1';
+      const clean = String(req.get('x-nomos-media-clean') || '').trim() === '1';
       const head = await media.write(sid, media.newId(), buf, { name, w: dim ? Number(dim[1]) : 0, h: dim ? Number(dim[2]) : 0, clean });
       res.status(201).json({ media: head });
     } catch (e) {
       if (e instanceof HttpError) throw e;
-      if (e && e.code === 'ZORBY_MEDIA_LOCKED') throw new HttpError(503, e.message, e.messageEn);
-      if (e && e.code === 'ZORBY_MEDIA_MISSING') throw mediaNotFound();
+      if (e && e.code === 'NOMOS_MEDIA_LOCKED') throw new HttpError(503, e.message, e.messageEn);
+      if (e && e.code === 'NOMOS_MEDIA_MISSING') throw mediaNotFound();
       if (e && e.code === 'EEXIST') throw new HttpError(409, 'Bu görselin küçük görünümü zaten var', 'This image already has a preview');
       console.error(`[gorsel] ${sid}: yazılamadı / could not be written: ${e && e.message}`);
       throw new HttpError(500, 'Görsel diske yazılamadı', 'The image could not be written to disk');
@@ -1570,7 +1570,7 @@ export function createRoutes({
     res.status(200).set({
       'Content-Type': 'application/zip',
       'Content-Length': String(layout.total),
-      'Content-Disposition': 'attachment; filename="zorby-map-gorseller.zip"',
+      'Content-Disposition': 'attachment; filename="nomos-map-gorseller.zip"',
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
     });
@@ -1696,7 +1696,7 @@ export function createRoutes({
       }
     } catch (e) {
       await media.remove(sid, written).catch(() => {});
-      if (e && e.code === 'ZORBY_MEDIA_LOCKED') throw new HttpError(503, e.message, e.messageEn);
+      if (e && e.code === 'NOMOS_MEDIA_LOCKED') throw new HttpError(503, e.message, e.messageEn);
       console.error(`[gorsel] ${sid}: yedekten yazılamadı / could not be written from the backup: ${e && e.message}`);
       throw new HttpError(500, 'Görseller diske yazılamadı; hiçbir şey değişmedi', 'The images could not be written to disk; nothing changed');
     } finally {

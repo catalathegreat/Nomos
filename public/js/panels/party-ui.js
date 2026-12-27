@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Taraf karti ve pencerelerinin ortak parcalari (v24,
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Taraf karti ve pencerelerinin ortak parcalari (v24,
 // docs/tasarim-v24/taraf-tasarim.md 3, 4.4, 7): rozet, plaka, ton secici, iliski ozeti, dugmeli bildirim.
 // Renk yalniz kimliktir: dost, dusman ve durum icin renk yok; iliski dort yazili dugmedir (party-relation.js). Saf kurallar shared/party.js'te.
 import { store } from '../store.js';

@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s46: ilk birlik, katalog ve tesis tutari (SPEC-v42 3).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s46: ilk birlik, katalog ve tesis tutari (SPEC-v42 3).
 # Butun sayilar oyun verisidir. Yeni acilmis bos komitede (iki taraf, hic birlik turu yok) dokunuslar sayilir. Olcut:
 #  - savasabilen ilk birlik en cok 6 dokunus, ikincisi en cok 2; ikon, tur ve birlik tek Geri al ile birlikte kalkar
 #  - bina ikonunda "Birlik" satiri yok; "Birliksiz" tek dokunus ve sonraki ikonda hatirlanir; delegede satir hic yok
@@ -19,10 +19,10 @@ IKON = '.zm-pick-grid .zm-pick-cell[data-key="{}"]'
 BIRLIK_ALANI = '.zm-pick-opts .zm-pick-force'
 KATALOG = '#modal-root .modal.kat-modal'
 OP_JS = "([k, p]) => import('/js/api.js').then((m) => m.op(k, p))"
-DURUM_JS = """() => { const r = window.zorbyStore.raw; return { turler: r.unitTypes.map((u) => ({ id: u.id, kat: u.category, katalog: u.catalogId || null })),
+DURUM_JS = """() => { const r = window.nomosStore.raw; return { turler: r.unitTypes.map((u) => ({ id: u.id, kat: u.category, katalog: u.catalogId || null })),
   ogeler: r.items.map((i) => ({ id: i.id, taraf: i.factionId || '', birlik: (i.forces || []).map((f) => [f.typeId, f.count]), tesis: i.economy || null })) }; }"""
 HARITA_JS = "() => document.querySelector('#map .leaflet-map-pane').style.transform + document.querySelector('#right-panel, #inspector').getBoundingClientRect().left"
-SAVASIR_JS = "(id) => import('/js/battle.js').then((m) => m.canFight(window.zorbyStore.raw.items.find((i) => i.id === id)))"
+SAVASIR_JS = "(id) => import('/js/battle.js').then((m) => m.canFight(window.nomosStore.raw.items.find((i) => i.id === id)))"
 GERI_JS = "() => import('/js/undo.js').then((m) => m.runHistory('undo'))"
 
 
@@ -70,7 +70,7 @@ def bos_komite(o, sayfa):
     ortak.uygulama_hazir(sayfa, isaret=False)
     for t, r in (('Türkiye', '#2563eb'), ('Suriye', '#7c2d12')):
         sayfa.evaluate(OP_JS, ['party:create', {'name': t, 'color': r, 'account': {'username': 'giris' + r[1:4], 'password': sifre}, 'faction': {}}])
-    ortak.bekle(sayfa, lambda: len(sayfa.evaluate("() => window.zorbyStore.raw.factions")) == 2, ne='iki taraf / two parties')
+    ortak.bekle(sayfa, lambda: len(sayfa.evaluate("() => window.nomosStore.raw.factions")) == 2, ne='iki taraf / two parties')
     return kod, sifre
 
 
@@ -94,7 +94,7 @@ def tasma_yok(sayfa, kutu, ne):
         raise SenaryoHatasi(f'375 px {ne} yatay taşıyor / overflows at 375 px: {t}')
 
 
-AD_JS = "() => { const i = window.zorbyStore.raw.items[0]; window.zorbyStore.select({ kind: 'item', id: i.id }); return i.id; }"
+AD_JS = "() => { const i = window.nomosStore.raw.items[0]; window.nomosStore.select({ kind: 'item', id: i.id }); return i.id; }"
 GORUNEN_JS = """() => ({ panel: (document.querySelector('#inspector .insp-title') || {}).textContent || '', katman: (document.querySelector('#left-panel') || {}).textContent || '',
   harita: (document.querySelector('#map') || {}).textContent || '' })"""
 
@@ -182,7 +182,7 @@ def kos(o):
     iki_dilde(o, masa, kod, sifre)
 
     # 5. ikonun panelinden katalog: piyadeyle suzulu, satir secer, cift tiklama ekler
-    masa.evaluate("() => window.zorbyStore.select({ kind: 'item', id: window.zorbyStore.raw.items[0].id })")
+    masa.evaluate("() => window.nomosStore.select({ kind: 'item', id: window.nomosStore.raw.items[0].id })")
     masa.locator('#inspector ' + ALAN.format('item.addForces')).click()
     masa.locator('#inspector ' + ALAN.format('forces.fromCatalog')).click()
     pen = masa.locator(KATALOG)
@@ -247,10 +247,10 @@ def kos(o):
     demo.keyboard.press('Escape')
     demo.locator(sec('arac', ad='select')).click()
     o.hazirla('islemler', {'islemler': [{'kind': 'gov:update', 'id': 'LBN', 'patch': {'currency': 'LBP', 'econ': {'gdp': 1.2e12}}}]})
-    katman = demo.evaluate("() => window.zorbyStore.raw.layers[0].id")
+    katman = demo.evaluate("() => window.nomosStore.raw.layers[0].id")
     saha = demo.evaluate(OP_JS, ['item:create', {'item': {'type': 'marker', 'layerId': katman, 'title': 'Saha 46', 'icon': {'key': 'zm:oil_field'},
                                                          'geometry': {'type': 'Point', 'coordinates': [35.9, 33.9]}}}])['item']['id']
-    demo.evaluate("(id) => window.zorbyStore.select({ kind: 'item', id })", saha)
+    demo.evaluate("(id) => window.nomosStore.select({ kind: 'item', id })", saha)
     demo.locator('#inspector ' + ALAN.format('economy.create')).click()
     orta = demo.locator('#inspector ' + ALAN.format('economy.size.medium'))
     orta.wait_for()

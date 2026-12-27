@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24: kucuk kimlik rozeti (renk + iki harf).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). v24: kucuk kimlik rozeti (renk + iki harf).
 // Renk kullanicinin verisidir ve anlam tasimaz; harfler yalniz verilen addan turer, baska kayda bakmaz. Kriz Masasi
 // rozeti notrdur (sections.css .party-badge.is-desk), harfleri KM / CS. Komite icinde benzersiz harf secimi Taraflar
 // kartlarinin isidir; burada yalniz tek adin kisaltmasi var. Yazi rozetin yaninda her zaman tam adla durur.

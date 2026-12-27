@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Komutanlik (docs/SPEC-v25.md 1, 2.1, 5.3, 5.4).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Komutanlik (docs/SPEC-v25.md 1, 2.1, 5.3, 5.4).
 // Veri ve bag kurallari shared/command-base.js'te (buradan yeniden acilir); bu dosya gorunurluk isleri: kendi tarafin
 // gorenleri, delege agaci, "kendi tarafina goster" plani. Sunucu, istemci ve "Gozuyle bak" ayni islevleri kullanir.
 // Saf kod: DOM, ag ve saat yok; hicbir islev firlatmaz. state: oturum ya da istemcinin ham durumu ({ items, layers, factions,

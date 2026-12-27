@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi. Savas simulasyonu islemleri (SPEC-v5; SPEC-v18 7 ile server/ops.js'ten
+// Nomos: kurgusal Model BM kriz haritasi. Savas simulasyonu islemleri (SPEC-v5; SPEC-v18 7 ile server/ops.js'ten
 // tasindi): taraflar, birlik tipleri, catisma girdisi ve catisma islemleri. Hepsi yalniz Kriz Masasi. Zararsiz kod.
 import {
   normalizeFaction, normalizeUnitType, normalizeBattle, normalizeHex, LIMITS, normalizeBalance, normalizeGameDate,

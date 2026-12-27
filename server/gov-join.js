@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Haritadan kalkan ulkenin durumu (docs/SPEC-v40.md 4, B-01).
+// Nomos: kurgusal Model BM kriz haritasi (zararsiz egitim yazilimi). Haritadan kalkan ulkenin durumu (docs/SPEC-v40.md 4, B-01).
 // - joinGovs: birlesen ulkenin kartini ve tesislerini kalan ulkeye katar. Iki yoldan calisir: country:batch icindeki 'gov:join' adimi
 //   (sonuc hemen) ya da birlesme taslaksa yayin aninda (ulkenin pending.govInto alani): delege birlesmeyi yayindan once ulke
 //   durumundan okuyamaz.

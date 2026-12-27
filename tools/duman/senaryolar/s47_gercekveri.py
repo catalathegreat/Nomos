@@ -1,4 +1,4 @@
-# Zorby Map: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s47: gercek ulkeler resmi verilerle (SPEC-v43 2, 4.2).
+# Nomos: kurgusal Model BM kriz haritasi. Zararsiz egitim yazilimi; duman senaryosu s47: gercek ulkeler resmi verilerle (SPEC-v43 2, 4.2).
 # Yari dolu eski komite: Lubnan'in elle girilmis birkac alani var, Suriye hazir tiple kurulmus. Veri Dunya Bankasi'nindir (CC BY 4.0, pakete
 # gomulu). Masa, Turkiye'nin girisi, 375 px telefonda masa ve Ingilizce masa. Olcut:
 #  - veri dosyasi ulke penceresi acilana kadar inmez; "Ülkeleri kur"da verisi olan ulke gercek veriyle secili, nufusu ve GSYIH'si yazili;

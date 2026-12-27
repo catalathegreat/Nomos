@@ -1,4 +1,4 @@
-// Zorby Map op'lari: dogrulama + duruma uygulama. Saf fonksiyonlar (ag/disk yok), test edilebilir.
+// Nomos op'lari: dogrulama + duruma uygulama. Saf fonksiyonlar (ag/disk yok), test edilebilir.
 //
 // applyOp(session, profile, op, ctx?) ->
 //   { changed: { items:Set, layers:Set, countries:Set, profiles:Set, groups:Set, palette:Set, factions:Set, unitTypes:Set,

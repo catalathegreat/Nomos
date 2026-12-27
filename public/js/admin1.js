@@ -1,4 +1,4 @@
-// Zorby Map: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. Il / vilayet (admin-1) verisinin tembel
+// Nomos: kurgusal Model BM kriz haritasi; zararsiz egitim yazilimi. Il / vilayet (admin-1) verisinin tembel
 // yukleyicisi ve il katmaninin saf yardimcilari. Cizim, secim ve boyama countries.js'tedir: il, ulke katmaninin bir
 // parcasi gibi davranir (ayni degisiklik kaydi, ayni panel, ayni gorunurluk). Bu dosya DOM'a dokunmaz.
 //
