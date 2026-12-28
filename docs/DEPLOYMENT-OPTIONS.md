@@ -29,6 +29,19 @@ The starter script (`Nomos Başlat.sh` / `.bat` / `.command`) can run `cloudflar
 
 ---
 
+## 1.5 Using Cloudflare Tunnel and Docker together
+
+These two are **complementary, not mutually exclusive**:
+
+- **Cloudflare Tunnel** (starter script + `cloudflared`): zero-config, temporary `trycloudflare.com` URL, no domain, no open ports. Ideal for demos, one-off crises, and "I need a link right now."
+- **Docker Compose + Caddy** (production): permanent domain, automatic Let's Encrypt HTTPS, persistent data volume, 7/24 uptime. Ideal for a standing committee map delegates bookmark.
+
+You can run **both on the same host**: use Docker Compose + Caddy for the production map, and keep the starter script / `cloudflared` handy for ad-hoc tunnels when you need a quick public link without touching the production setup. You can also put the Docker deployment behind a Cloudflare Tunnel (Cloudflare Tunnel as ingress instead of exposing Caddy's ports directly) if you want Cloudflare's DDoS protection in front of your VPS.
+
+Either way, `NOMOS_NO_TUNNEL=1` disables the tunnel in the starter script (local network only), and `TRUST_PROXY=1` must be set when Nomos sits behind Cloudflare Tunnel or Caddy so visitor IPs are read correctly (otherwise rate limits apply to the whole tunnel as one client).
+
+---
+
 ## 2. Docker Compose + VPS + Caddy (the repo's recommended path)
 
 `deploy/compose.yaml`: app container + Caddy container on a rented VPS (Hetzner, DigitalOcean, etc.), Caddy terminates HTTPS on ports 80/443, app listens only on `127.0.0.1:3000` inside the compose network. Data lives in a named Docker volume (`nomos-data`).
