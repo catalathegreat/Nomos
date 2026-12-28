@@ -39,6 +39,7 @@
 - [Getting Started](#getting-started)
   - [Prerequisites](#prerequisites)
   - [Installation](#installation)
+  - [Environment variables](#environment-variables)
 - [Usage](#usage)
 - [Roadmap](#roadmap)
 - [Support](#support)
@@ -91,6 +92,32 @@ npm install
 ```
 
 Node.js 22.15 or later is required.
+
+### Environment variables
+
+Nomos is configured with environment variables. Copy `.env.example` to `.env`
+and fill in the values, starting with `NOMOS_SETUP_KEY` (required in
+production):
+
+```bash
+cp .env.example .env
+# edit .env and set NOMOS_SETUP_KEY
+```
+
+The full bilingual reference is in [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md)
+(variable-by-variable: purpose, example value, required/optional, default).
+
+Nomos ortam degiskenleri ile yapilandirilir. `.env.example`'i `.env`'ye
+kopyalayin ve degerleri doldurun, baslangic icin `NOMOS_SETUP_KEY`'i
+(yayinda gerekli) ayarlayin:
+
+```bash
+cp .env.example .env
+# .env'i duzenleyin ve NOMOS_SETUP_KEY'i girin
+```
+
+Tam iki dilli referans [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md)'dedir
+(degisken basina: amac, ornek deger, gerekli/istege bagli, varsayilan).
 
 ## Usage
 
