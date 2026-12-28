@@ -792,6 +792,21 @@ export function createRoutes({
     });
   });
 
+  // Otomatik guncelleme durumu: guncelleme betigi icin. Yalniz kurulum anahtari ile.
+  // active: bellekte yuklenmis (dolayisiyla potansiyel olarak aktif) komite var mi.
+  router.get('/update/status', (req, res) => {
+    const ip = req.ip || (req.socket && req.socket.remoteAddress) || '';
+    guardSetupKey(req, ip, '');
+    const st = typeof db.idleStats === 'function' ? db.idleStats() : { loaded: 0, unloaded: 0 };
+    res.set('Cache-Control', 'no-store');
+    res.json({
+      active: (st.loaded || 0) > 0,
+      loaded: st.loaded || 0,
+      unloaded: st.unloaded || 0,
+      buildId: String(buildId || ''),
+    });
+  });
+
   // SPEC-v23: bu bilgisayardaki ikinci yedegin durumu. Yalniz Kriz Masasi; klasor yolu yalniz sunucunun kendi
   // bilgisayarindan acilan oturuma (isLocalRequest; NODE_ENV=production iken hicbir istek yerel sayilmaz). Baska
   // komitelerin adi ve sayisi yazilmaz.
