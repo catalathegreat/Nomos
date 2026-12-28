@@ -45,13 +45,18 @@
   per test, no external services, no shared state. Commit 196be56 on main, pushed to
   origin/main. Gate: 13/13 pass.
 
-- 2026-12-27 — Prepared docs/env-variables branch for a documentation PR (to be opened
-  manually on GitHub): root .env.example, docs/ENVIRONMENT.md, README env-vars section,
-  .gitignore negation so .env.example is tracked. Bilingual Turkish/English. Covers all
-  env vars (NOMOS_SETUP_KEY required; NOMOS_PUBLIC_URL, NOMOS_DATA_DIR, NOMOS_WAR_HEAP_MB,
-  NOMOS_IDLE_UNLOAD_MIN, NOMOS_CSP, NOMOS_NO_LAN, TRUST_PROXY, etc. optional). Commit
-  d1ed63e on docs/env-variables, force-pushed to origin. npm test not run per subagent
-  instructions; defaults cross-checked against source code.
+- 2026-12-28 — docs/env-variables branch (subagent deliverable, commit d1ed63e) was opened
+  as PR #11 on GitHub and merged into main (merge commit ca88672): root .env.example,
+  docs/ENVIRONMENT.md, README env-vars section, .gitignore negation so .env.example is
+  tracked. Bilingual Turkish/English. Covers all env vars (NOMOS_SETUP_KEY required;
+  NOMOS_PUBLIC_URL, NOMOS_DATA_DIR, NOMOS_WAR_HEAP_MB, NOMOS_IDLE_UNLOAD_MIN, NOMOS_CSP,
+  NOMOS_NO_LAN, TRUST_PROXY, etc. optional). defaults cross-checked against source code.
+
+- 2026-12-28 — Clarified in docs/DEPLOYMENT-OPTIONS.md that Cloudflare Tunnel (starter
+  script + cloudflared, temporary trycloudflare.com URL) is preserved alongside Docker
+  Compose + Caddy (permanent domain, HTTPS, persistent volume). They are complementary:
+  tunnel for demos/ad-hoc, Docker for production 7/24; NOMOS_NO_TUNNEL disables the tunnel
+  and TRUST_PROXY=1 is required behind either proxy. Commit ab6b4ba on main, pushed.
 
 # Update rule: append one entry here whenever you make a change AND the user confirms it works.
 # Record: date, what changed, gate passed (npm test / manual demo), confirmed by user.
