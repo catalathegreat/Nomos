@@ -5,7 +5,7 @@ research_area: |
   Leaflet, Turf, Leaflet Geoman Free; no build step. Bilingual Turkish/English.
 research_question: ""
 current_stage: experiments
-last_updated: "2026-12-27"
+last_updated: "2026-12-28"
 
 app_root: .   # plain JS app lives at repo root (manifest's old nomos-map/ prefix was stale)
 runtime:

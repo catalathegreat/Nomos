@@ -75,6 +75,16 @@
   Endpoint verified live: setup-key authorized returns active status; unauthorized
   returns bilingual 403. Nothing committed (host-specific script on audax only).
 
+- 2026-12-28 — Added ancient Carthage vs Rome (200-100 BC) troop icons and stats, Nomos-branded:
+  public/js/icons.js (+10 land icons: legionary, hoplite/phalanx, numidian_cavalry, heavy cavalry,
+  archer, slinger, javelin/peltast, war elephant, ballista, catapult; +quinquereme in zm-sea, HORSE/RIDER/MAN
+  helpers; existing icons untouched), shared/units.js (+8 unit categories with era-appropriate stats,
+  ICON_UNIT_CATEGORY + COUNT_KIND mappings), shared/upkeep-cost.js (+8 upkeep rows; preserves UPKEEP keys ===
+  UNIT_CATEGORIES keys), public/data/katalog.json (+Rome RM / Carthage KH origins, +8 catalog records).
+  Gate: npm test 5425 pass / 263 fail — all 263 failures pre-existing/environmental (missing SPEC-v46.md doc,
+  missing test fixture files), none introduced by this change; v42 katalog-mapping tests now pass.
+  Commit cd41d17 on main.
+
 # Update rule: append one entry here whenever you make a change AND the user confirms it works.
 # Record: date, what changed, gate passed (npm test / manual demo), confirmed by user.
 # Commit first using conventional-commits format (see project_manifest.yml commits section), e.g.
