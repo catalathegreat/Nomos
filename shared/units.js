@@ -145,6 +145,39 @@ export const UNIT_CATEGORIES = [
     a('health', 'damage', 'speed', 'accuracy', 'stealth'),
     { health: 0.9, damage: 1.4, speed: 0.4, accuracy: 1, stealth: 1.4 },
     { infantry: 0, vehicle: 0.05, air: 0, sea: 1 }),
+  // --- Antik Ortakdeniz (200-100 M.O.): Roam ve Karthago kizilasi icin suret ve istatistik.
+  mk('legionary', 'Lejyoner', 'Legionary (Roman heavy infantry)', 'land', 'infantry', 'direct', 0.05,
+    a('health', 'damage', 'speed', 'defense', 'armor', 'morale'),
+    { health: 1, damage: 1.3, speed: 0.4, defense: 1.3, armor: 0.9, morale: 1.2 },
+    { infantry: 1, vehicle: 0.2, air: 0, sea: 0 }),
+  mk('phalanx', 'Falanx / Hoplit', 'Phalanx / Hoplite (Greek heavy infantry)', 'land', 'infantry', 'direct', 0.05,
+    a('health', 'damage', 'speed', 'defense', 'morale'),
+    { health: 1.1, damage: 1, speed: 0.3, defense: 1.5, morale: 1 },
+    { infantry: 1, vehicle: 0.1, air: 0, sea: 0 }),
+  mk('war_elephant', 'Savaş Filo', 'War elephant (Carthage)', 'land', 'vehicle', 'direct', 0.03,
+    a('health', 'damage', 'speed', 'armor', 'morale'),
+    { health: 1.5, damage: 1.4, speed: 0.3, armor: 1.2, morale: 0.6 },
+    { infantry: 1, vehicle: 0.9, air: 0, sea: 0 }),
+  mk('light_cavalry', 'Hafif Süvari', 'Light cavalry (Numidian)', 'land', 'infantry', 'direct', 0.15,
+    a('health', 'damage', 'speed', 'defense', 'morale', 'concealment'),
+    { health: 0.7, damage: 0.9, speed: 1.1, defense: 0.7, morale: 0.9, concealment: 1 },
+    { infantry: 0.8, vehicle: 0.1, air: 0, sea: 0 }),
+  mk('heavy_cavalry', 'Ağır Süvari', 'Heavy cavalry', 'land', 'infantry', 'direct', 0.1,
+    a('health', 'damage', 'speed', 'armor', 'defense', 'morale'),
+    { health: 0.9, damage: 1.2, speed: 0.8, armor: 1, defense: 0.9, morale: 1 },
+    { infantry: 1, vehicle: 0.5, air: 0, sea: 0 }),
+  mk('slinger', 'Sapancı', 'Slinger / light skirmisher', 'land', 'infantry', 'direct', 0.2,
+    a('health', 'damage', 'speed', 'accuracy', 'concealment'),
+    { health: 0.5, damage: 0.8, speed: 0.7, accuracy: 0.9, concealment: 1.2 },
+    { infantry: 1, vehicle: 0.05, air: 0, sea: 0 }),
+  mk('siege_engine', 'Kuşaç Makinesi', 'Siege engine (ballista / catapult)', 'land', 'vehicle', 'direct', 0.08,
+    a('health', 'damage', 'armor', 'accuracy'),
+    { health: 0.5, damage: 1.3, armor: 0.6, accuracy: 1 },
+    { infantry: 1, vehicle: 0.4, air: 0, sea: 0 }),
+  mk('quinquereme', 'Künkerem', 'Quinquereme (Roman / Carthaginian galley)', 'sea', 'sea', 'direct', 0.05,
+    a('health', 'damage', 'armor', 'speed', 'detection'),
+    { health: 1, damage: 1.1, armor: 0.7, speed: 0.6, detection: 0.8 },
+    { sea: 1, infantry: 0.3, vehicle: 0, air: 0 }),
   // SPEC-v8 2. asama: karargah. Listenin SONUNDA durur: rastgele test ureteclerinin pick(UNIT_CATEGORIES) dizisi eski
   // kategorilerde kaymasin. Menzil komuta alanidir; ates etmez, hedef olabilir
   mk('hq', 'Karargâh / komuta', 'Headquarters / command', 'land', 'vehicle', 'command', 50,
@@ -191,6 +224,11 @@ export const ICON_UNIT_CATEGORY = Object.freeze({
   'zm:ew': 'ew', 'zm:logistics': 'logistics', 'zm:hq': 'hq', 'zm:fighter': 'fighter', 'zm:bomber': 'bomber', 'zm:helicopter': 'helicopter',
   'zm:attack_helicopter': 'helicopter', 'zm:uav': 'drone', 'zm:kamikaze': 'loitering_munition', 'zm:carrier': 'carrier', 'zm:destroyer': 'warship',
   'zm:frigate': 'warship', 'zm:patrol_boat': 'missile_ship', 'zm:submarine': 'submarine',
+  'zm:legionary': 'legionary', 'zm:hoplite': 'phalanx',
+  'zm:numidian_cavalry': 'light_cavalry', 'zm:cavalry': 'heavy_cavalry',
+  'zm:archer': 'slinger', 'zm:slinger': 'slinger', 'zm:javelin': 'slinger',
+  'zm:elephant': 'war_elephant', 'zm:ballista': 'siege_engine', 'zm:catapult': 'siege_engine',
+  'zm:quinquereme': 'quinquereme',
 });
 export function unitCategoryOfIcon(iconKey) {
   return Object.hasOwn(ICON_UNIT_CATEGORY, iconKey) ? ICON_UNIT_CATEGORY[iconKey] : '';
@@ -204,7 +242,7 @@ const COUNTS = {
   many: { list: [10, 30, 60, 100], standard: 30 },
 };
 const COUNT_KIND = {
-  infantry: 'men', militia: 'men', sam: 'few', radar: 'few', ew: 'few', hq: 'few', logistics: 'few', warship: 'few', missile_ship: 'few',
+  infantry: 'men', militia: 'men', legionary: 'men', phalanx: 'men', war_elephant: 'few', light_cavalry: 'men', heavy_cavalry: 'men', slinger: 'men', siege_engine: 'few', quinquereme: 'few', sam: 'few', radar: 'few', ew: 'few', hq: 'few', logistics: 'few', warship: 'few', missile_ship: 'few',
   submarine: 'few', carrier: 'few', fighter: 'wing', bomber: 'wing', helicopter: 'wing',
 };
 export function unitCountChoices(categoryKey) {

@@ -123,6 +123,13 @@ const PICK = L('M12 7v15', 1.8) + P('M4.4 6.6C7 4.2 9.4 3 12 3s5 1.2 7.6 3.6l-.9
 // Bulunamayan glifler icin yedek: harita igne glifi
 const FALLBACK_ART = P('M12 1.8a7.4 7.4 0 0 0-7.4 7.4c0 5.4 7.4 13 7.4 13s7.4-7.6 7.4-13A7.4 7.4 0 0 0 12 1.8z') + XC(12, 9.2, 2.7);
 
+// Antik Ortakdeniz (200-100 M.O.): Roam ve Karthago kizilasi icin zaman uygun asker sembolleri.
+// HORSE/RIDER/MAN parca calismalari, yukarida gosterilen asker gliflerini olusturan katmanlar.
+const HORSE = P('M4 13c2-1.6 6-1.6 9-.8l2.6-4.2 2.4-.6.3 1.8 2.7 2.3-1.3 1.6-2.8-1-1.4 4.2H7z')
+  + L('M7.5 15l-2 6.5M10 15l.8 6.5M14 15l-.8 6.5M16 14.5l2.5 7', 1.7);
+const RIDER = C(11, 5.2, 1.8) + P('M9.4 7.4h3l.6 4.6H9.2z');
+const MAN = C(9, 5, 2.2) + P('M7 9h4l1 6h-1.5l.5 7H9.5L9 17l-.5 5H7l.5-7H6z');
+
 // ---------------------------------------------------------------- Nomos ozel sembolleri (C4)
 // Z(anahtar, Turkce ad, English name, arama etiketleri, en yakin My Maps kodu, cizim)
 
@@ -198,6 +205,29 @@ const NOMOS_CATEGORIES = [
       Z('nuclear_warhead', 'Nükleer Başlık', 'Nuclear warhead', 'nükleer silah atom bombası warhead', 1641,
         P('M8.2 21V11.2C8.2 7 10 3.6 12 2.4c2 1.2 3.8 4.6 3.8 8.8V21z') + P('M8.2 16.4L5 19.8v1.8h3.2zM15.8 16.4l3.2 3.4v1.8h-3.2z')
         + trefoil(12, 13.4, 1.3, 3.5, true)),
+      Z('legionary', 'Lejyoner', 'Legionary (Roman heavy infantry)', 'lejyoner roma legionarius heavy infantry', 2101,
+        MAN + R(12.5, 9, 7, 11, 2) + XL('M16 10v9M13.5 14.5h5', 1) + L('M4 8v12', 1.6)),
+      Z('hoplite', 'Hoplit / Falanx', 'Hoplite / Phalanx (Greek heavy infantry)', 'hoplit mızrak kalkan falanx phalanx spear shield', 2102,
+        P('M6 7a4 4 0 0 1 8 0v2h-2.5V7.5h-3V9H6z') + L('M6.5 3.5c2-2 5-2 7 0', 1.6)
+        + L('M10 17l-2 5M12 17l2 5', 2)
+        + C(10, 14, 5) + XL('M8 16.5l2-5 2 5', 1.2)
+        + L('M19 22V4', 1.4) + P('M19 1l1.5 3.5h-3z')),
+      Z('numidian_cavalry', 'Numidya Süvarisi', 'Numidian light cavalry', 'numidya süvari hafif süvari numidian cavalry', 2103,
+        HORSE + RIDER + C(8, 10, 2.6) + L('M10 10L20 2', 1.2)),
+      Z('cavalry', 'Ağır Süvari', 'Heavy cavalry', 'ağır süvari atlı heavy cavalry', 2104,
+        HORSE + RIDER + L('M13 9l5-7', 1.8)),
+      Z('archer', 'Okçu', 'Archer', 'okçu yay archer bow', 2105,
+        MAN + L('M15 3c5 4 5 12 0 16', 1.6) + L('M15 3v16M10 11h11', 1)),
+      Z('slinger', 'Sapancı', 'Slinger / light skirmisher', 'sapancı sapan slinger skirmisher', 2106,
+        MAN + L('M10 10l6-6c3-1 5 1 5 4', 1.2) + C(21, 9, 1.8)),
+      Z('javelin', 'Ciritçi', 'Javelin thrower / Peltast', 'cirit javelin peltast javelin thrower', 2107,
+        MAN + L('M3 10L22 3', 1.4) + P('M23 2.6l-4 .2 1.3 2.8z')),
+      Z('elephant', 'Savaş Filo', 'War elephant (Carthage)', 'savaş fili war elephant carthage', 2108,
+        R(7, 8, 13, 9, 4) + C(7.5, 9.5, 4) + L('M4.5 10C2 13 2 18 4.5 20', 2.2) + L('M9 16v5.5M13 16v5.5M18 16v5.5', 2.6) + XL('M9 7c3 2 2 6-1 6', 1)),
+      Z('ballista', 'Balista', 'Ballista (siege engine)', 'balista ballista siege engine', 2109,
+        L('M5 4c6 3 8 9 5 16', 2) + L('M5 4l5 16M4 15l18-7', 1.2) + L('M11 13l-3 9M13 12l4 10', 1.6)),
+      Z('catapult', 'Mancınık', 'Catapult / Onager', 'mancınık catapult onager siege', 2110,
+        R(3, 16, 18, 2.5, 1) + C(6, 20, 2) + C(18, 20, 2) + L('M8 16L18 5', 2.2) + C(19, 4, 2.6) + L('M13 16V9', 1.6)),
     ],
   },
   {
@@ -263,6 +293,9 @@ const NOMOS_CATEGORIES = [
       Z('cargo_ship', 'Ticaret Gemisi / Tanker', 'Merchant ship / Tanker', 'ticaret gemisi tanker konteyner cargo', 1537,
         P('M1.6 14.6h20.8l-2.8 4.2H4.4z') + R(4, 11, 3.2, 3.4, 0.3) + R(7.6, 11, 3.2, 3.4, 0.3) + R(11.2, 11, 3.2, 3.4, 0.3) + R(7.6, 7.4, 3.2, 3.4, 0.3)
         + P('M15.6 14.6V8.2h3.8v6.4z') + XR(16.4, 9.2, 2.2, 1.4, 0.2)),
+      Z('quinquereme', 'Künkerem', 'Quinquereme (Roman / Carthaginian galley)', 'künkerem galera quinquereme galley rome carthage', 2111,
+        P('M2 15h20l-2 4H4z') + P('M0 17l2.6-2L2.6 15z') + L('M2 17.4l2-2M5 17.4l2-2M8 17.4l2-2M11 17.4l2-2M14 17.4l2-2M17 17.4l2-2M20 17.4l2-2', 1)
+        + R(8, 11, 8, 4.6, 0.5) + L('M12 11V4', 1.6) + C(12, 4, 1.1)),
     ],
   },
   {

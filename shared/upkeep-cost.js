@@ -27,6 +27,11 @@ export const UPKEEP = Object.freeze({
   loitering_munition: row(0.1, 0.0015, 50, 2, 25),
   warship: row(300, 40, 70, 2.5, 45), missile_ship: row(55, 12, 50, 2.5, 20), submarine: row(130, 75, 80, 3, 45), carrier: row(3200, 240, 80, 3, 45),
   hq: row(120, 4, 60, 1, 3), logistics: row(400, 12, 60, 1, 3),
+  // Antik Ortakdeniz (200-100 M.O.): Roam ve Karthago kizilasi icin gider satirlari.
+  legionary: row(10, 0.02, 70, 1.5, 3), phalanx: row(12, 0.02, 75, 1.5, 3),
+  war_elephant: row(2, 0.4, 80, 2, 8), light_cavalry: row(8, 0.03, 65, 1.5, 4),
+  heavy_cavalry: row(6, 0.05, 75, 2, 6), slinger: row(12, 0.01, 60, 1.5, 2),
+  siege_engine: row(4, 0.1, 70, 2, 5), quinquereme: row(200, 15, 70, 2.5, 40),
 });
 const TRAINED = new Set(['infantry', 'militia', 'special_forces']); // egitim ucrete yansir
 const SUPPORT = 1.4; // destek payi
