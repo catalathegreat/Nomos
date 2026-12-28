@@ -1,8 +1,8 @@
-// Nomos ikon sistemi (docs/SPEC-v2.md C1-C5).
+// Zorby Map ikon sistemi (docs/SPEC-v2.md C1-C5).
 // Google My Maps semasi korunur: renkli kap (daire varsayilan) + beyaz glif.
 //   mm:<id>  My Maps yeni set glifi, /mymaps/glyph/<id>.png maske olarak fg renginde boyanir
 //   mmo:<id> My Maps eski set gorseli, /mymaps/older/<id>.png oldugu gibi <img>
-//   zm:<ad>  Nomos ozel sembolu: My Maps glif stilinde satir ici SVG (24x24, duz dolgu, sade siluet)
+//   zm:<ad>  Zorby ozel sembolu: My Maps glif stilinde satir ici SVG (24x24, duz dolgu, sade siluet)
 // Cizimde renk: resolveColors(spec, palette). SPEC-v37 2: renk tarafin kimligidir; ikon koyarken kullanici rengi degil
 // tarafi secer (secicide "Taraf" cipleri), ozel renk yalniz "Gelismis: ozel renk" altinda. Dost/dusman renkle kodlanmaz.
 import { asset } from './asset.js';
@@ -123,17 +123,46 @@ const PICK = L('M12 7v15', 1.8) + P('M4.4 6.6C7 4.2 9.4 3 12 3s5 1.2 7.6 3.6l-.9
 // Bulunamayan glifler icin yedek: harita igne glifi
 const FALLBACK_ART = P('M12 1.8a7.4 7.4 0 0 0-7.4 7.4c0 5.4 7.4 13 7.4 13s7.4-7.6 7.4-13A7.4 7.4 0 0 0 12 1.8z') + XC(12, 9.2, 2.7);
 
-// ---------------------------------------------------------------- Nomos ozel sembolleri (C4)
+// ---------------------------------------------------------------- Zorby ozel sembolleri (C4)
 // Z(anahtar, Turkce ad, English name, arama etiketleri, en yakin My Maps kodu, cizim)
 
 const Z = (key, tr, en, tags, mm, art) => ({ key: `zm:${key}`, short: key, kind: 'zm', label: tr, labelEn: en, tags, mm: String(mm), art });
+const HORSE = P('M4 13c2-1.6 6-1.6 9-.8l2.6-4.2 2.4-.6.3 1.8 2.7 2.3-1.3 1.6-2.8-1-1.4 4.2H7z')
+  + L('M7.5 15l-2 6.5M10 15l.8 6.5M14 15l-.8 6.5M16 14.5l2.5 7', 1.7);
+const RIDER = C(11, 5.2, 1.8) + P('M9.4 7.4h3l.6 4.6H9.2z');
+const MAN = C(9, 5, 2.2) + P('M7 9h4l1 6h-1.5l.5 7H9.5L9 17l-.5 5H7l.5-7H6z');
 
-const NOMOS_CATEGORIES = [
+const ZORBY_CATEGORIES = [
   {
     key: 'zm-land', label: 'Kara', labelEn: 'Land', icons: [
-      Z('infantry', 'Piyade', 'Infantry', 'asker tüfek soldier rifle', 1588,
-        P('M8.9 5.6a3.1 3.1 0 0 1 6.2 0z') + R(8.2, 5.3, 7.6, 1, 0.5) + C(12, 7.2, 1.8)
-        + P('M8.3 21.5l.5-8.7c.1-2 1.4-3.4 3.2-3.4s3.1 1.4 3.2 3.4l.5 8.7h-2.3l-1.4-6.4-1.4 6.4z') + L('M5 17.6L19.6 7.2', 1.6)),
+      Z('hoplite', 'Hoplit', 'Hoplite', 'hoplit mızrak kalkan hoplite spear shield phalanx', 1588,
+        P('M6 7a4 4 0 0 1 8 0v2h-2.5V7.5h-3V9H6z') + L('M6.5 3.5c2-2 5-2 7 0', 1.6)
+        + L('M10 17l-2 5M12 17l2 5', 2)
+        + C(10, 14, 5) + XL('M8 16.5l2-5 2 5', 1.2)
+        + L('M19 22V4', 1.4) + P('M19 1l1.5 3.5h-3z')),
+      Z('numidian_cavalry', 'Numidya Süvarisi', 'Numidian cavalry', 'numidya süvari numidian', 1588,
+        HORSE + RIDER + C(8, 10, 2.6) + L('M10 10L20 2', 1.2)),
+      Z('cavalry', 'Süvari', 'Cavalry', 'süvari atlı cavalry', 1588,
+        HORSE + RIDER + L('M13 9l5-7', 1.8)),
+      Z('archer', 'Okçu', 'Archer', 'okçu yay archer bow', 1588,
+        MAN + L('M15 3c5 4 5 12 0 16', 1.6) + L('M15 3v16M10 11h11', 1)),
+      Z('slinger', 'Sapancı', 'Slinger', 'sapancı sapan slinger', 1588,
+        MAN + L('M10 10l6-6c3-1 5 1 5 4', 1.2) + C(21, 9, 1.8)),
+      Z('horse', 'At', 'Horse', 'at horse', 1588,
+        HORSE),
+      Z('ox', 'Öküz', 'Ox', 'öküz ox kağnı', 1588,
+        R(4, 10, 12, 7, 3) + C(18, 11, 3) + L('M16 9c-2-1-2-3-1-5M20 9c2-1 2-3 1-5', 1.5) + L('M6 16v6M9 16v6M13 16v6M15 16v6', 1.8)),
+      Z('horse_scout', 'Atlı Keşif', 'Mounted scout', 'atlı keşif gözcü scout', 1523,
+        HORSE + RIDER + L('M12 6h7', 2.4)),
+      Z('javelin', 'Ciritçi', 'Javelin thrower', 'cirit javelin peltast', 1588,
+        MAN + L('M3 10L22 3', 1.4) + P('M23 2.6l-4 .2 1.3 2.8z')),
+      Z('ballista', 'Balista', 'Ballista', 'balista ballista', 1588,
+        L('M5 4c6 3 8 9 5 16', 2) + L('M5 4l5 16M4 15l18-7', 1.2) + L('M11 13l-3 9M13 12l4 10', 1.6)),
+      Z('catapult', 'Mancınık', 'Catapult', 'mancınık catapult', 1588,
+        R(3, 16, 18, 2.5, 1) + C(6, 20, 2) + C(18, 20, 2) + L('M8 16L18 5', 2.2) + C(19, 4, 2.6) + L('M13 16V9', 1.6)),
+      Z('siege_tower', 'Kuşatma Kulesi', 'Siege tower', 'kuşatma kulesi siege tower', 1588,
+        P('M7 19L9 2h6l2 17z')
+        + XL('M8.6 7h6.8M8 13h8', 1.3) + C(8, 21, 2) + C(16, 21, 2)),
       Z('armor', 'Zırhlı / Tank', 'Armour / Tank', 'tank zırhlı tugay armored mbt', 1722,
         TRACK + P('M4.2 14.2l1.4-3h12.8l1.4 3z') + P('M7.6 11.2V8.9c0-.8.6-1.4 1.4-1.4h4.8c.8 0 1.4.6 1.4 1.4v2.3z') + L('M14.6 9.2h7.2', 1.8)),
       Z('mechanized', 'Mekanize Piyade (ZPT)', 'Mechanized infantry (APC)', 'zırhlı personel taşıyıcı apc ifv mekanize', 1859,
@@ -159,17 +188,20 @@ const NOMOS_CATEGORIES = [
       Z('ew', 'Elektronik Harp', 'Electronic warfare', 'elektronik harp karıştırma karistirma jammer jamming ew', 1529,
         TRUCK_CAB + R(8.4, 9.4, 12.4, 5.2, 0.6) + XL('M10 12h9', 0.8) + L('M14.6 9.4V3.6', 1.4)
         + L('M10.2 2.6l1.6 1.4-1.6 1.4 1.6 1.4', 1.1) + L('M19 2.6l-1.6 1.4 1.6 1.4-1.6 1.4', 1.1) + TRUCK_WHEELS),
-      Z('special_forces', 'Özel Kuvvetler', 'Special forces', 'özel kuvvet komando hançer sof', 1588,
-        P('M12 1.8l2.1 3.2v9.4H9.9V5z') + X('M11.5 5.5h1v8h-1z') + R(7, 14.4, 10, 2, 1) + R(10.7, 16.4, 2.6, 4, 0.6) + C(12, 21.4, 1.3)),
+      Z('elephant', 'Savaş Fili', 'War elephant', 'savaş fili war elephant', 1588,
+        R(7, 8, 13, 9, 4) + C(7.5, 9.5, 4) + L('M4.5 10C2 13 2 18 4.5 20', 2.2) + L('M9 16v5.5M13 16v5.5M18 16v5.5', 2.6) + XL('M9 7c3 2 2 6-1 6', 1)),
+      Z('legionary', 'Lejyoner', 'Legionary', 'lejyoner roma legionarius', 1588,
+        MAN + R(12.5, 9, 7, 11, 2) + XL('M16 10v9M13.5 14.5h5', 1) + L('M4 8v12', 1.6)),
       Z('airborne', 'Paraşütçü / Hava İndirme', 'Paratroopers / Airborne', 'paraşüt hava indirme airborne', 1838,
         P('M3 11.2a9 8.4 0 0 1 18 0c-.8-.8-2.1-.8-3 0-.9-.8-2.1-.8-3 0-.9-.8-2.1-.8-3 0-.9-.8-2.1-.8-3 0-.9-.8-2.2-.8-3 0z')
         + L('M3.4 11.4l7.4 6.6M20.6 11.4l-7.4 6.6M9 11.3l2.4 6.5M15 11.3l-2.4 6.5', 1) + C(12, 17.4, 1.5) + P('M10.6 19h2.8l.4 3.2h-3.6z')),
       Z('mountain', 'Dağ Birliği', 'Mountain troops', 'dağ komando alpin mountain', 1634,
         P('M1.5 20.5l7-12 3.6 5.4 3-4.2 7.4 10.8z') + X('M8.5 8.5l-2.4 4.1 1.5-.5 1 1 1.1-1.2 1.2.6z')),
-      Z('militia', 'Milis / Gerilla', 'Militia / Guerrilla', 'milis gerilla isyancı silahlı grup insurgent', 1588,
-        C(9.6, 5, 2.2) + P('M7.4 5.4c-.7 1.6-1.6 2.6-2.8 3.2l1.8.4z')
-        + P('M6.2 21.5l.6-8.3C7 11.2 8.1 9.8 9.6 9.8s2.6 1.4 2.8 3.4l.6 8.3h-2.2l-1.2-6.2-1.2 6.2z')
-        + L('M11 13.5L20 4', 1.6) + L('M11.8 12.4l3.4-1.6', 1.6)),
+      Z('lancer', 'Mızraklı Süvari', 'Lancer cavalry', 'süvari atlı mızrak lancer cavalry horse', 1588,
+        P('M4 12.5c2-1.6 6-1.6 9-.8l2.6-4.2 2.4-.6.3 1.8 2.7 2.3-1.3 1.6-2.8-1-1.4 4.2H7z')
+        + L('M7.5 14l-2 7M10 14.5l.8 6.5M14 14.5l-.8 6.5M16 14l2.5 6.5', 1.7)
+        + C(11, 5.2, 1.8) + P('M9.4 7.4h3l.6 4.6H9.2z')
+        + L('M3 11.5L22 2.5', 1.2)),
       Z('sniper', 'Keskin Nişancı', 'Sniper', 'keskin nişancı dürbünlü tüfek sniper', 1588,
         P('M1.8 15.2l3.8-1.9h8.8l.8-.9h7.2v1.7h-6.6l-1.3 1.3H8.8l-2.6 3.4H3.2z') + R(6.5, 9.4, 6.4, 2.2, 1.1)
         + L('M8 11.6v1.2M11.4 11.6v1.2', 1) + L('M16 14l-1.6 5M16 14l1.6 5', 1.1)),
@@ -198,6 +230,24 @@ const NOMOS_CATEGORIES = [
       Z('nuclear_warhead', 'Nükleer Başlık', 'Nuclear warhead', 'nükleer silah atom bombası warhead', 1641,
         P('M8.2 21V11.2C8.2 7 10 3.6 12 2.4c2 1.2 3.8 4.6 3.8 8.8V21z') + P('M8.2 16.4L5 19.8v1.8h3.2zM15.8 16.4l3.2 3.4v1.8h-3.2z')
         + trefoil(12, 13.4, 1.3, 3.5, true)),
+    ],
+  },
+  {
+    key: 'zm-goods', label: 'Ticaret Malları', labelEn: 'Trade goods', icons: [
+      Z('grape', 'Üzüm', 'Grape', 'üzüm grape', 1588,
+        C(8, 9, 2.6) + C(13.2, 9, 2.6) + C(18, 9.5, 2.2) + C(10.5, 13.5, 2.6) + C(15.5, 13.5, 2.6) + C(13, 18, 2.6) + L('M13 6.5V2.5M13 4c3-2 5-1 6 0', 1.4)),
+      Z('ingot', 'Külçe', 'Ingot', 'külçe ingot', 1588,
+        P('M5 8h6l2 5H3z') + P('M13 8h6l2 5h-10z') + P('M9 15h6l2 5H7z')),
+      Z('coin', 'Sikke', 'Coin', 'sikke coin', 1588,
+        C(12, 12, 9.5) + XC(12, 12, 6.5) + C(12, 12, 4.8)),
+      Z('olive', 'Zeytin', 'Olive', 'zeytin olive', 1588,
+        L('M3 21C9 15 13 10 20 4', 1.4) + C(8.5, 11, 3) + C(16, 15, 3) + P('M13 9c0-5 4-7 8-7 0 5-3 8-8 7z')),
+      Z('pearl', 'İnci', 'Pearl', 'i̇nci pearl', 1588,
+        P('M2 13c2 11 18 11 20 0-5 3-15 3-20 0z') + C(12, 9, 4.5)),
+      Z('wool', 'Yün', 'Wool', 'yün wool', 1588,
+        C(8, 9, 4) + C(13, 7.5, 4) + C(17, 11, 4) + C(14, 15, 4.5) + C(8, 14.5, 4.5) + L('M9 18v4M14 18v4', 1.6)),
+      Z('silk', 'İpek', 'Silk', 'i̇pek silk', 1588,
+        R(6, 5, 12, 14, 1) + R(4, 2.5, 16, 3, 1) + R(4, 18.5, 16, 3, 1) + XL('M6 9l12 2M6 13l12 2', 1)),
     ],
   },
   {
@@ -483,7 +533,7 @@ function slug(s) {
 
 export const ICON_CATEGORIES = [];
 
-for (const cat of NOMOS_CATEGORIES) {
+for (const cat of ZORBY_CATEGORIES) {
   const icons = [];
   for (const d of cat.icons) {
     const def = { ...d, category: cat.key, categories: [cat.key], forced: null };
@@ -493,11 +543,11 @@ for (const cat of NOMOS_CATEGORIES) {
   ICON_CATEGORIES.push({ key: cat.key, label: cat.label, labelEn: cat.labelEn, group: 'zm', icons });
 }
 
-// My Maps kategorisinin adi bir Nomos kategorisiyle ayniysa (ornegin iki "Kriz") ikisine de "(My Maps)" eki gelir;
+// My Maps kategorisinin adi bir Zorby kategorisiyle ayniysa (ornegin iki "Kriz") ikisine de "(My Maps)" eki gelir;
 // cakismayanlar "Google My Maps" grup basligi altinda oldugu gibi kalir (D-10).
-const NOMOS_CAT_NAMES = new Set(NOMOS_CATEGORIES.flatMap((c) => [c.label, c.labelEn]).map((s) => String(s).toLocaleLowerCase('tr')));
+const ZORBY_CAT_NAMES = new Set(ZORBY_CATEGORIES.flatMap((c) => [c.label, c.labelEn]).map((s) => String(s).toLocaleLowerCase('tr')));
 function mmCategory(cat) {
-  const clash = [cat.label, cat.labelEn].some((s) => NOMOS_CAT_NAMES.has(String(s).toLocaleLowerCase('tr')));
+  const clash = [cat.label, cat.labelEn].some((s) => ZORBY_CAT_NAMES.has(String(s).toLocaleLowerCase('tr')));
   return clash ? { ...cat, label: `${cat.label} (My Maps)`, labelEn: `${cat.labelEn} (My Maps)` } : cat;
 }
 
@@ -575,8 +625,8 @@ export function echelonShort(key) {
   return getLang() === 'en' ? (e.shortEn || e.short || '') : (e.short || e.shortEn || '');
 }
 
-// Askeri ikon: Nomos'nin Kara / Hava / Deniz kategorilerindeki semboller (ticaret gemisi haric).
-// My Maps ikonlari ve Nomos'nin diger kategorileri askeri sayilmaz: secicide birlik buyuklugu ve
+// Askeri ikon: Zorby'nin Kara / Hava / Deniz kategorilerindeki semboller (ticaret gemisi haric).
+// My Maps ikonlari ve Zorby'nin diger kategorileri askeri sayilmaz: secicide birlik buyuklugu ve
 // karargah bunlarda varsayilan olarak kapali gelir (son-kabul D-8).
 const MILITARY_CATS = new Set(['zm-land', 'zm-air', 'zm-sea']);
 const NON_MILITARY_KEYS = new Set(['zm:cargo_ship']);
@@ -754,7 +804,7 @@ let ownArt = null;
 export function standInArt(id) {
   if (!ownArt) {
     ownArt = new Map();
-    for (const c of NOMOS_CATEGORIES) for (const d of c.icons) ownArt.set(d.mm, ownArt.has(d.mm) ? FALLBACK_ART : d.art);
+    for (const c of ZORBY_CATEGORIES) for (const d of c.icons) ownArt.set(d.mm, ownArt.has(d.mm) ? FALLBACK_ART : d.art);
   }
   return ownArt.get(String(id)) || FALLBACK_ART;
 }
@@ -917,8 +967,8 @@ export function leafletIcon(item, opts = {}) {
 
 // ---------------------------------------------------------------- ikon secici (C5)
 
-const RECENT_KEY = 'nomos.recentIcons';
-const CAT_KEY = 'nomos.iconCategory';
+const RECENT_KEY = 'zorby.recentIcons';
+const CAT_KEY = 'zorby.iconCategory';
 const CHUNK = 160;
 
 function loadRecent() {
@@ -958,8 +1008,8 @@ export function partyColorSpec(color) {
 
 // Son secilen taraflar (v38 kisim 2, kesif madde 8): ciplerden ve coklu secimin Taraf menusunden yapilan ONAYLANAN her secimde
 // basa yazilir, en cok 3 (v38 T5: vazgecilen ya da reddedilen secim yazilmaz). Yalniz bu tarayicinin tercihi (kayda yazilmaz).
-// Liste bossa ikon koyma ve panelin ortak son taraf anahtari ('nomos.lastParty') tohumlar.
-const RECENT_PARTIES_KEY = 'nomos.recentParties';
+// Liste bossa ikon koyma ve panelin ortak son taraf anahtari ('zorby.lastParty') tohumlar.
+const RECENT_PARTIES_KEY = 'zorby.recentParties';
 const RECENT_PARTIES_MAX = 3;
 // Bundan cok taraf varsa ciplerin ustunde ad arama kutusu cikar
 export const PARTY_SEARCH_AFTER = 8;
@@ -972,7 +1022,7 @@ export function recentParties() {
   } catch { list = []; }
   if (!list.length) {
     let last = '';
-    try { last = localStorage.getItem('nomos.lastParty') || ''; } catch { last = ''; }
+    try { last = localStorage.getItem('zorby.lastParty') || ''; } catch { last = ''; }
     if (last) list = [last];
   }
   return [...new Set(list)].slice(0, RECENT_PARTIES_MAX);
@@ -1322,7 +1372,7 @@ export function openIconPicker(spec, opts = {}) {
   function renderCats() {
     clear(catList);
     let lastGroup = '';
-    const groupTitle = { zm: t('Nomos sembolleri', 'Nomos symbols'), mm: 'Google My Maps', mmo: t('Klasik', 'Classic') };
+    const groupTitle = { zm: t('Zorby sembolleri', 'Zorby symbols'), mm: 'Google My Maps', mmo: t('Klasik', 'Classic') };
     for (const c of ICON_CATEGORIES) {
       if (c.group !== lastGroup) {
         catList.append(el('div.zm-pick-group', {}, groupTitle[c.group] || ''));
