@@ -58,6 +58,23 @@
   tunnel for demos/ad-hoc, Docker for production 7/24; NOMOS_NO_TUNNEL disables the tunnel
   and TRUST_PROXY=1 is required behind either proxy. Commit ab6b4ba on main, pushed.
 
+- 2026-12-28 — Added urgency-aware auto-update status endpoint:
+  GET /api/update/status (setup-key protected) returns { active, loaded, unloaded, buildId }
+  where active=true when committees are loaded in memory. Used by the cron-based
+  auto-update script on audax to defer updates while a committee is running.
+  Release urgency convention: tag prefix urgent- = update immediately, defer- =
+  wait for idle (safe default); release body NOMOS_UPDATE: immediate|can-wait overrides.
+  Include 5 focused unit tests (test/diger/update-status.test.js), 5/5 pass.
+  Commit 33a4343 on main, pushed to origin/main.
+
+- 2026-12-28 — Deployed urgency-aware auto-update on audax:
+  update-check.sh installed at /opt/nomos/tools/update-check.sh, crontab set to run
+  every 15 minutes. Script checks GitHub releases, parses urgency from tag/body,
+  queries /api/update/status before deferred updates. Verified: script runs and
+  reports \"No GitHub releases found — nothing to update\" (no releases yet).
+  Endpoint verified live: setup-key authorized returns active status; unauthorized
+  returns bilingual 403. Nothing committed (host-specific script on audax only).
+
 # Update rule: append one entry here whenever you make a change AND the user confirms it works.
 # Record: date, what changed, gate passed (npm test / manual demo), confirmed by user.
 # Commit first using conventional-commits format (see project_manifest.yml commits section), e.g.
