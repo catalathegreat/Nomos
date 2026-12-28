@@ -42,6 +42,7 @@
   - [Environment variables](#environment-variables)
 - [Usage](#usage)
 - [Roadmap](#roadmap)
+- [Docs](#docs)
 - [Support](#support)
 - [Project assistance](#project-assistance)
 - [Contributing](#contributing)
@@ -144,6 +145,17 @@ The server prints `http://localhost:3000` and a local network address for delega
 ## Roadmap
 
 See the [open issues](https://github.com/catalathegreat/nomos/issues) for a list of proposed features (and known issues).
+
+## Docs
+
+Additional documentation lives in [docs/](docs/):
+
+| File | What it covers |
+|------|----------------|
+| [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) | All environment variables (purpose, example value, required/optional, default), bilingual Turkish/English |
+| [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | How to contribute: dev setup, issues, pull requests, conventional commits |
+| [docs/DEPLOYMENT-OPTIONS.md](docs/DEPLOYMENT-OPTIONS.md) | Deployment options compared: Cloudflare Tunnel, Docker Compose + Caddy, systemd, Fly.io, PaaS, serverless |
+| [docs/CODE_OF_CONDUCT.md](docs/CODE_OF_CONDUCT.md) | Community code of conduct (Contributor Covenant v1.4) |
 
 - [Top Feature Requests](https://github.com/catalathegreat/nomos/issues?q=label%3Aenhancement+is%3Aopen+sort%3Areactions-%2B1-desc) (Add your votes using the 👍 reaction)
 - [Top Bugs](https://github.com/catalathegreat/nomos/issues?q=is%3Aissue+is%3Aopen+label%3Abug+sort%3Areactions-%2B1-desc) (Add your votes using the 👍 reaction)
