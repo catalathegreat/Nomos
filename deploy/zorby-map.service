@@ -1,0 +1,55 @@
+# Zorby Map, Docker'siz sunucu kurulumu: systemd hizmeti (docs/YAYIN.md bolum 3.9). Docker imajiyla (Dockerfile) ayni
+# ayarlar: NODE_ENV=production (kurulum anahtari her istekte sorulur, yerel muafiyet yok), yerel ag adresi yazilmaz,
+# icerik guvenlik politikasi acik. Uygulama yalniz 127.0.0.1:3000'i dinler; disariya Caddy acar (deploy/Caddyfile.node),
+# TRUST_PROXY=1 bu yuzden dogru. Kurulum anahtari ve alan adi /etc/zorby-map/zorby-map.env dosyasinda
+# (ornek: deploy/zorby-map.env.ornek).
+#
+# Kurulum (root olarak, proje /opt/zorby-map altinda):
+#   useradd --system --home /var/lib/zorby-map --shell /usr/sbin/nologin zorby
+#   cd /opt/zorby-map && npm ci --omit=dev --no-audit --no-fund
+#   install -d -m 700 /etc/zorby-map && install -m 600 deploy/zorby-map.env.ornek /etc/zorby-map/zorby-map.env
+#   nano /etc/zorby-map/zorby-map.env        (anahtar: openssl rand -base64 24)
+#   cp deploy/zorby-map.service /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now zorby-map
+# Node baska bir yerdeyse (command -v node) ExecStart satirindaki /usr/bin/node'u degistirin.
+# Gunluk: journalctl -u zorby-map -f    Durdurma: systemctl stop zorby-map (son kayit ve yedek yazilir)
+
+[Unit]
+Description=Zorby Map
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=zorby
+Group=zorby
+WorkingDirectory=/opt/zorby-map
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3000
+Environment=ZORBY_DATA_DIR=/var/lib/zorby-map
+Environment=ZORBY_NO_LAN=1
+Environment=ZORBY_CSP=1
+Environment=TRUST_PROXY=1
+# 2 GB'lik makinede ana is parcacigi 768 MB, savas iscisi 512 MB (compose.yaml ile ayni)
+Environment=NODE_OPTIONS=--max-old-space-size=768
+Environment=ZORBY_WAR_HEAP_MB=512
+# Bostaki komite 30 dk sonra bellekten cikar, ilk erisimde diskten yuklenir (0 = kapali; docs/YAYIN.md 8)
+Environment=ZORBY_IDLE_UNLOAD_MIN=30
+# ZORBY_SETUP_KEY ve ZORBY_PUBLIC_URL burada; buradaki satirlar yukaridakileri ezer
+EnvironmentFile=/etc/zorby-map/zorby-map.env
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+RestartSec=5
+# Kapanista son kayit ve yedek yazilir, kilit kaldirilir
+KillSignal=SIGTERM
+TimeoutStopSec=30
+# /var/lib/zorby-map'i systemd olusturur ve zorby kullanicisina verir
+StateDirectory=zorby-map
+StateDirectoryMode=0750
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

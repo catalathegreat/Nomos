@@ -9,7 +9,7 @@ import { isAdmin, canSeeEntity, viewOfLayer, filterPalette, paletteIdsOf, approx
 import { countryNameOf } from './country-names.js';
 import { normalizeAdmin1Setting, settingsForViewer, isProvinceCode, isItemOwner, ownerOf } from '../shared/admin1.js';
 import { normalizePartyCountry, NO_COUNTRY } from '../shared/party-country.js';
-import { normalizeBorderBase, normalizeMapSet, MAP_SET_CARTHAGEROME } from '../shared/border-base.js';
+import { normalizeBorderBase, normalizeMapSet } from '../shared/border-base.js';
 import { normalizeFx } from '../shared/fx.js';
 import { normalizeTies } from '../shared/ties.js';
 import { normalizeCrises } from '../shared/crises.js';
@@ -172,7 +172,7 @@ export function normalizeSettings(raw = {}, base = {}) {
   // Harita seti sadece olusturularda secilir (session:update reddeder). Yalniz otelek bir set kaydedilir; modern
   // (bos) varsayilan alana yazilmaz, bu sayi mapSet'i olmayan eski komiteler bayt bayt ayni kalir.
   const ms = normalizeMapSet(src.mapSet);
-  if (ms === MAP_SET_CARTHAGEROME) out.mapSet = ms;
+  if (ms) out.mapSet = ms;
   // SPEC-v39 2.3: kur tablosu (herkese acik). Bos tablo yazilmaz: eski komite ac-kaydet bayt bayt ayni. Yamadaki fx'i
   // session:update reddeder; kur yalniz fx:update ve secim/borc islemlerinin tohumlamasiyla degisir.
   const fx = normalizeFx(src.fx);

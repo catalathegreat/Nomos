@@ -29,17 +29,17 @@ test('harita seti: bos deger modern; baska herhangi bir string gecerli bir set k
 });
 
 test('harita seti: countryBaseFile, mapSet borderBase uzerine oncelikli', () => {
-  assert.equal(countryBaseFile({ mapSet: MAP_SET_CARTHAGEROME }), '/data/countries-carthagerome.json');
+  assert.equal(countryBaseFile({ mapSet: MAP_SET_CARTHAGEROME }), '/data/maps/carthagerome/countries.geojson');
   assert.equal(countryBaseFile({ borderBase: 'il' }), '/data/countries-il.geojson');
   assert.equal(countryBaseFile({}), '/data/countries-50m.geojson');
   assert.equal(countryBaseFile(null), '/data/countries-50m.geojson');
   // borderBase 'il' olsa bile mapSet carthagerome ise carthagerome dosyasi
-  assert.equal(countryBaseFile({ borderBase: 'il', mapSet: MAP_SET_CARTHAGEROME }), '/data/countries-carthagerome.json');
+  assert.equal(countryBaseFile({ borderBase: 'il', mapSet: MAP_SET_CARTHAGEROME }), '/data/maps/carthagerome/countries.geojson');
   // diger (ithal) setler /data/maps/<set>/countries.geojson dogrusu kullanir
   assert.equal(countryBaseFile({ mapSet: 'romecarthage' }), '/data/maps/romecarthage/countries.geojson');
   assert.equal(countryBaseFile({ borderBase: 'il', mapSet: 'romecarthage' }), '/data/maps/romecarthage/countries.geojson');
-  for (const f of Object.values(BORDER_BASE_FILES)) assert.ok(fs.existsSync(new URL(`../public${f}`, import.meta.url)), f);
-  assert.ok(fs.existsSync(new URL('../../public/data/countries-carthagerome.json', import.meta.url)), 'carthagerome dosyasi var');
+  for (const f of Object.values(BORDER_BASE_FILES)) assert.ok(fs.existsSync(new URL(`../../public${f}`, import.meta.url)), f);
+  assert.ok(fs.existsSync(new URL('../../public/data/maps/carthagerome/countries.geojson', import.meta.url)), 'carthagerome dosyasi var');
 });
 
 test('harita seti: mapSetOf session ayarindan okur', () => {
@@ -61,7 +61,7 @@ test('harita seti: carthagerome kaydedilir; borderBase forzelenmez', () => {
   const st = normalizeSettings({ mapSet: MAP_SET_CARTHAGEROME });
   assert.equal(st.mapSet, MAP_SET_CARTHAGEROME);
   assert.equal('borderBase' in st, false);
-  assert.equal(countryBaseFile(st), '/data/countries-carthagerome.json');
+  assert.equal(countryBaseFile(st), '/data/maps/carthagerome/countries.geojson');
 });
 
 test('harita seti: session:update ile degistirilemez', () => {

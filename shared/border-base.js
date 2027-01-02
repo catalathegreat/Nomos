@@ -19,8 +19,8 @@ export const BORDER_BASE_FILES = Object.freeze({ '': '/data/countries-50m.geojso
 // dondurulur. Set klasoru yoksa istemci/sunucu acik bir hata verir, modern summarya asla sessizce donulmez.
 export const MAP_SET_MODERN = '';
 export const MAP_SET_CARTHAGEROME = 'carthagerome';
-export const MAP_SET_FILES = Object.freeze({ [MAP_SET_CARTHAGEROME]: '/data/countries-carthagerome.json' });
-export const KNOWN_MAP_SETS = Object.freeze([MAP_SET_MODERN, MAP_SET_CARTHAGEROME]);
+// Harita setleri public/data/maps/<set>/ klasorunden yuklenir. Kapanik bir liste yok:
+// herhangi bir set kimligi gecerlidir; klasorun varligi routes.js'de komite olusturulunda dogrulanir.
 
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 
@@ -49,12 +49,13 @@ export function mapSetOf(settings) {
   return isObj(settings) ? normalizeMapSet(settings.mapSet) : MAP_SET_MODERN;
 }
 
-// Komitenin yukleyecegi tek ulke taban dosyasi. mapSet belli bir dosya isterse onu (MAP_SET_FILES overrides
-// veya /data/maps/<set>/countries.geojson), degilse borderBase dosyasini dondurur. Set klasoru yoksa yukleme
-// hatasi verir; modern summarya asla sessizce donulmez.
+// Komitenin yukleyecegi tek ulke taban dosyasi. mapSet belli bir dosya isterse onu
+// (/data/maps/<set>/countries.geojson), degilse borderBase dosyasini dondurur. Set klasoru
+// yoksa yukleme hatasi verir; modern summarya asla sessizce donulmez.
 export function countryBaseFile(settings) {
   const ms = mapSetOf(settings);
-  return ms ? (MAP_SET_FILES[ms] || `/data/maps/${ms}/countries.geojson`) : BORDER_BASE_FILES[borderBaseOf(settings)];
+  if (ms) return `/data/maps/${ms}/countries.geojson`;
+  return BORDER_BASE_FILES[borderBaseOf(settings)];
 }
 
 // Gecirmeyi durduran kayitlar: geometrisi (ana alanda ya da taslakta) degismis ulke kaydi ve devlet ogeleri (kind

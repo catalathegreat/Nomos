@@ -13,7 +13,7 @@ import { isProvinceCode, provinceCountry, admin1CountriesToLoad, provinceShown, 
 import {
   loadAdmin1Country, loadAdmin1Index, admin1CountOf, provinceBaseStyle, provinceOriginalName, provinceTypeName, admin1ModeOf, admin1Patch,
 } from './admin1.js';
-import { borderBaseOf, BORDER_BASE_FILES, mapSetOf, MAP_SET_FILES, MAP_SET_CARTHAGEROME } from '/shared/border-base.js';
+import { borderBaseOf, BORDER_BASE_FILES, mapSetOf } from '/shared/border-base.js';
 import { unpackCollection } from '/shared/ring-pack.js';
 import { asset } from './asset.js';
 import { seamPieces, nextShiftCode, shiftsOfCode, viewFrameOf, wrapLng, seamStats } from './world-seam.js';
@@ -864,7 +864,7 @@ async function fetchBorderBase(base) {
   let res;
   try {
     // Once kisa hali (yari boyut, ayni sayilar); verilmezse dosyanin kendisi
-    const url = MAP_SET_FILES[base] ?? BORDER_BASE_FILES[base];
+    const url = BORDER_BASE_FILES[base] ?? `/data/maps/${base}/countries.geojson`;
     for (const u of [url.replace(/\.geojson$/, '.pack.json'), url]) {
       res = await fetch(asset(u));
       if (res.ok) break;

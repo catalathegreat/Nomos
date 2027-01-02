@@ -33,7 +33,7 @@ import {
   normalizeMediaList, normalizeBulletin, pruneBulletinVisibility,
 } from '../shared/bulletins.js';
 import { viewOfBulletin } from '../shared/visibility.js';
-import { BORDER_BASE_IL, MAP_SET_FILES } from '../shared/border-base.js';
+import { BORDER_BASE_IL } from '../shared/border-base.js';
 import { normalizeHomeView, normalizeViews } from '../shared/views.js';
 import { normalizeLastSeen } from '../shared/lastseen.js';
 import { normalizePrepared, preparedMediaIds } from '../shared/prepared.js';
@@ -867,12 +867,9 @@ export function createRoutes({
     // komite eski tabanda kalir.
     const mapSet = String(b.mapSet || '');
     if (mapSet) {
-      const builtIn = MAP_SET_FILES[mapSet];
-      if (!builtIn) {
-        const setDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'data', 'maps', mapSet);
-        if (!fs.existsSync(path.join(setDir, 'manifest.json')) || !fs.existsSync(path.join(setDir, 'countries.geojson'))) {
-          throw new HttpError(400, 'Harita seti bulunamadı', 'Map set not found', { set: mapSet });
-        }
+      const setDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'data', 'maps', mapSet);
+      if (!fs.existsSync(path.join(setDir, 'manifest.json')) || !fs.existsSync(path.join(setDir, 'countries.geojson'))) {
+        throw new HttpError(400, 'Harita seti bulunamadı', 'Map set not found', { set: mapSet });
       }
     }
     session.settings = normalizeSettings({
